@@ -172,7 +172,18 @@ Bilah atas di semua layar memakai `statusBarsPadding` + 6 dp. Di tangkapan JVM t
 ### Lingkungan
 - Drive C: penuh (sekitar 100 MB tersisa). Build memakai `GRADLE_USER_HOME=D:/Project/SKRIPSI/.gradle-home`. Unduhan Robolectric dan berkas sementara test diarahkan ke `D:/Project/SKRIPSI/.test-home` lewat `PYT_TEST_HOME`, `TMP`, dan `TEMP` (lihat CLAUDE.md). Kedua folder di luar repo.
 
+### Uji di perangkat (Infinix X6880, Android 15, 1080x2436 @440 dpi)
+Dijalankan lewat `adb` (ketuk dengan uiautomator, seret dengan `input swipe`). Tidak ada crash di seluruh sesi.
+
+| Alur | Hasil |
+|---|---|
+| Loading → PilihMasuk → MasukEmail | Sandi 7 karakter ditolak ("Kata sandi minimal 8 karakter."). Sandi sah masuk ke Cerita |
+| Cerita 1–6 | Lanjut maju per bagian. Tombol Back sistem tidak memundurkan bagian. "Beri ia nama" → Misi L01. Tutup Misi → Peta |
+| L02 penuh | Main → Misi → Mulai → ketuk 4 blok (galat baris 1, token `suara` merah, baris lain redup) → Coba lagi (susunan tetap) → seret baris 3 ke 1 (tukar) → Salah "Cicitnya tidak terdengar" → seret baris 2 ke 3 → Benar (RAUNG!, ekspresi meraung) → Ringkasan (3 percobaan, 2 kesalahan diatasi, "Selesaikan level 3 …") → Peta (2/12, telur 2/3, L03 terkunci "Segera") |
+| L01 ulang | Ulangi → papan kosong → seret `nama = "Pyt"` ke baris berisi (blok lama kembali ke tersedia) → ketuk `print(nama)` → peragaan (berjalan, chip) → Benar → Ringkasan (1 percobaan, dihitung ulang) → Peta |
+
+Catatan dari perangkat: dialog "Simpan sandi" Google Password Manager muncul setelah masuk dengan email (perilaku sistem karena isian bertipe sandi). Gambar kepala Pyt di peta (`loading_pyt.png`) punya latar kotak terang, sama seperti di desain, dan akan hilang saat diganti Rive `pyt/head`.
+
 ### Belum
-- **Alur penuh di perangkat (Peta → Ringkasan untuk L01 dan L02) belum dicoba**, karena Infinix tidak terhubung saat M2 selesai. Alurnya sudah diuji lewat `PuzzleViewModelTest` dan layarnya lewat tangkapan JVM, tetapi navigasi antarlayar dan seret-lepas sungguhan belum diuji di perangkat.
 - K12 (umpan balik L02 `b3|b1|b2|b2`) dan K13 (token penyebab) masih menunggu keputusan. K13 sementara memakai heuristik.
 - Uji font scale 1.3 (docs/03) belum dilakukan, dijadwalkan di M6.
