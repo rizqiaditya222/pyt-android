@@ -1,5 +1,7 @@
 package com.pyt.app.presentation.loading
 
+import com.pyt.app.presentation.peragaan.RiveKontrak
+import com.pyt.app.presentation.peragaan.RiveArtboard
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -47,11 +49,14 @@ fun LoadingIsi(state: LoadingUiState, modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Image(
-            painterResource(R.drawable.loading_pyt),
-            stringResource(R.string.cd_pyt),
-            Modifier.size(width = 200.dp, height = 215.dp),
-        )
+        // Rive `pyt/full` (docs/03). Ekspresi gembira seperti ilustrasi desain.
+        RiveArtboard(
+            RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.UTUH, Modifier.size(width = 200.dp, height = 240.dp),
+            ekspresi = RiveKontrak.Ekspresi.GEMBIRA,
+            deskripsi = stringResource(R.string.cd_pyt),
+        ) {
+            Image(painterResource(R.drawable.loading_pyt), null, Modifier.size(width = 200.dp, height = 215.dp))
+        }
         val cdProgres = stringResource(R.string.loading_cd_progres)
         BilahProgres(
             progres,

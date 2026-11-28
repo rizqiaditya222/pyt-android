@@ -1,5 +1,9 @@
 package com.pyt.app.presentation.masuk
 
+import app.rive.runtime.kotlin.core.Alignment as RiveAlignment
+import app.rive.runtime.kotlin.core.Fit
+import com.pyt.app.presentation.peragaan.RiveKontrak
+import com.pyt.app.presentation.peragaan.RiveArtboard
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -72,13 +76,19 @@ private fun LatarMasuk(awanAtas: Boolean, awanBawahY: Int, isi: @Composable BoxS
             Modifier.align(Alignment.TopEnd).offset(50.dp, awanBawahY.dp).size(240.dp, 100.dp)
                 .background(PytWarna.awanMasuk, RoundedCornerShape(60.dp)),
         )
-        Image(
-            painterResource(R.drawable.masuk_pyt_menatap),
-            stringResource(R.string.cd_pyt),
+        // Rive `pyt/head` besar di bawah, terpotong seperti desain.
+        RiveArtboard(
+            RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.KEPALA,
             Modifier.align(Alignment.BottomStart).fillMaxWidth().height(390.dp),
-            contentScale = ContentScale.Crop,
-            alignment = Alignment.TopStart,
-        )
+            fit = Fit.COVER, alignment = RiveAlignment.TOP_CENTER,
+            ekspresi = RiveKontrak.Ekspresi.NETRAL,
+            deskripsi = stringResource(R.string.cd_pyt),
+        ) {
+            Image(
+                painterResource(R.drawable.masuk_pyt_menatap), null, Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop, alignment = Alignment.TopStart,
+            )
+        }
         isi()
     }
 }

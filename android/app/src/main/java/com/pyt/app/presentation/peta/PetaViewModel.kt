@@ -13,6 +13,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import com.pyt.app.presentation.peragaan.RiveKontrak
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -21,6 +23,8 @@ data class PetaUiState(
     val peta: Peta? = null,
     /** Level di kartu bawah: level aktif, atau node yang diketuk pemain. */
     val dipilih: LevelPeta? = null,
+    /** Ekspresi Pyt kecil di node aktif: gembira setelah level baru selesai, selain itu netral (docs/04). */
+    val ekspresiPyt: String = RiveKontrak.Ekspresi.NETRAL,
 )
 
 @HiltViewModel
@@ -43,11 +47,14 @@ class PetaViewModel @Inject constructor(
                     .onFailure { Log.e(TAG, "Gagal memuat ${info.id}", it) }
                     .getOrNull()
             }.toMap()
-            progres.status.collect { status ->
+            combine(progres.status, progres.levelBaruSelesai, ::Pair).collect { (status, baruSelesai) ->
                 val peta = susunPeta(bab, level, status, jumlahSoal)
                 _state.update { s ->
                     val dipilihBaru = s.dipilih?.let { lama -> peta.level.first { it.info.id == lama.info.id } }
-                    PetaUiState(peta, dipilihBaru ?: peta.levelAktif)
+                    PetaUiState(
+                        peta, dipilihBaru ?: peta.levelAktif,
+                        if (baruSelesai != null) RiveKontrak.Ekspresi.GEMBIRA else RiveKontrak.Ekspresi.NETRAL,
+                    )
                 }
             }
         }

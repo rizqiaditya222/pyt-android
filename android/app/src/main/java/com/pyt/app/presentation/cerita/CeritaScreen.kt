@@ -1,5 +1,8 @@
 package com.pyt.app.presentation.cerita
 
+import app.rive.runtime.kotlin.core.Fit
+import com.pyt.app.presentation.peragaan.RiveArtboard
+import com.pyt.app.presentation.peragaan.RiveKontrak
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -46,7 +49,7 @@ import com.pyt.app.ui.theme.PytTeks
 import com.pyt.app.ui.theme.PytTheme
 import com.pyt.app.ui.theme.PytWarna
 
-/** Satu bagian cerita. Latar PNG sementara, diganti `story/prolog1`, `prolog2`, `pyt/hatch` di M3. */
+/** Satu bagian cerita. PNG hanya cadangan bila Rive gagal dimuat. */
 private data class BagianCerita(
     @param:DrawableRes val gambar: Int,
     @param:StringRes val teks: Int,
@@ -76,14 +79,31 @@ fun CeritaScreen(keMisiPertama: () -> Unit, vm: CeritaViewModel = hiltViewModel(
 fun CeritaIsi(bagian: Int, onLanjut: () -> Unit, onSelesai: () -> Unit) {
     val terakhir = bagian == BAGIAN.lastIndex
     Box(Modifier.fillMaxSize()) {
-        Crossfade(bagian, label = "cerita") { i ->
-            val b = BAGIAN[i]
-            Image(
-                painterResource(b.gambar),
-                stringResource(b.deskripsi),
-                Modifier.fillMaxSize().background(b.latar),
-                contentScale = ContentScale.Crop,
-            )
+        // Urutan prolog (docs/04): bagian 1 `story/prolog1`, bagian 2–5 satu instance `story/prolog2`
+        // yang inputnya dinyalakan bertahap (hanya maju), bagian 6 `pyt/hatch` dengan `isOpen`.
+        val b = BAGIAN[bagian]
+        val grup = when (bagian) {
+            0 -> RiveKontrak.Artboard.PROLOG1
+            BAGIAN.lastIndex -> RiveKontrak.Artboard.MENETAS
+            else -> RiveKontrak.Artboard.PROLOG2
+        }
+        Crossfade(grup, label = "cerita") { artboard ->
+            val berkas = if (artboard == RiveKontrak.Artboard.MENETAS) RiveKontrak.Berkas.PYT else RiveKontrak.Berkas.STORY
+            val input = when (artboard) {
+                RiveKontrak.Artboard.PROLOG2 -> mapOf(
+                    RiveKontrak.Input.HUJAN to (bagian >= 2),
+                    RiveKontrak.Input.HILANG to (bagian >= 3),
+                    RiveKontrak.Input.PAGI to (bagian >= 4),
+                ).filterValues { it }
+                RiveKontrak.Artboard.MENETAS -> mapOf(RiveKontrak.Input.TERBUKA to true)
+                else -> emptyMap()
+            }
+            RiveArtboard(
+                berkas, artboard, Modifier.fillMaxSize().background(b.latar),
+                fit = Fit.COVER, input = input, deskripsi = stringResource(b.deskripsi),
+            ) {
+                Image(painterResource(b.gambar), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+            }
         }
         Row(
             Modifier.fillMaxWidth().statusBarsPadding().padding(start = 16.dp, end = 16.dp, top = 18.dp),
@@ -109,7 +129,6 @@ fun CeritaIsi(bagian: Int, onLanjut: () -> Unit, onSelesai: () -> Unit) {
                 )
             }
         }
-        val b = BAGIAN[bagian]
         KotakNarasi(
             stringResource(R.string.cerita_narator),
             stringResource(b.teks),

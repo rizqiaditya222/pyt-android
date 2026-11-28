@@ -187,3 +187,35 @@ Catatan dari perangkat: dialog "Simpan sandi" Google Password Manager muncul set
 ### Belum
 - K12 (umpan balik L02 `b3|b1|b2|b2`) dan K13 (token penyebab) masih menunggu keputusan. K13 sementara memakai heuristik.
 - Uji font scale 1.3 (docs/03) belum dilakukan, dijadwalkan di M6.
+
+## M3 · Rive (2026-11-28)
+
+### Dikerjakan
+- `app.rive:rive-android:11.17.0`. `Rive.init` dipanggil di `PytApp`, karena inisialisasi otomatis lewat androidx.startup tidak berjalan (crash `UnsatisfiedLinkError`). Bila gagal, aplikasi tetap jalan dengan cadangan PNG.
+- `RiveInspectorActivity` (hanya build debug, `src/debug`): laporan statis, state machine dijalankan 6 detik tanpa layar untuk menangkap event, dan pratinjau hidup dengan tombol untuk setiap input dan nilai enum. Hasilnya di docs/04 §Nama final dan `docs/rive-inspeksi/`. Nama dikonfirmasi pemilik proyek.
+- `RiveKontrak.kt`: satu-satunya tempat nama berkas, artboard, state machine, input, View Model, properti, dan nilai ekspresi.
+- `RiveArtboard`: pembungkus umum. Berkas dimuat sekali, ekspresi dan input diterapkan hanya saat berubah, artboard/input/properti yang tidak ada dicatat di Logcat tanpa crash, dan cadangan PNG dipakai bila berkas gagal dimuat atau di test JVM.
+- `PanggungRive` (dulu `PanggungGambar`) mengimplementasikan `PanggungPeragaan`. `PanggungLevel` merender `level1`.
+- Semua ilustrasi desain diganti Rive (keputusan pemilik: gambar desain hanya contoh). Rinciannya di docs/04 §Penerapan M3.
+- Peta: posisi node didefinisikan ulang relatif terhadap artboard bab (390 x 419), diukur dari isi artboard di perangkat. Jalur titik-titik dibentuk otomatis melalui node. `ProgresRepository.levelBaruSelesai` menentukan ekspresi Pyt di peta.
+- `showStars` (input `head`) tidak dipakai (keputusan pemilik).
+
+### Uji di perangkat (Infinix X6880, Android 15)
+| Layar | Hasil |
+|---|---|
+| Loading, PilihMasuk, Misi | Pyt Rive tampil (`full`/`head`) |
+| Cerita 1–6 | prolog1 → prolog2 siang, hujan, tinggal satu telur, pagi (satu instance) → hatch menetas |
+| Puzzle L01 | Menyusun `neutral`. Salah `surprised` dan balon "nama? Itu bukan namaku!". Galat `confused` (tanda tanya). Benar `excited` dan "Namaku Pyt!". Petunjuk tanpa Pyt dan balon |
+| Ringkasan | `finish` berjalan berulang |
+| Peta | 4 bab + 3 awan, label bab, node, jalur. Setelah L01 selesai Pyt `excited` di node 2, telur 1/3 |
+| Logcat | Tidak ada peringatan `RiveArtboard`, tidak ada crash |
+
+### Build, test, lint
+- `assembleDebug` lulus. `testDebugUnitTest` 64/64 lulus (tangkapan JVM memakai cadangan PNG karena Robolectric tidak punya pustaka native Rive). `lint`: 0 galat, 1 peringatan `OldTargetApi` (disengaja).
+
+### Temuan dan yang belum
+- **Intro watermark "RIVE"** sekitar 0,75 detik di awal setiap artboard (latar hitam). Berasal dari berkas `.riv`, tidak diakali di kode. Perlu berkas tanpa watermark dari pemilik/pembuat Rive.
+- `level1` berisi close-up Pyt (bukan Pyt kecil di sarang seperti desain). Mengikuti Rive sesuai keputusan pemilik.
+- Kriteria docs/07 yang belum bisa diuji: **kelancaran gulir peta di API 24**, karena tidak ada perangkat API 24 dan emulator tidak bisa jalan (drive C: penuh). Artboard di luar layar sudah dijeda sebagai mitigasi.
+- **"Berkas Rive tidak lengkap tidak crash"**: ditangani di `RiveArtboard` (`runCatching` dan cadangan), dan crash akibat pergantian artboard di inspector sudah diperbaiki. Uji dengan berkas yang sengaja rusak belum dilakukan.
+- Ekspresi `roar` di Puzzle L02 hanya diverifikasi di inspector (`level1`), belum lewat alur L02 di aplikasi setelah Rive disambungkan.

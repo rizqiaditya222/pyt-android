@@ -13,6 +13,9 @@ import kotlinx.coroutines.flow.Flow
 interface ProgresRepository {
     val status: Flow<Map<String, StatusLevel>>
 
+    /** Level yang baru saja selesai dan belum dilanjutkan (Pyt di peta tampil gembira). */
+    val levelBaruSelesai: Flow<String?>
+
     /** Mulai (ulang) satu level: kosongkan percobaan sesi level itu. */
     suspend fun mulaiLevel(levelId: String)
     suspend fun catatPercobaan(levelId: String, percobaan: Percobaan)

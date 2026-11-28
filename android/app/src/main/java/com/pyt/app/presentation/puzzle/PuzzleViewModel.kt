@@ -20,7 +20,7 @@ import com.pyt.app.domain.usecase.PilihUmpanBalik
 import com.pyt.app.domain.usecase.SusunLangkahPeragaan
 import com.pyt.app.domain.usecase.UmpanBalikTampil
 import com.pyt.app.presentation.navigation.Rute
-import com.pyt.app.presentation.peragaan.PanggungGambar
+import com.pyt.app.presentation.peragaan.PanggungRive
 import com.pyt.app.presentation.peragaan.RiveKontrak
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -88,8 +88,8 @@ class PuzzleViewModel @Inject constructor(
     private val _state = MutableStateFlow(PuzzleUiState(nomorSoal = soal + 1))
     val state: StateFlow<PuzzleUiState> = _state.asStateFlow()
 
-    /** Panggung sementara M2. Diganti PanggungRive di M3. */
-    val panggung = PanggungGambar()
+    /** Panggung Rive `level1` (M3). */
+    val panggung = PanggungRive()
     private val pemutar = PemutarPeragaan(panggung, DurasiPeragaan())
 
     private var puzzle: Puzzle? = null

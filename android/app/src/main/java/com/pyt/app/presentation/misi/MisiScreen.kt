@@ -1,5 +1,9 @@
 package com.pyt.app.presentation.misi
 
+import androidx.compose.ui.graphics.Brush
+import app.rive.runtime.kotlin.core.Fit
+import com.pyt.app.presentation.peragaan.RiveKontrak
+import com.pyt.app.presentation.peragaan.RiveArtboard
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -68,12 +72,21 @@ fun MisiScreen(keSusun: (String, Int) -> Unit, tutup: () -> Unit, vm: MisiViewMo
 fun MisiIsi(state: MisiUiState, onMulai: () -> Unit, onTutup: () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize().background(PytWarna.latarLangit)) {
         // Ilustrasi atas: PNG sementara, Rive `pyt/head` (neutral) di M3.
-        Image(
-            painterResource(R.drawable.misi_pyt_penasaran), stringResource(R.string.cd_pyt),
-            Modifier.fillMaxWidth().height(maxHeight * (470f / 844f)),
-            contentScale = ContentScale.Crop,
-            alignment = BiasAlignment(-0.4f, -0.4f),
-        )
+        // Ilustrasi atas: Rive `pyt/head` (neutral) di atas gradien langit (docs/03).
+        RiveArtboard(
+            RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.KEPALA,
+            Modifier.fillMaxWidth().height(maxHeight * (430f / 844f))
+                .background(Brush.verticalGradient(listOf(PytWarna.langitAtas, PytWarna.langitBawah)))
+                .statusBarsPadding().padding(top = 56.dp, bottom = 24.dp),
+            fit = Fit.CONTAIN,
+            ekspresi = RiveKontrak.Ekspresi.NETRAL,
+            deskripsi = stringResource(R.string.cd_pyt),
+        ) {
+            Image(
+                painterResource(R.drawable.misi_pyt_penasaran), null, Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop, alignment = BiasAlignment(-0.4f, -0.4f),
+            )
+        }
         Row(
             Modifier.fillMaxWidth().statusBarsPadding().padding(start = 16.dp, end = 10.dp, top = 20.dp),
             horizontalArrangement = Arrangement.SpaceBetween,

@@ -1,11 +1,14 @@
 package com.pyt.app.presentation.ringkasan
 
+import app.rive.runtime.kotlin.core.Fit
+import com.pyt.app.presentation.peragaan.RiveKontrak
+import com.pyt.app.presentation.peragaan.RiveArtboard
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -71,23 +74,28 @@ fun RingkasanScreen(kePeta: () -> Unit, vm: RingkasanViewModel = hiltViewModel()
 /** Ringkasan.dc.html. Ilustrasi atas PNG sementara, Rive `pyt/finish` di M3. */
 @Composable
 fun RingkasanIsi(state: RingkasanUiState, onKembali: () -> Unit) {
-    BoxWithConstraints(
+    Box(
         Modifier.fillMaxSize().background(Brush.verticalGradient(0f to PytWarna.langitAtas, 0.6f to PytWarna.loadingLatar)),
     ) {
-        val r = state.ringkasan ?: return@BoxWithConstraints
-        Canvas(Modifier.fillMaxWidth().height(260.dp)) {
-            val k = size.width / 390f
-            drawCircle(Color.White.copy(alpha = 0.55f), 110f * k, Offset(195f * k, 140f * k))
-            awan(this, -30f * k, 40f * k, 0.8f * k)
-            awan(this, 290f * k, 200f * k, 0.7f * k)
+        val r = state.ringkasan ?: return@Box
+        // Ilustrasi atas: Rive `pyt/finish`, berjalan otomatis dan berulang (docs/04).
+        RiveArtboard(
+            RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.SELESAI,
+            Modifier.fillMaxWidth().statusBarsPadding().padding(top = 8.dp).height(180.dp),
+            fit = Fit.CONTAIN,
+            deskripsi = stringResource(R.string.cd_pyt),
+        ) {
+            Box(Modifier.fillMaxSize()) {
+                Canvas(Modifier.fillMaxSize()) {
+                    val k = size.width / 390f
+                    drawCircle(Color.White.copy(alpha = 0.55f), 90f * k, Offset(195f * k, 90f * k))
+                }
+                GambarSelebar(R.drawable.pyt_senang, 108.dp, null, Modifier.align(Alignment.Center))
+            }
         }
-        listOf(Triple(70, 70, 34), Triple(290, 96, 26), Triple(96, 190, 20)).forEach { (x, y, w) ->
-            GambarSelebar(R.drawable.ikon_bintang, w.dp, null, Modifier.offset(x.dp, y.dp))
-        }
-        GambarSelebar(R.drawable.pyt_senang, 108.dp, stringResource(R.string.cd_pyt), Modifier.offset(141.dp, 84.dp))
 
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
-            Spacer(Modifier.height(186.dp))
+            Spacer(Modifier.height(196.dp))
             Column(
                 Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(18.dp),
@@ -106,13 +114,6 @@ fun RingkasanIsi(state: RingkasanUiState, onKembali: () -> Unit) {
             )
         }
     }
-}
-
-private fun awan(scope: androidx.compose.ui.graphics.drawscope.DrawScope, x: Float, y: Float, s: Float) = with(scope) {
-    val c = Color.White.copy(alpha = 0.92f)
-    drawRoundRect(c, Offset(x, y + 22f * s), Size(120f * s, 30f * s), CornerRadius(15f * s))
-    drawCircle(c, 22f * s, Offset(x + 38f * s, y + 26f * s))
-    drawCircle(c, 28f * s, Offset(x + 72f * s, y + 20f * s))
 }
 
 @OptIn(ExperimentalLayoutApi::class)

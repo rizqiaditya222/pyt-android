@@ -9,9 +9,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -28,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.rive.runtime.kotlin.core.Fit
 import com.pyt.app.R
 import com.pyt.app.domain.peragaan.PanggungPeragaan
 import com.pyt.app.presentation.component.BalonUcapan
@@ -39,10 +44,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * Panggung sementara M2: implementasi [PanggungPeragaan] yang hanya menyimpan ekspresi.
- * Diganti `PanggungRive` (artboard `level1`) di M3.
+ * Implementasi [PanggungPeragaan] untuk artboard Rive `level1` (docs/04 §Implementasi di Compose).
+ * Ekspresi disimpan sebagai state, lalu diterapkan ke View Model `Dragon` oleh [PanggungLevel].
+ * Panggung tidak dimuat ulang saat mode susun, peragaan, dan hasil berganti.
  */
-class PanggungGambar : PanggungPeragaan {
+class PanggungRive : PanggungPeragaan {
     private val _ekspresi = MutableStateFlow(RiveKontrak.Ekspresi.NETRAL)
     val ekspresi: StateFlow<String> = _ekspresi.asStateFlow()
 
@@ -50,10 +56,10 @@ class PanggungGambar : PanggungPeragaan {
         _ekspresi.value = ekspresi
     }
 
-    /** Fase 1 tanpa gerak mulut (docs/04). */
+    /** Berkas tidak punya input bicara: fase 1 tanpa gerak mulut (docs/04 §Nama final). */
     override suspend fun bicara(aktif: Boolean) = Unit
 
-    /** Belum ada aksi di L01–L02. */
+    /** Belum ada aksi di L01–L02, dan berkas tidak punya event selesai: pemutar memakai DurasiPeragaan. */
     override suspend fun aksi(perintah: String) = Unit
 
     fun reset() {
@@ -61,24 +67,15 @@ class PanggungGambar : PanggungPeragaan {
     }
 }
 
-/** Gambar Pyt per ekspresi, posisi dalam koordinat adegan 390 x 300 (dari design/html). */
-private data class GambarPyt(@param:DrawableRes val res: Int, val x: Float, val y: Float, val lebar: Float)
-
-private fun gambarUntuk(ekspresi: String) = when (ekspresi) {
-    RiveKontrak.Ekspresi.GEMBIRA, RiveKontrak.Ekspresi.MERAUNG -> GambarPyt(R.drawable.pyt_bersorak, 76f, 126f, 84f)
-    RiveKontrak.Ekspresi.KAGET, RiveKontrak.Ekspresi.BINGUNG -> GambarPyt(R.drawable.pyt_kaget, 86f, 146f, 70f)
-    else -> GambarPyt(R.drawable.pyt_berdiri, 92f, 150f, 58f)
-}
-
-/** Titik kiri atas balon dalam koordinat adegan (Peragaan.dc.html: 162,130 dengan panggung 330). [tentukan] di M3. */
-private val JANGKAR_BALON = Offset(160f, 100f)
-
-private const val LEBAR_ADEGAN = 390f
-private const val TINGGI_ADEGAN = 300f
+/**
+ * Titik kiri atas balon ucapan dalam koordinat artboard `level1` (390 x 280), di kanan atas kepala Pyt.
+ * Diukur dari tangkapan layar perangkat (docs/04 §Kontrak yang dibutuhkan layar Puzzle).
+ */
+private val JANGKAR_BALON = Offset(232f, 18f)
 
 /**
- * Panggung level: langit, awan, bukit, sarang, Pyt, dan balon ucapan.
- * Adegan menempel di bawah, jadi menambah [tinggi] (300 → 330 saat peragaan) menambah langit di atas.
+ * Panggung level: artboard Rive `level1` memenuhi lebar dan menempel di bawah.
+ * Ruang di atasnya (tinggi 300 dp saat menyusun, 330 dp saat peragaan) diisi warna langit artboard.
  */
 @Composable
 fun PanggungLevel(
@@ -89,21 +86,53 @@ fun PanggungLevel(
     tampilkanPyt: Boolean = true,
 ) {
     val tinggiAnimasi by animateDpAsState(tinggi, label = "tinggiPanggung")
-    BoxWithConstraints(modifier.fillMaxWidth().height(tinggiAnimasi).clipToBounds()) {
+    BoxWithConstraints(modifier.fillMaxWidth().height(tinggiAnimasi).clipToBounds().background(PytWarna.langitLevel1)) {
+        val skala = maxWidth / RiveKontrak.Ukuran.LEVEL1_LEBAR
+        val tinggiArtboard = skala * RiveKontrak.Ukuran.LEVEL1_TINGGI
+        val atasArtboard = tinggiAnimasi - tinggiArtboard
+        RiveArtboard(
+            berkas = RiveKontrak.Berkas.PYT,
+            artboard = RiveKontrak.Artboard.PANGGUNG_LEVEL1,
+            // Saat petunjuk terbuka Pyt tidak ditampilkan (docs/03), tanpa membuang instance Rive.
+            modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(tinggiArtboard)
+                .alpha(if (tampilkanPyt) 1f else 0f),
+            fit = Fit.FIT_WIDTH,
+            alignment = app.rive.runtime.kotlin.core.Alignment.BOTTOM_CENTER,
+            ekspresi = ekspresi,
+            deskripsi = stringResource(R.string.cd_pyt),
+            cadangan = { PanggungCadangan(ekspresi, tampilkanPyt) },
+        )
+        if (balon != null) {
+            val x = skala * JANGKAR_BALON.x
+            Box(Modifier.offset(x = x, y = atasArtboard + skala * JANGKAR_BALON.y).widthIn(max = maxWidth - x - 12.dp)) {
+                BalonUcapan(balon)
+            }
+        }
+    }
+}
+
+/** Gambar Pyt PNG per ekspresi untuk cadangan, posisi dalam koordinat adegan 390 x 300 (design/html). */
+private data class GambarPyt(@param:DrawableRes val res: Int, val x: Float, val y: Float, val lebar: Float)
+
+private fun gambarUntuk(ekspresi: String) = when (ekspresi) {
+    RiveKontrak.Ekspresi.GEMBIRA, RiveKontrak.Ekspresi.MERAUNG -> GambarPyt(R.drawable.pyt_bersorak, 76f, 126f, 84f)
+    RiveKontrak.Ekspresi.KAGET, RiveKontrak.Ekspresi.BINGUNG -> GambarPyt(R.drawable.pyt_kaget, 86f, 146f, 70f)
+    else -> GambarPyt(R.drawable.pyt_berdiri, 92f, 150f, 58f)
+}
+
+private const val LEBAR_ADEGAN = 390f
+private const val TINGGI_ADEGAN = 300f
+
+/** Cadangan bila Rive tidak tersedia (test JVM, Preview, atau berkas gagal dimuat): SVG Main.dc.html + PNG. */
+@Composable
+private fun PanggungCadangan(ekspresi: String, tampilkanPyt: Boolean) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
         val skala = maxWidth / LEBAR_ADEGAN
-        val geserY = tinggiAnimasi / skala - TINGGI_ADEGAN
+        val geserY = maxHeight / skala - TINGGI_ADEGAN
         Canvas(Modifier.fillMaxSize()) { gambarAdegan(skala.toPx(), geserY) }
         if (tampilkanPyt) {
             val g = gambarUntuk(ekspresi)
-            GambarSelebar(
-                g.res, skala * g.lebar, stringResource(R.string.cd_pyt),
-                Modifier.offset(x = skala * g.x, y = skala * (g.y + geserY)),
-            )
-        }
-        if (balon != null) {
-            Box(Modifier.offset(x = skala * JANGKAR_BALON.x, y = skala * (JANGKAR_BALON.y + geserY))) {
-                BalonUcapan(balon)
-            }
+            GambarSelebar(g.res, skala * g.lebar, null, Modifier.offset(x = skala * g.x, y = skala * (g.y + geserY)))
         }
     }
 }

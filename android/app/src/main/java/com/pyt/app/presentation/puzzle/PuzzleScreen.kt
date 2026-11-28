@@ -10,6 +10,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -147,10 +150,13 @@ fun PuzzleIsi(state: PuzzleUiState, aksi: AksiPuzzle) {
         Modifier.fillMaxSize().background(PytWarna.latarLangit).onGloballyPositioned { seret.akar = it },
     ) {
         val menyusun = state.mode == ModePuzzle.MENYUSUN || state.mode == ModePuzzle.MEMUAT
+        // Ukuran desain (390 x 844) sudah memuat status bar 44 dp. Di perangkat, status bar ditambahkan
+        // agar Pyt di artboard `level1` tidak tertutup bilah atas.
+        val atasStatus = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
         PanggungLevel(
             ekspresi = state.ekspresi,
-            balon = state.keadaan?.balon,
-            tinggi = if (menyusun) 300.dp else 330.dp,
+            balon = state.keadaan?.balon.takeUnless { state.petunjukTampil },
+            tinggi = (if (menyusun) 300.dp else 330.dp) + atasStatus,
             tampilkanPyt = !state.petunjukTampil,
         )
         BilahAtasLevel(
@@ -165,9 +171,9 @@ fun PuzzleIsi(state: PuzzleUiState, aksi: AksiPuzzle) {
             warnaProgres = if (state.benar) PytWarna.sukses else PytWarna.primer,
         )
         if (menyusun) {
-            AreaSusun(state, aksi, seret, Modifier.padding(top = 278.dp))
+            AreaSusun(state, aksi, seret, Modifier.padding(top = 278.dp + atasStatus))
         } else {
-            AreaPeragaan(state, Modifier.padding(top = 344.dp))
+            AreaPeragaan(state, Modifier.padding(top = 344.dp + atasStatus))
         }
         AnimatedVisibility(
             state.mode == ModePuzzle.HASIL && !state.petunjukTampil,

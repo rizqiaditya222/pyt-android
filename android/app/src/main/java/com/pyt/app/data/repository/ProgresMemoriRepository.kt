@@ -22,9 +22,13 @@ class ProgresMemoriRepository @Inject constructor(
     private val _status = MutableStateFlow<Map<String, StatusLevel>>(emptyMap())
     override val status: StateFlow<Map<String, StatusLevel>> = _status.asStateFlow()
 
+    private val _baruSelesai = MutableStateFlow<String?>(null)
+    override val levelBaruSelesai: StateFlow<String?> = _baruSelesai.asStateFlow()
+
     private val percobaanPerLevel = MutableStateFlow<Map<String, List<Percobaan>>>(emptyMap())
 
     override suspend fun mulaiLevel(levelId: String) {
+        _baruSelesai.value = null
         percobaanPerLevel.update { it + (levelId to emptyList()) }
     }
 
@@ -37,6 +41,7 @@ class ProgresMemoriRepository @Inject constructor(
     override suspend fun selesaikanLevel(levelId: String) {
         val urut = katalog.level().sortedBy { it.nomor }
         val berikut = urut.getOrNull(urut.indexOfFirst { it.id == levelId } + 1)?.id
+        _baruSelesai.value = levelId
         _status.update { s ->
             val baru = s + (levelId to StatusLevel.SELESAI)
             if (berikut != null && baru[berikut] != StatusLevel.SELESAI) baru + (berikut to StatusLevel.TERBUKA) else baru
