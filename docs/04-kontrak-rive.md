@@ -73,7 +73,67 @@ Layar ini juga punya kontrol untuk mengubah `expression` dan menembak setiap inp
 
 ## Nama final
 
-Diisi dari hasil RiveInspector di M3.
+Hasil `RiveInspectorActivity` (build debug) dengan runtime `app.rive:rive-android:11.17.0`, dijalankan di Infinix X6880 (Android 15) pada 2026-11-28. Semua nama dibaca dari runtime, tidak ada yang ditebak. Bukti visual ada di `docs/rive-inspeksi/`.
+
+### `story.riv`
+
+| Artboard | Ukuran | State machine | Input | View Model terikat |
+| --- | --- | --- | --- | --- |
+| `prolog1` | 390 x 844 | `State Machine 1` | – | – |
+| `prolog2` | 390 x 844 | `State Machine 1` | `isRaining` Boolean, `isGone` Boolean, `isMorning` Boolean | – |
+| `chapter1` | 390 x 419 | `State Machine 1` | – | – |
+| `chapter2` | 390 x 419 | `State Machine 1` | – | – |
+| `chapter3` | 390 x 419 | `State Machine 1` | – | – |
+| `chapter4` | 390 x 419 | `State Machine 1` | – | – |
+| `Watermark` | 1920 x 1080 | `State Machine 1` | – | – |
+| `NuRiveBrandmark01` | 800 x 800 | `State Machine 1` | – | – |
+| `NuRiveWordmark01` | 800 x 400 | `State Machine 1` | – | – |
+
+View Model: `ViewModel1` (instance `Instance`, tanpa properti, tidak terikat ke artboard mana pun). Enum: tidak ada.
+
+### `pyt.riv`
+
+| Artboard | Ukuran | State machine | Input | View Model terikat |
+| --- | --- | --- | --- | --- |
+| `head` | 500 x 443 | `State Machine 1` | `showStars` Boolean | `Dragon` |
+| `full` | 464 x 786 | `State Machine 1` | – | `Dragon` |
+| `hatch` | 390 x 844 | `State Machine 1` | `isOpen` Boolean | – |
+| `level1` | 390 x 280 | `State Machine 1` | – | `Dragon` |
+| `finish` | 390 x 387 | `State Machine 1` | – | `Dragon` |
+| `cloud` | 441 x 283 | `State Machine 1` | – | – |
+| `Watermark` | 1920 x 1080 | `State Machine 1` | – | – |
+| `NuRiveBrandmark01` | 800 x 800 | `State Machine 1` | – | – |
+| `NuRiveWordmark01` | 800 x 400 | `State Machine 1` | – | – |
+
+View Model `Dragon` (instance `Instance`):
+
+| Properti | Tipe | Nilai |
+| --- | --- | --- |
+| `expression` | Enum `Expression` | `excited`, `neutral`, `surprised`, `roar`, `confused` |
+
+### Event
+
+Tidak ada event di kedua berkas. Setiap state machine dijalankan 6 detik tanpa input (dengan View Model bawaan terikat), lalu diuji langsung dengan setiap input dan setiap nilai `expression`. `eventsReported` dan `RiveEventListener` tidak pernah melaporkan event.
+
+### Perilaku yang teramati
+
+- **`prolog2`** (`prolog2_input.png`): keadaan awal adalah siang dengan empat telur (Cerita 2). Input bekerja **berurutan dan hanya maju**: `isRaining` → badai, lalu `isGone` → tinggal satu telur, lalu `isMorning` → pagi. `isGone` tanpa `isRaining` lebih dulu tidak mengubah apa pun. Mengembalikan input ke `false` tidak membalik adegan. Jadi ketiganya kumulatif, dan mundur antarbagian cerita memang tidak bisa (keputusan M0 #6 tetap: mundur dinonaktifkan).
+- **`hatch`** (`hatch_head.png`): `isOpen=true` memecahkan telur. `isOpen=false` tidak menutupnya kembali.
+- **`expression`** (`level1_expression.png`): kelima nilai mengubah wajah Pyt di `level1` dan `head`. excited (bintang), surprised (mulut kecil), roar (mulut lebar + tanda raung), confused (tanda tanya), neutral (senyum). Nilai bawaan instance tidak dipakai. Aplikasi selalu mengatur `expression` secara eksplisit.
+- **`head`**: `showStars=true` menampilkan bintang di samping kepala.
+- **`finish`**, **`full`**, **`cloud`**, **`chapter1–4`**, **`prolog1`**: berjalan otomatis dan berulang tanpa input.
+
+### Selisih dengan rencana di atas
+
+| Rencana docs/04 | Hasil inspeksi |
+| --- | --- |
+| Nama state machine belum ditulis | Semua artboard memakai `State Machine 1` |
+| `head` tanpa input | `head` punya input `showStars` (Boolean), tidak disebut di rencana |
+| `finish` tanpa input | Benar, tetapi `Dragon` terikat ke `finish` |
+| Panggung `level1` untuk layar Puzzle | Ukuran artboard 390 x 280, sedangkan panggung desain 300 dp (susun) dan 330 dp (peragaan). Perlu pilihan Fit saat disambungkan |
+| `bicara` (mulut bicara) | Tidak ada, sesuai perkiraan (fase 1 tanpa gerak mulut) |
+| Event `selesai` | Tidak ada, sesuai perkiraan (pakai `DurasiPeragaan`) |
+| – | Artboard tambahan `Watermark`, `NuRiveBrandmark01`, `NuRiveWordmark01` di kedua berkas, serta `ViewModel1` kosong di `story.riv`. Tidak dipakai aplikasi |
 
 ## Kontrak yang dibutuhkan layar Puzzle
 
@@ -82,7 +142,7 @@ Diisi dari hasil RiveInspector di M3.
 | Ganti ekspresi | `Dragon.expression` di artboard `level1` | Ada |
 | Mulut bicara selama balon tampil | mis. `bicara` | Belum ada. Fase 1 jalan tanpa ini: balon tampil, mulut diam |
 | Tahu kapan animasi satu langkah selesai | Rive Event, mis. `selesai` | Belum dibutuhkan untuk L01 dan L02 karena tidak ada gerak pindah tempat. Pakai durasi cadangan |
-| Posisi kepala Pyt untuk balon ucapan | Koordinat relatif tetap untuk artboard `level1` | [tentukan] dengan mengukur di perangkat |
+| Posisi kepala Pyt untuk balon ucapan | Koordinat relatif tetap untuk artboard `level1` | Diukur di perangkat (M3): kiri atas balon di (232, 18) dalam koordinat artboard 390 x 280, di `PanggungRive.kt` |
 | Aksi gerak (jalan, lompat, kepak, ambil) | Trigger atau properti per aksi | Mulai Level 3 |
 
 ## Pemetaan hasil ke ekspresi
@@ -113,4 +173,22 @@ Nilai ekspresi selalu diambil dari data level (`umpanBalik[i].ekspresi`), bukan 
 - Semua nama berkas, artboard, state machine, input, properti, dan event hanya ada di `RiveKontrak.kt`.
 - Bila input atau event yang diharapkan tidak ada di berkas, jangan crash. Catat peringatan di Logcat, lalu lanjut dengan durasi cadangan dari `DurasiPeragaan`.
 - Panggung tidak boleh dimuat ulang saat pindah antara mode susun, peragaan, dan hasil.
-- Selama M2 (sebelum M3), pakai PNG di `design/assets/` sebagai pengganti sementara.
+- Selama M2 (sebelum M3), pakai PNG di `design/assets/` sebagai pengganti sementara. Sejak M3, PNG hanya cadangan bila Rive gagal dimuat (dan di test JVM, yang tidak punya pustaka native Rive).
+
+## Penerapan M3
+
+| Layar | Artboard | Pengaturan |
+| --- | --- | --- |
+| Loading | `pyt/full` | 200 x 240 dp, `expression=excited` |
+| PilihMasuk, MasukEmail | `pyt/head` | 390 dp di bawah, Fit COVER rata atas, `neutral` |
+| Cerita 1 | `story/prolog1` | Fit COVER |
+| Cerita 2–5 | `story/prolog2` (satu instance) | `isRaining` (bagian 3), `isGone` (bagian 4), `isMorning` (bagian 5), hanya maju |
+| Cerita 6 | `pyt/hatch` | `isOpen=true` saat bagian dibuka |
+| Peta | `story/chapter1–4`, `pyt/cloud` di antaranya, `pyt/head` di node aktif | Fit FIT_WIDTH. Latar bab transparan, jadi gradien zona digambar Compose di bawahnya. Artboard di luar layar dijeda (`pause`). Pyt di node: `excited` setelah level baru selesai, selain itu `neutral` |
+| Misi | `pyt/head` | Di atas gradien langit, `neutral` |
+| Puzzle | `pyt/level1` | Fit FIT_WIDTH rata bawah. Ruang di atas diisi warna langit artboard (#7CC1F3). Tinggi panggung desain (300/330 dp) ditambah tinggi status bar. Saat petunjuk terbuka, artboard disembunyikan (alpha 0, instance tetap) |
+| Ringkasan | `pyt/finish` | 180 dp di atas, Fit CONTAIN |
+
+### Masalah di berkas: intro watermark "RIVE"
+
+Setiap artboard di kedua berkas diawali intro logo "RIVE" di latar hitam sekitar 0,75 detik, baru kemudian adegan tampil (`docs/rive-inspeksi/watermark_intro.png`). Ini berasal dari berkas (artboard `Watermark`, `NuRiveBrandmark01`, `NuRiveWordmark01`), kemungkinan dari ekspor Rive paket gratis. Aplikasi tidak menyembunyikan atau mengakalinya. Perlu berkas yang diekspor tanpa watermark.

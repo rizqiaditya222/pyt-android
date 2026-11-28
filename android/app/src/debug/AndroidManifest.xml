@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- Hanya build debug. Buka dengan: adb shell am start -n com.pyt.app/.debug.RiveInspectorActivity -->
+        <activity
+            android:name=".debug.RiveInspectorActivity"
+            android:exported="true"
+            android:label="Rive Inspector"
+            android:theme="@style/Theme.Pyt" />
+    </application>
+
+</manifest>
