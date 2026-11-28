@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.Pyt" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/latar_langit</item>
+        <item name="android:colorAccent">@color/primer</item>
+    </style>
+</resources>

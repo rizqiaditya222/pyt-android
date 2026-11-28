@@ -1,0 +1,68 @@
+{
+  "id": "L01",
+  "bab": 1,
+  "urutan": 1,
+  "judul": "Menetas",
+  "konsep": "Variabel dan print",
+  "adeganPembuka": [
+    {"pembicara": "Narator", "teks": "Seekor naga kecil menetas. Ia belum punya nama."}
+  ],
+  "adeganPenutup": [
+    {"pembicara": "Pyt", "teks": "Namaku Pyt!"}
+  ],
+  "puzzle": [
+    {
+      "id": "L01-P1",
+      "misi": {
+        "judul": "Namaku",
+        "teks": "Beri naga kecil ini nama Pyt, lalu minta ia menyebutkan namanya.",
+        "perintahBaru": [
+          {"kode": "nama = nilai", "arti": "simpan nilai ke variabel"},
+          {"kode": "print()", "arti": "Pyt menyebutkan"}
+        ]
+      },
+      "instruksi": "Beri Pyt nama, lalu suruh ia menyebutkannya",
+      "jumlahBaris": 2,
+      "indentMaksimal": 0,
+      "blok": [
+        {"id": "b1", "kode": "nama = \"Pyt\"", "indent": 0},
+        {"id": "b2", "kode": "print(nama)", "indent": 0}
+      ],
+      "pengecoh": [
+        {"id": "d1", "kode": "print(\"nama\")", "miskonsepsi": "M-01"}
+      ],
+      "ketergantungan": [["b1", "b2"]],
+      "target": {"keluaran": ["Pyt"]},
+      "petunjuk": [
+        "Pyt harus menyebut namanya. Blok mana yang menyebut isi variabel, nama atau \"nama\"?",
+        "Variabel harus diisi dulu sebelum isinya bisa disebut. Taruh nama = \"Pyt\" di baris pertama.",
+        "nama = \"Pyt\"\nprint(nama)"
+      ],
+      "umpanBalik": [
+        {
+          "cocok": {"hasil": "BENAR"},
+          "ekspresi": "excited",
+          "ucapan": "Namaku Pyt!",
+          "judul": "Berhasil!",
+          "isi": "Baris 1 mengisi nama dengan \"Pyt\", lalu print(nama) membuat Pyt menyebut isinya."
+        },
+        {
+          "cocok": {"hasil": "SALAH", "keluaranMemuat": "nama"},
+          "ekspresi": "surprised",
+          "ucapan": "nama? Itu bukan namaku!",
+          "judul": "Pyt menyebut kata \"nama\"",
+          "isi": "Teks di dalam tanda kutip dibaca apa adanya. Untuk menyebut isi variabel, tulis nama tanpa tanda kutip.",
+          "kesalahan": "Menulis \"nama\" dengan tanda kutip"
+        },
+        {
+          "cocok": {"hasil": "GALAT", "galat": "NameError"},
+          "ekspresi": "confused",
+          "ucapan": "Hmm… nama itu apa?",
+          "judul": "Pyt berhenti di baris {baris}",
+          "isi": "nama dipakai sebelum diisi, jadi Python tidak mengenalnya (NameError). Isi variabel dulu, baru sebutkan.",
+          "kesalahan": "Menyebut variabel sebelum diisi"
+        }
+      ]
+    }
+  ]
+}

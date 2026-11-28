@@ -1,0 +1,83 @@
+{
+  "id": "L02",
+  "bab": 1,
+  "urutan": 2,
+  "judul": "Suara Pertama",
+  "konsep": "Mengganti nilai variabel",
+  "adeganPembuka": [
+    {"pembicara": "Narator", "teks": "Pyt ingin bersuara seperti naga dewasa. Suara pertamanya masih kecil."}
+  ],
+  "adeganPenutup": [
+    {"pembicara": "Pyt", "teks": "Aku bisa meraung!"}
+  ],
+  "puzzle": [
+    {
+      "id": "L02-P1",
+      "misi": {
+        "judul": "Cicit lalu raung",
+        "teks": "Isi suara Pyt dengan \"cicit\" dan sebutkan. Lalu ganti isinya dengan \"raung\" dan sebutkan lagi.",
+        "perintahBaru": [
+          {"kode": "suara = nilai baru", "arti": "mengganti isi variabel"}
+        ]
+      },
+      "instruksi": "Pyt bercicit dulu, lalu meraung",
+      "jumlahBaris": 4,
+      "indentMaksimal": 0,
+      "blok": [
+        {"id": "b1", "kode": "suara = \"cicit\"", "indent": 0},
+        {"id": "b2", "kode": "print(suara)", "indent": 0},
+        {"id": "b3", "kode": "suara = \"raung\"", "indent": 0},
+        {"id": "b4", "kode": "print(suara)", "indent": 0, "kunci": "b2"}
+      ],
+      "pengecoh": [],
+      "ketergantungan": [["b1", "b2"], ["b2", "b3"], ["b3", "b4"]],
+      "target": {"keluaran": ["cicit", "raung"]},
+      "petunjuk": [
+        "Pyt harus bersuara dua kali: cicit dulu, lalu raung. Kapan isi suara harus diganti?",
+        "print(suara) menyebut isi suara saat baris itu dijalankan. Sebutkan cicit sebelum isinya diganti menjadi raung.",
+        "suara = \"cicit\"\nprint(suara)\nsuara = \"raung\"\nprint(suara)"
+      ],
+      "umpanBalik": [
+        {
+          "cocok": {"hasil": "BENAR"},
+          "ekspresi": "roar",
+          "ucapan": "RAUNG!",
+          "judul": "Berhasil!",
+          "isi": "suara berisi \"cicit\" saat disebut pertama kali. Setelah diganti menjadi \"raung\", print(suara) menyebut isi yang baru."
+        },
+        {
+          "cocok": {"hasil": "SALAH", "keluaran": ["cicit", "cicit"]},
+          "ekspresi": "surprised",
+          "ucapan": "Cicit… cicit?",
+          "judul": "Pyt bercicit dua kali",
+          "isi": "Saat print yang kedua dijalankan, suara masih berisi \"cicit\". Ganti isinya menjadi \"raung\" sebelum print yang kedua.",
+          "kesalahan": "Mengganti nilai setelah nilainya dipakai"
+        },
+        {
+          "cocok": {"hasil": "SALAH", "keluaran": ["raung", "raung"]},
+          "ekspresi": "surprised",
+          "ucapan": "Raung… raung?",
+          "judul": "Cicitnya tidak terdengar",
+          "isi": "Saat disebut pertama kali, suara sudah berisi \"raung\". Variabel hanya menyimpan isi terakhirnya, jadi \"cicit\" harus diisi dan disebut lebih dulu.",
+          "kesalahan": "Menganggap variabel menyimpan isi lama dan baru sekaligus"
+        },
+        {
+          "cocok": {"hasil": "SALAH", "keluaran": ["raung", "cicit"]},
+          "ekspresi": "surprised",
+          "ucapan": "Raung… lalu cicit?",
+          "judul": "Urutannya terbalik",
+          "isi": "Kode dijalankan dari atas ke bawah. Isi \"cicit\" harus diberikan lebih dulu.",
+          "kesalahan": "Menganggap urutan baris tidak berpengaruh"
+        },
+        {
+          "cocok": {"hasil": "GALAT", "galat": "NameError"},
+          "ekspresi": "confused",
+          "ucapan": "Suara apa?",
+          "judul": "Pyt berhenti di baris {baris}",
+          "isi": "suara dipakai sebelum diisi, jadi Python tidak mengenalnya (NameError). Isi variabel dulu, baru sebutkan.",
+          "kesalahan": "Menyebut variabel sebelum diisi"
+        }
+      ]
+    }
+  ]
+}

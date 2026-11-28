@@ -1,0 +1,112 @@
+import javax.inject.Inject
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt)
+}
+
+android {
+    namespace = "com.pyt.app"
+    // Compose 1.13 (BOM 2026.11.01) mensyaratkan compileSdk >= 37.1. targetSdk tetap 36 (CLAUDE.md).
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
+
+    defaultConfig {
+        applicationId = "com.pyt.app"
+        minSdk = 24
+        targetSdk = 36
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        compose = true
+    }
+}
+
+// Data level yang dibundel ke APK (mode luring dan pengembangan awal, docs/02).
+// Disalin dari data/ saat build, jangan disalin manual (docs/07 M0).
+val levelTerbundel = listOf("L01", "L02")
+val folderData = rootProject.layout.projectDirectory.dir("../data")
+
+abstract class SalinLevelTask : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val sumber: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val keluaran: DirectoryProperty
+
+    @get:Inject
+    abstract val fs: FileSystemOperations
+
+    @TaskAction
+    fun salin() {
+        fs.sync {
+            from(sumber)
+            into(keluaran.dir("levels"))
+        }
+    }
+}
+
+val salinLevel = tasks.register<SalinLevelTask>("salinLevel") {
+    group = "pyt"
+    description = "Menyalin data/spec dan data/generated L01, L02 ke assets/levels."
+    levelTerbundel.forEach { id ->
+        sumber.from(folderData.file("spec/$id.json"))
+        sumber.from(folderData.file("generated/$id.jejak.json"))
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(salinLevel, SalinLevelTask::keluaran)
+    }
+}
+
+tasks.withType<Test>().configureEach {
+    dependsOn(salinLevel)
+    systemProperty("pyt.levelAssetDir", salinLevel.flatMap { it.keluaran.dir("levels") }.get().asFile.absolutePath)
+    systemProperty("pyt.dataDir", folderData.asFile.absolutePath)
+    systemProperty("pyt.levelTerbundel", levelTerbundel.joinToString(","))
+}
+
+dependencies {
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.navigation.compose)
+
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.ui.graphics)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.compose.material3)
+    debugImplementation(libs.androidx.compose.ui.tooling)
+
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+    implementation(libs.androidx.hilt.navigation.compose)
+
+    implementation(libs.kotlinx.serialization.json)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.serialization.json)
+}

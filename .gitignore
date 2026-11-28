@@ -1,0 +1,27 @@
+# Rahasia dan kredensial
+.env
+.env.*
+!.env.example
+local.properties
+*.jks
+*.keystore
+google-services.json
+
+# Build dan cache
+build/
+.gradle/
+.kotlin/
+node_modules/
+coverage/
+__pycache__/
+*.pyc
+
+# IDE
+.idea/workspace.xml
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/*.iml
+*.iml
+.DS_Store
+Thumbs.db

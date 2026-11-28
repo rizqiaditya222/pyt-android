@@ -1,0 +1,5 @@
+<resources>
+    <!-- Hanya untuk tema jendela (sebelum Compose tampil). Warna layar ada di ui/theme/Color.kt. -->
+    <color name="latar_langit">#FFDCEFFA</color>
+    <color name="primer">#FF2F6DB8</color>
+</resources>

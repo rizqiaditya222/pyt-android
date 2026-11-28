@@ -1,0 +1,18 @@
+{
+  "includeCoAuthoredBy": false,
+  "permissions": {
+    "allow": [
+      "Bash(ssh -o BatchMode=yes pyt-server:*)",
+      "Bash(ssh pyt-server:*)",
+      "Bash(scp:*)",
+      "Bash(rsync:*)",
+      "Bash(./scripts/deploy.sh:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./backend/.env)",
+      "Read(./android/local.properties)",
+      "Read(~/.ssh/id_*)"
+    ]
+  }
+}
