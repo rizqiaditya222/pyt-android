@@ -1,0 +1,69 @@
+package com.pyt.app.domain.model
+
+/** Spesifikasi level dari data/spec (docs/05 §Spesifikasi level). */
+data class Level(
+    val id: String,
+    val bab: Int,
+    val urutan: Int,
+    val judul: String,
+    val konsep: String,
+    val adeganPembuka: List<Adegan>,
+    val adeganPenutup: List<Adegan>,
+    val puzzle: List<Puzzle>,
+)
+
+data class Adegan(val pembicara: String, val teks: String)
+
+data class Puzzle(
+    val id: String,
+    val misi: Misi,
+    val instruksi: String,
+    val jumlahBaris: Int,
+    val indentMaksimal: Int,
+    val blok: List<Blok>,
+    val pengecoh: List<Blok>,
+    val target: Target,
+    /** Tiga tingkat: arah umum, lebih spesifik, contoh kode. */
+    val petunjuk: List<String>,
+    /** Urutan sama dengan data. Indeksnya dirujuk [Jejak.umpanBalik]. */
+    val umpanBalik: List<UmpanBalik>,
+) {
+    /** Blok yang tersedia untuk pemain: blok benar lalu pengecoh, urutan sama dengan precompute. */
+    val semuaBlok: List<Blok> get() = blok + pengecoh
+}
+
+data class Misi(val judul: String, val teks: String, val perintahBaru: List<PerintahBaru>)
+
+data class PerintahBaru(val kode: String, val arti: String)
+
+data class Blok(
+    val id: String,
+    val kode: String,
+    val indent: Int = 0,
+    /** Diisi untuk blok kembar agar menukar keduanya menghasilkan kunci yang sama. */
+    val kunci: String? = null,
+    val rumpang: Rumpang? = null,
+    /** Hanya untuk pengecoh. */
+    val miskonsepsi: String? = null,
+) {
+    /** Kunci blok = `kunci` bila ada, selain itu `id` (docs/05 §Kunci susunan). */
+    val kunciBlok: String get() = kunci ?: id
+}
+
+/** Blok dengan isian `__` yang dipilih pemain. Belum dipakai L01 dan L02. */
+data class Rumpang(val pilihan: List<String>, val jawaban: String)
+
+data class Target(val keluaran: List<String>? = null, val aksi: List<String>? = null)
+
+/**
+ * Aturan umpan balik. Aplikasi tidak mencocokkan ulang karena precompute sudah
+ * menyimpan indeks aturannya di setiap jejak.
+ * Teks boleh memuat `{baris}` dan kode bertanda backtick (lihat [pecahTeksBerkode]).
+ */
+data class UmpanBalik(
+    val ekspresi: String,
+    val ucapan: String,
+    val judul: String,
+    val isi: String,
+    val kesalahan: String? = null,
+)

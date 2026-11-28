@@ -1,0 +1,183 @@
+package com.pyt.app.data.asset
+
+import com.pyt.app.domain.model.Adegan
+import com.pyt.app.domain.model.Blok
+import com.pyt.app.domain.model.Hasil
+import com.pyt.app.domain.model.Jejak
+import com.pyt.app.domain.model.JejakLevel
+import com.pyt.app.domain.model.JejakPuzzle
+import com.pyt.app.domain.model.JenisPeristiwa
+import com.pyt.app.domain.model.Level
+import com.pyt.app.domain.model.Misi
+import com.pyt.app.domain.model.PerintahBaru
+import com.pyt.app.domain.model.Peristiwa
+import com.pyt.app.domain.model.Puzzle
+import com.pyt.app.domain.model.Rumpang
+import com.pyt.app.domain.model.StatistikPuzzle
+import com.pyt.app.domain.model.Target
+import com.pyt.app.domain.model.UmpanBalik
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import javax.inject.Inject
+
+/**
+ * Membaca data/spec/<id>.json dan data/generated/<id>.jejak.json menjadi model domain.
+ * Dipakai untuk assets (M1) dan respons server (M5), karena bentuk JSON-nya sama (docs/06).
+ */
+class LevelJsonParser @Inject constructor() {
+
+    private val json = Json { ignoreUnknownKeys = true }
+
+    fun level(teks: String): Level = json.decodeFromString<LevelDto>(teks).keDomain()
+
+    fun jejakLevel(teks: String): JejakLevel = json.decodeFromString<JejakLevelDto>(teks).keDomain()
+}
+
+// ---- DTO: nama field mengikuti JSON ----
+
+@Serializable
+private data class LevelDto(
+    val id: String,
+    val bab: Int,
+    val urutan: Int,
+    val judul: String,
+    val konsep: String,
+    val adeganPembuka: List<AdeganDto> = emptyList(),
+    val adeganPenutup: List<AdeganDto> = emptyList(),
+    val puzzle: List<PuzzleDto>,
+)
+
+@Serializable
+private data class AdeganDto(val pembicara: String, val teks: String)
+
+@Serializable
+private data class PuzzleDto(
+    val id: String,
+    val misi: MisiDto,
+    val instruksi: String,
+    val jumlahBaris: Int,
+    val indentMaksimal: Int = 0,
+    val blok: List<BlokDto>,
+    val pengecoh: List<BlokDto> = emptyList(),
+    val target: TargetDto,
+    val petunjuk: List<String>,
+    val umpanBalik: List<UmpanBalikDto>,
+)
+
+@Serializable
+private data class MisiDto(val judul: String, val teks: String, val perintahBaru: List<PerintahBaruDto> = emptyList())
+
+@Serializable
+private data class PerintahBaruDto(val kode: String, val arti: String)
+
+@Serializable
+private data class BlokDto(
+    val id: String,
+    val kode: String,
+    val indent: Int = 0,
+    val kunci: String? = null,
+    val rumpang: RumpangDto? = null,
+    val miskonsepsi: String? = null,
+)
+
+@Serializable
+private data class RumpangDto(val pilihan: List<String>, val jawaban: String)
+
+@Serializable
+private data class TargetDto(val keluaran: List<String>? = null, val aksi: List<String>? = null)
+
+@Serializable
+private data class UmpanBalikDto(
+    val ekspresi: String,
+    val ucapan: String,
+    val judul: String,
+    val isi: String,
+    val kesalahan: String? = null,
+)
+
+@Serializable
+private data class JejakLevelDto(val level: String, val puzzle: Map<String, JejakPuzzleDto>)
+
+@Serializable
+private data class JejakPuzzleDto(
+    val susunan: Map<String, String>,
+    val jejak: Map<String, JejakDto>,
+    val statistik: StatistikDto,
+)
+
+@Serializable
+private data class StatistikDto(val susunan: Int, val jejakBerbeda: Int, val susunanBenar: Int, val indentasiTidakSah: Int)
+
+@Serializable
+private data class JejakDto(
+    val hasil: String,
+    val peristiwa: List<PeristiwaDto>,
+    val keluaran: List<String> = emptyList(),
+    val galat: String? = null,
+    val barisGalat: Int? = null,
+    val barisPenyebab: Int? = null,
+    val umpanBalik: Int,
+)
+
+@Serializable
+private data class PeristiwaDto(val jenis: String, val baris: Int? = null, val nilai: String? = null)
+
+// ---- Pemetaan ke domain ----
+
+private fun LevelDto.keDomain() = Level(
+    id = id,
+    bab = bab,
+    urutan = urutan,
+    judul = judul,
+    konsep = konsep,
+    adeganPembuka = adeganPembuka.map { Adegan(it.pembicara, it.teks) },
+    adeganPenutup = adeganPenutup.map { Adegan(it.pembicara, it.teks) },
+    puzzle = puzzle.map { it.keDomain() },
+)
+
+private fun PuzzleDto.keDomain() = Puzzle(
+    id = id,
+    misi = Misi(misi.judul, misi.teks, misi.perintahBaru.map { PerintahBaru(it.kode, it.arti) }),
+    instruksi = instruksi,
+    jumlahBaris = jumlahBaris,
+    indentMaksimal = indentMaksimal,
+    blok = blok.map { it.keDomain() },
+    pengecoh = pengecoh.map { it.keDomain() },
+    target = Target(target.keluaran, target.aksi),
+    petunjuk = petunjuk,
+    umpanBalik = umpanBalik.map { UmpanBalik(it.ekspresi, it.ucapan, it.judul, it.isi, it.kesalahan) },
+)
+
+private fun BlokDto.keDomain() = Blok(
+    id = id,
+    kode = kode,
+    indent = indent,
+    kunci = kunci,
+    rumpang = rumpang?.let { Rumpang(it.pilihan, it.jawaban) },
+    miskonsepsi = miskonsepsi,
+)
+
+private fun JejakLevelDto.keDomain() = JejakLevel(
+    levelId = level,
+    puzzle = puzzle.mapValues { (puzzleId, p) ->
+        JejakPuzzle(
+            puzzleId = puzzleId,
+            susunan = p.susunan,
+            jejak = p.jejak.mapValues { (id, j) -> j.keDomain(id) },
+            statistik = StatistikPuzzle(
+                p.statistik.susunan, p.statistik.jejakBerbeda, p.statistik.susunanBenar, p.statistik.indentasiTidakSah,
+            ),
+        )
+    },
+)
+
+private fun JejakDto.keDomain(id: String) = Jejak(
+    id = id,
+    hasil = Hasil.valueOf(hasil),
+    peristiwa = peristiwa.map { Peristiwa(JenisPeristiwa.dariKode(it.jenis), it.baris, it.nilai) },
+    keluaran = keluaran,
+    galat = galat,
+    barisGalat = barisGalat,
+    barisPenyebab = barisPenyebab,
+    umpanBalik = umpanBalik,
+)

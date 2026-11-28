@@ -86,3 +86,39 @@ Disetujui lewat rencana M0. Nilai yang memengaruhi kode dikumpulkan sebagai kons
 ### Belum
 - Emulator `Medium_Phone_API_37.0` gagal start: drive C: hanya punya 5,3 GB kosong, sedangkan partisi userdata AVD butuh 12 GB. Untuk sekarang pengujian memakai Infinix lewat USB. Uji API 24 (M6) butuh emulator, jadi kosongkan C: atau pindahkan `ANDROID_AVD_HOME` ke D:.
 - Commit M0 menunggu perintah.
+
+## M1 · Inti domain (2026-11-28)
+
+### Dikerjakan
+- Model domain murni Kotlin (`domain/model`): `Level`, `Puzzle`, `Blok`, `UmpanBalik`, `Susunan`, `Jejak`, `Peristiwa`, `Langkah`, `KeadaanPeragaan`, `Percobaan`, `Ringkasan`, `pecahTeksBerkode`.
+- `Susunan.kunci()`: format sama persis dengan `precompute.py` (`<kunci blok>:<indent>[:<token>]`, digabung `|`).
+- Use case: `CariJejak`, `SusunLangkahPeragaan` (+ `reprKeTeks`), `PilihUmpanBalik` (ganti `{baris}`), `HitungRingkasan`.
+- `PemutarPeragaan` + antarmuka `PanggungPeragaan` + `DurasiPeragaan` (500/1200/600 ms sementara).
+- Data: `LevelJsonParser` (kotlinx.serialization), `LevelAssetSource`, `LevelRepositoryImpl` (cache memori), `RepositoryModule` (Hilt).
+
+### Test (32, semua lulus)
+Fixture langsung dari `data/spec` dan `data/generated`, bukan salinan.
+- `SusunanKunciTest`: ke-18 kunci terbentuk ulang dari blok sungguhan, dan himpunan kunci hasil permutasi Kotlin sama dengan berkas jejak. Blok kembar ditukar menghasilkan kunci sama. Format rumpang/indent juga diuji.
+- `CariJejakTest`: ke-18 susunan menemukan jejak yang benar. Kunci tak dikenal menghasilkan `TidakDitemukan` tanpa crash.
+- `SusunLangkahPeragaanTest`: langkah ke-18 susunan dibandingkan dengan harapan tulis tangan (L01 dari tabel docs/05, L02 dari jejak), plus repr Python, GALAT_AWAL, dan PE-11 sintetis.
+- `PilihUmpanBalikTest`: judul, label, ekspresi, dan baris penyebab ke-18 susunan.
+- `PemutarPeragaanTest`: keadaan akhir ke-18 susunan dengan panggung palsu. Linimasa L01 Benar dicocokkan dengan Peragaan.png dan Benar.png (waktu virtual 2800 ms).
+- `HitungRingkasanTest`, `TeksBerkodeTest`, `LevelJsonParserTest`.
+- Uji mutasi: menukar urutan bagian kunci membuat 6 test gagal, jadi test benar-benar mengunci format precompute.
+
+### Perubahan data dan skrip
+- `data/spec/L01.json`, `L02.json`: kode di `isi`, `petunjuk`, dan `kesalahan` ditandai backtick (keputusan K1). Precompute dijalankan ulang. Statistik tetap (6/5/1, 12/7/1) dan `data/generated` tidak berubah, karena jejak hanya menyimpan indeks umpan balik.
+- `tools/precompute/precompute.py`: berkas jejak ditulis dengan akhir baris LF di semua OS. Sebelumnya di Windows tertulis CRLF, sehingga setiap kali dijalankan berkas tampak berubah di git.
+
+### Keputusan
+- `PUTARAN_TIDAK_BERHENTI = 3`. Satu putaran dihitung saat baris berikutnya ≤ baris sebelumnya (lompat mundur).
+- Ekspresi `neutral` saat menyusun/peragaan diatur ViewModel (M2), bukan pemutar, agar nama Rive tidak masuk domain.
+- `Percobaan.waktuMs` memakai epoch milidetik karena `java.time` butuh desugaring di API 24.
+- Penanda baris akhir: SALAH → `PENYEBAB`, GALAT/GALAT_AWAL → `BERHENTI`, BENAR/BATAS_LANGKAH → tanpa tanda.
+
+### Temuan untuk diputuskan
+- **K12 Umpan balik L02 `b3|b1|b2|b2`** (raung → cicit → print → print): keluarannya `cicit, cicit`, sama dengan `b1|b2|b2|b3`, jadi mendapat aturan "Pyt bercicit dua kali" dengan label "Mengganti nilai setelah nilainya dipakai". Padahal kesalahannya urutan penugasan terbalik. `cocok` di precompute hanya bisa melihat hasil, galat, dan keluaran, jadi kedua susunan ini tidak bisa dibedakan. Pilihan: (a) biarkan, (b) ubah teks aturan agar netral untuk kedua kasus, atau (c) tambah kriteria `cocok` baru (mis. urutan peristiwa). Perlu keputusan pemilik konten.
+- **K13 Token merah di baris penyebab** (Salah.png: `"nama"`, Galat.png: `nama`): jejak tidak menyimpan token mana yang salah. NameError hanya mencatat jenis galat, bukan nama variabelnya. Untuk M2, usulan: Galat menyorot nama dari pesan galat (perlu `pelacak.py` mencatat nama variabel), dan Salah menyorot literal string pengecoh. Perlu keputusan sebelum M2.
+
+### Belum
+- `story.riv` dan `pyt.riv` sudah ada di `res/raw` (di-stage pemilik proyek, ikut commit M1). Lint: belum dipakai sampai M3.
