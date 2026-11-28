@@ -25,3 +25,9 @@ __pycache__/
 *.iml
 .DS_Store
 Thumbs.db
+
+# Panduan lokal Claude Code
+CLAUDE.md
+
+# Backend punya repo sendiri: github.com/rizqiaditya222/pyt-backend
+backend/
