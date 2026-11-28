@@ -34,8 +34,8 @@
       "ketergantungan": [["b1", "b2"]],
       "target": {"keluaran": ["Pyt"]},
       "petunjuk": [
-        "Pyt harus menyebut namanya. Blok mana yang menyebut isi variabel, nama atau \"nama\"?",
-        "Variabel harus diisi dulu sebelum isinya bisa disebut. Taruh nama = \"Pyt\" di baris pertama.",
+        "Pyt harus menyebut namanya. Blok mana yang menyebut isi variabel, `nama` atau `\"nama\"`?",
+        "Variabel harus diisi dulu sebelum isinya bisa disebut. Taruh `nama = \"Pyt\"` di baris pertama.",
         "nama = \"Pyt\"\nprint(nama)"
       ],
       "umpanBalik": [
@@ -44,22 +44,22 @@
           "ekspresi": "excited",
           "ucapan": "Namaku Pyt!",
           "judul": "Berhasil!",
-          "isi": "Baris 1 mengisi nama dengan \"Pyt\", lalu print(nama) membuat Pyt menyebut isinya."
+          "isi": "Baris 1 mengisi `nama` dengan \"Pyt\", lalu `print(nama)` membuat Pyt menyebut isinya."
         },
         {
           "cocok": {"hasil": "SALAH", "keluaranMemuat": "nama"},
           "ekspresi": "surprised",
           "ucapan": "nama? Itu bukan namaku!",
           "judul": "Pyt menyebut kata \"nama\"",
-          "isi": "Teks di dalam tanda kutip dibaca apa adanya. Untuk menyebut isi variabel, tulis nama tanpa tanda kutip.",
-          "kesalahan": "Menulis \"nama\" dengan tanda kutip"
+          "isi": "Teks di dalam tanda kutip dibaca apa adanya. Untuk menyebut isi variabel, tulis `nama` tanpa tanda kutip.",
+          "kesalahan": "Menulis `\"nama\"` dengan tanda kutip"
         },
         {
           "cocok": {"hasil": "GALAT", "galat": "NameError"},
           "ekspresi": "confused",
           "ucapan": "Hmm… nama itu apa?",
           "judul": "Pyt berhenti di baris {baris}",
-          "isi": "nama dipakai sebelum diisi, jadi Python tidak mengenalnya (NameError). Isi variabel dulu, baru sebutkan.",
+          "isi": "`nama` dipakai sebelum diisi, jadi Python tidak mengenalnya (`NameError`). Isi variabel dulu, baru sebutkan.",
           "kesalahan": "Menyebut variabel sebelum diisi"
         }
       ]

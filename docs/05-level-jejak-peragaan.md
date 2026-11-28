@@ -49,7 +49,7 @@ Catatan field:
 - `blok[].rumpang`: belum dipakai di L01 dan L02. Bentuknya `{"pilihan": ["2","3","4"], "jawaban": "3"}`, dan kode memuat `__`.
 - `umpanBalik`: aturan pertama yang cocok dipakai. Precompute sudah menyimpan indeks aturannya di setiap jejak, jadi aplikasi tidak perlu mencocokkan ulang.
 - `{baris}` di `judul` atau `isi` diganti dengan `barisPenyebab` dari jejak.
-- Bagian kode di dalam `isi` (mis. `nama`, `print(nama)`) ditampilkan dengan font mono. Untuk fase 1, cukup deteksi token yang ada di blok puzzle [tentukan: atau tandai eksplisit dengan backtick di data].
+- Bagian kode di dalam `isi`, `petunjuk`, dan `kesalahan` ditandai eksplisit dengan backtick di data, mis. "`nama` dipakai sebelum diisi (`NameError`)", lalu ditampilkan dengan font mono (`pecahTeksBerkode`). Diputuskan di M0: deteksi token dari blok tidak cukup karena `NameError` tidak ada di blok mana pun. Petunjuk tingkat 3 seluruhnya kode, jadi tidak perlu backtick.
 
 ## Jejak (`data/generated`)
 

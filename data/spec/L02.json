@@ -33,8 +33,8 @@
       "ketergantungan": [["b1", "b2"], ["b2", "b3"], ["b3", "b4"]],
       "target": {"keluaran": ["cicit", "raung"]},
       "petunjuk": [
-        "Pyt harus bersuara dua kali: cicit dulu, lalu raung. Kapan isi suara harus diganti?",
-        "print(suara) menyebut isi suara saat baris itu dijalankan. Sebutkan cicit sebelum isinya diganti menjadi raung.",
+        "Pyt harus bersuara dua kali: cicit dulu, lalu raung. Kapan isi `suara` harus diganti?",
+        "`print(suara)` menyebut isi `suara` saat baris itu dijalankan. Sebutkan cicit sebelum isinya diganti menjadi raung.",
         "suara = \"cicit\"\nprint(suara)\nsuara = \"raung\"\nprint(suara)"
       ],
       "umpanBalik": [
@@ -43,14 +43,14 @@
           "ekspresi": "roar",
           "ucapan": "RAUNG!",
           "judul": "Berhasil!",
-          "isi": "suara berisi \"cicit\" saat disebut pertama kali. Setelah diganti menjadi \"raung\", print(suara) menyebut isi yang baru."
+          "isi": "`suara` berisi \"cicit\" saat disebut pertama kali. Setelah diganti menjadi \"raung\", `print(suara)` menyebut isi yang baru."
         },
         {
           "cocok": {"hasil": "SALAH", "keluaran": ["cicit", "cicit"]},
           "ekspresi": "surprised",
           "ucapan": "Cicit… cicit?",
           "judul": "Pyt bercicit dua kali",
-          "isi": "Saat print yang kedua dijalankan, suara masih berisi \"cicit\". Ganti isinya menjadi \"raung\" sebelum print yang kedua.",
+          "isi": "Saat `print` yang kedua dijalankan, `suara` masih berisi \"cicit\". Ganti isinya menjadi \"raung\" sebelum `print` yang kedua.",
           "kesalahan": "Mengganti nilai setelah nilainya dipakai"
         },
         {
@@ -58,7 +58,7 @@
           "ekspresi": "surprised",
           "ucapan": "Raung… raung?",
           "judul": "Cicitnya tidak terdengar",
-          "isi": "Saat disebut pertama kali, suara sudah berisi \"raung\". Variabel hanya menyimpan isi terakhirnya, jadi \"cicit\" harus diisi dan disebut lebih dulu.",
+          "isi": "Saat disebut pertama kali, `suara` sudah berisi \"raung\". Variabel hanya menyimpan isi terakhirnya, jadi \"cicit\" harus diisi dan disebut lebih dulu.",
           "kesalahan": "Menganggap variabel menyimpan isi lama dan baru sekaligus"
         },
         {
@@ -74,7 +74,7 @@
           "ekspresi": "confused",
           "ucapan": "Suara apa?",
           "judul": "Pyt berhenti di baris {baris}",
-          "isi": "suara dipakai sebelum diisi, jadi Python tidak mengenalnya (NameError). Isi variabel dulu, baru sebutkan.",
+          "isi": "`suara` dipakai sebelum diisi, jadi Python tidak mengenalnya (`NameError`). Isi variabel dulu, baru sebutkan.",
           "kesalahan": "Menyebut variabel sebelum diisi"
         }
       ]

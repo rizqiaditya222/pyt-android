@@ -143,7 +143,8 @@ def proses(spec_path, out_dir):
         print(f"{p['id']}: {len(susunan)} susunan, {len(jejak)} jejak, {len(benar)} benar, {indent_tidak_sah} indentasi tidak sah")
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, f"{spec['id']}.jejak.json")
-    json.dump(hasil_level, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    with open(out, "w", encoding="utf-8", newline="\n") as f:  # LF di semua OS
+        json.dump(hasil_level, f, ensure_ascii=False, indent=1)
     print("ditulis", out)
 
 
