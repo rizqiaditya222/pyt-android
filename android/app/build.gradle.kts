@@ -38,6 +38,17 @@ android {
     buildFeatures {
         compose = true
     }
+
+    lint {
+        // Bahasa Indonesia tidak punya bentuk jamak, jadi saran plurals tidak berlaku.
+        disable += "PluralsCandidate"
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        // android.util.Log di ViewModel tidak meledak di test JVM.
+        unitTests.isReturnDefaultValues = true
+    }
 }
 
 // Data level yang dibundel ke APK (mode luring dan pengembangan awal, docs/02).
@@ -85,6 +96,15 @@ tasks.withType<Test>().configureEach {
     systemProperty("pyt.levelAssetDir", salinLevel.flatMap { it.keluaran.dir("levels") }.get().asFile.absolutePath)
     systemProperty("pyt.dataDir", folderData.asFile.absolutePath)
     systemProperty("pyt.levelTerbundel", levelTerbundel.joinToString(","))
+    // Tangkapan layar Compose (Roborazzi) untuk dibandingkan dengan design/screens.
+    systemProperty("roborazzi.test.record", "true")
+    systemProperty("roborazzi.record.filePathStrategy", "relativePathFromRoborazziContextOutputDirectory")
+    // Robolectric mengunduh android-all ke ~/.m2. Bila PYT_TEST_HOME diset, unduhan diarahkan ke sana
+    // (dipakai di laptop pengembang karena drive C: penuh).
+    System.getenv("PYT_TEST_HOME")?.let {
+        systemProperty("user.home", it)
+        systemProperty("java.io.tmpdir", "$it/tmp")
+    }
 }
 
 dependencies {
@@ -112,4 +132,10 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.serialization.json)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

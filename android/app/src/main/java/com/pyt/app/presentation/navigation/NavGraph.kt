@@ -1,15 +1,82 @@
 package com.pyt.app.presentation.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.pyt.app.presentation.kosong.KosongScreen
+import com.pyt.app.presentation.cerita.CeritaScreen
+import com.pyt.app.presentation.loading.LoadingScreen
+import com.pyt.app.presentation.loading.TujuanLoading
+import com.pyt.app.presentation.masuk.MasukEmailScreen
+import com.pyt.app.presentation.masuk.PilihMasukScreen
+import com.pyt.app.presentation.masuk.TujuanMasuk
+import com.pyt.app.presentation.misi.MisiScreen
+import com.pyt.app.presentation.peta.PetaScreen
+import com.pyt.app.presentation.puzzle.NavigasiPuzzle
+import com.pyt.app.presentation.puzzle.PuzzleScreen
+import com.pyt.app.presentation.ringkasan.RingkasanScreen
 
+/** Alur docs/02 §Navigasi. */
 @Composable
 fun NavGraph() {
-    val navController = rememberNavController()
-    NavHost(navController = navController, startDestination = Rute.Kosong) {
-        composable<Rute.Kosong> { KosongScreen() }
+    val nav = rememberNavController()
+    NavHost(navController = nav, startDestination = Rute.Loading) {
+        composable<Rute.Loading> {
+            LoadingScreen(keTujuan = { tujuan ->
+                val ke: Rute = if (tujuan == TujuanLoading.PETA) Rute.Peta else Rute.PilihMasuk
+                nav.navigate(ke) { popUpTo<Rute.Loading> { inclusive = true } }
+            })
+        }
+        composable<Rute.PilihMasuk> {
+            PilihMasukScreen(
+                keEmail = { nav.navigate(Rute.MasukEmail) },
+                keTujuan = { nav.setelahMasuk(it) },
+            )
+        }
+        composable<Rute.MasukEmail> {
+            MasukEmailScreen(kembali = { nav.popBackStack() }, keTujuan = { nav.setelahMasuk(it) })
+        }
+        composable<Rute.Cerita> {
+            CeritaScreen(keMisiPertama = {
+                // Peta di bawah Misi agar tombol tutup Misi kembali ke Peta.
+                nav.navigate(Rute.Peta) { popUpTo<Rute.Cerita> { inclusive = true } }
+                nav.navigate(Rute.Misi(Rute.LEVEL_PERTAMA))
+            })
+        }
+        composable<Rute.Peta> {
+            PetaScreen(keMisi = { levelId -> nav.navigate(Rute.Misi(levelId)) })
+        }
+        composable<Rute.Misi> {
+            MisiScreen(
+                keSusun = { levelId, soal ->
+                    nav.navigate(Rute.Puzzle(levelId, soal)) { popUpTo<Rute.Misi> { inclusive = true } }
+                },
+                tutup = { nav.kePeta() },
+            )
+        }
+        composable<Rute.Puzzle> {
+            PuzzleScreen(keNavigasi = { n ->
+                when (n) {
+                    NavigasiPuzzle.KePeta -> nav.kePeta()
+                    is NavigasiPuzzle.KeMisi -> nav.navigate(Rute.Misi(n.levelId, n.soal)) { popUpTo<Rute.Puzzle> { inclusive = true } }
+                    is NavigasiPuzzle.KeRingkasan -> nav.navigate(Rute.Ringkasan(n.levelId)) { popUpTo<Rute.Peta>() }
+                }
+            })
+        }
+        composable<Rute.Ringkasan> {
+            RingkasanScreen(kePeta = { nav.kePeta() })
+        }
     }
+}
+
+private fun NavController.kePeta() {
+    if (!popBackStack<Rute.Peta>(inclusive = false)) {
+        navigate(Rute.Peta) { popUpTo(graph.id) { inclusive = true } }
+    }
+}
+
+private fun NavController.setelahMasuk(tujuan: TujuanMasuk) {
+    val ke: Rute = if (tujuan == TujuanMasuk.PETA) Rute.Peta else Rute.Cerita
+    navigate(ke) { popUpTo(graph.id) { inclusive = true } }
 }

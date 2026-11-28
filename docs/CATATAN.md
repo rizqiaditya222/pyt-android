@@ -122,3 +122,57 @@ Fixture langsung dari `data/spec` dan `data/generated`, bukan salinan.
 
 ### Belum
 - `story.riv` dan `pyt.riv` sudah ada di `res/raw` (di-stage pemilik proyek, ikut commit M1). Lint: belum dipakai sampai M3.
+
+## M2 · Layar dan komponen (2026-11-28)
+
+### Dikerjakan
+- Komponen (`presentation/component`, masing-masing dengan `@Preview`): `TombolTebal` (primer, aksen, lembut, putih, kaca), `TombolBulat` (44 dp tampil, 48 dp area sentuh), `GambarSelebar`, `PytIkon` (path SVG dari desain), `BilahProgres`, `BilahAtasLevel`, `BalonUcapan`, `JendelaKode` + `ChipNilai`, `BlokKode`, `SlotKosong`, `LembarBenar`, `LembarSalah`, `KotakNarasi`, `teksBerkode`, `kodeBerwarna`.
+- Layar: Loading, PilihMasuk, MasukEmail (UI + validasi), Cerita 1–6, Peta, Misi, Puzzle (susun, peragaan, hasil, petunjuk dalam satu layar), Ringkasan. Navigasi mengikuti docs/02.
+- Panggung sementara `PanggungLevel`: SVG `Main.dc.html` digambar ulang dengan Canvas, ditambah PNG Pyt per ekspresi. `PanggungGambar` mengimplementasikan `PanggungPeragaan`. Nama ekspresi hanya ada di `RiveKontrak.kt`.
+- Domain baru dengan test: `PapanSusun` (ketuk, seret ke baris, tukar baris, blok kembar), `SusunPeta`, `ValidasiMasuk`. Presentation: `tokenPenyebab` (heuristik K13), `PuzzleViewModel`.
+- Data M2: `KatalogLokalRepository` (bab/level dari docs/01, `tersedia` = ada di assets), `ProgresMemoriRepository` dan `SesiMemoriRepository` (di memori, hilang saat aplikasi ditutup, diganti di M5).
+- Tangkapan layar Compose dengan Roborazzi + Robolectric (`TangkapanLayarTest`): 390x844 dp @2x = 780x1688 px, sama dengan `design/screens`. Hasil di `android/app/build/outputs/roborazzi/`.
+
+### Test: 64, semua lulus
+- 32 test M1 tetap lulus.
+- `PapanSusunTest` (6), `SusunPetaTest` (3), `ValidasiMasukTest` (3), `TokenPenyebabTest` (ke-18 susunan).
+- `PuzzleViewModelTest` (4): L01 salah → coba lagi (susunan tetap) → seret → benar → Ringkasan dan L02 terbuka. L02 galat → tukar baris → benar → L03 terbuka tapi "Segera". Petunjuk bertingkat tercatat di percobaan. Aksi susun diabaikan saat peragaan.
+- `TangkapanLayarTest` (15 layar).
+- Lint: 0 galat. Peringatan: `OldTargetApi` (disengaja), `UnusedResources` untuk `pyt.riv`/`story.riv` (dipakai di M3). `PluralsCandidate` dimatikan karena bahasa Indonesia tidak punya bentuk jamak.
+
+### Perbandingan dengan design/screens
+| Layar | Sama | Perbedaan yang tersisa |
+|---|---|---|
+| Loading | Tata letak, warna, teks | Bilah progres bergerak sesuai pemuatan, bukan tetap 60% |
+| PilihMasuk | Judul, dua tombol, awan, Pyt | Ikon email digambar ulang dari SVG |
+| MasukEmail | Label, isian, tombol, latar | Ada tombol mata di isian sandi (tambahan aksesibilitas) dan pesan galat di bawah isian (docs/03) |
+| Cerita 1–6 | Indikator 6 segmen, Lewati, kotak narasi, "Beri ia nama" | Lewati disembunyikan di bagian 6 seperti desain. Latar PNG sampai M3 |
+| Peta | Kepala, node, jalur titik, label bab, kartu | Latar per bab hanya gradien. Pulau sarang, jamur, sungai, tebing, dan sinar di node aktif belum ada (menunggu `story/chapter1–4` di M3). Kartu: "1 SOAL" mengikuti data (K2). Node selesai memakai warna aktif + centang (desain belum punya) |
+| Misi | Gambar, label, kartu misi, perintah baru, Mulai | Label "Level 1" tanpa "Soal 1/3" karena hanya satu soal (docs/01) |
+| Main | Panggung, bilah atas, area susun, blok tersedia, Jalankan | Urutan blok tersedia diacak tetap per puzzle (lihat K14). Jalankan tampil pudar sampai semua baris terisi (docs/03). Bilah progres kosong sampai soal selesai (K2) |
+| Peragaan | Jendela kode, berjalan, chip, balon | Pyt memakai ekspresi `neutral` (`pyt_berdiri`), bukan gambar penasaran di desain (K6) |
+| Benar | Lembar hijau, bintang, chip berkutip | Bilah progres penuh hijau (1/1 soal) |
+| Salah | Baris penyebab, token merah, lembar | Token merah tanpa sudut membulat (latar span teks) |
+| Galat | Baris berhenti, baris redup, lembar | Sama dengan Salah soal token |
+| Petunjuk | Lembar, pil progres, kartu terbaru kuning, tombol buka | Bilah atas tetap terlihat di balik tirai |
+| Ringkasan | Kartu bab, statistik, chip, kesalahan | Subjudul dan chip mengikuti data (docs/01, K3). Kalimat telur dibentuk dari level bab yang belum selesai |
+
+Bilah atas di semua layar memakai `statusBarsPadding` + 6 dp. Di tangkapan JVM tidak ada status bar, jadi posisinya sedikit lebih tinggi dari desain (top 50).
+
+### Keputusan
+- **K14 Urutan blok tersedia** (docs belum mengatur): diacak dengan benih dari id puzzle (selalu sama), dan tidak pernah sama dengan urutan jawaban. Konstanta ada di `PapanSusun.kosong`.
+- Bilah progres soal = soal selesai / jumlah soal (K2), dengan isi minimum 4% bila tidak nol.
+- Lembar petunjuk: tingkat 1 langsung terbuka saat petunjuk pertama kali diminta. "Kembali menyusun" dari lembar Salah/Galat sekaligus kembali ke mode susun.
+- Pyt PNG sementara: neutral → `pyt_berdiri`, excited/roar → `pyt_bersorak`, surprised/confused → `pyt_kaget` (sesuai `_peta_blob.md`). Jangkar balon sementara di koordinat adegan (160, 100).
+- Masuk dengan Google dan email belum memanggil server (M5). Keduanya hanya menandai sesi lokal agar alur bisa dicoba.
+- Tombol akun di Peta belum melakukan apa pun (layar akun di luar fase 1).
+- Tombol kembali sistem di cerita tidak berbuat apa-apa (keputusan M0 #6).
+- Seret dan lepas: blok tersedia → baris (blok lama kembali), baris → baris (tukar), baris → area tersedia (keluarkan).
+
+### Lingkungan
+- Drive C: penuh (sekitar 100 MB tersisa). Build memakai `GRADLE_USER_HOME=D:/Project/SKRIPSI/.gradle-home`. Unduhan Robolectric dan berkas sementara test diarahkan ke `D:/Project/SKRIPSI/.test-home` lewat `PYT_TEST_HOME`, `TMP`, dan `TEMP` (lihat CLAUDE.md). Kedua folder di luar repo.
+
+### Belum
+- **Alur penuh di perangkat (Peta → Ringkasan untuk L01 dan L02) belum dicoba**, karena Infinix tidak terhubung saat M2 selesai. Alurnya sudah diuji lewat `PuzzleViewModelTest` dan layarnya lewat tangkapan JVM, tetapi navigasi antarlayar dan seret-lepas sungguhan belum diuji di perangkat.
+- K12 (umpan balik L02 `b3|b1|b2|b2`) dan K13 (token penyebab) masih menunggu keputusan. K13 sementara memakai heuristik.
+- Uji font scale 1.3 (docs/03) belum dilakukan, dijadwalkan di M6.

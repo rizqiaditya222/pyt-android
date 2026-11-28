@@ -2,9 +2,20 @@ package com.pyt.app.presentation.navigation
 
 import kotlinx.serialization.Serializable
 
-/** Rute navigasi. Bertambah per milestone sesuai docs/02 §Navigasi. */
+/** Rute navigasi (docs/02 §Navigasi). Nama properti = kunci argumen di SavedStateHandle. */
 sealed interface Rute {
-    /** Layar kosong bertema (M0). Diganti Loading di M2. */
-    @Serializable
-    data object Kosong : Rute
+    @Serializable data object Loading : Rute
+    @Serializable data object PilihMasuk : Rute
+    @Serializable data object MasukEmail : Rute
+    @Serializable data object Cerita : Rute
+    @Serializable data object Peta : Rute
+    @Serializable data class Misi(val levelId: String, val soal: Int = 0) : Rute
+    @Serializable data class Puzzle(val levelId: String, val soal: Int) : Rute
+    @Serializable data class Ringkasan(val levelId: String) : Rute
+
+    companion object {
+        const val ARG_LEVEL = "levelId"
+        const val ARG_SOAL = "soal"
+        const val LEVEL_PERTAMA = "L01"
+    }
 }

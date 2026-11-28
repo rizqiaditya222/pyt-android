@@ -1,0 +1,240 @@
+package com.pyt.app.presentation.ringkasan
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.pyt.app.R
+import com.pyt.app.domain.model.Bab
+import com.pyt.app.domain.model.InfoLevel
+import com.pyt.app.domain.model.LevelPeta
+import com.pyt.app.domain.model.PerintahBaru
+import com.pyt.app.domain.model.Ringkasan
+import com.pyt.app.domain.model.StatusLevel
+import com.pyt.app.presentation.component.BilahProgres
+import com.pyt.app.presentation.component.GambarSelebar
+import com.pyt.app.presentation.component.IkonGaris
+import com.pyt.app.presentation.component.PytIkon
+import com.pyt.app.presentation.component.TombolTebal
+import com.pyt.app.presentation.component.apakahPenugasan
+import com.pyt.app.presentation.component.teksBerkode
+import com.pyt.app.presentation.peta.IkonTelur
+import com.pyt.app.ui.theme.JetBrainsMono
+import com.pyt.app.ui.theme.PytBayangan
+import com.pyt.app.ui.theme.PytBentuk
+import com.pyt.app.ui.theme.PytTeks
+import com.pyt.app.ui.theme.PytTheme
+import com.pyt.app.ui.theme.PytWarna
+import com.pyt.app.ui.theme.bayanganTebal
+
+@Composable
+fun RingkasanScreen(kePeta: () -> Unit, vm: RingkasanViewModel = hiltViewModel()) {
+    val state by vm.state.collectAsStateWithLifecycle()
+    RingkasanIsi(state, kePeta)
+}
+
+/** Ringkasan.dc.html. Ilustrasi atas PNG sementara, Rive `pyt/finish` di M3. */
+@Composable
+fun RingkasanIsi(state: RingkasanUiState, onKembali: () -> Unit) {
+    BoxWithConstraints(
+        Modifier.fillMaxSize().background(Brush.verticalGradient(0f to PytWarna.langitAtas, 0.6f to PytWarna.loadingLatar)),
+    ) {
+        val r = state.ringkasan ?: return@BoxWithConstraints
+        Canvas(Modifier.fillMaxWidth().height(260.dp)) {
+            val k = size.width / 390f
+            drawCircle(Color.White.copy(alpha = 0.55f), 110f * k, Offset(195f * k, 140f * k))
+            awan(this, -30f * k, 40f * k, 0.8f * k)
+            awan(this, 290f * k, 200f * k, 0.7f * k)
+        }
+        listOf(Triple(70, 70, 34), Triple(290, 96, 26), Triple(96, 190, 20)).forEach { (x, y, w) ->
+            GambarSelebar(R.drawable.ikon_bintang, w.dp, null, Modifier.offset(x.dp, y.dp))
+        }
+        GambarSelebar(R.drawable.pyt_senang, 108.dp, stringResource(R.string.cd_pyt), Modifier.offset(141.dp, 84.dp))
+
+        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+            Spacer(Modifier.height(186.dp))
+            Column(
+                Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(18.dp),
+            ) {
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(stringResource(R.string.ringkasan_judul, r.levelUrutan), style = PytTeks.judulBesar, color = PytWarna.teks)
+                    r.subjudul?.let {
+                        Text(teksBerkode(it), style = PytTeks.label.copy(fontWeight = FontWeight.Bold), color = PytWarna.teksSekunder, textAlign = TextAlign.Center)
+                    }
+                }
+                KartuRingkasan(state, r)
+            }
+            TombolTebal(
+                stringResource(R.string.ringkasan_kembali), onKembali,
+                Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 16.dp, bottom = 32.dp),
+            )
+        }
+    }
+}
+
+private fun awan(scope: androidx.compose.ui.graphics.drawscope.DrawScope, x: Float, y: Float, s: Float) = with(scope) {
+    val c = Color.White.copy(alpha = 0.92f)
+    drawRoundRect(c, Offset(x, y + 22f * s), Size(120f * s, 30f * s), CornerRadius(15f * s))
+    drawCircle(c, 22f * s, Offset(x + 38f * s, y + 26f * s))
+    drawCircle(c, 28f * s, Offset(x + 72f * s, y + 20f * s))
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun KartuRingkasan(state: RingkasanUiState, r: Ringkasan) {
+    Column(
+        Modifier.fillMaxWidth()
+            .bayanganTebal(PytWarna.ringkasanBayangan, PytBayangan.y6, PytBentuk.r26)
+            .background(PytWarna.permukaan, PytBentuk.r26)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        state.bab?.let { KotakBab(it, state) }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Statistik("${r.jumlahSoal}", stringResource(R.string.ringkasan_soal), Modifier.weight(1f))
+            Statistik("${r.jumlahPercobaan}", stringResource(R.string.ringkasan_percobaan), Modifier.weight(1f))
+            Statistik("${r.kesalahanDiatasi.size}", stringResource(R.string.ringkasan_salah_diatasi), Modifier.weight(1f), hijau = true)
+        }
+        Judul2(stringResource(R.string.ringkasan_dipelajari))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            r.perintahDipelajari.forEach { p ->
+                val penugasan = apakahPenugasan(p.kode)
+                Chip(
+                    p.kode,
+                    latar = if (penugasan) PytWarna.kuningLembut else PytWarna.biruBlok,
+                    warna = if (penugasan) PytWarna.kuningTeks else PytWarna.primerBayangan,
+                    kode = true,
+                )
+            }
+            Chip(r.konsep, PytWarna.konsepLatar, PytWarna.konsepTeks, kode = false)
+        }
+        if (r.kesalahanDiatasi.isNotEmpty()) {
+            Judul2(stringResource(R.string.ringkasan_kesalahan))
+            r.kesalahanDiatasi.forEach { k ->
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    IkonGaris(PytIkon.centang, null, PytWarna.sukses, ukuran = 18.dp)
+                    Text(teksBerkode(k), style = PytTeks.label.copy(fontWeight = FontWeight.Bold), color = PytWarna.teks)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KotakBab(bab: Bab, state: RingkasanUiState) {
+    val total = state.levelBab.size.coerceAtLeast(1)
+    val selesai = state.levelBabSelesai
+    val sisa = state.nomorBelumSelesai
+    Row(
+        Modifier.fillMaxWidth().background(PytWarna.kuningPucat, PytBentuk.r18).padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        IkonTelur(44.dp)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(R.string.ringkasan_bab, bab.urutan, bab.judul), style = PytTeks.label.copy(fontWeight = FontWeight.Black), color = PytWarna.teks)
+            val cd = stringResource(R.string.ringkasan_cd_bab, bab.urutan, selesai, total)
+            BilahProgres(
+                selesai.toFloat() / total, Modifier.fillMaxWidth().semantics { contentDescription = cd },
+                warnaIsi = PytWarna.kuningSorot, warnaTrek = PytWarna.kuningTrek, tinggi = 10.dp, tebalIsi = 10.dp,
+            )
+            val teks = if (sisa.isEmpty()) {
+                stringResource(R.string.ringkasan_telur_ketemu)
+            } else {
+                stringResource(R.string.ringkasan_telur_sisa, gabungNomor(sisa))
+            }
+            Text(teks, style = PytTeks.labelKecil.copy(fontWeight = FontWeight.Bold), color = PytWarna.kuningTeks)
+        }
+    }
+}
+
+/** "2", "2 dan 3", "2, 3 dan 4". */
+@Composable
+private fun gabungNomor(nomor: List<Int>): String =
+    if (nomor.size == 1) "${nomor[0]}"
+    else stringResource(R.string.ringkasan_dan, nomor.dropLast(1).joinToString(", "), "${nomor.last()}")
+
+@Composable
+private fun Statistik(angka: String, label: String, modifier: Modifier, hijau: Boolean = false) {
+    Column(
+        modifier.background(if (hijau) PytWarna.chipNilai else PytWarna.permukaanBiruMuda, PytBentuk.r16).padding(vertical = 10.dp, horizontal = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Text(angka, style = PytTeks.judulLayar.copy(fontSize = 24.sp), color = if (hijau) PytWarna.suksesTua else PytWarna.primerBayangan)
+        Text(label, style = PytTeks.labelKecil.copy(fontWeight = FontWeight.Bold), color = if (hijau) PytWarna.suksesTua else PytWarna.teksSekunder, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+private fun Judul2(teks: String) {
+    Text(teks, style = PytTeks.label.copy(fontWeight = FontWeight.Black), color = PytWarna.teksSekunder)
+}
+
+@Composable
+private fun Chip(teks: String, latar: Color, warna: Color, kode: Boolean) {
+    Text(
+        teks,
+        Modifier.background(latar, PytBentuk.r10).padding(horizontal = 10.dp, vertical = 6.dp),
+        style = if (kode) PytTeks.kode.copy(fontFamily = JetBrainsMono, fontSize = 14.sp) else PytTeks.label.copy(fontSize = 14.sp),
+        color = warna,
+    )
+}
+
+/** Data contoh L01 untuk Preview dan tangkapan layar: 4 percobaan, 2 kesalahan diatasi. */
+val ringkasanContoh = RingkasanUiState(
+    ringkasan = Ringkasan(
+        levelUrutan = 1, subjudul = "Namaku Pyt!", jumlahSoal = 1, jumlahPercobaan = 4,
+        kesalahanDiatasi = listOf("Menulis `\"nama\"` dengan tanda kutip", "Menyebut variabel sebelum diisi"),
+        perintahDipelajari = listOf(PerintahBaru("nama = nilai", "simpan nilai ke variabel"), PerintahBaru("print()", "Pyt menyebutkan")),
+        konsep = "Variabel dan print",
+    ),
+    bab = Bab(1, "Bukit Sarang", "Variabel"),
+    levelBab = listOf(
+        LevelPeta(InfoLevel("L01", 1, 1, "Menetas", true), StatusLevel.SELESAI, 1),
+        LevelPeta(InfoLevel("L02", 1, 2, "Suara Pertama", true), StatusLevel.TERBUKA, 1),
+        LevelPeta(InfoLevel("L03", 1, 3, "Salam", false), StatusLevel.TERKUNCI, null),
+    ),
+)
+
+@Preview(widthDp = 390, heightDp = 844)
+@Composable
+private fun RingkasanPreview() {
+    PytTheme { RingkasanIsi(ringkasanContoh) {} }
+}

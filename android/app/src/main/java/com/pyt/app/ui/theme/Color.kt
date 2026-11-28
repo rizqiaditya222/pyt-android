@@ -78,4 +78,63 @@ object PytWarna {
     /** Telur bab (pil telur di Peta dan Ringkasan). */
     val telurLatar = Color(0xFFF9D2E2)
     val telurBintik = Color(0xFFF08DB2)
+    val telurBayangan = Color(0xFFEBCB7A)
+
+    // M2: dari design/html per layar
+    /** Loading. */
+    val loadingLatar = Color(0xFFEAF6FD)
+    val loadingProgres = Color(0xFF9CD0F5)
+    val loadingTeks = Color(0xFF4A6580)
+    /** Teks tombol lembut "Petunjuk" di lembar Salah/Galat. */
+    val kuningTeksTua = Color(0xFF5C3D00)
+    /** Kartu petunjuk terbaru (bayangan) dan trek progres bab di Ringkasan. */
+    val kuningPucatBayangan = Color(0xFFF0D58C)
+    val kuningTrek = Color(0xFFF0E0B4)
+    /** Trek progres netral (pil petunjuk belum dibuka, progres peta). */
+    val trekNetral = Color(0xFFDCE7EF)
+    /** Ikon tanda seru di lembar Salah/Galat. */
+    val galatIkon = Color(0xFFB5451B)
+    /** Teks baris redup (belum dijalankan) di jendela kode. */
+    val teksBarisRedup = Color(0xFF8DA1B4)
+    /** Isi lembar Benar (teks di atas hijau). */
+    val suksesTeksLembut = Color(0xFFE6F6EC)
+    /** Chip perintah print di kartu Misi. */
+    val misiPrintLatar = Color(0xFFE2F5E6)
+    val misiPrintBayangan = Color(0xFFB5DDBF)
+    /** Chip konsep di Ringkasan. */
+    val konsepLatar = Color(0xFFF1E6FA)
+    val konsepTeks = Color(0xFF8A3FB5)
+    /** Bayangan kartu Ringkasan. */
+    val ringkasanBayangan = Color(0xFFB9D7EC)
+    /** Lapisan gelap di belakang lembar petunjuk (#10233A 50%). */
+    val tirai = Color(0x8010233A)
+    /** Latar panggung saat petunjuk terbuka (tanpa Pyt). */
+    val langitRedup = Color(0xFFC9E8FA)
+    /** Bayangan lembut kartu mengambang (rgba 31,79,138). */
+    val bayanganLembut = Color(0x1F1F4F8A)
+
+    /** Latar adegan cerita bila gambar belum termuat. */
+    val ceritaMalam = Color(0xFF22407A)
+    val ceritaBadai = Color(0xFF1A2A5C)
+    val ceritaPagi = Color(0xFF7BC0F2)
+
+    /** Panggung level (SVG di Main.dc.html), pengganti sementara artboard Rive `level1`. */
+    val panggungBukit = Color(0xFFA8D3A2)
+    val panggungBukitMuda = Color(0xFFB6DBAE)
+    val panggungTanah = Color(0xFFCDE79F)
+    val panggungTanahTepi = Color(0xFFBCDF8C)
+    val panggungRumput = Color(0xFFA9CF7A)
+    val sarangLuar = Color(0xFFB98552)
+    val sarangDalam = Color(0xFFD7AE84)
+    val sarangRanting = Color(0xFFA9764A)
+    val awan = Color(0xEBFFFFFF)
+
+    /** Peta: latar, zona bab (gradien atas ke bawah), dan warna lencana bab. */
+    val latarPeta = Color(0xFFBDE5FB)
+    val zonaBab1 = listOf(Color(0xFFBDE5FB), Color(0xFFE4F5FD))
+    val zonaBab2 = listOf(Color(0xFFE2F4E6), Color(0xFFCBEBC6))
+    val zonaBab3 = listOf(Color(0xFFBFE7F8), Color(0xFF9DD6F2))
+    val zonaBab4 = listOf(Color(0xFFDDEFFC), Color(0xFFEEF6FD))
+    val lencanaBab = listOf(Color(0xFF2F6DB8), Color(0xFFC4487A), Color(0xFF1F7A80), Color(0xFF6A55B0))
+    val nodeTerkunciIkon = Color(0xFF5E7389)
 }

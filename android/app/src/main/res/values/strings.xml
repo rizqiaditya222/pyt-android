@@ -1,6 +1,121 @@
 <resources>
     <string name="app_name">Pyt</string>
-    <string name="kosong_judul">Pyt</string>
-    <string name="kosong_isi">Menyiapkan sarang…</string>
-    <string name="kosong_tombol">Mulai</string>
+
+    <!-- Umum -->
+    <string name="tutup">Tutup</string>
+    <string name="kembali">Kembali</string>
+    <string name="lanjut">Lanjut</string>
+    <string name="cd_pyt">Pyt, naga kecil</string>
+
+    <!-- Loading -->
+    <string name="loading_teks">Menyiapkan sarang…</string>
+    <string name="loading_cd_progres">Memuat</string>
+    <string name="loading_gagal">Sarang belum bisa disiapkan. Coba buka ulang aplikasinya.</string>
+
+    <!-- Masuk -->
+    <string name="masuk_judul">Kamu mau masuk dengan apa?</string>
+    <string name="masuk_email">Masuk dengan email</string>
+    <string name="masuk_google">Masuk dengan Google</string>
+    <string name="masuk_label_email">Masukkan email kamu!</string>
+    <string name="masuk_placeholder_email">nama@email.com</string>
+    <string name="masuk_label_sandi">Buat kata sandi!</string>
+    <string name="masuk_placeholder_sandi">Minimal 8 karakter</string>
+    <string name="masuk_tombol">Masuk</string>
+    <string name="masuk_galat_email_kosong">Email belum diisi.</string>
+    <string name="masuk_galat_email_tidak_valid">Email belum benar. Contoh: nama@email.com</string>
+    <string name="masuk_galat_sandi_kosong">Kata sandi belum diisi.</string>
+    <string name="masuk_galat_sandi_pendek">Kata sandi minimal 8 karakter.</string>
+    <string name="masuk_cd_tampilkan_sandi">Tampilkan kata sandi</string>
+    <string name="masuk_cd_sembunyikan_sandi">Sembunyikan kata sandi</string>
+
+    <!-- Cerita pembuka -->
+    <string name="cerita_lewati">Lewati</string>
+    <string name="cerita_beri_nama">Beri ia nama</string>
+    <string name="cerita_narator">Narator</string>
+    <string name="cerita_cd_bagian">Bagian %1$d dari %2$d</string>
+    <string name="cerita_1">Jauh di atas awan, ada sebuah negeri bernama Kepulauan Awan.</string>
+    <string name="cerita_2">Di puncak Bukit Sarang, empat telur naga menunggu waktu menetas.</string>
+    <string name="cerita_3">Suatu malam, badai besar datang.</string>
+    <string name="cerita_4">Angin menerbangkan tiga telur. Hanya satu yang tersisa di sarang.</string>
+    <string name="cerita_5">Pagi pun tiba. Telur yang tersisa mulai bergoyang…</string>
+    <string name="cerita_6">Seekor naga kecil menetas. Ia belum punya nama.</string>
+    <string name="cerita_cd_1">Kepulauan Awan di malam hari, tebing dan air terjun di atas awan</string>
+    <string name="cerita_cd_2">Empat telur naga di sarang</string>
+    <string name="cerita_cd_3">Badai di malam hari di atas sarang</string>
+    <string name="cerita_cd_4">Tinggal satu telur di sarang</string>
+    <string name="cerita_cd_5">Pagi hari, telur mulai bergoyang</string>
+    <string name="cerita_cd_6">Naga kecil biru menetas dari telur</string>
+
+    <!-- Peta -->
+    <string name="peta_bab">BAB %1$d · %2$s</string>
+    <string name="peta_cd_telur">Telur saudara ditemukan %1$d dari %2$d</string>
+    <string name="peta_telur">%1$d/%2$d</string>
+    <string name="peta_cd_akun">Akun</string>
+    <string name="peta_progres">%1$d/%2$d</string>
+    <string name="peta_cd_progres">Progres: %1$d dari %2$d level selesai</string>
+    <string name="peta_kartu_label">LEVEL %1$d · %2$s</string>
+    <string name="peta_kartu_terkunci">LEVEL %1$d · TERKUNCI</string>
+    <string name="peta_segera">Segera</string>
+    <string name="peta_main">Main</string>
+    <string name="peta_ulangi">Ulangi</string>
+    <string name="peta_cd_level_terbuka">Level %1$d, %2$s, mulai</string>
+    <string name="peta_cd_level_selesai">Level %1$d, %2$s, selesai</string>
+    <string name="peta_cd_level_terkunci">Level %1$d terkunci</string>
+    <string name="peta_cd_level_segera">Level %1$d, segera</string>
+    <plurals name="peta_soal">
+        <item quantity="one">%1$d SOAL</item>
+        <item quantity="other">%1$d SOAL</item>
+    </plurals>
+
+    <!-- Misi -->
+    <string name="misi_label">Misi</string>
+    <string name="misi_level">Level %1$d</string>
+    <string name="misi_level_soal">Level %1$d · Soal %2$d/%3$d</string>
+    <string name="misi_perintah_baru">Perintah baru</string>
+    <string name="misi_mulai">Mulai</string>
+
+    <!-- Puzzle -->
+    <string name="puzzle_judul">Susun kodenya</string>
+    <string name="puzzle_baris_kosong">baris kosong</string>
+    <string name="puzzle_blok_tersedia">Blok tersedia</string>
+    <string name="puzzle_jalankan">Jalankan</string>
+    <string name="puzzle_cd_keluar">Keluar dari level</string>
+    <string name="puzzle_cd_petunjuk">Minta petunjuk</string>
+    <string name="puzzle_cd_progres">Soal %1$d dari %2$d</string>
+    <string name="puzzle_cd_progres_selesai">Soal %1$d dari %2$d selesai</string>
+    <string name="puzzle_cd_baris">Baris %1$d</string>
+    <string name="puzzle_cd_baris_kosong">Baris %1$d kosong</string>
+    <string name="puzzle_cd_blok">Blok %1$s</string>
+    <string name="puzzle_status_berjalan">berjalan</string>
+    <string name="puzzle_status_penyebab">penyebab</string>
+    <string name="puzzle_status_berhenti">berhenti</string>
+    <string name="puzzle_tidak_berhenti">Pyt terus mengulang. Peragaan dihentikan.</string>
+    <string name="puzzle_coba_lagi">Coba lagi</string>
+    <string name="puzzle_petunjuk">Petunjuk</string>
+    <string name="puzzle_galat_data_judul">Ada yang aneh</string>
+    <string name="puzzle_galat_data_isi">Susunan ini belum bisa diperagakan. Coba susunan lain, ya.</string>
+
+    <!-- Petunjuk -->
+    <string name="petunjuk_judul">Petunjuk</string>
+    <string name="petunjuk_cd_progres">Petunjuk %1$d dari %2$d terbuka</string>
+    <string name="petunjuk_label_1">PETUNJUK 1 · ARAH UMUM</string>
+    <string name="petunjuk_label_2">PETUNJUK 2 · LEBIH SPESIFIK</string>
+    <string name="petunjuk_label_3">PETUNJUK 3 · CONTOH KODE</string>
+    <string name="petunjuk_buka_2">Buka petunjuk 2 · lebih spesifik</string>
+    <string name="petunjuk_buka_3">Buka petunjuk 3 · contoh kode</string>
+    <string name="petunjuk_kembali">Kembali menyusun</string>
+
+    <!-- Ringkasan -->
+    <string name="ringkasan_judul">Level %1$d selesai!</string>
+    <string name="ringkasan_bab">Bab %1$d · %2$s</string>
+    <string name="ringkasan_cd_bab">Bab %1$d: %2$d dari %3$d level</string>
+    <string name="ringkasan_telur_sisa">Selesaikan level %1$s untuk mencari telur yang hilang</string>
+    <string name="ringkasan_telur_ketemu">Semua level bab ini selesai. Telurnya ketemu!</string>
+    <string name="ringkasan_dan">%1$s dan %2$s</string>
+    <string name="ringkasan_soal">soal</string>
+    <string name="ringkasan_percobaan">percobaan</string>
+    <string name="ringkasan_salah_diatasi">salah diatasi</string>
+    <string name="ringkasan_dipelajari">Yang kamu pelajari</string>
+    <string name="ringkasan_kesalahan">Kesalahan yang sudah kamu atasi</string>
+    <string name="ringkasan_kembali">Kembali ke peta</string>
 </resources>

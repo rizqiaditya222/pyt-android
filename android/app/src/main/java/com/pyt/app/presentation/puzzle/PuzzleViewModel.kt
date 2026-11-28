@@ -1,0 +1,240 @@
+package com.pyt.app.presentation.puzzle
+
+import android.util.Log
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.pyt.app.domain.model.Hasil
+import com.pyt.app.domain.model.JejakPuzzle
+import com.pyt.app.domain.model.KeadaanPeragaan
+import com.pyt.app.domain.model.PapanSusun
+import com.pyt.app.domain.model.Percobaan
+import com.pyt.app.domain.model.Puzzle
+import com.pyt.app.domain.peragaan.DurasiPeragaan
+import com.pyt.app.domain.peragaan.PemutarPeragaan
+import com.pyt.app.domain.repository.LevelRepository
+import com.pyt.app.domain.repository.ProgresRepository
+import com.pyt.app.domain.usecase.CariJejak
+import com.pyt.app.domain.usecase.HasilCari
+import com.pyt.app.domain.usecase.PilihUmpanBalik
+import com.pyt.app.domain.usecase.SusunLangkahPeragaan
+import com.pyt.app.domain.usecase.UmpanBalikTampil
+import com.pyt.app.presentation.navigation.Rute
+import com.pyt.app.presentation.peragaan.PanggungGambar
+import com.pyt.app.presentation.peragaan.RiveKontrak
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+/** Satu layar, beberapa mode, agar panggung tidak dimuat ulang (docs/02 §Navigasi). */
+enum class ModePuzzle { MEMUAT, MENYUSUN, MEMERAGAKAN, HASIL }
+
+sealed interface NavigasiPuzzle {
+    data object KePeta : NavigasiPuzzle
+    data class KeMisi(val levelId: String, val soal: Int) : NavigasiPuzzle
+    data class KeRingkasan(val levelId: String) : NavigasiPuzzle
+}
+
+/** Asal blok yang diseret. */
+sealed interface SumberSeret {
+    data class Tersedia(val blokId: String) : SumberSeret
+    data class Baris(val indeks: Int) : SumberSeret
+}
+
+data class PuzzleUiState(
+    val mode: ModePuzzle = ModePuzzle.MEMUAT,
+    val levelUrutan: Int = 0,
+    /** 1-based. */
+    val nomorSoal: Int = 1,
+    val jumlahSoal: Int = 1,
+    val instruksi: String = "",
+    val papan: PapanSusun? = null,
+    val keadaan: KeadaanPeragaan? = null,
+    val ekspresi: String = RiveKontrak.Ekspresi.NETRAL,
+    val umpanBalik: UmpanBalikTampil? = null,
+    /** Token merah per nomor baris (1-based) saat hasil Salah/Galat. */
+    val tokenSorot: Map<Int, String> = emptyMap(),
+    /** Kunci susunan tidak ada di jejak: bug data, tampilkan pesan umum (docs/05). */
+    val galatData: Boolean = false,
+    val petunjuk: List<String> = emptyList(),
+    val petunjukTerbuka: Int = 0,
+    val petunjukTampil: Boolean = false,
+    val navigasi: NavigasiPuzzle? = null,
+) {
+    val benar: Boolean get() = umpanBalik?.hasil == Hasil.BENAR
+
+    /** Bilah progres: soal selesai / jumlah soal (keputusan K2). */
+    val progres: Float get() = (if (benar) nomorSoal else nomorSoal - 1).toFloat() / jumlahSoal
+}
+
+@HiltViewModel
+class PuzzleViewModel @Inject constructor(
+    simpan: SavedStateHandle,
+    private val levelRepo: LevelRepository,
+    private val progres: ProgresRepository,
+    private val cariJejak: CariJejak,
+    private val susunLangkah: SusunLangkahPeragaan,
+    private val pilihUmpanBalik: PilihUmpanBalik,
+) : ViewModel() {
+
+    private val levelId: String = checkNotNull(simpan[Rute.ARG_LEVEL])
+    private val soal: Int = simpan[Rute.ARG_SOAL] ?: 0
+
+    private val _state = MutableStateFlow(PuzzleUiState(nomorSoal = soal + 1))
+    val state: StateFlow<PuzzleUiState> = _state.asStateFlow()
+
+    /** Panggung sementara M2. Diganti PanggungRive di M3. */
+    val panggung = PanggungGambar()
+    private val pemutar = PemutarPeragaan(panggung, DurasiPeragaan())
+
+    private var puzzle: Puzzle? = null
+    private var jejakPuzzle: JejakPuzzle? = null
+    private var peragaan: Job? = null
+
+    init {
+        viewModelScope.launch {
+            runCatching {
+                val level = levelRepo.level(levelId)
+                val p = level.puzzle[soal]
+                puzzle = p
+                jejakPuzzle = levelRepo.jejak(levelId).puzzle.getValue(p.id)
+                _state.update {
+                    it.copy(
+                        mode = ModePuzzle.MENYUSUN,
+                        levelUrutan = level.urutan,
+                        jumlahSoal = level.puzzle.size,
+                        instruksi = p.instruksi,
+                        papan = PapanSusun.kosong(p),
+                        petunjuk = p.petunjuk,
+                    )
+                }
+            }.onFailure { e ->
+                Log.e(TAG, "Gagal memuat $levelId soal $soal", e)
+                _state.update { it.copy(navigasi = NavigasiPuzzle.KePeta) }
+            }
+        }
+        viewModelScope.launch { panggung.ekspresi.collect { e -> _state.update { it.copy(ekspresi = e) } } }
+    }
+
+    // ---- Menyusun ----
+
+    fun ketukTersedia(blokId: String) = ubahPapan { it.taruh(blokId) }
+    fun ketukBaris(indeks: Int) = ubahPapan { it.keluarkan(indeks) }
+
+    fun lepasDiBaris(sumber: SumberSeret, indeks: Int) = ubahPapan { papan ->
+        when (sumber) {
+            is SumberSeret.Tersedia -> papan.taruhDi(sumber.blokId, indeks)
+            is SumberSeret.Baris -> papan.tukar(sumber.indeks, indeks)
+        }
+    }
+
+    fun lepasDiTersedia(sumber: SumberSeret) = ubahPapan { papan ->
+        if (sumber is SumberSeret.Baris) papan.keluarkan(sumber.indeks) else papan
+    }
+
+    private fun ubahPapan(ubah: (PapanSusun) -> PapanSusun) {
+        if (_state.value.mode != ModePuzzle.MENYUSUN) return
+        _state.update { s -> s.copy(papan = s.papan?.let(ubah)) }
+    }
+
+    // ---- Jalankan dan peragaan ----
+
+    fun jalankan() {
+        val s = _state.value
+        val p = puzzle ?: return
+        val jp = jejakPuzzle ?: return
+        if (s.mode != ModePuzzle.MENYUSUN) return
+        val susunan = s.papan?.susunan() ?: return
+
+        when (val hasil = cariJejak(susunan, jp)) {
+            is HasilCari.TidakDitemukan -> {
+                Log.e(TAG, "${p.id}: kunci susunan ${hasil.kunci} tidak ada di jejak (bug data)")
+                _state.update { it.copy(mode = ModePuzzle.HASIL, galatData = true) }
+            }
+            is HasilCari.Ditemukan -> {
+                val jejak = hasil.jejak
+                val ub = pilihUmpanBalik(p, jejak)
+                val langkah = susunLangkah(jejak, p)
+                val sorot = ub.barisPenyebab?.let { b ->
+                    susunan.baris.getOrNull(b - 1)?.let { tokenPenyebab(it.blok, jejak.hasil, jejak.galat) }?.let { b to it }
+                }
+                peragaan = viewModelScope.launch {
+                    progres.catatPercobaan(
+                        levelId,
+                        Percobaan(p.id, hasil.kunci, jejak.hasil, jejak.umpanBalik, s.petunjukTerbuka, System.currentTimeMillis()),
+                    )
+                    panggung.reset()
+                    _state.update {
+                        it.copy(mode = ModePuzzle.MEMERAGAKAN, keadaan = KeadaanPeragaan.awal(p.jumlahBaris), petunjukTampil = false)
+                    }
+                    pemutar.putar(langkah, p.jumlahBaris) { k -> _state.update { it.copy(keadaan = k) } }
+                    _state.update {
+                        it.copy(mode = ModePuzzle.HASIL, umpanBalik = ub, tokenSorot = listOfNotNull(sorot).toMap())
+                    }
+                }
+            }
+        }
+    }
+
+    /** Kembali menyusun dengan susunan terakhir tetap ada (docs/03). */
+    fun cobaLagi() {
+        peragaan?.cancel()
+        panggung.reset()
+        _state.update {
+            it.copy(
+                mode = ModePuzzle.MENYUSUN, keadaan = null, umpanBalik = null, tokenSorot = emptyMap(), galatData = false,
+                ekspresi = RiveKontrak.Ekspresi.NETRAL,
+            )
+        }
+    }
+
+    /** Lanjut dari lembar Benar: soal berikutnya, atau Ringkasan bila ini soal terakhir. */
+    fun lanjut() {
+        val s = _state.value
+        if (!s.benar) return
+        viewModelScope.launch {
+            val navigasi = if (soal + 1 < s.jumlahSoal) {
+                NavigasiPuzzle.KeMisi(levelId, soal + 1)
+            } else {
+                progres.selesaikanLevel(levelId)
+                NavigasiPuzzle.KeRingkasan(levelId)
+            }
+            _state.update { it.copy(navigasi = navigasi) }
+        }
+    }
+
+    fun tutup() {
+        peragaan?.cancel()
+        _state.update { it.copy(navigasi = NavigasiPuzzle.KePeta) }
+    }
+
+    fun navigasiSelesai() = _state.update { it.copy(navigasi = null) }
+
+    // ---- Petunjuk (docs/05 §Petunjuk) ----
+
+    /** Membuka lembar petunjuk. Tingkat 1 langsung terbuka saat pertama kali diminta. */
+    fun bukaPetunjuk() = _state.update {
+        it.copy(petunjukTampil = true, petunjukTerbuka = maxOf(it.petunjukTerbuka, minOf(1, it.petunjuk.size)))
+    }
+
+    fun bukaTingkatBerikut() = _state.update {
+        it.copy(petunjukTerbuka = minOf(it.petunjukTerbuka + 1, it.petunjuk.size))
+    }
+
+    fun tutupPetunjuk() = _state.update { it.copy(petunjukTampil = false) }
+
+    /** Tombol "Kembali menyusun": dari lembar Salah/Galat sekaligus kembali ke mode susun. */
+    fun kembaliMenyusun() {
+        tutupPetunjuk()
+        if (_state.value.mode == ModePuzzle.HASIL && !_state.value.benar) cobaLagi()
+    }
+
+    private companion object {
+        const val TAG = "Puzzle"
+    }
+}

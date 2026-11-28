@@ -1,0 +1,61 @@
+package com.pyt.app.presentation.peta
+
+import android.util.Log
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.pyt.app.domain.model.LevelPeta
+import com.pyt.app.domain.model.Peta
+import com.pyt.app.domain.repository.KatalogRepository
+import com.pyt.app.domain.repository.LevelRepository
+import com.pyt.app.domain.repository.ProgresRepository
+import com.pyt.app.domain.usecase.SusunPeta
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+data class PetaUiState(
+    val peta: Peta? = null,
+    /** Level di kartu bawah: level aktif, atau node yang diketuk pemain. */
+    val dipilih: LevelPeta? = null,
+)
+
+@HiltViewModel
+class PetaViewModel @Inject constructor(
+    private val katalog: KatalogRepository,
+    private val levelRepo: LevelRepository,
+    private val progres: ProgresRepository,
+    private val susunPeta: SusunPeta,
+) : ViewModel() {
+
+    private val _state = MutableStateFlow(PetaUiState())
+    val state: StateFlow<PetaUiState> = _state.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            val bab = katalog.bab()
+            val level = katalog.level()
+            val jumlahSoal = level.filter { it.tersedia }.mapNotNull { info ->
+                runCatching { info.id to levelRepo.level(info.id).puzzle.size }
+                    .onFailure { Log.e(TAG, "Gagal memuat ${info.id}", it) }
+                    .getOrNull()
+            }.toMap()
+            progres.status.collect { status ->
+                val peta = susunPeta(bab, level, status, jumlahSoal)
+                _state.update { s ->
+                    val dipilihBaru = s.dipilih?.let { lama -> peta.level.first { it.info.id == lama.info.id } }
+                    PetaUiState(peta, dipilihBaru ?: peta.levelAktif)
+                }
+            }
+        }
+    }
+
+    fun pilih(level: LevelPeta) = _state.update { it.copy(dipilih = level) }
+
+    private companion object {
+        const val TAG = "Peta"
+    }
+}
