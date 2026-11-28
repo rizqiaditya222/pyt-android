@@ -179,15 +179,15 @@ Nilai ekspresi selalu diambil dari data level (`umpanBalik[i].ekspresi`), bukan 
 
 | Layar | Artboard | Pengaturan |
 | --- | --- | --- |
-| Loading | `pyt/full` | 200 x 240 dp, `expression=excited` |
+| Loading | `pyt/full` di depan `pyt/cloud` | Awan selebar layar (Fit FIT_WIDTH) di belakang, Pyt 250 x 360 dp, `expression=excited` |
 | PilihMasuk, MasukEmail | `pyt/head` | 390 dp di bawah, Fit COVER rata atas, `neutral` |
 | Cerita 1 | `story/prolog1` | Fit COVER |
 | Cerita 2–5 | `story/prolog2` (satu instance) | `isRaining` (bagian 3), `isGone` (bagian 4), `isMorning` (bagian 5), hanya maju |
 | Cerita 6 | `pyt/hatch` | `isOpen=true` saat bagian dibuka |
 | Peta | `story/chapter1–4`, `pyt/cloud` di antaranya, `pyt/head` di node aktif | Fit FIT_WIDTH. Latar bab transparan, jadi gradien zona digambar Compose di bawahnya. Artboard di luar layar dijeda (`pause`). Pyt di node: `excited` setelah level baru selesai, selain itu `neutral` |
-| Misi | `pyt/head` | Di atas gradien langit, `neutral` |
+| Misi | `pyt/level1` | Sama dengan panggung Puzzle: selebar layar, rata bawah di tepi atas kartu misi, langit #7CC1F3 di atasnya, `neutral` |
 | Puzzle | `pyt/level1` | Fit FIT_WIDTH rata bawah. Ruang di atas diisi warna langit artboard (#7CC1F3). Tinggi panggung desain (300/330 dp) ditambah tinggi status bar. Saat petunjuk terbuka, artboard disembunyikan (alpha 0, instance tetap) |
-| Ringkasan | `pyt/finish` | 180 dp di atas, Fit CONTAIN |
+| Ringkasan | `pyt/finish` | Selebar layar dengan rasio artboard (390 x 387), ikut tergulir bersama isi |
 
 ### Masalah di berkas: intro watermark "RIVE"
 

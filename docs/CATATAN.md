@@ -219,3 +219,9 @@ Catatan dari perangkat: dialog "Simpan sandi" Google Password Manager muncul set
 - Kriteria docs/07 yang belum bisa diuji: **kelancaran gulir peta di API 24**, karena tidak ada perangkat API 24 dan emulator tidak bisa jalan (drive C: penuh). Artboard di luar layar sudah dijeda sebagai mitigasi.
 - **"Berkas Rive tidak lengkap tidak crash"**: ditangani di `RiveArtboard` (`runCatching` dan cadangan), dan crash akibat pergantian artboard di inspector sudah diperbaiki. Uji dengan berkas yang sengaja rusak belum dilakukan.
 - Ekspresi `roar` di Puzzle L02 hanya diverifikasi di inspector (`level1`), belum lewat alur L02 di aplikasi setelah Rive disambungkan.
+
+### Revisi M3 (masukan pemilik proyek)
+- Loading: `pyt/full` di depan awan `pyt/cloud`.
+- Ringkasan: `pyt/finish` selebar layar (rasio 390 x 387), bukan kotak kecil.
+- Misi: ilustrasi memakai `pyt/level1` (panggung yang sama dengan Puzzle), bukan `pyt/head`.
+- Diverifikasi di Infinix. Catatan: Loading biasanya hanya tampil sekitar 0,5 detik, jadi di pemakaian normal yang terlihat hanya intro watermark "RIVE". Susunan `full` + `cloud` baru terlihat setelah intro selesai (diperiksa dengan penahan sementara 5 detik yang tidak di-commit).

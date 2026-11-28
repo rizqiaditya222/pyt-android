@@ -1,5 +1,6 @@
 package com.pyt.app.presentation.misi
 
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.ui.graphics.Brush
 import app.rive.runtime.kotlin.core.Fit
 import com.pyt.app.presentation.peragaan.RiveKontrak
@@ -71,21 +72,24 @@ fun MisiScreen(keSusun: (String, Int) -> Unit, tutup: () -> Unit, vm: MisiViewMo
 @Composable
 fun MisiIsi(state: MisiUiState, onMulai: () -> Unit, onTutup: () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize().background(PytWarna.latarLangit)) {
-        // Ilustrasi atas: PNG sementara, Rive `pyt/head` (neutral) di M3.
-        // Ilustrasi atas: Rive `pyt/head` (neutral) di atas gradien langit (docs/03).
-        RiveArtboard(
-            RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.KEPALA,
-            Modifier.fillMaxWidth().height(maxHeight * (430f / 844f))
-                .background(Brush.verticalGradient(listOf(PytWarna.langitAtas, PytWarna.langitBawah)))
-                .statusBarsPadding().padding(top = 56.dp, bottom = 24.dp),
-            fit = Fit.CONTAIN,
-            ekspresi = RiveKontrak.Ekspresi.NETRAL,
-            deskripsi = stringResource(R.string.cd_pyt),
+        // Ilustrasi atas: langsung panggung Rive `pyt/level1` (neutral), sama dengan layar Puzzle
+        // (keputusan pemilik proyek, M3). Artboard rata bawah di tepi atas kartu misi, langit di atasnya.
+        Box(
+            Modifier.fillMaxWidth().height(maxHeight * (430f / 844f) + 28.dp).background(PytWarna.langitLevel1),
+            contentAlignment = Alignment.BottomCenter,
         ) {
-            Image(
-                painterResource(R.drawable.misi_pyt_penasaran), null, Modifier.fillMaxSize(),
-                contentScale = ContentScale.Crop, alignment = BiasAlignment(-0.4f, -0.4f),
-            )
+            RiveArtboard(
+                RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.PANGGUNG_LEVEL1,
+                Modifier.fillMaxWidth().aspectRatio(RiveKontrak.Ukuran.LEVEL1_LEBAR / RiveKontrak.Ukuran.LEVEL1_TINGGI),
+                fit = Fit.FIT_WIDTH, alignment = app.rive.runtime.kotlin.core.Alignment.BOTTOM_CENTER,
+                ekspresi = RiveKontrak.Ekspresi.NETRAL,
+                deskripsi = stringResource(R.string.cd_pyt),
+            ) {
+                Image(
+                    painterResource(R.drawable.misi_pyt_penasaran), null, Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop, alignment = BiasAlignment(-0.4f, -0.4f),
+                )
+            }
         }
         Row(
             Modifier.fillMaxWidth().statusBarsPadding().padding(start = 16.dp, end = 10.dp, top = 20.dp),

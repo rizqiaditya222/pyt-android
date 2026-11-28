@@ -1,5 +1,6 @@
 package com.pyt.app.presentation.ringkasan
 
+import androidx.compose.foundation.layout.aspectRatio
 import app.rive.runtime.kotlin.core.Fit
 import com.pyt.app.presentation.peragaan.RiveKontrak
 import com.pyt.app.presentation.peragaan.RiveArtboard
@@ -78,35 +79,33 @@ fun RingkasanIsi(state: RingkasanUiState, onKembali: () -> Unit) {
         Modifier.fillMaxSize().background(Brush.verticalGradient(0f to PytWarna.langitAtas, 0.6f to PytWarna.loadingLatar)),
     ) {
         val r = state.ringkasan ?: return@Box
-        // Ilustrasi atas: Rive `pyt/finish`, berjalan otomatis dan berulang (docs/04).
-        RiveArtboard(
-            RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.SELESAI,
-            Modifier.fillMaxWidth().statusBarsPadding().padding(top = 8.dp).height(180.dp),
-            fit = Fit.CONTAIN,
-            deskripsi = stringResource(R.string.cd_pyt),
-        ) {
-            Box(Modifier.fillMaxSize()) {
-                Canvas(Modifier.fillMaxSize()) {
-                    val k = size.width / 390f
-                    drawCircle(Color.White.copy(alpha = 0.55f), 90f * k, Offset(195f * k, 90f * k))
-                }
-                GambarSelebar(R.drawable.pyt_senang, 108.dp, null, Modifier.align(Alignment.Center))
-            }
-        }
-
-        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
-            Spacer(Modifier.height(196.dp))
+        Column(Modifier.fillMaxSize().navigationBarsPadding()) {
             Column(
-                Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 14.dp),
+                Modifier.weight(1f).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(18.dp),
             ) {
+                // Ilustrasi atas: Rive `pyt/finish` selebar layar (rasio artboard 390 x 387), berjalan berulang.
+                RiveArtboard(
+                    RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.SELESAI,
+                    Modifier.fillMaxWidth().aspectRatio(RiveKontrak.Ukuran.SELESAI_LEBAR / RiveKontrak.Ukuran.SELESAI_TINGGI),
+                    fit = Fit.FIT_WIDTH,
+                    deskripsi = stringResource(R.string.cd_pyt),
+                ) {
+                    Box(Modifier.fillMaxSize()) {
+                        Canvas(Modifier.fillMaxSize()) {
+                            val k = size.width / 390f
+                            drawCircle(Color.White.copy(alpha = 0.55f), 110f * k, Offset(195f * k, 200f * k))
+                        }
+                        GambarSelebar(R.drawable.pyt_senang, 140.dp, null, Modifier.align(Alignment.Center))
+                    }
+                }
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(stringResource(R.string.ringkasan_judul, r.levelUrutan), style = PytTeks.judulBesar, color = PytWarna.teks)
                     r.subjudul?.let {
                         Text(teksBerkode(it), style = PytTeks.label.copy(fontWeight = FontWeight.Bold), color = PytWarna.teksSekunder, textAlign = TextAlign.Center)
                     }
                 }
-                KartuRingkasan(state, r)
+                Box(Modifier.padding(horizontal = 14.dp)) { KartuRingkasan(state, r) }
             }
             TombolTebal(
                 stringResource(R.string.ringkasan_kembali), onKembali,
