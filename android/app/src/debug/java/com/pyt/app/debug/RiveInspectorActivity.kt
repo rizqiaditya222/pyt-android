@@ -58,7 +58,10 @@ class RiveInspectorActivity : ComponentActivity() {
             RiveInspeksi.periksa(this, R.raw.pyt, "pyt.riv"),
         )
         hasil.forEach { RiveInspeksi.log(RiveInspeksi.laporan(it)) }
-        setContent { Inspektor(hasil) }
+        // Mode langsung: adb shell am start -n com.pyt.app/.debug.RiveInspectorActivity --es berkas pyt.riv --es artboard level3
+        val awalBerkas = intent.getStringExtra("berkas")
+        val awalArtboard = intent.getStringExtra("artboard")
+        setContent { Inspektor(hasil, awalBerkas, awalArtboard) }
     }
 }
 
@@ -66,9 +69,10 @@ private val resBerkas = mapOf("story.riv" to R.raw.story, "pyt.riv" to R.raw.pyt
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Inspektor(hasil: List<HasilInspeksi>) {
-    var berkas by remember { mutableStateOf(hasil.last()) }
-    var artboard by remember { mutableStateOf(berkas.artboard.firstOrNull()) }
+private fun Inspektor(hasil: List<HasilInspeksi>, awalBerkas: String?, awalArtboard: String?) {
+    val ringkas = awalArtboard != null
+    var berkas by remember { mutableStateOf(hasil.firstOrNull { it.berkas == awalBerkas } ?: hasil.last()) }
+    var artboard by remember { mutableStateOf(berkas.artboard.firstOrNull { it.nama == awalArtboard } ?: berkas.artboard.firstOrNull()) }
     var view by remember { mutableStateOf<RiveAnimationView?>(null) }
     val log = remember { mutableStateListOf<String>() }
     val scope = rememberCoroutineScope()
@@ -88,14 +92,14 @@ private fun Inspektor(hasil: List<HasilInspeksi>) {
         Modifier.fillMaxSize().background(Color.White).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text("Berkas", fontSize = 13.sp)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (!ringkas) Text("Berkas", fontSize = 13.sp)
+        if (!ringkas) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             hasil.forEach { h ->
                 Pilihan(h.berkas, h == berkas) { berkas = h; artboard = h.artboard.firstOrNull() }
             }
         }
-        Text("Artboard", fontSize = 13.sp)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (!ringkas) Text("Artboard", fontSize = 13.sp)
+        if (!ringkas) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             berkas.artboard.forEach { a -> Pilihan(a.nama, a == artboard) { artboard = a } }
         }
 
@@ -109,7 +113,7 @@ private fun Inspektor(hasil: List<HasilInspeksi>) {
                         v.setRiveResource(resBerkas.getValue(berkas.berkas), ab.nama, null, sm?.nama, true, true, Fit.CONTAIN, Alignment.CENTER, Loop.AUTO)
                     }.onFailure { catat("GAGAL muat ${ab.nama}: ${it.message}") }
                 },
-                modifier = Modifier.fillMaxWidth().height(300.dp).background(Color(0xFFDCEFFA)),
+                modifier = Modifier.fillMaxWidth().height(if (ringkas) 280.dp else 300.dp).background(Color(0xFFDCEFFA)),
             )
             LaunchedEffect(berkas, ab) { catat("muat ${berkas.berkas} / ${ab.nama} / sm=${sm?.nama}") }
 
@@ -150,6 +154,17 @@ private fun Inspektor(hasil: List<HasilInspeksi>) {
                         "TRIGGER" -> Tombol("trigger $nama") {
                             runCatching { instansi(view)?.getTriggerProperty(nama)?.trigger() }
                                 .onSuccess { catat("vm trigger $nama") }.onFailure { catat("GAGAL vm $nama: ${it.message}") }
+                        }
+                        "VIEW_MODEL" -> FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            // View Model bersarang (mis. Scene.Pyt): coba atur properti enum yang dikenal.
+                            listOf("activity" to listOf("idle", "fly", "jump", "walk"), "expression" to listOf("neutral", "excited", "roar")).forEach { (p, nilai) ->
+                                nilai.forEach { n ->
+                                    Tombol("$nama.$p=$n") {
+                                        runCatching { instansi(view)?.getInstanceProperty(nama)?.getEnumProperty(p)?.value = n }
+                                            .onSuccess { catat("vm $nama.$p=$n") }.onFailure { catat("GAGAL vm $nama.$p=$n: ${it.message}") }
+                                    }
+                                }
+                            }
                         }
                         else -> Text("properti $nama : $tipe (tanpa kontrol)", fontSize = 12.sp)
                     }

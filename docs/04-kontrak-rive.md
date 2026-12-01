@@ -135,6 +135,52 @@ Event: tetap tidak ada di kedua berkas.
 - Perilaku input level 3–12 belum diuji dinamis. Akan diuji saat level itu dikerjakan.
 - **`hatch` tampil kosong** (persegi abu-abu gelap #282828) di berkas revisi, baik di aplikasi maupun di inspector, dengan atau tanpa `char`/`activity` diatur, sebelum dan sesudah `isOpen=true` (`docs/rive-inspeksi/revisi_hatch_kosong.png`). Di berkas 2026-11-28 artboard ini menampilkan telur menetas. Akibatnya Cerita 6 tampil hitam. **Diperbaiki 2026-12-02**: pemilik proyek menambahkan `hatch` yang berfungsi ke `story.riv` (bersama salinan `head`, `full`, `cloud`, dan View Model `Dragon`). Cerita 6 kini memakai `story/hatch`. `hatch` di `pyt.riv` masih kosong dan tidak dipakai.
 
+## Perilaku panggung level 3–12 (uji di perangkat 2026-12-02)
+
+Diuji dengan `RiveInspectorActivity` mode langsung (`--es artboard`). Setiap skenario dimulai dari artboard yang baru dimuat, lalu input dinyalakan satu per satu. Bukti: `docs/rive-inspeksi/level*_input.png`, `level9_12_activity.png`. Tidak ada event. Semua input hanya maju, dan kembali ke `false` belum diuji.
+
+| Artboard | Adegan | Input / properti | Yang terlihat |
+| --- | --- | --- | --- |
+| `level3` | Padang rumput, tebing di kanan | `isForward` | Pyt berjalan maju ke tengah |
+| | | `isRoar` | Pyt meraung (mulut lebar, tanda raung) |
+| | | `isFinish` | Tiga balon berisi telur (merah muda, kuning, hijau) muncul di atas Pyt |
+| `level4` | Hutan jamur yang gelap | `isWalking` | Pyt berjalan ke kanan sampai keluar layar |
+| | | `isDark` | Hutan meredup, Pyt bingung (tanda tanya) |
+| | | `idMiddle` | Hutan meredup, Pyt bingung (tampak sama dengan `isDark`) |
+| | | `idMiddle` lalu `isWalking` | Pyt berjalan dan berhenti di tengah dekat jamur, hutan kembali terang |
+| `level 5` | Persimpangan jalan, papan panah menunjuk ke kiri | `isLeft` | Pyt berjalan penuh ke jalan kiri sampai keluar layar, gembira |
+| | | `isRIght` | Pyt berjalan penuh ke jalan kanan sampai keluar layar |
+| | | `isHalfLeft` / `isHalfRight` | Pyt berjalan setengah jalan ke kiri/kanan lalu berhenti bingung |
+| `level 6` | Tebing dengan tiga jalan, Mira di atas | `isMid` | Pyt naik jalan tengah sampai ke Mira, keduanya gembira |
+| | | `isLeft` / `isRIght` | Pyt naik jalan kiri/kanan, tidak sampai ke Mira |
+| | | `isStop` | Pyt diam di bawah, bingung |
+| | | `isCorrect` | Tidak terlihat perubahan saat dinyalakan sendiri (mungkin dipakai bersama `isMid`) |
+| `level 7` | Sungai dengan tiga batu pijakan | `step1`–`step3` | Pyt melompat ke batu 1, 2, 3 |
+| | | `step4` | Pyt sampai di seberang, gembira |
+| | | `isRoar` | Pyt meraung di seberang |
+| `level 8` | Sama dengan `level 7`, batu bernomor 1–3 | sama dengan `level 7` | Sama dengan `level 7` |
+| `level 9` | Kebun apel (tiga apel), Pyt dan naga hijau berkacamata | Tidak ada input. `Scene` bersarang (`Kai.activity`) | Statis. Perubahan `Kai.activity=jump` tidak terlihat jelas |
+| `level 10 & 11` | Tebing saat senja, Pyt di atas batu | Tidak ada input. `Dragon.activity` | `fly`: Pyt terbang. `walk`/`jump`: tidak terlihat berubah |
+| `level 12` | Tebing, naga kuning di atas, Pyt di bawah | Tidak ada input. `Scene` bersarang | `Rin.activity=fly`: Rin terbang. `Rin.expression`: ekspresi Rin berubah |
+
+Properti bersarang `Scene` diatur lewat `viewModelInstance.getInstanceProperty("Rin").getEnumProperty("activity")`. Dari namanya, `Rin` adalah naga kuning, `Kai` naga hijau, `Mira` naga merah muda (perlu konfirmasi).
+
+### Usulan pemakaian (menunggu konfirmasi)
+
+Pemetaan perintah Pyt (PE-01 dari `pelacak.py`: `jalan`, `ke_kiri`, `ke_kanan`, `lompat`, `kepak`, `ambil_telur`) dan hasil ke input Rive:
+
+| Level | Bab, materi | Usulan isi puzzle | Pemetaan ke Rive |
+| --- | --- | --- | --- |
+| L03 Salam | 1, variabel dan print | Pyt berjalan, lalu memanggil saudaranya dengan suara dari variabel | `pyt.jalan()` → `isForward`. print → balon. BENAR → `isRoar` lalu `isFinish` (balon telur) |
+| L04 | 2, `if` | Hutan gelap: jalan hanya bila terang/membawa cahaya | Kondisi gelap → `isDark`. `pyt.jalan()` di dalam `if` yang benar → `idMiddle` + `isWalking` |
+| L05 | 2, `if`/`else` | Ikuti papan panah di persimpangan | `pyt.ke_kiri()` → `isLeft`, `pyt.ke_kanan()` → `isRIght`. Salah arah atau berhenti → `isHalfLeft`/`isHalfRight` |
+| L06 | 2, `if`/`elif`/`else` | Pilih jalan yang menuju Mira | Cabang kiri/tengah/kanan → `isLeft`/`isMid`/`isRIght`. Tidak ada cabang yang jalan → `isStop`. BENAR → `isMid` (+ `isCorrect`) |
+| L07 | 3, `for` + `range` | Menyeberangi tiga batu dengan perulangan | Setiap `pyt.lompat()` → `step1`, `step2`, `step3`. Selesai → `step4`, raung → `isRoar` |
+| L08 | 3, `for` dengan variabel perulangan | Menyebut nomor batu sambil melompat | Sama dengan L07. print nomor → balon |
+| L09 | 3, `for` atas daftar | Memetik tiga apel bersama Kai | Animasi lewat `Scene` (`Pyt`/`Kai` `.activity`). Pemetaan pasti setelah `Scene.Pyt` diuji |
+| L10, L11 | 4, `while` | Terbang naik tebing selama belum sampai | `pyt.kepak()` → `activity=fly` |
+| L12 | 4, `while` | Menjemput Rin di puncak tebing | `Pyt.activity=fly`, `Rin.activity`/`Rin.expression` saat bertemu |
+
 ## Nama final versi 2026-11-28 (berkas lama, untuk riwayat)
 
 Hasil `RiveInspectorActivity` dengan runtime `app.rive:rive-android:11.17.0` di Infinix X6880 (Android 15) pada 2026-11-28. Bukti visual ada di `docs/rive-inspeksi/`.
