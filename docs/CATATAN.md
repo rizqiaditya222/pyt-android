@@ -243,3 +243,4 @@ Pemilik proyek memperbarui `story.riv` dan `pyt.riv` (berisi panggung level 1–
 ### Belum
 - **`hatch` (Cerita 6) tampil kosong/hitam** di berkas revisi. Sudah dicek di inspector tanpa properti apa pun: hasilnya sama. Menunggu perbaikan berkas dari pemilik proyek.
 - Penamaan artboard yang tidak seragam dan kemungkinan salah ketik input (`isRIght`, `idMiddle`) dicatat di docs/04. Dipakai apa adanya sampai ada keputusan lain.
+- 2026-12-02 (lanjutan): `story.riv` diperbarui dengan `hatch` yang berfungsi. Cerita 6 dipindah ke `story/hatch` dan diverifikasi di perangkat (telur menetas).

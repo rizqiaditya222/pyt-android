@@ -18,7 +18,7 @@ object RiveKontrak {
     const val STATE_MACHINE = "State Machine 1"
 
     object Artboard {
-        // story.riv
+        // story.riv (juga berisi head, full, cloud; aplikasi memakai versi pyt.riv untuk ketiganya)
         const val PROLOG1 = "prolog1"
         const val PROLOG2 = "prolog2"
         val BAB = listOf("chapter1", "chapter2", "chapter3", "chapter4")
@@ -26,6 +26,7 @@ object RiveKontrak {
         // pyt.riv
         const val KEPALA = "head"
         const val UTUH = "full"
+        /** Dipakai dari story.riv. `hatch` di pyt.riv tampil kosong (docs/04). */
         const val MENETAS = "hatch"
         const val SELESAI = "finish"
         const val AWAN = "cloud"

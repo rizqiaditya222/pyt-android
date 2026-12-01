@@ -80,7 +80,7 @@ fun CeritaIsi(bagian: Int, onLanjut: () -> Unit, onSelesai: () -> Unit) {
     val terakhir = bagian == BAGIAN.lastIndex
     Box(Modifier.fillMaxSize()) {
         // Urutan prolog (docs/04): bagian 1 `story/prolog1`, bagian 2–5 satu instance `story/prolog2`
-        // yang inputnya dinyalakan bertahap (hanya maju), bagian 6 `pyt/hatch` dengan `isOpen`.
+        // yang inputnya dinyalakan bertahap (hanya maju), bagian 6 `story/hatch` dengan `isOpen`.
         val b = BAGIAN[bagian]
         val grup = when (bagian) {
             0 -> RiveKontrak.Artboard.PROLOG1
@@ -88,7 +88,8 @@ fun CeritaIsi(bagian: Int, onLanjut: () -> Unit, onSelesai: () -> Unit) {
             else -> RiveKontrak.Artboard.PROLOG2
         }
         Crossfade(grup, label = "cerita") { artboard ->
-            val berkas = if (artboard == RiveKontrak.Artboard.MENETAS) RiveKontrak.Berkas.PYT else RiveKontrak.Berkas.STORY
+            // Semua artboard cerita (termasuk `hatch`) ada di story.riv sejak revisi 2026-12-02.
+            val berkas = RiveKontrak.Berkas.STORY
             val input = when (artboard) {
                 RiveKontrak.Artboard.PROLOG2 -> mapOf(
                     RiveKontrak.Input.HUJAN to (bagian >= 2),
