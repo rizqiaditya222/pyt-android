@@ -1,0 +1,84 @@
+{
+  "id": "L04",
+  "bab": 2,
+  "urutan": 4,
+  "judul": "Jamur yang Menyala",
+  "konsep": "Percabangan if",
+  "adeganPembuka": [
+    {"pembicara": "Narator", "teks": "Jalan di Hutan Jamur gelap. Pyt hanya berani melangkah kalau jamurnya menyala."}
+  ],
+  "adeganPenutup": [
+    {"pembicara": "Pyt", "teks": "Jamurnya menyala, aku bisa lewat!"}
+  ],
+  "puzzle": [
+    {
+      "id": "L04-P1",
+      "misi": {
+        "judul": "Jamur yang Menyala",
+        "teks": "Jamur di depan Pyt menyala. Suruh Pyt berjalan hanya kalau jamurnya menyala.",
+        "perintahBaru": [
+          {"kode": "if kondisi:", "arti": "jalankan baris di bawahnya kalau kondisinya benar"},
+          {"kode": "True", "arti": "benar"}
+        ]
+      },
+      "instruksi": "Geser baris ke kanan agar masuk ke dalam if",
+      "jumlahBaris": 3,
+      "indentMaksimal": 1,
+      "blok": [
+        {"id": "b1", "kode": "jamur_menyala = True", "indent": 0},
+        {"id": "b2", "kode": "if jamur_menyala:", "indent": 0},
+        {"id": "b3", "kode": "pyt.jalan()", "indent": 1}
+      ],
+      "pengecoh": [
+        {"id": "d1", "kode": "if jamur_menyala = True:", "miskonsepsi": "M-04"}
+      ],
+      "target": {"urutan": ["aksi:jalan"]},
+      "petunjuk": [
+        "Pyt baru boleh berjalan kalau `jamur_menyala` benar. Baris mana yang memeriksanya?",
+        "Isi `jamur_menyala` dulu. Lalu tulis `if jamur_menyala:` dan geser `pyt.jalan()` ke kanan agar masuk ke dalam `if`.",
+        "jamur_menyala = True\nif jamur_menyala:\n    pyt.jalan()"
+      ],
+      "umpanBalik": [
+        {
+          "cocok": {"hasil": "BENAR"},
+          "ekspresi": "excited",
+          "ucapan": "Terang! Aku lewat!",
+          "judul": "Berhasil!",
+          "isi": "`jamur_menyala` berisi `True`, jadi baris di dalam `if` dijalankan dan Pyt berjalan melewati jamur."
+        },
+        {
+          "cocok": {"hasil": "GALAT_AWAL", "galat": "SyntaxError"},
+          "ekspresi": "confused",
+          "ucapan": "Kodenya tidak bisa dibaca…",
+          "judul": "Kode ditolak di baris {baris}",
+          "isi": "Tanda `=` dipakai untuk mengisi nilai, bukan untuk memeriksa. Di dalam `if` cukup tulis `if jamur_menyala:`.",
+          "kesalahan": "Memakai `=` untuk memeriksa nilai"
+        },
+        {
+          "cocok": {"hasil": "GALAT_AWAL", "galat": "IndentationError"},
+          "ekspresi": "confused",
+          "ucapan": "Barisnya berantakan…",
+          "judul": "Geseran baris {baris} belum pas",
+          "isi": "Baris yang mau dijalankan di dalam `if` harus digeser ke kanan satu langkah. Baris lain tetap rata kiri.",
+          "kesalahan": "Geseran baris tidak pas"
+        },
+        {
+          "cocok": {"hasil": "GALAT", "galat": "NameError"},
+          "ekspresi": "confused",
+          "ucapan": "Jamurnya yang mana?",
+          "judul": "Pyt berhenti di baris {baris}",
+          "isi": "`jamur_menyala` dipakai sebelum diisi, jadi Python tidak mengenalnya (`NameError`). Isi dulu, baru periksa.",
+          "kesalahan": "Memeriksa variabel sebelum diisi"
+        },
+        {
+          "cocok": {"hasil": "SALAH"},
+          "ekspresi": "surprised",
+          "ucapan": "Kok aku diam saja?",
+          "judul": "Pyt tidak melewati jamur",
+          "isi": "Pyt harus berjalan tepat satu kali, setelah jamurnya diperiksa menyala.",
+          "kesalahan": "Pyt tidak berjalan sesuai misi"
+        }
+      ]
+    }
+  ]
+}

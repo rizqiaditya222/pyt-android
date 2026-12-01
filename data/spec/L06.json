@@ -1,0 +1,105 @@
+{
+  "id": "L06",
+  "bab": 2,
+  "urutan": 6,
+  "judul": "Tiga Jalan",
+  "konsep": "Percabangan if, elif, else",
+  "adeganPembuka": [
+    {"pembicara": "Narator", "teks": "Ada tiga jalan di tebing dan angka 7 di papan. Hanya satu jalan yang menuju Mira."}
+  ],
+  "adeganPenutup": [
+    {"pembicara": "Pyt", "teks": "Mira! Akhirnya ketemu!"}
+  ],
+  "puzzle": [
+    {
+      "id": "L06-P1",
+      "misi": {
+        "judul": "Jalan ke Mira",
+        "teks": "Angka di papan adalah 7. Kalau angkanya kurang dari 5, Pyt belok kiri. Kalau lebih dari 5, Pyt jalan lurus ke Mira. Selain itu, Pyt belok kanan.",
+        "perintahBaru": [
+          {"kode": "elif kondisi:", "arti": "kondisi berikutnya, diperiksa kalau kondisi sebelumnya tidak benar"},
+          {"kode": "< >", "arti": "kurang dari, lebih dari"}
+        ]
+      },
+      "instruksi": "Baris angka = 7 sudah ada. Susun if, elif, dan else di bawahnya",
+      "kodeAwal": ["angka = 7"],
+      "jumlahBaris": 6,
+      "indentMaksimal": 1,
+      "blok": [
+        {"id": "b1", "kode": "if angka < 5:", "indent": 0},
+        {"id": "b2", "kode": "pyt.ke_kiri()", "indent": 1},
+        {"id": "b3", "kode": "elif angka __ 5:", "indent": 0, "rumpang": {"pilihan": [">", "<"], "jawaban": ">"}},
+        {"id": "b4", "kode": "pyt.jalan()", "indent": 1},
+        {"id": "b5", "kode": "else:", "indent": 0},
+        {"id": "b6", "kode": "pyt.ke_kanan()", "indent": 1},
+        {"id": "b7", "kode": "pyt.ke_kiri()", "indent": 1, "kunci": "b2"}
+      ],
+      "pengecoh": [
+        {"id": "d1", "kode": "if angka = 5:", "miskonsepsi": "M-04"}
+      ],
+      "target": {"urutan": ["aksi:jalan"]},
+      "petunjuk": [
+        "Angkanya 7. Dari tiga kondisi, mana yang benar untuk 7: kurang dari 5, lebih dari 5, atau selain itu?",
+        "Urutannya `if`, lalu `elif`, lalu `else`, masing-masing dengan satu perintah yang digeser ke kanan. Untuk `elif`, pilih `>` agar 7 membawa Pyt jalan lurus.",
+        "if angka < 5:\n    pyt.ke_kiri()\nelif angka > 5:\n    pyt.jalan()\nelse:\n    pyt.ke_kanan()"
+      ],
+      "umpanBalik": [
+        {
+          "cocok": {"hasil": "BENAR"},
+          "ekspresi": "excited",
+          "ucapan": "Halo, Mira!",
+          "judul": "Berhasil!",
+          "isi": "`angka < 5` tidak benar, jadi Python memeriksa `elif angka > 5`. Itu benar untuk 7, jadi Pyt jalan lurus ke Mira dan bagian `else` dilewati."
+        },
+        {
+          "cocok": {"hasil": "SALAH", "aksi": ["ke_kiri"]},
+          "ekspresi": "surprised",
+          "ucapan": "Mira tidak di sini…",
+          "judul": "Pyt belok kiri",
+          "isi": "Untuk angka 7, kondisi yang benar adalah \"lebih dari 5\". Periksa tanda di `elif` dan perintah mana yang ada di bawah setiap kondisi.",
+          "kesalahan": "Tertukar antara `<` dan `>`"
+        },
+        {
+          "cocok": {"hasil": "SALAH", "aksi": ["ke_kanan"]},
+          "ekspresi": "surprised",
+          "ucapan": "Bukan jalan ini…",
+          "judul": "Pyt belok kanan",
+          "isi": "`else` hanya dijalankan kalau semua kondisi di atasnya tidak benar. Untuk angka 7, `elif angka > 5` sudah benar.",
+          "kesalahan": "Salah memilih kondisi yang benar"
+        },
+        {
+          "cocok": {"hasil": "SALAH", "aksi": []},
+          "ekspresi": "surprised",
+          "ucapan": "Aku harus ke mana?",
+          "judul": "Pyt tidak bergerak",
+          "isi": "Tidak ada perintah gerak yang dijalankan. Pastikan setiap kondisi punya satu perintah yang digeser ke kanan di bawahnya.",
+          "kesalahan": "Perintah tidak masuk ke dalam kondisi"
+        },
+        {
+          "cocok": {"hasil": "GALAT_AWAL", "galat": "SyntaxError"},
+          "ekspresi": "confused",
+          "ucapan": "Kodenya tidak bisa dibaca…",
+          "judul": "Kode ditolak di baris {baris}",
+          "isi": "`elif` dan `else` hanya boleh muncul tepat setelah bagian `if`. Untuk memeriksa nilai pakai `<`, `>`, atau `==`, bukan `=`.",
+          "kesalahan": "Susunan if, elif, else tidak sesuai aturan"
+        },
+        {
+          "cocok": {"hasil": "GALAT_AWAL", "galat": "IndentationError"},
+          "ekspresi": "confused",
+          "ucapan": "Barisnya berantakan…",
+          "judul": "Geseran baris {baris} belum pas",
+          "isi": "Perintah di bawah `if`, `elif`, dan `else` digeser ke kanan satu langkah. Kondisinya sendiri tetap rata kiri.",
+          "kesalahan": "Geseran baris tidak pas"
+        },
+        {
+          "cocok": {"hasil": "SALAH"},
+          "ekspresi": "surprised",
+          "ucapan": "Aku jadi bingung arah…",
+          "judul": "Pyt bergerak lebih dari sekali",
+          "isi": "Pyt cukup menjalankan satu perintah gerak, yaitu yang ada di bawah kondisi yang benar.",
+          "kesalahan": "Perintah gerak ada di luar kondisi"
+        }
+      ]
+    }
+  ]
+}

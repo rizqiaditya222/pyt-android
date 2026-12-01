@@ -1,0 +1,93 @@
+{
+  "id": "L03",
+  "bab": 1,
+  "urutan": 3,
+  "judul": "Salam",
+  "konsep": "Menyambung teks",
+  "adeganPembuka": [
+    {"pembicara": "Narator", "teks": "Pyt ingin menyapa sambil memperkenalkan diri, lalu naik ke puncak bukit."}
+  ],
+  "adeganPenutup": [
+    {"pembicara": "Pyt", "teks": "Halo, aku Pyt!"}
+  ],
+  "puzzle": [
+    {
+      "id": "L03-P1",
+      "misi": {
+        "judul": "Halo, aku Pyt",
+        "teks": "Bantu Pyt menyapa \"Halo, aku Pyt\", lalu berjalan ke puncak bukit.",
+        "perintahBaru": [
+          {"kode": "\"teks\" + nama", "arti": "menyambung teks"},
+          {"kode": "pyt.jalan()", "arti": "Pyt berjalan"}
+        ]
+      },
+      "instruksi": "Susun salam Pyt, lalu suruh ia berjalan",
+      "jumlahBaris": 4,
+      "indentMaksimal": 0,
+      "blok": [
+        {"id": "b1", "kode": "nama = \"Pyt\"", "indent": 0},
+        {"id": "b2", "kode": "salam = \"Halo, aku \" + nama", "indent": 0},
+        {"id": "b3", "kode": "print(salam)", "indent": 0},
+        {"id": "b4", "kode": "pyt.jalan()", "indent": 0}
+      ],
+      "pengecoh": [
+        {"id": "d1", "kode": "salam = \"Halo, aku \" + \"nama\"", "miskonsepsi": "M-01"}
+      ],
+      "target": {"urutan": ["bicara:Halo, aku Pyt", "aksi:jalan"]},
+      "petunjuk": [
+        "Pyt harus menyapa dulu, baru berjalan. Kalimat salamnya dibentuk dari isi `nama`.",
+        "Isi `nama` lebih dulu, lalu buat `salam` dari `\"Halo, aku \" + nama`. Sebutkan dengan `print(salam)`, baru `pyt.jalan()`.",
+        "nama = \"Pyt\"\nsalam = \"Halo, aku \" + nama\nprint(salam)\npyt.jalan()"
+      ],
+      "umpanBalik": [
+        {
+          "cocok": {"hasil": "BENAR"},
+          "ekspresi": "excited",
+          "ucapan": "Halo, aku Pyt!",
+          "judul": "Berhasil!",
+          "isi": "`salam` dibentuk dari \"Halo, aku \" ditambah isi `nama`. Pyt menyebutnya dulu, lalu berjalan ke puncak bukit."
+        },
+        {
+          "cocok": {"hasil": "SALAH", "keluaranMemuat": "Halo, aku nama"},
+          "ekspresi": "surprised",
+          "ucapan": "Halo, aku… nama?",
+          "judul": "Pyt berkata \"Halo, aku nama\"",
+          "isi": "Teks di dalam tanda kutip dibaca apa adanya. Sambung dengan `nama` tanpa tanda kutip agar isinya yang ikut disebut.",
+          "kesalahan": "Menyambung `\"nama\"` dengan tanda kutip"
+        },
+        {
+          "cocok": {"hasil": "SALAH", "keluaran": []},
+          "ekspresi": "surprised",
+          "ucapan": "Eh, aku belum menyapa.",
+          "judul": "Pyt tidak menyapa",
+          "isi": "Salam baru terdengar kalau disebut dengan `print(salam)`.",
+          "kesalahan": "Lupa menyebut salam"
+        },
+        {
+          "cocok": {"hasil": "SALAH", "aksi": []},
+          "ekspresi": "surprised",
+          "ucapan": "Lalu aku ke mana?",
+          "judul": "Pyt tidak berjalan",
+          "isi": "Setelah menyapa, Pyt perlu `pyt.jalan()` untuk naik ke puncak bukit.",
+          "kesalahan": "Lupa menyuruh Pyt berjalan"
+        },
+        {
+          "cocok": {"hasil": "SALAH"},
+          "ekspresi": "surprised",
+          "ucapan": "Kok aku jalan dulu?",
+          "judul": "Urutannya tertukar",
+          "isi": "Kode dijalankan dari atas ke bawah. Taruh `print(salam)` sebelum `pyt.jalan()` agar Pyt menyapa dulu.",
+          "kesalahan": "Menganggap urutan baris tidak berpengaruh"
+        },
+        {
+          "cocok": {"hasil": "GALAT", "galat": "NameError"},
+          "ekspresi": "confused",
+          "ucapan": "Hmm… itu apa?",
+          "judul": "Pyt berhenti di baris {baris}",
+          "isi": "Ada variabel yang dipakai sebelum diisi, jadi Python tidak mengenalnya (`NameError`). Isi `nama` dulu, lalu `salam`, baru sebutkan.",
+          "kesalahan": "Menyebut variabel sebelum diisi"
+        }
+      ]
+    }
+  ]
+}

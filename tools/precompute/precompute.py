@@ -10,9 +10,16 @@ Keluaran: <out>/<id level>.jejak.json berisi
 Aturan:
   - Kunci susunan per baris = "<kunci blok>:<indent>[:<token>]", digabung dengan "|".
     Kunci blok = field "kunci" bila ada (untuk blok kembar), selain itu "id".
-  - Hanya susunan yang lolos kompilasi atau gagal karena alasan selain indentasi
-    yang disimpan. Indentasi tidak sah divalidasi aplikasi secara lokal (lihat docs/05).
+  - Indentasi dinilai lebih dulu dengan aturan struktural (indentasi_sah), sama dengan
+    aplikasi: baris 1 rata kiri, baris sesudah ":" bergeser tepat satu langkah, baris lain
+    tidak boleh bergeser lebih jauh dari baris sebelumnya, dan baris terakhir tidak berakhir ":".
+    Susunan yang melanggar tidak disimpan (aplikasi menolaknya secara lokal sebagai
+    IndentationError). Susunan yang lolos aturan dijamin tidak ditolak Python karena indentasi.
   - Setiap jejak wajib cocok dengan satu aturan umpanBalik. Bila tidak, skrip gagal (KNF-02).
+  - target.urutan (opsional): gerak dan ucapan dinilai sebagai satu urutan, mis.
+    ["bicara:Halo", "aksi:jalan"]. Tanpa urutan, keluaran dan aksi dinilai terpisah.
+  - kodeAwal (opsional): baris tetap dari lingkungan yang dijalankan sebelum susunan.
+    Nomor baris di jejak dihitung dari baris susunan pertama (baris kodeAwal = 0).
 """
 import itertools, json, os, sys
 from pelacak import jalankan
@@ -51,10 +58,34 @@ def susunan_semua(p):
                 yield kunci, "\n".join(baris) + "\n", urut
 
 
+def urutan_dari(peristiwa):
+    """Gerak (PE-01) dan ucapan (PE-04) dalam urutan terjadinya, mis. ["bicara:Halo", "aksi:jalan"]."""
+    return [("aksi:" if e["jenis"] == "PE-01" else "bicara:") + str(e["nilai"])
+            for e in peristiwa if e["jenis"] in ("PE-01", "PE-04")]
+
+
+def indentasi_sah(kode):
+    """Aturan struktural indentasi (docs/05). Mengembalikan nomor baris pertama yang salah, atau None."""
+    baris = [b for b in kode.split("\n") if b.strip()]
+    sebelum, titik_dua = 0, False
+    for i, b in enumerate(baris, start=1):
+        ind = (len(b) - len(b.lstrip(" "))) // 4
+        if i == 1 and ind != 0:
+            return 1
+        if titik_dua and ind != sebelum + 1:
+            return i
+        if not titik_dua and ind > sebelum:
+            return i
+        sebelum, titik_dua = ind, b.rstrip().endswith(":")
+    return len(baris) if titik_dua else None
+
+
 def nilai_hasil(p, peristiwa, hasil):
     if hasil != "SELESAI":
         return hasil
     t = p["target"]
+    if "urutan" in t:
+        return "BENAR" if urutan_dari(peristiwa) == t["urutan"] else "SALAH"
     keluaran = [e["nilai"] for e in peristiwa if e["jenis"] == "PE-04"]
     aksi = [e["nilai"] for e in peristiwa if e["jenis"] == "PE-01"]
     ok = True
@@ -77,6 +108,16 @@ def baris_penyebab(p, peristiwa, j):
     if j["hasil"] != "SALAH":
         return None
     t = p["target"]
+    if "urutan" in t:
+        ev = [e for e in peristiwa if e["jenis"] in ("PE-01", "PE-04")]
+        seq = urutan_dari(peristiwa)
+        for i, e in enumerate(ev):
+            if i >= len(t["urutan"]) or seq[i] != t["urutan"][i]:
+                return e["baris"]
+        if ev:
+            return ev[-1]["baris"]
+        baris = [e["baris"] for e in peristiwa if e["jenis"] == "BARIS"]
+        return baris[-1] if baris else None
     for jenis, kunci in (("PE-04", "keluaran"), ("PE-01", "aksi")):
         if kunci not in t:
             continue
@@ -100,7 +141,21 @@ def cocok(aturan, j):
         return False
     if "keluaranMemuat" in c and c["keluaranMemuat"] not in j["keluaran"]:
         return False
+    aksi = [e["nilai"] for e in j["peristiwa"] if e["jenis"] == "PE-01"]
+    if "aksi" in c and c["aksi"] != aksi:
+        return False
+    if "aksiMemuat" in c and c["aksiMemuat"] not in aksi:
+        return False
+    if "urutan" in c and c["urutan"] != urutan_dari(j["peristiwa"]):
+        return False
     return True
+
+
+def geser_baris(peristiwa, offset):
+    """Nomor baris relatif terhadap baris susunan pertama. Baris kodeAwal menjadi 0."""
+    if not offset:
+        return peristiwa
+    return [dict(e, baris=None if e["baris"] is None else max(0, e["baris"] - offset)) for e in peristiwa]
 
 
 def proses(spec_path, out_dir):
@@ -109,11 +164,16 @@ def proses(spec_path, out_dir):
     for p in spec["puzzle"]:
         susunan, jejak, isi_ke_id = {}, {}, {}
         indent_tidak_sah = 0
+        awal = p.get("kodeAwal", [])
+        prefiks = "".join(b + "\n" for b in awal)
         for kunci, kode, urut in susunan_semua(p):
-            peristiwa, h = jalankan(kode)
-            if h == "GALAT_AWAL" and peristiwa[0]["nilai"] in ("IndentationError", "TabError"):
+            if indentasi_sah(kode) is not None:
                 indent_tidak_sah += 1
                 continue
+            peristiwa, h = jalankan(prefiks + kode)
+            peristiwa = geser_baris(peristiwa, len(awal))
+            if h == "GALAT_AWAL" and peristiwa[0]["nilai"] in ("IndentationError", "TabError"):
+                raise SystemExit(f"{p['id']}: susunan {kunci} lolos aturan indentasi tetapi ditolak Python: {peristiwa}")
             j = {
                 "hasil": nilai_hasil(p, peristiwa, h),
                 "peristiwa": peristiwa,

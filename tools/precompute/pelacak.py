@@ -21,6 +21,10 @@ class Pyt:
         self._catat("PE-01", "kepak")
     def ambil_telur(self):
         self._catat("PE-01", "ambil_telur")
+    def sapa(self):
+        self._catat("PE-01", "sapa")
+    def hinggap(self):
+        self._catat("PE-01", "hinggap")
 
 def jalankan(kode):
     peristiwa, keadaan = [], {"langkah": 0, "baris": None, "lokal": {}, "keluaran": 0}

@@ -1,0 +1,92 @@
+{
+  "id": "L07",
+  "bab": 3,
+  "urutan": 7,
+  "judul": "Menyeberangi Batu",
+  "konsep": "Perulangan for",
+  "adeganPembuka": [
+    {"pembicara": "Narator", "teks": "Ada tiga batu di sungai. Pyt harus melompat empat kali untuk sampai di seberang."}
+  ],
+  "adeganPenutup": [
+    {"pembicara": "Pyt", "teks": "Sampai!"}
+  ],
+  "puzzle": [
+    {
+      "id": "L07-P1",
+      "misi": {
+        "judul": "Lompat ke Seberang",
+        "teks": "Suruh Pyt melompat empat kali, melewati tiga batu sampai ke seberang. Setelah sampai, Pyt berseru \"Sampai!\".",
+        "perintahBaru": [
+          {"kode": "for i in range(n):", "arti": "ulangi baris di bawahnya sebanyak n kali"},
+          {"kode": "pyt.lompat()", "arti": "Pyt melompat satu kali"}
+        ]
+      },
+      "instruksi": "Pilih jumlah ulangan, lalu geser baris yang diulang",
+      "jumlahBaris": 3,
+      "indentMaksimal": 1,
+      "blok": [
+        {"id": "b1", "kode": "for i in range(__):", "indent": 0, "rumpang": {"pilihan": ["2", "3", "4"], "jawaban": "4"}},
+        {"id": "b2", "kode": "pyt.lompat()", "indent": 1},
+        {"id": "b3", "kode": "print(\"Sampai!\")", "indent": 0}
+      ],
+      "pengecoh": [
+        {"id": "d1", "kode": "pyt.lompat(3)", "miskonsepsi": "M-07"}
+      ],
+      "target": {"urutan": ["aksi:lompat", "aksi:lompat", "aksi:lompat", "aksi:lompat", "bicara:Sampai!"]},
+      "petunjuk": [
+        "Pyt melompat ke batu 1, 2, 3, lalu ke seberang. Berapa kali lompatan itu?",
+        "Pakai `for i in range(4):` dengan `pyt.lompat()` digeser ke kanan. `print(\"Sampai!\")` tidak digeser, agar diucapkan sekali setelah semua lompatan.",
+        "for i in range(4):\n    pyt.lompat()\nprint(\"Sampai!\")"
+      ],
+      "umpanBalik": [
+        {
+          "cocok": {"hasil": "BENAR"},
+          "ekspresi": "excited",
+          "ucapan": "Sampai!",
+          "judul": "Berhasil!",
+          "isi": "`range(4)` mengulang `pyt.lompat()` empat kali. `print(\"Sampai!\")` tidak digeser, jadi diucapkan sekali setelah perulangan selesai."
+        },
+        {
+          "cocok": {"hasil": "SALAH", "urutan": ["aksi:lompat", "bicara:Sampai!", "aksi:lompat", "bicara:Sampai!", "aksi:lompat", "bicara:Sampai!", "aksi:lompat", "bicara:Sampai!"]},
+          "ekspresi": "surprised",
+          "ucapan": "Sampai… sampai… sampai…",
+          "judul": "Pyt berseru di setiap lompatan",
+          "isi": "`print(\"Sampai!\")` ikut digeser, jadi ikut diulang. Ratakan ke kiri agar diucapkan sekali setelah perulangan.",
+          "kesalahan": "Menggeser baris yang tidak perlu diulang"
+        },
+        {
+          "cocok": {"hasil": "SALAH", "keluaran": ["Sampai!"]},
+          "ekspresi": "surprised",
+          "ucapan": "Belum sampai…",
+          "judul": "Jumlah lompatannya belum pas",
+          "isi": "Pyt perlu empat lompatan: batu 1, batu 2, batu 3, lalu seberang. Periksa angka di dalam `range` dan urutan barisnya.",
+          "kesalahan": "Salah menghitung jumlah ulangan"
+        },
+        {
+          "cocok": {"hasil": "GALAT", "galat": "TypeError"},
+          "ekspresi": "confused",
+          "ucapan": "Lompat tiga kali sekaligus?",
+          "judul": "Pyt berhenti di baris {baris}",
+          "isi": "`pyt.lompat()` tidak menerima angka di dalam kurung (`TypeError`). Untuk melompat beberapa kali, ulangi dengan `for`.",
+          "kesalahan": "Memberi angka ke perintah yang tidak menerimanya"
+        },
+        {
+          "cocok": {"hasil": "GALAT_AWAL", "galat": "IndentationError"},
+          "ekspresi": "confused",
+          "ucapan": "Barisnya berantakan…",
+          "judul": "Geseran baris {baris} belum pas",
+          "isi": "Baris yang diulang digeser ke kanan satu langkah di bawah `for`. Baris lain rata kiri.",
+          "kesalahan": "Geseran baris tidak pas"
+        },
+        {
+          "cocok": {"hasil": "SALAH"},
+          "ekspresi": "surprised",
+          "ucapan": "Hmm, ada yang kurang pas…",
+          "judul": "Lompatan dan seruannya belum pas",
+          "isi": "Pyt harus melompat empat kali dulu, baru berseru \"Sampai!\" sekali.",
+          "kesalahan": "Urutan lompat dan seruan belum pas"
+        }
+      ]
+    }
+  ]
+}

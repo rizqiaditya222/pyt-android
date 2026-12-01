@@ -1,0 +1,95 @@
+{
+  "id": "L05",
+  "bab": 2,
+  "urutan": 5,
+  "judul": "Kiri atau Kanan",
+  "konsep": "Percabangan if dan else",
+  "adeganPembuka": [
+    {"pembicara": "Narator", "teks": "Di persimpangan ada papan penunjuk. Pyt harus berbelok sesuai papan."}
+  ],
+  "adeganPenutup": [
+    {"pembicara": "Pyt", "teks": "Papannya benar, aku tidak tersesat!"}
+  ],
+  "puzzle": [
+    {
+      "id": "L05-P1",
+      "misi": {
+        "judul": "Ikuti Papan",
+        "teks": "Papan menunjuk ke kiri. Kalau papannya \"kiri\", Pyt belok kiri. Kalau bukan, Pyt belok kanan.",
+        "perintahBaru": [
+          {"kode": "else:", "arti": "jalankan baris di bawahnya kalau kondisi if tidak benar"},
+          {"kode": "==", "arti": "sama dengan"},
+          {"kode": "pyt.ke_kiri()", "arti": "Pyt belok kiri"}
+        ]
+      },
+      "instruksi": "Pilih tanda yang tepat, lalu susun if dan else",
+      "jumlahBaris": 5,
+      "indentMaksimal": 1,
+      "blok": [
+        {"id": "b1", "kode": "papan = \"kiri\"", "indent": 0},
+        {"id": "b2", "kode": "if papan __ \"kiri\":", "indent": 0, "rumpang": {"pilihan": ["==", "!="], "jawaban": "=="}},
+        {"id": "b3", "kode": "pyt.ke_kiri()", "indent": 1},
+        {"id": "b4", "kode": "else:", "indent": 0},
+        {"id": "b5", "kode": "pyt.ke_kanan()", "indent": 1}
+      ],
+      "pengecoh": [
+        {"id": "d1", "kode": "if papan = \"kiri\":", "miskonsepsi": "M-04"}
+      ],
+      "target": {"urutan": ["aksi:ke_kiri"]},
+      "petunjuk": [
+        "Papan berisi \"kiri\". Tanda mana yang berarti \"sama dengan\"?",
+        "Pakai `if papan == \"kiri\":` dengan `pyt.ke_kiri()` digeser ke kanan di bawahnya. `else:` dan `pyt.ke_kanan()` menyusul.",
+        "papan = \"kiri\"\nif papan == \"kiri\":\n    pyt.ke_kiri()\nelse:\n    pyt.ke_kanan()"
+      ],
+      "umpanBalik": [
+        {
+          "cocok": {"hasil": "BENAR"},
+          "ekspresi": "excited",
+          "ucapan": "Ke kiri, sesuai papan!",
+          "judul": "Berhasil!",
+          "isi": "`papan == \"kiri\"` benar, jadi Pyt menjalankan baris di bawah `if` dan belok kiri. Baris di bawah `else` dilewati."
+        },
+        {
+          "cocok": {"hasil": "SALAH", "aksi": ["ke_kanan"]},
+          "ekspresi": "surprised",
+          "ucapan": "Aduh, semak berduri!",
+          "judul": "Pyt belok kanan ke semak",
+          "isi": "`!=` berarti tidak sama. Karena papan berisi \"kiri\", kondisinya tidak benar, jadi yang dijalankan bagian `else`. Pakai `==` untuk \"sama dengan\".",
+          "kesalahan": "Tertukar antara `==` dan `!=`"
+        },
+        {
+          "cocok": {"hasil": "GALAT_AWAL", "galat": "SyntaxError"},
+          "ekspresi": "confused",
+          "ucapan": "Kodenya tidak bisa dibaca…",
+          "judul": "Kode ditolak di baris {baris}",
+          "isi": "Tanda `=` dipakai untuk mengisi nilai. Untuk memeriksa apakah sama, pakai `==`. Lalu, `else:` harus tepat di bawah bagian `if`.",
+          "kesalahan": "Memakai `=` untuk memeriksa nilai"
+        },
+        {
+          "cocok": {"hasil": "GALAT_AWAL", "galat": "IndentationError"},
+          "ekspresi": "confused",
+          "ucapan": "Barisnya berantakan…",
+          "judul": "Geseran baris {baris} belum pas",
+          "isi": "Baris di dalam `if` dan `else` digeser ke kanan satu langkah. `if` dan `else` sendiri tetap rata kiri.",
+          "kesalahan": "Geseran baris tidak pas"
+        },
+        {
+          "cocok": {"hasil": "GALAT", "galat": "NameError"},
+          "ekspresi": "confused",
+          "ucapan": "Papannya bilang apa?",
+          "judul": "Pyt berhenti di baris {baris}",
+          "isi": "`papan` dipakai sebelum diisi (`NameError`). Isi `papan` dulu di baris paling atas.",
+          "kesalahan": "Memeriksa variabel sebelum diisi"
+        },
+        {
+          "cocok": {"hasil": "SALAH"},
+          "ekspresi": "surprised",
+          "ucapan": "Aku harus ke mana?",
+          "judul": "Pyt tidak belok kiri",
+          "isi": "Pyt harus belok kiri tepat satu kali, sesuai isi papan.",
+          "kesalahan": "Pyt tidak bergerak sesuai misi"
+        }
+      ]
+    }
+  ]
+}

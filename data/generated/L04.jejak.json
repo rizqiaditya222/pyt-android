@@ -1,0 +1,144 @@
+{
+ "level": "L04",
+ "puzzle": {
+  "L04-P1": {
+   "susunan": {
+    "b1:0|b2:0|b3:1": "j1",
+    "b1:0|d1:0|b3:1": "j2",
+    "b2:0|b1:1|b3:0": "j3",
+    "b2:0|b1:1|b3:1": "j3",
+    "b2:0|b3:1|b1:0": "j3",
+    "b2:0|b3:1|b1:1": "j3",
+    "b3:0|b2:0|b1:1": "j4",
+    "b3:0|d1:0|b1:1": "j2",
+    "d1:0|b1:1|b3:0": "j5",
+    "d1:0|b1:1|b3:1": "j5",
+    "d1:0|b3:1|b1:0": "j5",
+    "d1:0|b3:1|b1:1": "j5"
+   },
+   "jejak": {
+    "j1": {
+     "hasil": "BENAR",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "jamur_menyala=True"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 3,
+       "nilai": "jalan"
+      }
+     ],
+     "keluaran": [],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": null,
+     "umpanBalik": 0
+    },
+    "j2": {
+     "hasil": "GALAT_AWAL",
+     "peristiwa": [
+      {
+       "jenis": "PE-10",
+       "baris": 2,
+       "nilai": "SyntaxError"
+      }
+     ],
+     "keluaran": [],
+     "galat": "SyntaxError",
+     "barisGalat": 2,
+     "barisPenyebab": 2,
+     "umpanBalik": 1
+    },
+    "j3": {
+     "hasil": "GALAT",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-09",
+       "baris": 1,
+       "nilai": "NameError"
+      }
+     ],
+     "keluaran": [],
+     "galat": "NameError",
+     "barisGalat": 1,
+     "barisPenyebab": 1,
+     "umpanBalik": 3
+    },
+    "j4": {
+     "hasil": "GALAT",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 1,
+       "nilai": "jalan"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-09",
+       "baris": 2,
+       "nilai": "NameError"
+      }
+     ],
+     "keluaran": [],
+     "galat": "NameError",
+     "barisGalat": 2,
+     "barisPenyebab": 2,
+     "umpanBalik": 3
+    },
+    "j5": {
+     "hasil": "GALAT_AWAL",
+     "peristiwa": [
+      {
+       "jenis": "PE-10",
+       "baris": 1,
+       "nilai": "SyntaxError"
+      }
+     ],
+     "keluaran": [],
+     "galat": "SyntaxError",
+     "barisGalat": 1,
+     "barisPenyebab": 1,
+     "umpanBalik": 1
+    }
+   },
+   "statistik": {
+    "susunan": 12,
+    "jejakBerbeda": 5,
+    "susunanBenar": 1,
+    "indentasiTidakSah": 180
+   }
+  }
+ }
+}
