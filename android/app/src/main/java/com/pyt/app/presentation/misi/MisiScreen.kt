@@ -83,6 +83,7 @@ fun MisiIsi(state: MisiUiState, onMulai: () -> Unit, onTutup: () -> Unit) {
                 Modifier.fillMaxWidth().aspectRatio(RiveKontrak.Ukuran.LEVEL1_LEBAR / RiveKontrak.Ukuran.LEVEL1_TINGGI),
                 fit = Fit.FIT_WIDTH, alignment = app.rive.runtime.kotlin.core.Alignment.BOTTOM_CENTER,
                 ekspresi = RiveKontrak.Ekspresi.NETRAL,
+                properti = RiveKontrak.PYT_DIAM,
                 deskripsi = stringResource(R.string.cd_pyt),
             ) {
                 Image(

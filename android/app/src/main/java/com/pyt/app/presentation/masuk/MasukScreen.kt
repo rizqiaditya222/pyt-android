@@ -82,6 +82,7 @@ private fun LatarMasuk(awanAtas: Boolean, awanBawahY: Int, isi: @Composable BoxS
             Modifier.align(Alignment.BottomStart).fillMaxWidth().height(390.dp),
             fit = Fit.COVER, alignment = RiveAlignment.TOP_CENTER,
             ekspresi = RiveKontrak.Ekspresi.NETRAL,
+            properti = RiveKontrak.PYT_DIAM,
             deskripsi = stringResource(R.string.cd_pyt),
         ) {
             Image(

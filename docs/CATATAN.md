@@ -225,3 +225,21 @@ Catatan dari perangkat: dialog "Simpan sandi" Google Password Manager muncul set
 - Ringkasan: `pyt/finish` selebar layar (rasio 390 x 387), bukan kotak kecil.
 - Misi: ilustrasi memakai `pyt/level1` (panggung yang sama dengan Puzzle), bukan `pyt/head`.
 - Diverifikasi di Infinix. Catatan: Loading biasanya hanya tampil sekitar 0,5 detik, jadi di pemakaian normal yang terlihat hanya intro watermark "RIVE". Susunan `full` + `cloud` baru terlihat setelah intro selesai (diperiksa dengan penahan sementara 5 detik yang tidak di-commit).
+
+## Revisi berkas Rive (2026-12-02)
+
+Pemilik proyek memperbarui `story.riv` dan `pyt.riv` (berisi panggung level 1–12). RiveInspector dijalankan ulang di Infinix, hasilnya di docs/04 §Nama final (revisi 2026-12-02).
+
+### Perubahan di aplikasi
+- `RiveKontrak`: panggung `level1` → `level1&2`. Peta panggung untuk L01–L12, input level 3–12, properti `char` dan `activity`, nilai `Karakter`/`Aktivitas`. Nama dipakai apa adanya (keputusan pemilik), termasuk `level 5` (berspasi), `isRIght`, `idMiddle`.
+- `RiveArtboard`: parameter `properti` untuk properti enum View Model mana pun, diterapkan hanya saat berubah. Properti yang tidak ada dicatat sekali di Logcat.
+- Artboard ber-`Dragon` (Loading, Masuk, Misi, Puzzle, Pyt di peta, Ringkasan, `hatch`) diberi `char=pyt` dan `activity=idle`.
+- Warna langit di atas panggung diukur ulang: #A2D8FF.
+
+### Uji di perangkat
+- Intro watermark "RIVE" hilang. Loading langsung menampilkan `full` dengan `cloud`.
+- Misi dan Puzzle memakai `level1&2`. Galat `confused`, Benar `excited`. Ringkasan `finish` selebar layar. Peta: Pyt `excited` setelah L01 selesai. Logcat tanpa peringatan Rive. Test 64/64, lint 0 galat.
+
+### Belum
+- **`hatch` (Cerita 6) tampil kosong/hitam** di berkas revisi. Sudah dicek di inspector tanpa properti apa pun: hasilnya sama. Menunggu perbaikan berkas dari pemilik proyek.
+- Penamaan artboard yang tidak seragam dan kemungkinan salah ketik input (`isRIght`, `idMiddle`) dicatat di docs/04. Dipakai apa adanya sampai ada keputusan lain.

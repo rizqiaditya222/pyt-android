@@ -89,6 +89,7 @@ fun RingkasanIsi(state: RingkasanUiState, onKembali: () -> Unit) {
                     RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.SELESAI,
                     Modifier.fillMaxWidth().aspectRatio(RiveKontrak.Ukuran.SELESAI_LEBAR / RiveKontrak.Ukuran.SELESAI_TINGGI),
                     fit = Fit.FIT_WIDTH,
+                    properti = RiveKontrak.PYT_DIAM,
                     deskripsi = stringResource(R.string.cd_pyt),
                 ) {
                     Box(Modifier.fillMaxSize()) {

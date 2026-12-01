@@ -100,7 +100,8 @@ fun CeritaIsi(bagian: Int, onLanjut: () -> Unit, onSelesai: () -> Unit) {
             }
             RiveArtboard(
                 berkas, artboard, Modifier.fillMaxSize().background(b.latar),
-                fit = Fit.COVER, input = input, deskripsi = stringResource(b.deskripsi),
+                fit = Fit.COVER, input = input,
+                properti = if (artboard == RiveKontrak.Artboard.MENETAS) RiveKontrak.PYT_DIAM else emptyMap(), deskripsi = stringResource(b.deskripsi),
             ) {
                 Image(painterResource(b.gambar), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
             }

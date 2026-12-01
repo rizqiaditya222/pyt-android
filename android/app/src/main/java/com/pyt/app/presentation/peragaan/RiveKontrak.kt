@@ -4,7 +4,8 @@ import com.pyt.app.R
 
 /**
  * Satu-satunya tempat nama berkas, artboard, state machine, input, View Model, dan properti Rive (CLAUDE.md).
- * Semua nilai dari RiveInspector M3 (docs/04 §Nama final). Tidak ada event di kedua berkas.
+ * Semua nilai dari RiveInspector (docs/04 §Nama final, revisi 2026-12-02). Tidak ada event di kedua berkas.
+ * Nama dipakai apa adanya dari berkas, termasuk spasi dan huruf besar yang tidak seragam.
  */
 object RiveKontrak {
 
@@ -26,23 +27,53 @@ object RiveKontrak {
         const val KEPALA = "head"
         const val UTUH = "full"
         const val MENETAS = "hatch"
-        const val PANGGUNG_LEVEL1 = "level1"
         const val SELESAI = "finish"
         const val AWAN = "cloud"
+
+        /** Panggung level 1 dan 2 (dulu `level1`). */
+        const val PANGGUNG_LEVEL1 = "level1&2"
+
+        /** Panggung per level (id level -> artboard). Level 3–12 belum dipakai di fase 1. */
+        val PANGGUNG = mapOf(
+            "L01" to PANGGUNG_LEVEL1,
+            "L02" to PANGGUNG_LEVEL1,
+            "L03" to "level3",
+            "L04" to "level4",
+            "L05" to "level 5",
+            "L06" to "level 6",
+            "L07" to "level 7",
+            "L08" to "level 8",
+            "L09" to "level 9",
+            "L10" to "level 10 & 11",
+            "L11" to "level 10 & 11",
+            "L12" to "level 12",
+        )
     }
 
-    /** Input Boolean state machine. Semuanya hanya maju: kembali ke false tidak membalik adegan. */
+    /** Input Boolean state machine. Prolog dan hatch hanya maju: kembali ke false tidak membalik adegan. */
     object Input {
+        // story/prolog2, pyt/hatch
         const val HUJAN = "isRaining"
         const val HILANG = "isGone"
         const val PAGI = "isMorning"
         const val TERBUKA = "isOpen"
+
+        // Panggung level 3–12 (belum diuji dinamis, docs/04). Ejaan mengikuti berkas.
+        object Level3 { const val MAJU = "isForward"; const val MERAUNG = "isRoar"; const val SELESAI = "isFinish" }
+        object Level4 { const val BERJALAN = "isWalking"; const val GELAP = "isDark"; const val TENGAH = "idMiddle" }
+        object Level5 { const val KIRI = "isLeft"; const val SETENGAH_KIRI = "isHalfLeft"; const val KANAN = "isRIght"; const val SETENGAH_KANAN = "isHalfRight" }
+        object Level6 { const val KIRI = "isLeft"; const val KANAN = "isRIght"; const val TENGAH = "isMid"; const val BERHENTI = "isStop"; const val BENAR = "isCorrect" }
+        /** Level 7 dan 8. */
+        object Langkah { val LANGKAH = listOf("step1", "step2", "step3", "step4"); const val MERAUNG = "isRoar" }
     }
 
-    /** View Model `Dragon` terikat ke head, full, level1, finish. */
+    /** View Model `Dragon` (head, full, hatch, finish, level1&2, level3–5, 7, 8, 10 & 11) dan `Scene` (level 6, 9, 12). */
     object ViewModel {
         const val DRAGON = "Dragon"
+        const val SCENE = "Scene"
         const val PROPERTI_EKSPRESI = "expression"
+        const val PROPERTI_KARAKTER = "char"
+        const val PROPERTI_AKTIVITAS = "activity"
     }
 
     /** Nilai enum `Expression`. Nilai umpan balik di data level memakai nama yang sama. */
@@ -54,6 +85,28 @@ object RiveKontrak {
         const val BINGUNG = "confused"
         val SEMUA = setOf(NETRAL, GEMBIRA, KAGET, MERAUNG, BINGUNG)
     }
+
+    /** Nilai enum `char` (instance `Dragon`: Pyt, Mira, Kai, Rin). */
+    object Karakter {
+        const val PYT = "pyt"
+        const val MIRA = "mira"
+        const val RIN = "rin"
+        const val KAI = "kai"
+    }
+
+    /** Nilai enum `activity`. */
+    object Aktivitas {
+        const val DIAM = "idle"
+        const val TERBANG = "fly"
+        const val LOMPAT = "jump"
+        const val JALAN = "walk"
+    }
+
+    /** Properti enum yang diatur eksplisit untuk artboard ber-View Model `Dragon` di fase 1: Pyt dalam keadaan diam. */
+    val PYT_DIAM = mapOf(
+        ViewModel.PROPERTI_KARAKTER to Karakter.PYT,
+        ViewModel.PROPERTI_AKTIVITAS to Aktivitas.DIAM,
+    )
 
     /** Ukuran artboard (satuan Rive) untuk menghitung tata letak di Compose. */
     object Ukuran {

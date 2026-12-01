@@ -99,6 +99,7 @@ fun PanggungLevel(
             fit = Fit.FIT_WIDTH,
             alignment = app.rive.runtime.kotlin.core.Alignment.BOTTOM_CENTER,
             ekspresi = ekspresi,
+            properti = RiveKontrak.PYT_DIAM,
             deskripsi = stringResource(R.string.cd_pyt),
             cadangan = { PanggungCadangan(ekspresi, tampilkanPyt) },
         )

@@ -294,6 +294,7 @@ private fun PetaPenuh(
                         RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.KEPALA,
                         Modifier.offset(x = s * (p.x + 26f), y = s * (atasPeta + p.y - 84f)).size(s * 110f, s * 98f),
                         ekspresi = ekspresiPyt,
+                        properti = RiveKontrak.PYT_DIAM,
                         deskripsi = stringResource(R.string.cd_pyt),
                     ) {
                         Image(

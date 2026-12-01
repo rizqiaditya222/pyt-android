@@ -64,6 +64,7 @@ fun LoadingIsi(state: LoadingUiState, modifier: Modifier = Modifier) {
             RiveArtboard(
                 RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.UTUH, Modifier.size(width = 250.dp, height = 360.dp),
                 ekspresi = RiveKontrak.Ekspresi.GEMBIRA,
+                properti = RiveKontrak.PYT_DIAM,
                 deskripsi = stringResource(R.string.cd_pyt),
             ) {
                 Image(painterResource(R.drawable.loading_pyt), null, Modifier.size(width = 200.dp, height = 215.dp))

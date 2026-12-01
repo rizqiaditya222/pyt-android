@@ -129,8 +129,8 @@ object PytWarna {
     val sarangRanting = Color(0xFFA9764A)
     val awan = Color(0xEBFFFFFF)
 
-    /** Warna langit di tepi atas artboard Rive `level1` (diukur di perangkat), pengisi ruang di atasnya. */
-    val langitLevel1 = Color(0xFF7CC1F3)
+    /** Warna langit di tepi atas artboard Rive `level1&2` (diukur di perangkat 2026-12-02), pengisi ruang di atasnya. */
+    val langitLevel1 = Color(0xFFA2D8FF)
 
     /** Peta: latar, zona bab (gradien atas ke bawah), dan warna lencana bab. */
     val latarPeta = Color(0xFFBDE5FB)

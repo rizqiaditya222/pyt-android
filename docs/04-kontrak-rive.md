@@ -71,9 +71,73 @@ Jangan menebak nama. Buat layar debug `RiveInspector` (hanya di build debug) yan
 
 Layar ini juga punya kontrol untuk mengubah `expression` dan menembak setiap input secara manual. Hasil inspeksi ditulis ke bagian "Nama final" di bawah, lalu semua nama dipindahkan ke `RiveKontrak.kt`.
 
-## Nama final
+## Nama final (revisi 2026-12-02, berkas berisi level 1–12)
 
-Hasil `RiveInspectorActivity` (build debug) dengan runtime `app.rive:rive-android:11.17.0`, dijalankan di Infinix X6880 (Android 15) pada 2026-11-28. Semua nama dibaca dari runtime, tidak ada yang ditebak. Bukti visual ada di `docs/rive-inspeksi/`.
+Hasil `RiveInspectorActivity` terhadap berkas yang diperbarui pemilik proyek pada 2026-12-02 (runtime 11.17.0, Infinix X6880). Semua nama dibaca dari runtime, tidak ada yang ditebak. Disambungkan ke aplikasi pada 2026-12-02 setelah dikonfirmasi pemilik proyek (nama dipakai apa adanya).
+
+### `story.riv`
+
+| Artboard | Ukuran | State machine | Input | View Model terikat |
+| --- | --- | --- | --- | --- |
+| `prolog1` | 390 x 844 | `State Machine 1` | – | – |
+| `prolog2` | 390 x 844 | `State Machine 1` | `isRaining`, `isGone`, `isMorning` (Boolean) | – |
+| `chapter1`–`chapter4` | 390 x 419 | `State Machine 1` | – | – |
+
+View Model `ViewModel1` (instance `Instance`, tanpa properti, tidak terikat). Enum: tidak ada. Isi tidak berubah, kecuali artboard watermark yang hilang.
+
+### `pyt.riv`
+
+| Artboard | Ukuran | State machine | Input (semua Boolean) | View Model terikat |
+| --- | --- | --- | --- | --- |
+| `head` | 500 x 443 | `State Machine 1` | `showStars` | `Dragon` |
+| `full` | 464 x 786 | `State Machine 1` | – | `Dragon` |
+| `hatch` | 390 x 844 | `State Machine 1` | `isOpen` | `Dragon` |
+| `finish` | 390 x 387 | `State Machine 1` | – | `Dragon` |
+| `cloud` | 441 x 283 | `State Machine 1` | – | – |
+| `level1&2` | 390 x 280 | `State Machine 1` | – | `Dragon` |
+| `level3` | 390 x 280 | `State Machine 1` | `isForward`, `isRoar`, `isFinish` | `Dragon` |
+| `level4` | 390 x 280 | `State Machine 1` | `isWalking`, `isDark`, `idMiddle` | `Dragon` |
+| `level 5` | 390 x 280 | `State Machine 1` | `isLeft`, `isHalfLeft`, `isRIght`, `isHalfRight` | `Dragon` |
+| `level 6` | 390 x 280 | `State Machine 1` | `isLeft`, `isRIght`, `isMid`, `isStop`, `isCorrect` | `Scene` |
+| `level 7` | 390 x 280 | `State Machine 1` | `step1`, `step2`, `step3`, `step4`, `isRoar` | `Dragon` |
+| `level 8` | 390 x 280 | `State Machine 1` | `step1`, `step2`, `step3`, `step4`, `isRoar` | `Dragon` |
+| `level 9` | 390 x 280 | `State Machine 1` | – | `Scene` |
+| `level 10 & 11` | 390 x 280 | `State Machine 1` | – | `Dragon` |
+| `level 12` | 390 x 280 | `State Machine 1` | – | `Scene` |
+
+View Model `Dragon` (instance `Pyt`, `Mira`, `Kai`, `Rin`):
+
+| Properti | Tipe | Nilai |
+| --- | --- | --- |
+| `char` | Enum `char` | `pyt`, `mira`, `rin`, `kai` |
+| `activity` | Enum `activity` | `idle`, `fly`, `jump`, `walk` |
+| `expression` | Enum `Expression` | `neutral`, `excited`, `surprised`, `roar`, `confused` |
+
+View Model `Scene` (instance `Instance`): properti `Pyt`, `Mira`, `Kai`, `Rin`, masing-masing bertipe View Model (bersarang).
+
+Event: tetap tidak ada di kedua berkas.
+
+### Perubahan dibanding versi 2026-11-28
+
+| Hal | Dulu | Sekarang | Dampak ke aplikasi |
+| --- | --- | --- | --- |
+| Intro watermark "RIVE" | Ada di awal setiap artboard | **Hilang**. Artboard `Watermark`, `NuRiveBrandmark01`, `NuRiveWordmark01` sudah tidak ada. Frame pertama langsung adegan (`docs/rive-inspeksi/revisi_tanpa_watermark.png`) | Masalah Loading selesai |
+| Panggung level 1–2 | `level1` | **`level1&2`** | **Wajib diubah** di `RiveKontrak`. Sampai diubah, panggung Puzzle dan Misi gagal memuat dan memakai cadangan PNG (tanpa crash) |
+| `Dragon` | Satu instance `Instance`, satu properti `expression` | Instance `Pyt`/`Mira`/`Kai`/`Rin`, properti tambahan `char` dan `activity` | Instance yang terikat otomatis dan nilai `char`/`activity`-nya perlu dipastikan. Usulan: aplikasi mengatur `char=pyt` dan `activity=idle` secara eksplisit |
+| `hatch` | Tanpa View Model | `Dragon` terikat | Tidak ada perubahan perilaku yang dibutuhkan |
+| Artboard level 3–12 | Tidak ada | 9 artboard baru, `Scene` untuk level 6, 9, 12 | Belum dipakai di fase 1 (data level 3–12 belum ada) |
+| Enum `Expression` | Urutan `excited, neutral, …` | Urutan `neutral, excited, …` (isi sama) | Tidak berdampak, aplikasi memakai nama nilai |
+
+### Hal yang perlu dikonfirmasi pemilik Rive
+
+- **Penamaan artboard tidak seragam**: `level3` dan `level4` tanpa spasi, `level 5`–`level 9` dan `level 12` dengan spasi, `level1&2` dan `level 10 & 11` dengan `&`. Aplikasi bisa memakai nama apa adanya, tetapi nama yang seragam (mis. `level3`, `level5`, `level10_11`) lebih aman.
+- **Kemungkinan salah ketik di input**: `isRIght` (huruf I besar) di `level 5` dan `level 6`, serta `idMiddle` di `level4` (mungkin maksudnya `isMiddle`). Nama input peka huruf besar-kecil.
+- Perilaku input level 3–12 belum diuji dinamis. Akan diuji saat level itu dikerjakan.
+- **`hatch` tampil kosong** (persegi abu-abu gelap #282828) di berkas revisi, baik di aplikasi maupun di inspector, dengan atau tanpa `char`/`activity` diatur, sebelum dan sesudah `isOpen=true` (`docs/rive-inspeksi/revisi_hatch_kosong.png`). Di berkas 2026-11-28 artboard ini menampilkan telur menetas. Akibatnya Cerita 6 tampil hitam. Perlu diperbaiki di berkas.
+
+## Nama final versi 2026-11-28 (berkas lama, untuk riwayat)
+
+Hasil `RiveInspectorActivity` dengan runtime `app.rive:rive-android:11.17.0` di Infinix X6880 (Android 15) pada 2026-11-28. Bukti visual ada di `docs/rive-inspeksi/`.
 
 ### `story.riv`
 
@@ -185,10 +249,12 @@ Nilai ekspresi selalu diambil dari data level (`umpanBalik[i].ekspresi`), bukan 
 | Cerita 2–5 | `story/prolog2` (satu instance) | `isRaining` (bagian 3), `isGone` (bagian 4), `isMorning` (bagian 5), hanya maju |
 | Cerita 6 | `pyt/hatch` | `isOpen=true` saat bagian dibuka |
 | Peta | `story/chapter1–4`, `pyt/cloud` di antaranya, `pyt/head` di node aktif | Fit FIT_WIDTH. Latar bab transparan, jadi gradien zona digambar Compose di bawahnya. Artboard di luar layar dijeda (`pause`). Pyt di node: `excited` setelah level baru selesai, selain itu `neutral` |
-| Misi | `pyt/level1` | Sama dengan panggung Puzzle: selebar layar, rata bawah di tepi atas kartu misi, langit #7CC1F3 di atasnya, `neutral` |
-| Puzzle | `pyt/level1` | Fit FIT_WIDTH rata bawah. Ruang di atas diisi warna langit artboard (#7CC1F3). Tinggi panggung desain (300/330 dp) ditambah tinggi status bar. Saat petunjuk terbuka, artboard disembunyikan (alpha 0, instance tetap) |
+| Misi | `pyt/level1&2` | Sama dengan panggung Puzzle: selebar layar, rata bawah di tepi atas kartu misi, langit di atasnya, `neutral` |
+| Puzzle | `pyt/level1&2` (dulu `level1`) | Fit FIT_WIDTH rata bawah. Ruang di atas diisi warna langit artboard (#A2D8FF, diukur ulang 2026-12-02). Tinggi panggung desain (300/330 dp) ditambah tinggi status bar. Saat petunjuk terbuka, artboard disembunyikan (alpha 0, instance tetap) |
 | Ringkasan | `pyt/finish` | Selebar layar dengan rasio artboard (390 x 387), ikut tergulir bersama isi |
 
-### Masalah di berkas: intro watermark "RIVE"
+Semua artboard ber-View Model `Dragon` diberi `char=pyt` dan `activity=idle` secara eksplisit (`RiveKontrak.PYT_DIAM`), karena `Dragon` kini punya instance Pyt, Mira, Kai, Rin.
+
+### Masalah di berkas: intro watermark "RIVE" (selesai di berkas revisi 2026-12-02)
 
 Setiap artboard di kedua berkas diawali intro logo "RIVE" di latar hitam sekitar 0,75 detik, baru kemudian adegan tampil (`docs/rive-inspeksi/watermark_intro.png`). Ini berasal dari berkas (artboard `Watermark`, `NuRiveBrandmark01`, `NuRiveWordmark01`), kemungkinan dari ekspor Rive paket gratis. Aplikasi tidak menyembunyikan atau mengakalinya. Perlu berkas yang diekspor tanpa watermark.

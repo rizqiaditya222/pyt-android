@@ -39,6 +39,8 @@ fun RiveArtboard(
     fit: Fit = Fit.CONTAIN,
     alignment: Alignment = Alignment.CENTER,
     ekspresi: String? = null,
+    /** Properti enum View Model lain, mis. [RiveKontrak.PYT_DIAM] untuk artboard ber-`Dragon`. */
+    properti: Map<String, String> = emptyMap(),
     input: Map<String, Boolean> = emptyMap(),
     jeda: Boolean = false,
     deskripsi: String? = null,
@@ -63,7 +65,8 @@ fun RiveArtboard(
             }
         },
         update = { v ->
-            terapan.ekspresi(v, ekspresi)
+            val semua = if (ekspresi != null) properti + (RiveKontrak.ViewModel.PROPERTI_EKSPRESI to ekspresi) else properti
+            terapan.enum(v, semua)
             terapan.input(v, input)
             terapan.jeda(v, jeda)
         },
@@ -73,21 +76,28 @@ fun RiveArtboard(
 
 /** Menerapkan nilai hanya saat berubah, agar input yang hanya maju tidak ditembak berulang. */
 private class Terapan {
-    private var ekspresiTerakhir: String? = null
+    private val enumTerakhir = mutableMapOf<String, String>()
     private val inputTerakhir = mutableMapOf<String, Boolean>()
     private var jedaTerakhir = false
 
-    fun ekspresi(v: RiveAnimationView, nilai: String?) {
-        if (nilai == null || nilai == ekspresiTerakhir) return
+    fun enum(v: RiveAnimationView, nilai: Map<String, String>) {
+        val berubah = nilai.filter { (nama, n) -> enumTerakhir[nama] != n }
+        if (berubah.isEmpty()) return
         val vmi = v.stateMachines.firstOrNull()?.viewModelInstance
         if (vmi == null) {
             // State machine belum siap: coba lagi setelah frame berikutnya.
-            v.post { ekspresi(v, nilai) }
+            v.post { enum(v, nilai) }
             return
         }
-        runCatching { vmi.getEnumProperty(RiveKontrak.ViewModel.PROPERTI_EKSPRESI).value = nilai }
-            .onSuccess { ekspresiTerakhir = nilai }
-            .onFailure { Log.w(TAG, "Ekspresi '$nilai' tidak bisa diterapkan", it) }
+        berubah.forEach { (nama, n) ->
+            runCatching { vmi.getEnumProperty(nama).value = n }
+                .onSuccess { enumTerakhir[nama] = n }
+                .onFailure {
+                    // Catat sekali agar tidak dicoba ulang setiap recomposition.
+                    enumTerakhir[nama] = n
+                    Log.w(TAG, "Properti '$nama'='$n' tidak bisa diterapkan", it)
+                }
+        }
     }
 
     fun input(v: RiveAnimationView, nilai: Map<String, Boolean>) {
