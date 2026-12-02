@@ -6,20 +6,20 @@
     "b1:0|b2:0|b3:0|b4:0": "j1",
     "b1:0|b2:0|b3:0|d1:0": "j2",
     "b1:0|b2:0|b4:0|b3:0": "j3",
-    "b1:0|b2:0|b4:0|d1:0": "j4",
-    "b1:0|b2:0|d1:0|b3:0": "j5",
-    "b1:0|b2:0|d1:0|b4:0": "j6",
-    "b1:0|b3:0|b2:0|b4:0": "j7",
+    "b1:0|b2:0|b4:0|d1:0": "j3",
+    "b1:0|b2:0|d1:0|b3:0": "j4",
+    "b1:0|b2:0|d1:0|b4:0": "j5",
+    "b1:0|b3:0|b2:0|b4:0": "j6",
     "b1:0|b3:0|b2:0|d1:0": "j7",
-    "b1:0|b3:0|b4:0|b2:0": "j7",
-    "b1:0|b3:0|b4:0|d1:0": "j7",
-    "b1:0|b3:0|d1:0|b2:0": "j7",
-    "b1:0|b3:0|d1:0|b4:0": "j7",
-    "b1:0|b4:0|b2:0|b3:0": "j8",
-    "b1:0|b4:0|b2:0|d1:0": "j9",
-    "b1:0|b4:0|b3:0|b2:0": "j10",
-    "b1:0|b4:0|b3:0|d1:0": "j10",
-    "b1:0|b4:0|d1:0|b2:0": "j11",
+    "b1:0|b3:0|b4:0|b2:0": "j8",
+    "b1:0|b3:0|b4:0|d1:0": "j9",
+    "b1:0|b3:0|d1:0|b2:0": "j10",
+    "b1:0|b3:0|d1:0|b4:0": "j11",
+    "b1:0|b4:0|b2:0|b3:0": "j12",
+    "b1:0|b4:0|b2:0|d1:0": "j12",
+    "b1:0|b4:0|b3:0|b2:0": "j12",
+    "b1:0|b4:0|b3:0|d1:0": "j12",
+    "b1:0|b4:0|d1:0|b2:0": "j12",
     "b1:0|b4:0|d1:0|b3:0": "j12",
     "b1:0|d1:0|b2:0|b3:0": "j13",
     "b1:0|d1:0|b2:0|b4:0": "j14",
@@ -28,76 +28,76 @@
     "b1:0|d1:0|b4:0|b2:0": "j17",
     "b1:0|d1:0|b4:0|b3:0": "j18",
     "b2:0|b1:0|b3:0|b4:0": "j19",
-    "b2:0|b1:0|b3:0|d1:0": "j19",
-    "b2:0|b1:0|b4:0|b3:0": "j19",
-    "b2:0|b1:0|b4:0|d1:0": "j19",
-    "b2:0|b1:0|d1:0|b3:0": "j19",
-    "b2:0|b1:0|d1:0|b4:0": "j19",
-    "b2:0|b3:0|b1:0|b4:0": "j19",
-    "b2:0|b3:0|b1:0|d1:0": "j19",
-    "b2:0|b3:0|b4:0|b1:0": "j19",
-    "b2:0|b3:0|b4:0|d1:0": "j19",
-    "b2:0|b3:0|d1:0|b1:0": "j19",
-    "b2:0|b3:0|d1:0|b4:0": "j19",
-    "b2:0|b4:0|b1:0|b3:0": "j19",
-    "b2:0|b4:0|b1:0|d1:0": "j19",
-    "b2:0|b4:0|b3:0|b1:0": "j19",
-    "b2:0|b4:0|b3:0|d1:0": "j19",
-    "b2:0|b4:0|d1:0|b1:0": "j19",
-    "b2:0|b4:0|d1:0|b3:0": "j19",
-    "b2:0|d1:0|b1:0|b3:0": "j19",
-    "b2:0|d1:0|b1:0|b4:0": "j19",
-    "b2:0|d1:0|b3:0|b1:0": "j19",
-    "b2:0|d1:0|b3:0|b4:0": "j19",
-    "b2:0|d1:0|b4:0|b1:0": "j19",
-    "b2:0|d1:0|b4:0|b3:0": "j19",
-    "b3:0|b1:0|b2:0|b4:0": "j19",
-    "b3:0|b1:0|b2:0|d1:0": "j19",
-    "b3:0|b1:0|b4:0|b2:0": "j19",
-    "b3:0|b1:0|b4:0|d1:0": "j19",
-    "b3:0|b1:0|d1:0|b2:0": "j19",
-    "b3:0|b1:0|d1:0|b4:0": "j19",
-    "b3:0|b2:0|b1:0|b4:0": "j19",
-    "b3:0|b2:0|b1:0|d1:0": "j19",
-    "b3:0|b2:0|b4:0|b1:0": "j19",
-    "b3:0|b2:0|b4:0|d1:0": "j19",
-    "b3:0|b2:0|d1:0|b1:0": "j19",
-    "b3:0|b2:0|d1:0|b4:0": "j19",
-    "b3:0|b4:0|b1:0|b2:0": "j19",
-    "b3:0|b4:0|b1:0|d1:0": "j19",
-    "b3:0|b4:0|b2:0|b1:0": "j19",
-    "b3:0|b4:0|b2:0|d1:0": "j19",
-    "b3:0|b4:0|d1:0|b1:0": "j19",
-    "b3:0|b4:0|d1:0|b2:0": "j19",
-    "b3:0|d1:0|b1:0|b2:0": "j19",
-    "b3:0|d1:0|b1:0|b4:0": "j19",
-    "b3:0|d1:0|b2:0|b1:0": "j19",
-    "b3:0|d1:0|b2:0|b4:0": "j19",
-    "b3:0|d1:0|b4:0|b1:0": "j19",
-    "b3:0|d1:0|b4:0|b2:0": "j19",
-    "b4:0|b1:0|b2:0|b3:0": "j20",
-    "b4:0|b1:0|b2:0|d1:0": "j21",
-    "b4:0|b1:0|b3:0|b2:0": "j22",
-    "b4:0|b1:0|b3:0|d1:0": "j22",
-    "b4:0|b1:0|d1:0|b2:0": "j23",
-    "b4:0|b1:0|d1:0|b3:0": "j24",
-    "b4:0|b2:0|b1:0|b3:0": "j25",
-    "b4:0|b2:0|b1:0|d1:0": "j25",
-    "b4:0|b2:0|b3:0|b1:0": "j25",
-    "b4:0|b2:0|b3:0|d1:0": "j25",
-    "b4:0|b2:0|d1:0|b1:0": "j25",
-    "b4:0|b2:0|d1:0|b3:0": "j25",
-    "b4:0|b3:0|b1:0|b2:0": "j25",
-    "b4:0|b3:0|b1:0|d1:0": "j25",
-    "b4:0|b3:0|b2:0|b1:0": "j25",
-    "b4:0|b3:0|b2:0|d1:0": "j25",
-    "b4:0|b3:0|d1:0|b1:0": "j25",
-    "b4:0|b3:0|d1:0|b2:0": "j25",
-    "b4:0|d1:0|b1:0|b2:0": "j26",
-    "b4:0|d1:0|b1:0|b3:0": "j27",
-    "b4:0|d1:0|b2:0|b1:0": "j28",
-    "b4:0|d1:0|b2:0|b3:0": "j28",
-    "b4:0|d1:0|b3:0|b1:0": "j29",
+    "b2:0|b1:0|b3:0|d1:0": "j20",
+    "b2:0|b1:0|b4:0|b3:0": "j21",
+    "b2:0|b1:0|b4:0|d1:0": "j21",
+    "b2:0|b1:0|d1:0|b3:0": "j22",
+    "b2:0|b1:0|d1:0|b4:0": "j23",
+    "b2:0|b3:0|b1:0|b4:0": "j24",
+    "b2:0|b3:0|b1:0|d1:0": "j24",
+    "b2:0|b3:0|b4:0|b1:0": "j24",
+    "b2:0|b3:0|b4:0|d1:0": "j24",
+    "b2:0|b3:0|d1:0|b1:0": "j24",
+    "b2:0|b3:0|d1:0|b4:0": "j24",
+    "b2:0|b4:0|b1:0|b3:0": "j24",
+    "b2:0|b4:0|b1:0|d1:0": "j24",
+    "b2:0|b4:0|b3:0|b1:0": "j24",
+    "b2:0|b4:0|b3:0|d1:0": "j24",
+    "b2:0|b4:0|d1:0|b1:0": "j24",
+    "b2:0|b4:0|d1:0|b3:0": "j24",
+    "b2:0|d1:0|b1:0|b3:0": "j25",
+    "b2:0|d1:0|b1:0|b4:0": "j26",
+    "b2:0|d1:0|b3:0|b1:0": "j27",
+    "b2:0|d1:0|b3:0|b4:0": "j27",
+    "b2:0|d1:0|b4:0|b1:0": "j28",
+    "b2:0|d1:0|b4:0|b3:0": "j29",
+    "b3:0|b1:0|b2:0|b4:0": "j30",
+    "b3:0|b1:0|b2:0|d1:0": "j30",
+    "b3:0|b1:0|b4:0|b2:0": "j30",
+    "b3:0|b1:0|b4:0|d1:0": "j30",
+    "b3:0|b1:0|d1:0|b2:0": "j30",
+    "b3:0|b1:0|d1:0|b4:0": "j30",
+    "b3:0|b2:0|b1:0|b4:0": "j30",
+    "b3:0|b2:0|b1:0|d1:0": "j30",
+    "b3:0|b2:0|b4:0|b1:0": "j30",
+    "b3:0|b2:0|b4:0|d1:0": "j30",
+    "b3:0|b2:0|d1:0|b1:0": "j30",
+    "b3:0|b2:0|d1:0|b4:0": "j30",
+    "b3:0|b4:0|b1:0|b2:0": "j30",
+    "b3:0|b4:0|b1:0|d1:0": "j30",
+    "b3:0|b4:0|b2:0|b1:0": "j30",
+    "b3:0|b4:0|b2:0|d1:0": "j30",
+    "b3:0|b4:0|d1:0|b1:0": "j30",
+    "b3:0|b4:0|d1:0|b2:0": "j30",
+    "b3:0|d1:0|b1:0|b2:0": "j30",
+    "b3:0|d1:0|b1:0|b4:0": "j30",
+    "b3:0|d1:0|b2:0|b1:0": "j30",
+    "b3:0|d1:0|b2:0|b4:0": "j30",
+    "b3:0|d1:0|b4:0|b1:0": "j30",
+    "b3:0|d1:0|b4:0|b2:0": "j30",
+    "b4:0|b1:0|b2:0|b3:0": "j30",
+    "b4:0|b1:0|b2:0|d1:0": "j30",
+    "b4:0|b1:0|b3:0|b2:0": "j30",
+    "b4:0|b1:0|b3:0|d1:0": "j30",
+    "b4:0|b1:0|d1:0|b2:0": "j30",
+    "b4:0|b1:0|d1:0|b3:0": "j30",
+    "b4:0|b2:0|b1:0|b3:0": "j30",
+    "b4:0|b2:0|b1:0|d1:0": "j30",
+    "b4:0|b2:0|b3:0|b1:0": "j30",
+    "b4:0|b2:0|b3:0|d1:0": "j30",
+    "b4:0|b2:0|d1:0|b1:0": "j30",
+    "b4:0|b2:0|d1:0|b3:0": "j30",
+    "b4:0|b3:0|b1:0|b2:0": "j30",
+    "b4:0|b3:0|b1:0|d1:0": "j30",
+    "b4:0|b3:0|b2:0|b1:0": "j30",
+    "b4:0|b3:0|b2:0|d1:0": "j30",
+    "b4:0|b3:0|d1:0|b1:0": "j30",
+    "b4:0|b3:0|d1:0|b2:0": "j30",
+    "b4:0|d1:0|b1:0|b2:0": "j30",
+    "b4:0|d1:0|b1:0|b3:0": "j30",
+    "b4:0|d1:0|b2:0|b1:0": "j30",
+    "b4:0|d1:0|b2:0|b3:0": "j30",
+    "b4:0|d1:0|b3:0|b1:0": "j30",
     "b4:0|d1:0|b3:0|b2:0": "j30",
     "d1:0|b1:0|b2:0|b3:0": "j31",
     "d1:0|b1:0|b2:0|b4:0": "j32",
@@ -106,22 +106,22 @@
     "d1:0|b1:0|b4:0|b2:0": "j35",
     "d1:0|b1:0|b4:0|b3:0": "j36",
     "d1:0|b2:0|b1:0|b3:0": "j37",
-    "d1:0|b2:0|b1:0|b4:0": "j37",
-    "d1:0|b2:0|b3:0|b1:0": "j37",
-    "d1:0|b2:0|b3:0|b4:0": "j37",
-    "d1:0|b2:0|b4:0|b1:0": "j37",
-    "d1:0|b2:0|b4:0|b3:0": "j37",
-    "d1:0|b3:0|b1:0|b2:0": "j38",
-    "d1:0|b3:0|b1:0|b4:0": "j39",
-    "d1:0|b3:0|b2:0|b1:0": "j40",
-    "d1:0|b3:0|b2:0|b4:0": "j40",
-    "d1:0|b3:0|b4:0|b1:0": "j41",
+    "d1:0|b2:0|b1:0|b4:0": "j38",
+    "d1:0|b2:0|b3:0|b1:0": "j39",
+    "d1:0|b2:0|b3:0|b4:0": "j39",
+    "d1:0|b2:0|b4:0|b1:0": "j40",
+    "d1:0|b2:0|b4:0|b3:0": "j41",
+    "d1:0|b3:0|b1:0|b2:0": "j42",
+    "d1:0|b3:0|b1:0|b4:0": "j42",
+    "d1:0|b3:0|b2:0|b1:0": "j42",
+    "d1:0|b3:0|b2:0|b4:0": "j42",
+    "d1:0|b3:0|b4:0|b1:0": "j42",
     "d1:0|b3:0|b4:0|b2:0": "j42",
     "d1:0|b4:0|b1:0|b2:0": "j43",
     "d1:0|b4:0|b1:0|b3:0": "j44",
     "d1:0|b4:0|b2:0|b1:0": "j45",
-    "d1:0|b4:0|b2:0|b3:0": "j45",
-    "d1:0|b4:0|b3:0|b1:0": "j46",
+    "d1:0|b4:0|b2:0|b3:0": "j46",
+    "d1:0|b4:0|b3:0|b1:0": "j47",
     "d1:0|b4:0|b3:0|b2:0": "j47"
    },
    "jejak": {
@@ -144,29 +144,29 @@
        "nilai": null
       },
       {
-       "jenis": "PE-02",
+       "jenis": "PE-01",
        "baris": 2,
+       "nilai": "jalan"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 3,
        "nilai": "salam='Halo, aku Pyt'"
       },
       {
        "jenis": "BARIS",
-       "baris": 3,
+       "baris": 4,
        "nilai": null
       },
       {
        "jenis": "PE-04",
-       "baris": 3,
+       "baris": 4,
        "nilai": "Halo, aku Pyt"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-01",
-       "baris": 4,
-       "nilai": "jalan"
       }
      ],
      "keluaran": [
@@ -196,9 +196,9 @@
        "nilai": null
       },
       {
-       "jenis": "PE-02",
+       "jenis": "PE-01",
        "baris": 2,
-       "nilai": "salam='Halo, aku Pyt'"
+       "nilai": "jalan"
       },
       {
        "jenis": "BARIS",
@@ -206,9 +206,9 @@
        "nilai": null
       },
       {
-       "jenis": "PE-04",
+       "jenis": "PE-02",
        "baris": 3,
-       "nilai": "Halo, aku Pyt"
+       "nilai": "salam='Halo, aku Pyt'"
       },
       {
        "jenis": "BARIS",
@@ -221,351 +221,13 @@
        "nilai": "salam='Halo, aku nama'"
       }
      ],
-     "keluaran": [
-      "Halo, aku Pyt"
-     ],
+     "keluaran": [],
      "galat": null,
      "barisGalat": null,
-     "barisPenyebab": 3,
-     "umpanBalik": 3
+     "barisPenyebab": 2,
+     "umpanBalik": 2
     },
     "j3": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 2,
-       "nilai": "salam='Halo, aku Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-01",
-       "baris": 3,
-       "nilai": "jalan"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-04",
-       "baris": 4,
-       "nilai": "Halo, aku Pyt"
-      }
-     ],
-     "keluaran": [
-      "Halo, aku Pyt"
-     ],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 3,
-     "umpanBalik": 4
-    },
-    "j4": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 2,
-       "nilai": "salam='Halo, aku Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-01",
-       "baris": 3,
-       "nilai": "jalan"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-03",
-       "baris": 4,
-       "nilai": "salam='Halo, aku nama'"
-      }
-     ],
-     "keluaran": [],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 3,
-     "umpanBalik": 2
-    },
-    "j5": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 2,
-       "nilai": "salam='Halo, aku Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-03",
-       "baris": 3,
-       "nilai": "salam='Halo, aku nama'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-04",
-       "baris": 4,
-       "nilai": "Halo, aku nama"
-      }
-     ],
-     "keluaran": [
-      "Halo, aku nama"
-     ],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 4,
-     "umpanBalik": 1
-    },
-    "j6": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 2,
-       "nilai": "salam='Halo, aku Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-03",
-       "baris": 3,
-       "nilai": "salam='Halo, aku nama'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-01",
-       "baris": 4,
-       "nilai": "jalan"
-      }
-     ],
-     "keluaran": [],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 4,
-     "umpanBalik": 2
-    },
-    "j7": {
-     "hasil": "GALAT",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-09",
-       "baris": 2,
-       "nilai": "NameError"
-      }
-     ],
-     "keluaran": [],
-     "galat": "NameError",
-     "barisGalat": 2,
-     "barisPenyebab": 2,
-     "umpanBalik": 5
-    },
-    "j8": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-01",
-       "baris": 2,
-       "nilai": "jalan"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 3,
-       "nilai": "salam='Halo, aku Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-04",
-       "baris": 4,
-       "nilai": "Halo, aku Pyt"
-      }
-     ],
-     "keluaran": [
-      "Halo, aku Pyt"
-     ],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 2,
-     "umpanBalik": 4
-    },
-    "j9": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-01",
-       "baris": 2,
-       "nilai": "jalan"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 3,
-       "nilai": "salam='Halo, aku Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-03",
-       "baris": 4,
-       "nilai": "salam='Halo, aku nama'"
-      }
-     ],
-     "keluaran": [],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 2,
-     "umpanBalik": 2
-    },
-    "j10": {
      "hasil": "GALAT",
      "peristiwa": [
       {
@@ -605,7 +267,7 @@
      "barisPenyebab": 3,
      "umpanBalik": 5
     },
-    "j11": {
+    "j4": {
      "hasil": "SALAH",
      "peristiwa": [
       {
@@ -655,7 +317,7 @@
      "barisPenyebab": 2,
      "umpanBalik": 2
     },
-    "j12": {
+    "j5": {
      "hasil": "SALAH",
      "peristiwa": [
       {
@@ -704,10 +366,500 @@
      ],
      "galat": null,
      "barisGalat": null,
-     "barisPenyebab": 2,
+     "barisPenyebab": 4,
      "umpanBalik": 1
     },
+    "j6": {
+     "hasil": "BENAR",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 2,
+       "nilai": "salam='Halo, aku Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 3,
+       "nilai": "jalan"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-04",
+       "baris": 4,
+       "nilai": "Halo, aku Pyt"
+      }
+     ],
+     "keluaran": [
+      "Halo, aku Pyt"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": null,
+     "umpanBalik": 0
+    },
+    "j7": {
+     "hasil": "SALAH",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 2,
+       "nilai": "salam='Halo, aku Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 3,
+       "nilai": "jalan"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-03",
+       "baris": 4,
+       "nilai": "salam='Halo, aku nama'"
+      }
+     ],
+     "keluaran": [],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 3,
+     "umpanBalik": 2
+    },
+    "j8": {
+     "hasil": "SALAH",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 2,
+       "nilai": "salam='Halo, aku Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-04",
+       "baris": 3,
+       "nilai": "Halo, aku Pyt"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 4,
+       "nilai": "jalan"
+      }
+     ],
+     "keluaran": [
+      "Halo, aku Pyt"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 3,
+     "umpanBalik": 4
+    },
+    "j9": {
+     "hasil": "SALAH",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 2,
+       "nilai": "salam='Halo, aku Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-04",
+       "baris": 3,
+       "nilai": "Halo, aku Pyt"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-03",
+       "baris": 4,
+       "nilai": "salam='Halo, aku nama'"
+      }
+     ],
+     "keluaran": [
+      "Halo, aku Pyt"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 3,
+     "umpanBalik": 3
+    },
+    "j10": {
+     "hasil": "SALAH",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 2,
+       "nilai": "salam='Halo, aku Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-03",
+       "baris": 3,
+       "nilai": "salam='Halo, aku nama'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 4,
+       "nilai": "jalan"
+      }
+     ],
+     "keluaran": [],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 4,
+     "umpanBalik": 2
+    },
+    "j11": {
+     "hasil": "SALAH",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 2,
+       "nilai": "salam='Halo, aku Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-03",
+       "baris": 3,
+       "nilai": "salam='Halo, aku nama'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-04",
+       "baris": 4,
+       "nilai": "Halo, aku nama"
+      }
+     ],
+     "keluaran": [
+      "Halo, aku nama"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 4,
+     "umpanBalik": 1
+    },
+    "j12": {
+     "hasil": "GALAT",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-09",
+       "baris": 2,
+       "nilai": "NameError"
+      }
+     ],
+     "keluaran": [],
+     "galat": "NameError",
+     "barisGalat": 2,
+     "barisPenyebab": 2,
+     "umpanBalik": 5
+    },
     "j13": {
+     "hasil": "SALAH",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 2,
+       "nilai": "salam='Halo, aku nama'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 3,
+       "nilai": "jalan"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-03",
+       "baris": 4,
+       "nilai": "salam='Halo, aku Pyt'"
+      }
+     ],
+     "keluaran": [],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 3,
+     "umpanBalik": 2
+    },
+    "j14": {
+     "hasil": "SALAH",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 2,
+       "nilai": "salam='Halo, aku nama'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 3,
+       "nilai": "jalan"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-04",
+       "baris": 4,
+       "nilai": "Halo, aku nama"
+      }
+     ],
+     "keluaran": [
+      "Halo, aku nama"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 4,
+     "umpanBalik": 1
+    },
+    "j15": {
+     "hasil": "SALAH",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 2,
+       "nilai": "salam='Halo, aku nama'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-03",
+       "baris": 3,
+       "nilai": "salam='Halo, aku Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 4,
+       "nilai": "jalan"
+      }
+     ],
+     "keluaran": [],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 4,
+     "umpanBalik": 2
+    },
+    "j16": {
      "hasil": "SALAH",
      "peristiwa": [
       {
@@ -759,160 +911,6 @@
      "barisPenyebab": 4,
      "umpanBalik": 3
     },
-    "j14": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 2,
-       "nilai": "salam='Halo, aku nama'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-03",
-       "baris": 3,
-       "nilai": "salam='Halo, aku Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-01",
-       "baris": 4,
-       "nilai": "jalan"
-      }
-     ],
-     "keluaran": [],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 4,
-     "umpanBalik": 2
-    },
-    "j15": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 2,
-       "nilai": "salam='Halo, aku nama'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-04",
-       "baris": 3,
-       "nilai": "Halo, aku nama"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-03",
-       "baris": 4,
-       "nilai": "salam='Halo, aku Pyt'"
-      }
-     ],
-     "keluaran": [
-      "Halo, aku nama"
-     ],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 3,
-     "umpanBalik": 1
-    },
-    "j16": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 2,
-       "nilai": "salam='Halo, aku nama'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-04",
-       "baris": 3,
-       "nilai": "Halo, aku nama"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-01",
-       "baris": 4,
-       "nilai": "jalan"
-      }
-     ],
-     "keluaran": [
-      "Halo, aku nama"
-     ],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 3,
-     "umpanBalik": 1
-    },
     "j17": {
      "hasil": "SALAH",
      "peristiwa": [
@@ -942,9 +940,9 @@
        "nilai": null
       },
       {
-       "jenis": "PE-01",
+       "jenis": "PE-04",
        "baris": 3,
-       "nilai": "jalan"
+       "nilai": "Halo, aku nama"
       },
       {
        "jenis": "BARIS",
@@ -952,16 +950,18 @@
        "nilai": null
       },
       {
-       "jenis": "PE-03",
+       "jenis": "PE-01",
        "baris": 4,
-       "nilai": "salam='Halo, aku Pyt'"
+       "nilai": "jalan"
       }
      ],
-     "keluaran": [],
+     "keluaran": [
+      "Halo, aku nama"
+     ],
      "galat": null,
      "barisGalat": null,
      "barisPenyebab": 3,
-     "umpanBalik": 2
+     "umpanBalik": 1
     },
     "j18": {
      "hasil": "SALAH",
@@ -992,9 +992,9 @@
        "nilai": null
       },
       {
-       "jenis": "PE-01",
+       "jenis": "PE-04",
        "baris": 3,
-       "nilai": "jalan"
+       "nilai": "Halo, aku nama"
       },
       {
        "jenis": "BARIS",
@@ -1002,9 +1002,9 @@
        "nilai": null
       },
       {
-       "jenis": "PE-04",
+       "jenis": "PE-03",
        "baris": 4,
-       "nilai": "Halo, aku nama"
+       "nilai": "salam='Halo, aku Pyt'"
       }
      ],
      "keluaran": [
@@ -1016,7 +1016,7 @@
      "umpanBalik": 1
     },
     "j19": {
-     "hasil": "GALAT",
+     "hasil": "BENAR",
      "peristiwa": [
       {
        "jenis": "BARIS",
@@ -1024,16 +1024,48 @@
        "nilai": null
       },
       {
-       "jenis": "PE-09",
+       "jenis": "PE-01",
        "baris": 1,
-       "nilai": "NameError"
+       "nilai": "jalan"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 2,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 3,
+       "nilai": "salam='Halo, aku Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-04",
+       "baris": 4,
+       "nilai": "Halo, aku Pyt"
       }
      ],
-     "keluaran": [],
-     "galat": "NameError",
-     "barisGalat": 1,
-     "barisPenyebab": 1,
-     "umpanBalik": 5
+     "keluaran": [
+      "Halo, aku Pyt"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": null,
+     "umpanBalik": 0
     },
     "j20": {
      "hasil": "SALAH",
@@ -1074,58 +1106,6 @@
        "nilai": null
       },
       {
-       "jenis": "PE-04",
-       "baris": 4,
-       "nilai": "Halo, aku Pyt"
-      }
-     ],
-     "keluaran": [
-      "Halo, aku Pyt"
-     ],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 1,
-     "umpanBalik": 4
-    },
-    "j21": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-01",
-       "baris": 1,
-       "nilai": "jalan"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 2,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 3,
-       "nilai": "salam='Halo, aku Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
        "jenis": "PE-03",
        "baris": 4,
        "nilai": "salam='Halo, aku nama'"
@@ -1137,7 +1117,7 @@
      "barisPenyebab": 1,
      "umpanBalik": 2
     },
-    "j22": {
+    "j21": {
      "hasil": "GALAT",
      "peristiwa": [
       {
@@ -1176,6 +1156,56 @@
      "barisGalat": 3,
      "barisPenyebab": 3,
      "umpanBalik": 5
+    },
+    "j22": {
+     "hasil": "SALAH",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 1,
+       "nilai": "jalan"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 2,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 3,
+       "nilai": "salam='Halo, aku nama'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-03",
+       "baris": 4,
+       "nilai": "salam='Halo, aku Pyt'"
+      }
+     ],
+     "keluaran": [],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 1,
+     "umpanBalik": 2
     },
     "j23": {
      "hasil": "SALAH",
@@ -1216,56 +1246,6 @@
        "nilai": null
       },
       {
-       "jenis": "PE-03",
-       "baris": 4,
-       "nilai": "salam='Halo, aku Pyt'"
-      }
-     ],
-     "keluaran": [],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 1,
-     "umpanBalik": 2
-    },
-    "j24": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-01",
-       "baris": 1,
-       "nilai": "jalan"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 2,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 3,
-       "nilai": "salam='Halo, aku nama'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
        "jenis": "PE-04",
        "baris": 4,
        "nilai": "Halo, aku nama"
@@ -1276,10 +1256,10 @@
      ],
      "galat": null,
      "barisGalat": null,
-     "barisPenyebab": 1,
+     "barisPenyebab": 4,
      "umpanBalik": 1
     },
-    "j25": {
+    "j24": {
      "hasil": "GALAT",
      "peristiwa": [
       {
@@ -1308,6 +1288,56 @@
      "barisGalat": 2,
      "barisPenyebab": 2,
      "umpanBalik": 5
+    },
+    "j25": {
+     "hasil": "SALAH",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 1,
+       "nilai": "jalan"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 2,
+       "nilai": "salam='Halo, aku nama'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 3,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-03",
+       "baris": 4,
+       "nilai": "salam='Halo, aku Pyt'"
+      }
+     ],
+     "keluaran": [],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 1,
+     "umpanBalik": 2
     },
     "j26": {
      "hasil": "SALAH",
@@ -1348,56 +1378,6 @@
        "nilai": null
       },
       {
-       "jenis": "PE-03",
-       "baris": 4,
-       "nilai": "salam='Halo, aku Pyt'"
-      }
-     ],
-     "keluaran": [],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 1,
-     "umpanBalik": 2
-    },
-    "j27": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-01",
-       "baris": 1,
-       "nilai": "jalan"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 2,
-       "nilai": "salam='Halo, aku nama'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 3,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
        "jenis": "PE-04",
        "baris": 4,
        "nilai": "Halo, aku nama"
@@ -1408,10 +1388,10 @@
      ],
      "galat": null,
      "barisGalat": null,
-     "barisPenyebab": 1,
+     "barisPenyebab": 4,
      "umpanBalik": 1
     },
-    "j28": {
+    "j27": {
      "hasil": "GALAT",
      "peristiwa": [
       {
@@ -1451,7 +1431,7 @@
      "barisPenyebab": 3,
      "umpanBalik": 5
     },
-    "j29": {
+    "j28": {
      "hasil": "SALAH",
      "peristiwa": [
       {
@@ -1500,10 +1480,10 @@
      ],
      "galat": null,
      "barisGalat": null,
-     "barisPenyebab": 1,
+     "barisPenyebab": 3,
      "umpanBalik": 1
     },
-    "j30": {
+    "j29": {
      "hasil": "GALAT",
      "peristiwa": [
       {
@@ -1555,7 +1535,179 @@
      "barisPenyebab": 4,
      "umpanBalik": 5
     },
+    "j30": {
+     "hasil": "GALAT",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-09",
+       "baris": 1,
+       "nilai": "NameError"
+      }
+     ],
+     "keluaran": [],
+     "galat": "NameError",
+     "barisGalat": 1,
+     "barisPenyebab": 1,
+     "umpanBalik": 5
+    },
     "j31": {
+     "hasil": "SALAH",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "salam='Halo, aku nama'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 2,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 3,
+       "nilai": "jalan"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-03",
+       "baris": 4,
+       "nilai": "salam='Halo, aku Pyt'"
+      }
+     ],
+     "keluaran": [],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 3,
+     "umpanBalik": 2
+    },
+    "j32": {
+     "hasil": "SALAH",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "salam='Halo, aku nama'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 2,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 3,
+       "nilai": "jalan"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-04",
+       "baris": 4,
+       "nilai": "Halo, aku nama"
+      }
+     ],
+     "keluaran": [
+      "Halo, aku nama"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 4,
+     "umpanBalik": 1
+    },
+    "j33": {
+     "hasil": "SALAH",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "salam='Halo, aku nama'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 2,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-03",
+       "baris": 3,
+       "nilai": "salam='Halo, aku Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 4,
+       "nilai": "jalan"
+      }
+     ],
+     "keluaran": [],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 4,
+     "umpanBalik": 2
+    },
+    "j34": {
      "hasil": "SALAH",
      "peristiwa": [
       {
@@ -1607,160 +1759,6 @@
      "barisPenyebab": 4,
      "umpanBalik": 3
     },
-    "j32": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "salam='Halo, aku nama'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 2,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-03",
-       "baris": 3,
-       "nilai": "salam='Halo, aku Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-01",
-       "baris": 4,
-       "nilai": "jalan"
-      }
-     ],
-     "keluaran": [],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 4,
-     "umpanBalik": 2
-    },
-    "j33": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "salam='Halo, aku nama'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 2,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-04",
-       "baris": 3,
-       "nilai": "Halo, aku nama"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-03",
-       "baris": 4,
-       "nilai": "salam='Halo, aku Pyt'"
-      }
-     ],
-     "keluaran": [
-      "Halo, aku nama"
-     ],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 3,
-     "umpanBalik": 1
-    },
-    "j34": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "salam='Halo, aku nama'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 2,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-04",
-       "baris": 3,
-       "nilai": "Halo, aku nama"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-01",
-       "baris": 4,
-       "nilai": "jalan"
-      }
-     ],
-     "keluaran": [
-      "Halo, aku nama"
-     ],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 3,
-     "umpanBalik": 1
-    },
     "j35": {
      "hasil": "SALAH",
      "peristiwa": [
@@ -1790,9 +1788,9 @@
        "nilai": null
       },
       {
-       "jenis": "PE-01",
+       "jenis": "PE-04",
        "baris": 3,
-       "nilai": "jalan"
+       "nilai": "Halo, aku nama"
       },
       {
        "jenis": "BARIS",
@@ -1800,16 +1798,18 @@
        "nilai": null
       },
       {
-       "jenis": "PE-03",
+       "jenis": "PE-01",
        "baris": 4,
-       "nilai": "salam='Halo, aku Pyt'"
+       "nilai": "jalan"
       }
      ],
-     "keluaran": [],
+     "keluaran": [
+      "Halo, aku nama"
+     ],
      "galat": null,
      "barisGalat": null,
      "barisPenyebab": 3,
-     "umpanBalik": 2
+     "umpanBalik": 1
     },
     "j36": {
      "hasil": "SALAH",
@@ -1840,91 +1840,9 @@
        "nilai": null
       },
       {
-       "jenis": "PE-01",
-       "baris": 3,
-       "nilai": "jalan"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
        "jenis": "PE-04",
-       "baris": 4,
-       "nilai": "Halo, aku nama"
-      }
-     ],
-     "keluaran": [
-      "Halo, aku nama"
-     ],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 3,
-     "umpanBalik": 1
-    },
-    "j37": {
-     "hasil": "GALAT",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "salam='Halo, aku nama'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-09",
-       "baris": 2,
-       "nilai": "NameError"
-      }
-     ],
-     "keluaran": [],
-     "galat": "NameError",
-     "barisGalat": 2,
-     "barisPenyebab": 2,
-     "umpanBalik": 5
-    },
-    "j38": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "salam='Halo, aku nama'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-04",
-       "baris": 2,
-       "nilai": "Halo, aku nama"
-      },
-      {
-       "jenis": "BARIS",
        "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 3,
-       "nilai": "nama='Pyt'"
+       "nilai": "Halo, aku nama"
       },
       {
        "jenis": "BARIS",
@@ -1942,208 +1860,10 @@
      ],
      "galat": null,
      "barisGalat": null,
-     "barisPenyebab": 2,
-     "umpanBalik": 1
-    },
-    "j39": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "salam='Halo, aku nama'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-04",
-       "baris": 2,
-       "nilai": "Halo, aku nama"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 3,
-       "nilai": "nama='Pyt'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-01",
-       "baris": 4,
-       "nilai": "jalan"
-      }
-     ],
-     "keluaran": [
-      "Halo, aku nama"
-     ],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 2,
-     "umpanBalik": 1
-    },
-    "j40": {
-     "hasil": "GALAT",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "salam='Halo, aku nama'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-04",
-       "baris": 2,
-       "nilai": "Halo, aku nama"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-09",
-       "baris": 3,
-       "nilai": "NameError"
-      }
-     ],
-     "keluaran": [
-      "Halo, aku nama"
-     ],
-     "galat": "NameError",
-     "barisGalat": 3,
      "barisPenyebab": 3,
-     "umpanBalik": 5
-    },
-    "j41": {
-     "hasil": "SALAH",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "salam='Halo, aku nama'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-04",
-       "baris": 2,
-       "nilai": "Halo, aku nama"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-01",
-       "baris": 3,
-       "nilai": "jalan"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 4,
-       "nilai": "nama='Pyt'"
-      }
-     ],
-     "keluaran": [
-      "Halo, aku nama"
-     ],
-     "galat": null,
-     "barisGalat": null,
-     "barisPenyebab": 2,
      "umpanBalik": 1
     },
-    "j42": {
-     "hasil": "GALAT",
-     "peristiwa": [
-      {
-       "jenis": "BARIS",
-       "baris": 1,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-02",
-       "baris": 1,
-       "nilai": "salam='Halo, aku nama'"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 2,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-04",
-       "baris": 2,
-       "nilai": "Halo, aku nama"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 3,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-01",
-       "baris": 3,
-       "nilai": "jalan"
-      },
-      {
-       "jenis": "BARIS",
-       "baris": 4,
-       "nilai": null
-      },
-      {
-       "jenis": "PE-09",
-       "baris": 4,
-       "nilai": "NameError"
-      }
-     ],
-     "keluaran": [
-      "Halo, aku nama"
-     ],
-     "galat": "NameError",
-     "barisGalat": 4,
-     "barisPenyebab": 4,
-     "umpanBalik": 5
-    },
-    "j43": {
+    "j37": {
      "hasil": "SALAH",
      "peristiwa": [
       {
@@ -2193,7 +1913,7 @@
      "barisPenyebab": 2,
      "umpanBalik": 2
     },
-    "j44": {
+    "j38": {
      "hasil": "SALAH",
      "peristiwa": [
       {
@@ -2242,10 +1962,10 @@
      ],
      "galat": null,
      "barisGalat": null,
-     "barisPenyebab": 2,
+     "barisPenyebab": 4,
      "umpanBalik": 1
     },
-    "j45": {
+    "j39": {
      "hasil": "GALAT",
      "peristiwa": [
       {
@@ -2285,7 +2005,7 @@
      "barisPenyebab": 3,
      "umpanBalik": 5
     },
-    "j46": {
+    "j40": {
      "hasil": "SALAH",
      "peristiwa": [
       {
@@ -2334,10 +2054,10 @@
      ],
      "galat": null,
      "barisGalat": null,
-     "barisPenyebab": 2,
+     "barisPenyebab": 3,
      "umpanBalik": 1
     },
-    "j47": {
+    "j41": {
      "hasil": "GALAT",
      "peristiwa": [
       {
@@ -2388,12 +2108,292 @@
      "barisGalat": 4,
      "barisPenyebab": 4,
      "umpanBalik": 5
+    },
+    "j42": {
+     "hasil": "GALAT",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "salam='Halo, aku nama'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-09",
+       "baris": 2,
+       "nilai": "NameError"
+      }
+     ],
+     "keluaran": [],
+     "galat": "NameError",
+     "barisGalat": 2,
+     "barisPenyebab": 2,
+     "umpanBalik": 5
+    },
+    "j43": {
+     "hasil": "SALAH",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "salam='Halo, aku nama'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-04",
+       "baris": 2,
+       "nilai": "Halo, aku nama"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 3,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 4,
+       "nilai": "jalan"
+      }
+     ],
+     "keluaran": [
+      "Halo, aku nama"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 2,
+     "umpanBalik": 1
+    },
+    "j44": {
+     "hasil": "SALAH",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "salam='Halo, aku nama'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-04",
+       "baris": 2,
+       "nilai": "Halo, aku nama"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 3,
+       "nilai": "nama='Pyt'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-03",
+       "baris": 4,
+       "nilai": "salam='Halo, aku Pyt'"
+      }
+     ],
+     "keluaran": [
+      "Halo, aku nama"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 2,
+     "umpanBalik": 1
+    },
+    "j45": {
+     "hasil": "SALAH",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "salam='Halo, aku nama'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-04",
+       "baris": 2,
+       "nilai": "Halo, aku nama"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 3,
+       "nilai": "jalan"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 4,
+       "nilai": "nama='Pyt'"
+      }
+     ],
+     "keluaran": [
+      "Halo, aku nama"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 2,
+     "umpanBalik": 1
+    },
+    "j46": {
+     "hasil": "GALAT",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "salam='Halo, aku nama'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-04",
+       "baris": 2,
+       "nilai": "Halo, aku nama"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-01",
+       "baris": 3,
+       "nilai": "jalan"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 4,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-09",
+       "baris": 4,
+       "nilai": "NameError"
+      }
+     ],
+     "keluaran": [
+      "Halo, aku nama"
+     ],
+     "galat": "NameError",
+     "barisGalat": 4,
+     "barisPenyebab": 4,
+     "umpanBalik": 5
+    },
+    "j47": {
+     "hasil": "GALAT",
+     "peristiwa": [
+      {
+       "jenis": "BARIS",
+       "baris": 1,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-02",
+       "baris": 1,
+       "nilai": "salam='Halo, aku nama'"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 2,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-04",
+       "baris": 2,
+       "nilai": "Halo, aku nama"
+      },
+      {
+       "jenis": "BARIS",
+       "baris": 3,
+       "nilai": null
+      },
+      {
+       "jenis": "PE-09",
+       "baris": 3,
+       "nilai": "NameError"
+      }
+     ],
+     "keluaran": [
+      "Halo, aku nama"
+     ],
+     "galat": "NameError",
+     "barisGalat": 3,
+     "barisPenyebab": 3,
+     "umpanBalik": 5
     }
    },
    "statistik": {
     "susunan": 120,
     "jejakBerbeda": 47,
-    "susunanBenar": 1,
+    "susunanBenar": 3,
     "indentasiTidakSah": 0
    }
   }

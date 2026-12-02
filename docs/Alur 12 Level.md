@@ -92,6 +92,8 @@ Animasi yang dibutuhkan:
 
 ## Level 3 · Salam
 
+> **Diubah 2026-12-02 (pemilik proyek):** Pyt berjalan ke puncak bukit dulu, baru menyapa. Jawaban di `data/spec/L03.json`: `nama = "Pyt"`, `pyt.jalan()`, `salam = "Halo, aku " + nama`, `print(salam)` (3 susunan benar karena `pyt.jalan()` boleh di mana saja sebelum `print(salam)`). Saat Benar, Pyt meraung (`isRoar`) lalu tiga balon telur muncul (`isFinish`). Tabel di bawah masih urutan lama.
+
 Adegan: Pyt menyapa "Halo, aku Pyt", lalu berjalan ke puncak bukit.
 
 Blok:

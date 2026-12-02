@@ -189,6 +189,7 @@ class PuzzleViewModel @Inject constructor(
                         it.copy(mode = ModePuzzle.MEMERAGAKAN, keadaan = KeadaanPeragaan.awal(p.jumlahBaris), petunjukTampil = false)
                     }
                     pemutar.putar(langkah, p.jumlahBaris) { k -> _state.update { it.copy(keadaan = k) } }
+                    if (jejak.hasil == Hasil.BENAR) panggung.benar()
                     _state.update {
                         it.copy(mode = ModePuzzle.HASIL, umpanBalik = ub, tokenSorot = listOfNotNull(sorot).toMap())
                     }

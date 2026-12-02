@@ -82,6 +82,14 @@ class PanggungRive(
         delay(durasi.aksiMs)
     }
 
+    /** Adegan penutup panggung saat susunan benar (mis. raung lalu telur di L03): input dinyalakan satu per satu. */
+    suspend fun benar() {
+        RiveKontrak.inputBenar(levelId).forEach { nama ->
+            _input.value = _input.value + (nama to true)
+            delay(durasi.aksiMs)
+        }
+    }
+
     fun reset() {
         _ekspresi.value = RiveKontrak.Ekspresi.NETRAL
         hitungan.clear()

@@ -102,6 +102,16 @@ object RiveKontrak {
         else -> null
     }
 
+    /**
+     * Input Rive yang dinyalakan berurutan setelah peragaan susunan benar selesai (kosong bila level tidak punya
+     * adegan penutup). L03: Pyt meraung, lalu tiga balon telur muncul, penutup Bab 1. `isFinish` hanya berjalan
+     * setelah `isRoar` (keputusan pemilik proyek dan uji inspector 2026-12-02).
+     */
+    fun inputBenar(levelId: String): List<String> = when (levelId) {
+        "L03" -> listOf(Input.Level3.MERAUNG, Input.Level3.SELESAI)
+        else -> emptyList()
+    }
+
     /** View Model `Dragon` (head, full, hatch, finish, level1&2, level3–5, 7, 8, 10 & 11) dan `Scene` (level 6, 9, 12). */
     object ViewModel {
         const val DRAGON = "Dragon"
