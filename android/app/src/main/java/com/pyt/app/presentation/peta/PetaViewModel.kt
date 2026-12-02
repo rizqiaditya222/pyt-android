@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pyt.app.domain.model.LevelPeta
 import com.pyt.app.domain.model.Peta
+import com.pyt.app.domain.model.StatusLevel
 import com.pyt.app.domain.repository.KatalogRepository
 import com.pyt.app.domain.repository.LevelRepository
 import com.pyt.app.domain.repository.ProgresRepository
@@ -38,6 +39,9 @@ class PetaViewModel @Inject constructor(
     private val _state = MutableStateFlow(PetaUiState())
     val state: StateFlow<PetaUiState> = _state.asStateFlow()
 
+    /** Id level yang diketuk pemain. Diatur ulang setiap kali status progres berubah. */
+    private var pilihanPemain: String? = null
+
     init {
         viewModelScope.launch {
             val bab = katalog.bab()
@@ -47,10 +51,15 @@ class PetaViewModel @Inject constructor(
                     .onFailure { Log.e(TAG, "Gagal memuat ${info.id}", it) }
                     .getOrNull()
             }.toMap()
+            var statusLama: Map<String, StatusLevel>? = null
             combine(progres.status, progres.levelBaruSelesai, ::Pair).collect { (status, baruSelesai) ->
                 val peta = susunPeta(bab, level, status, jumlahSoal)
+                // Node yang diketuk pemain hanya bertahan sampai progres berubah. Setelah level selesai,
+                // kartu kembali ke level aktif (uji perangkat 2026-12-02: kartu tertahan di L02 "Ulangi").
+                if (status != statusLama) pilihanPemain = null
+                statusLama = status
                 _state.update { s ->
-                    val dipilihBaru = s.dipilih?.let { lama -> peta.level.first { it.info.id == lama.info.id } }
+                    val dipilihBaru = pilihanPemain?.let { id -> peta.level.firstOrNull { it.info.id == id } }
                     PetaUiState(
                         peta, dipilihBaru ?: peta.levelAktif,
                         if (baruSelesai != null) RiveKontrak.Ekspresi.GEMBIRA else RiveKontrak.Ekspresi.NETRAL,
@@ -60,7 +69,10 @@ class PetaViewModel @Inject constructor(
         }
     }
 
-    fun pilih(level: LevelPeta) = _state.update { it.copy(dipilih = level) }
+    fun pilih(level: LevelPeta) {
+        pilihanPemain = level.info.id
+        _state.update { it.copy(dipilih = level) }
+    }
 
     private companion object {
         const val TAG = "Peta"
