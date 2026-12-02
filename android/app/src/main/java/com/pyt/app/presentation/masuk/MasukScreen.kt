@@ -1,6 +1,5 @@
 package com.pyt.app.presentation.masuk
 
-import app.rive.runtime.kotlin.core.Alignment as RiveAlignment
 import app.rive.runtime.kotlin.core.Fit
 import com.pyt.app.presentation.peragaan.RiveKontrak
 import com.pyt.app.presentation.peragaan.RiveArtboard
@@ -12,12 +11,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -76,19 +77,29 @@ private fun LatarMasuk(awanAtas: Boolean, awanBawahY: Int, isi: @Composable BoxS
             Modifier.align(Alignment.TopEnd).offset(50.dp, awanBawahY.dp).size(240.dp, 100.dp)
                 .background(PytWarna.awanMasuk, RoundedCornerShape(60.dp)),
         )
-        // Rive `pyt/head` besar di bawah, terpotong seperti desain.
-        RiveArtboard(
-            RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.KEPALA,
-            Modifier.align(Alignment.BottomStart).fillMaxWidth().height(390.dp),
-            fit = Fit.COVER, alignment = RiveAlignment.TOP_CENTER,
-            ekspresi = RiveKontrak.Ekspresi.NETRAL,
-            properti = RiveKontrak.PYT_DIAM,
-            deskripsi = stringResource(R.string.cd_pyt),
+        // Rive `pyt/full` di depan awan `pyt/cloud` di bawah layar (keputusan pemilik proyek 2026-12-02;
+        // sebelumnya `pyt/head` terpotong seperti desain).
+        Box(
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().height(360.dp),
+            contentAlignment = Alignment.BottomCenter,
         ) {
-            Image(
-                painterResource(R.drawable.masuk_pyt_menatap), null, Modifier.fillMaxSize(),
-                contentScale = ContentScale.Crop, alignment = Alignment.TopStart,
+            RiveArtboard(
+                RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.AWAN,
+                Modifier.align(Alignment.Center).fillMaxWidth()
+                    .aspectRatio(RiveKontrak.Ukuran.AWAN_LEBAR / RiveKontrak.Ukuran.AWAN_TINGGI),
+                fit = Fit.FIT_WIDTH,
             )
+            RiveArtboard(
+                RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.UTUH, Modifier.size(width = 250.dp, height = 360.dp),
+                ekspresi = RiveKontrak.Ekspresi.NETRAL,
+                properti = RiveKontrak.PYT_DIAM,
+                deskripsi = stringResource(R.string.cd_pyt),
+            ) {
+                Image(
+                    painterResource(R.drawable.masuk_pyt_menatap), null, Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop, alignment = Alignment.TopStart,
+                )
+            }
         }
         isi()
     }

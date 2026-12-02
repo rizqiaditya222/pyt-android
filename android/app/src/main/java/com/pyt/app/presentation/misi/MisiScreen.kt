@@ -1,6 +1,5 @@
 package com.pyt.app.presentation.misi
 
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.ui.graphics.Brush
 import app.rive.runtime.kotlin.core.Fit
 import com.pyt.app.presentation.peragaan.RiveKontrak
@@ -72,16 +71,16 @@ fun MisiScreen(keSusun: (String, Int) -> Unit, tutup: () -> Unit, vm: MisiViewMo
 @Composable
 fun MisiIsi(state: MisiUiState, onMulai: () -> Unit, onTutup: () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize().background(PytWarna.latarLangit)) {
-        // Ilustrasi atas: langsung panggung Rive `pyt/level1` (neutral), sama dengan layar Puzzle
-        // (keputusan pemilik proyek, M3). Artboard rata bawah di tepi atas kartu misi, langit di atasnya.
+        // Ilustrasi atas: panggung Rive level ini (neutral), diperbesar sampai memenuhi area atas
+        // (keputusan pemilik proyek 2026-12-02). Sisi adegan yang terpotong diatur RiveKontrak.Artboard.rataMisi.
         Box(
             Modifier.fillMaxWidth().height(maxHeight * (430f / 844f) + 28.dp).background(PytWarna.langitLevel1),
             contentAlignment = Alignment.BottomCenter,
         ) {
             RiveArtboard(
-                RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.PANGGUNG_LEVEL1,
-                Modifier.fillMaxWidth().aspectRatio(RiveKontrak.Ukuran.LEVEL1_LEBAR / RiveKontrak.Ukuran.LEVEL1_TINGGI),
-                fit = Fit.FIT_WIDTH, alignment = app.rive.runtime.kotlin.core.Alignment.BOTTOM_CENTER,
+                RiveKontrak.Berkas.PYT, state.artboard,
+                Modifier.fillMaxSize(),
+                fit = Fit.COVER, alignment = RiveKontrak.Artboard.rataMisi(state.levelId),
                 ekspresi = RiveKontrak.Ekspresi.NETRAL,
                 properti = RiveKontrak.PYT_DIAM,
                 deskripsi = stringResource(R.string.cd_pyt),

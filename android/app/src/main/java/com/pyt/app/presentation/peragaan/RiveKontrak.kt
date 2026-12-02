@@ -49,6 +49,16 @@ object RiveKontrak {
             "L11" to "level 10 & 11",
             "L12" to "level 12",
         )
+
+        /**
+         * Misi menampilkan panggung level dengan Fit COVER (diperbesar sampai penuh, keputusan pemilik proyek
+         * 2026-12-02), jadi sisi kiri/kanan adegan terpotong. Rata kiri bila Pyt berdiri di kiri adegan,
+         * tengah bila Pyt di tengah (diukur dari tangkapan perangkat L01–L08).
+         */
+        fun rataMisi(levelId: String): app.rive.runtime.kotlin.core.Alignment = when (levelId) {
+            "L05", "L07" -> app.rive.runtime.kotlin.core.Alignment.CENTER
+            else -> app.rive.runtime.kotlin.core.Alignment.CENTER_LEFT
+        }
     }
 
     /** Input Boolean state machine. Prolog dan hatch hanya maju: kembali ke false tidak membalik adegan. */

@@ -8,6 +8,7 @@ import com.pyt.app.domain.model.Misi
 import com.pyt.app.domain.repository.LevelRepository
 import com.pyt.app.domain.repository.ProgresRepository
 import com.pyt.app.presentation.navigation.Rute
+import com.pyt.app.presentation.peragaan.RiveKontrak
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,6 +25,8 @@ data class MisiUiState(
     val misi: Misi? = null,
     val gagal: Boolean = false,
     val mulai: Boolean = false,
+    /** Panggung Rive level ini, sama dengan layar Puzzle. */
+    val artboard: String = RiveKontrak.Artboard.PANGGUNG_LEVEL1,
 )
 
 @HiltViewModel
@@ -36,7 +39,12 @@ class MisiViewModel @Inject constructor(
     private val levelId: String = checkNotNull(simpan[Rute.ARG_LEVEL])
     private val soal: Int = simpan[Rute.ARG_SOAL] ?: 0
 
-    private val _state = MutableStateFlow(MisiUiState(levelId = levelId, soal = soal))
+    private val _state = MutableStateFlow(
+        MisiUiState(
+            levelId = levelId, soal = soal,
+            artboard = RiveKontrak.Artboard.PANGGUNG[levelId] ?: RiveKontrak.Artboard.PANGGUNG_LEVEL1,
+        ),
+    )
     val state: StateFlow<MisiUiState> = _state.asStateFlow()
 
     init {
