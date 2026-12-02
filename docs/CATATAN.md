@@ -244,3 +244,28 @@ Pemilik proyek memperbarui `story.riv` dan `pyt.riv` (berisi panggung level 1–
 - **`hatch` (Cerita 6) tampil kosong/hitam** di berkas revisi. Sudah dicek di inspector tanpa properti apa pun: hasilnya sama. Menunggu perbaikan berkas dari pemilik proyek.
 - Penamaan artboard yang tidak seragam dan kemungkinan salah ketik input (`isRIght`, `idMiddle`) dicatat di docs/04. Dipakai apa adanya sampai ada keputusan lain.
 - 2026-12-02 (lanjutan): `story.riv` diperbarui dengan `hatch` yang berfungsi. Cerita 6 dipindah ke `story/hatch` dan diverifikasi di perangkat (telur menetas).
+
+## Level 3–8 (2026-12-02)
+
+Dikerjakan sebelum M4 atas permintaan pemilik proyek. Rancangan dari `docs/Alur 12 Level.md`. L09–L12 menunggu animasi Rive.
+
+### Data dan precompute
+- `data/spec/L03.json`–`L08.json`. Teks misi, petunjuk, dan umpan balik masih **draf** yang ditulis Claude dan menunggu review.
+- `urutan` di spec diisi nomor level global (1–8), bukan urutan dalam bab.
+- Precompute: `target.urutan`, kriteria `cocok` baru (`aksi`, `aksiMemuat`, `urutan`), `kodeAwal`, dan aturan indentasi struktural (lihat docs/05 §Kunci susunan). Keluaran L01 dan L02 identik byte demi byte dengan sebelumnya.
+- Jumlah susunan sama dengan Alur: L03 120; L04 12 (+180 indentasi tidak sah); L05 300 (+41.940); L06 3.744 (+1.171.296); L07 60 (+420); L08 18 (+318). Total berkas jejak L01–L08 sekitar 440 KB, jadi belum perlu dikompres.
+
+### Penyesuaian terhadap Alur 12 Level (keputusan pemilik proyek: ikuti Rive)
+- **L06 Tiga Jalan:** di artboard `level 6`, Mira ada di jalan tengah (`isMid`). Jawaban benar menjadi `pyt.jalan()` di cabang `elif angka > 5`, dengan `angka = 7` sebagai `kodeAwal`.
+- **L07 Menyeberangi Batu:** artboard `level 7` punya tiga batu dan tepi seberang (`step_1`–`step_4`), jadi jawabannya `range(4)`, bukan `range(3)`.
+
+### Aplikasi
+- PapanSusun mendukung geseran dan isian rumpang, dan layar Puzzle punya tombol geser dan chip isian.
+- Indentasi yang ditolak dinilai lokal oleh `ValidasiIndentasi`.
+- Panggung memakai artboard per level. Perintah PE-01 menyalakan input Rive lewat `RiveKontrak.inputAksi`, dan artboard dimuat ulang saat percobaan baru karena input Rive hanya maju.
+- Lama satu gerak (`DurasiPeragaan.aksiMs`) sementara 1.500 ms [tentukan] karena berkas Rive tidak mengirim event selesai.
+- Judul peta L04–L12 diambil dari Alur.
+
+### Belum dipastikan
+- Arti input Rive yang masih tebakan: L04 `isDark`/`idMiddle` (sekarang hanya `isWalking` yang dipakai), L05 `isHalfRight` untuk `ke_kanan` (berhenti di semak), L03 `isRoar`/`isFinish` (tidak dipakai).
+- Uji di perangkat untuk L02–L08 belum selesai: HP terputus setelah L01.

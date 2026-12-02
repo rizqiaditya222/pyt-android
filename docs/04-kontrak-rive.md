@@ -165,21 +165,22 @@ Diuji dengan `RiveInspectorActivity` mode langsung (`--es artboard`). Setiap ske
 
 Properti bersarang `Scene` diatur lewat `viewModelInstance.getInstanceProperty("Rin").getEnumProperty("activity")`. Dari namanya, `Rin` adalah naga kuning, `Kai` naga hijau, `Mira` naga merah muda (perlu konfirmasi).
 
-### Usulan pemakaian (menunggu konfirmasi)
+### Selisih dengan `docs/Alur 12 Level.md`
 
-Pemetaan perintah Pyt (PE-01 dari `pelacak.py`: `jalan`, `ke_kiri`, `ke_kanan`, `lompat`, `kepak`, `ambil_telur`) dan hasil ke input Rive:
+Isi level mengikuti `docs/Alur 12 Level.md` (rancangan pemilik proyek). Tabel ini membandingkan animasi yang dibutuhkan dokumen itu dengan yang tersedia di `pyt.riv`.
 
-| Level | Bab, materi | Usulan isi puzzle | Pemetaan ke Rive |
+| Level | Dibutuhkan (Alur 12 Level) | Tersedia di Rive | Selisih |
 | --- | --- | --- | --- |
-| L03 Salam | 1, variabel dan print | Pyt berjalan, lalu memanggil saudaranya dengan suara dari variabel | `pyt.jalan()` → `isForward`. print → balon. BENAR → `isRoar` lalu `isFinish` (balon telur) |
-| L04 | 2, `if` | Hutan gelap: jalan hanya bila terang/membawa cahaya | Kondisi gelap → `isDark`. `pyt.jalan()` di dalam `if` yang benar → `idMiddle` + `isWalking` |
-| L05 | 2, `if`/`else` | Ikuti papan panah di persimpangan | `pyt.ke_kiri()` → `isLeft`, `pyt.ke_kanan()` → `isRIght`. Salah arah atau berhenti → `isHalfLeft`/`isHalfRight` |
-| L06 | 2, `if`/`elif`/`else` | Pilih jalan yang menuju Mira | Cabang kiri/tengah/kanan → `isLeft`/`isMid`/`isRIght`. Tidak ada cabang yang jalan → `isStop`. BENAR → `isMid` (+ `isCorrect`) |
-| L07 | 3, `for` + `range` | Menyeberangi tiga batu dengan perulangan | Setiap `pyt.lompat()` → `step1`, `step2`, `step3`. Selesai → `step4`, raung → `isRoar` |
-| L08 | 3, `for` dengan variabel perulangan | Menyebut nomor batu sambil melompat | Sama dengan L07. print nomor → balon |
-| L09 | 3, `for` atas daftar | Memetik tiga apel bersama Kai | Animasi lewat `Scene` (`Pyt`/`Kai` `.activity`). Pemetaan pasti setelah `Scene.Pyt` diuji |
-| L10, L11 | 4, `while` | Terbang naik tebing selama belum sampai | `pyt.kepak()` → `activity=fly` |
-| L12 | 4, `while` | Menjemput Rin di puncak tebing | `Pyt.activity=fly`, `Rin.activity`/`Rin.expression` saat bertemu |
+| L03 | Bicara, jalan dari sarang ke puncak bukit | `isForward` (jalan maju), `isRoar`, `isFinish` (balon telur) | Jalan tersedia. `isRoar`/`isFinish` tidak disebut di Alur |
+| L04 | Jalan dari depan jamur ke balik jamur | `isWalking`, `isDark`, `idMiddle` | Jalan tersedia. Arti `isDark`/`idMiddle` terhadap `jamur_menyala` perlu ditetapkan |
+| L05 | Belok kiri ke ujung kiri, belok kanan ke semak | `isLeft`, `isRIght`, `isHalfLeft`, `isHalfRight` | Cocok bila `isHalfRight` = berhenti di semak. Perlu konfirmasi |
+| L06 | Kiri, lurus, kanan ke Mira (benar), mentok | `isLeft`, `isMid` (sampai ke Mira), `isRIght`, `isStop`, `isCorrect` | **Konflik**: di Rive Mira di jalan tengah, di Alur Mira di kanan. Mentok tidak ada |
+| L07 | Lompat ke batu 1, batu 2, tepi kanan, darat setelah tepi | `step1`–`step4` (tiga batu lalu seberang) | **Konflik jumlah posisi**: Rive 3 batu + seberang, Alur 2 batu + tepi + darat |
+| L08 | Lompat ke batu 1, 2, 3 | `step1`–`step3` (batu bernomor) | Cocok |
+| L09 | Jalan ke pohon 1–3, sapa Kai, sapa kosong, mentok | Tidak ada input. `Scene` bersarang | **Belum ada animasi gerak** |
+| L10, L11 | Kepak per tinggi 0→4, kepak di tempat, hinggap, terpental, kelewatan, hinggap di tanah | `Dragon.activity=fly` saja | **Belum ada animasi per tinggi** |
+| L12 | Seperti L10 + sapa Rin di tinggi 2, sapa kosong | `Rin.activity`, `Rin.expression`, `Pyt.activity` | **Belum ada animasi per tinggi dan sapa** |
+| Semua | Mulut bergerak saat bicara | Tidak ada | Sesuai keputusan fase 1 (balon tanpa gerak mulut) |
 
 ## Nama final versi 2026-11-28 (berkas lama, untuk riwayat)
 

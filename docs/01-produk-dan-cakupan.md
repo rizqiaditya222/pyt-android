@@ -32,7 +32,9 @@ Masuk ke fase 1:
 5. Progres tersimpan ke server, plus cache lokal agar Level 1 dan 2 tetap bisa dimainkan tanpa koneksi.
 6. Backend: autentikasi, peta, level, jejak, hasil.
 
-Belum masuk fase 1: Level 3 sampai 12, layar akun lengkap, efek suara, indentasi (Level 1 dan 2 tidak memakai indentasi, tapi model data dan kunci susunan sudah mendukungnya).
+Belum masuk fase 1: layar akun lengkap, efek suara.
+
+Tambahan sebelum M4 (2026-12-02, permintaan pemilik proyek): Level 3 sampai 8 ikut dibuat dan dibundel, termasuk indentasi, rumpang, dan baris tetap `kodeAwal`. Rancangannya mengikuti `docs/Alur 12 Level.md`. Teks misi, petunjuk, dan umpan balik L03–L08 masih draf dan menunggu review pemilik proyek. Level 9 sampai 12 menunggu animasi Rive.
 
 ## Kebutuhan fungsional yang dipenuhi fase 1
 

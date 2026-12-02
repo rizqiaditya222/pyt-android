@@ -46,7 +46,10 @@ Data level fase 1:
 Catatan field:
 
 - `blok[].kunci`: opsional. Blok kembar (teks sama) memakai kunci yang sama agar susunan yang hanya menukar dua blok kembar dianggap sama. Contoh: `b4` di L02 berkunci `b2`.
-- `blok[].rumpang`: belum dipakai di L01 dan L02. Bentuknya `{"pilihan": ["2","3","4"], "jawaban": "3"}`, dan kode memuat `__`.
+- `blok[].rumpang`: dipakai mulai L05. Bentuknya `{"pilihan": ["2","3","4"], "jawaban": "3"}`, dan kode memuat `__`. Di layar, rumpang tampil sebagai kotak "?" yang diketuk untuk memilih isian. Tombol Jalankan baru aktif bila semua rumpang di baris sudah dipilih.
+- `kodeAwal`: opsional, daftar baris tetap dari lingkungan yang dijalankan sebelum susunan (mis. `["angka = 7"]` di L06). Baris ini tampil tanpa nomor dan tidak bisa dipindah. Nomor baris di jejak tetap dihitung dari baris susunan. Peristiwa dari baris tetap tercatat di baris 0.
+- `target`: `keluaran` (daftar teks print), `aksi` (daftar perintah Pyt), atau `urutan` (gerak dan ucapan dalam satu urutan, mis. `["bicara:Halo, aku Pyt", "aksi:jalan"]`). `urutan` dipakai bila urutan antara gerak dan ucapan ikut dinilai.
+- `umpanBalik[].cocok`: kriteria `hasil`, `galat`, `keluaran`, `keluaranMemuat`, `aksi` (daftar perintah persis), `aksiMemuat`, dan `urutan`. Aturan dengan `galat: "IndentationError"` juga dipakai aplikasi untuk indentasi yang ditolak lokal (lihat §Kunci susunan).
 - `umpanBalik`: aturan pertama yang cocok dipakai. Precompute sudah menyimpan indeks aturannya di setiap jejak, jadi aplikasi tidak perlu mencocokkan ulang.
 - `{baris}` di `judul` atau `isi` diganti dengan `barisPenyebab` dari jejak.
 - Bagian kode di dalam `isi`, `petunjuk`, dan `kesalahan` ditandai eksplisit dengan backtick di data, mis. "`nama` dipakai sebelum diisi (`NameError`)", lalu ditampilkan dengan font mono (`pecahTeksBerkode`). Diputuskan di M0: deteksi token dari blok tidak cukup karena `NameError` tidak ada di blok mana pun. Petunjuk tingkat 3 seluruhnya kode, jadi tidak perlu backtick.
@@ -86,7 +89,13 @@ Per baris: `<kunci blok>:<indent>` ditambah `:<token>` bila blok punya rumpang. 
 
 Kalau kunci tidak ditemukan di tabel:
 
-1. Indentasi tidak sah (mulai level 4): validasi lokal, hasil `GALAT_AWAL` dengan `IndentationError` dan baris pertama yang salah. Aturan validasinya ditulis saat level 4 dikerjakan.
+1. Indentasi tidak sah (mulai level 4): validasi lokal, hasil `GALAT_AWAL` dengan `IndentationError` dan baris pertama yang salah. Umpan baliknya aturan pertama yang `cocok.galat`-nya `IndentationError`. Aturan strukturalnya (sama persis di `precompute.py` `indentasi_sah` dan Kotlin `ValidasiIndentasi`):
+   - baris 1 rata kiri;
+   - baris sesudah baris berakhiran `:` bergeser tepat satu langkah dari baris itu;
+   - baris lain tidak boleh bergeser lebih jauh dari baris sebelumnya;
+   - baris terakhir tidak boleh berakhiran `:`.
+
+   Precompute tidak menyimpan susunan yang melanggar aturan ini, tetapi menghitungnya di `statistik.indentasiTidakSah`. Precompute berhenti dengan galat bila ada susunan yang lolos aturan ini tetapi tetap ditolak Python karena indentasi. Unit test memastikan aturan Kotlin menerima tepat kunci yang ada di tabel dan menolak sejumlah `indentasiTidakSah`.
 2. Selain itu: bug data. Catat galat, tampilkan pesan umum, jangan crash.
 
 ### Peristiwa
