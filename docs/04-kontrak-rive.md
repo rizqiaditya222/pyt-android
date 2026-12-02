@@ -171,7 +171,7 @@ Isi level mengikuti `docs/Alur 12 Level.md` (rancangan pemilik proyek). Tabel in
 
 | Level | Dibutuhkan (Alur 12 Level) | Tersedia di Rive | Selisih |
 | --- | --- | --- | --- |
-| L03 | Bicara, jalan dari sarang ke puncak bukit | `isForward` (jalan maju), `isRoar`, `isFinish` (balon telur) | Jalan tersedia. `isRoar`/`isFinish` tidak disebut di Alur |
+| L03 | Jalan ke puncak bukit, lalu bicara (urutan dibalik 2026-12-02) | `isForward` (jalan maju), `isRoar`, `isFinish` (balon telur) | Saat Benar: `isRoar`, lalu `isFinish`. `isFinish` hanya berjalan setelah `isRoar` (dikonfirmasi pemilik proyek dan inspector), kamera mendekat dan tiga balon telur muncul |
 | L04 | Jalan dari depan jamur ke balik jamur | `isWalking`, `isDark`, `idMiddle` | Jalan tersedia. Arti `isDark`/`idMiddle` terhadap `jamur_menyala` perlu ditetapkan |
 | L05 | Belok kiri ke ujung kiri, belok kanan ke semak | `isLeft`, `isRIght`, `isHalfLeft`, `isHalfRight` | Cocok bila `isHalfRight` = berhenti di semak. Perlu konfirmasi |
 | L06 | Kiri, lurus, kanan ke Mira (benar), mentok | `isLeft`, `isMid` (sampai ke Mira), `isRIght`, `isStop`, `isCorrect` | **Konflik**: di Rive Mira di jalan tengah, di Alur Mira di kanan. Mentok tidak ada |
@@ -290,13 +290,13 @@ Nilai ekspresi selalu diambil dari data level (`umpanBalik[i].ekspresi`), bukan 
 
 | Layar | Artboard | Pengaturan |
 | --- | --- | --- |
-| Loading | `pyt/full` di depan `pyt/cloud` | Awan selebar layar (Fit FIT_WIDTH) di belakang, Pyt 250 x 360 dp, `expression=excited` |
-| PilihMasuk, MasukEmail | `pyt/head` | 390 dp di bawah, Fit COVER rata atas, `neutral` |
+| Loading | `pyt/head` | Lebar 300 dp, `expression=excited` (2026-12-02, sebelumnya `full` + `cloud`) |
+| PilihMasuk, MasukEmail | `pyt/full` di depan `pyt/cloud` | Di bawah layar: awan selebar layar (FIT_WIDTH), Pyt 250 x 360 dp, `neutral` (2026-12-02, sebelumnya `head`) |
 | Cerita 1 | `story/prolog1` | Fit COVER |
 | Cerita 2–5 | `story/prolog2` (satu instance) | `isRaining` (bagian 3), `isGone` (bagian 4), `isMorning` (bagian 5), hanya maju |
 | Cerita 6 | `story/hatch` | `isOpen=true` saat bagian dibuka (`pyt/hatch` kosong sejak revisi 2026-12-02) |
 | Peta | `story/chapter1–4`, `pyt/cloud` di antaranya, `pyt/head` di node aktif | Fit FIT_WIDTH. Latar bab transparan, jadi gradien zona digambar Compose di bawahnya. Artboard di luar layar dijeda (`pause`). Pyt di node: `excited` setelah level baru selesai, selain itu `neutral` |
-| Misi | `pyt/level1&2` | Sama dengan panggung Puzzle: selebar layar, rata bawah di tepi atas kartu misi, langit di atasnya, `neutral` |
+| Misi | Panggung level itu (`RiveKontrak.Artboard.PANGGUNG`) | Fit COVER memenuhi area atas (2026-12-02). Sisi yang terpotong: rata kiri, kecuali L05 dan L07 rata tengah (`rataMisi`), `neutral` |
 | Puzzle | `pyt/level1&2` (dulu `level1`) | Fit FIT_WIDTH rata bawah. Ruang di atas diisi warna langit artboard (#A2D8FF, diukur ulang 2026-12-02). Tinggi panggung desain (300/330 dp) ditambah tinggi status bar. Saat petunjuk terbuka, artboard disembunyikan (alpha 0, instance tetap) |
 | Ringkasan | `pyt/finish` | Selebar layar dengan rasio artboard (390 x 387), ikut tergulir bersama isi |
 

@@ -269,3 +269,57 @@ Dikerjakan sebelum M4 atas permintaan pemilik proyek. Rancangan dari `docs/Alur 
 ### Belum dipastikan
 - Arti input Rive yang masih tebakan: L04 `isDark`/`idMiddle` (sekarang hanya `isWalking` yang dipakai), L05 `isHalfRight` untuk `ke_kanan` (berhenti di semak), L03 `isRoar`/`isFinish` (tidak dipakai).
 - Uji di perangkat untuk L02–L08 belum selesai: HP terputus setelah L01.
+
+### Uji di perangkat L01–L08 (2026-12-02, Infinix X6880)
+Setiap level dimainkan dengan satu percobaan salah lalu jawaban benar, kecuali L01 dan L02 (langsung benar). Tidak ada crash dan tidak ada peringatan `RiveArtboard` di Logcat.
+
+| Level | Percobaan salah | Jawaban benar |
+|---|---|---|
+| L01 | – | Berhasil, `excited` |
+| L02 | – | "RAUNG!" dan `roar` (sebelumnya hanya diuji di inspector) |
+| L03 | Pengecoh `"Halo, aku " + "nama"`: Salah, baris penyebab `print(salam)`, balon "Halo, aku... nama?" | Pyt menyapa dulu, lalu `isForward` berjalan ke tengah |
+| L04 | Tanpa geseran: "Geseran baris 3 belum pas", `confused` | `isWalking`: Pyt berjalan melewati jamur sampai keluar layar |
+| L05 | `!=`: Pyt belok kanan dan berhenti di semak (`isHalfRight` cocok untuk `ke_kanan`) | `==`: `isLeft`, Pyt belok kiri sampai keluar layar |
+| L06 | `elif angka < 5`: `else` jalan, Pyt ke kanan, "Bukan jalan ini..." dengan `?` | `elif angka > 5`: `isMid`, Pyt sampai ke Mira, "Halo, Mira!" |
+| L07 | `range(3)`: berhenti di batu ketiga, "Belum sampai..." | `range(4)`: `step1`–`step4` sampai seberang, "Sampai!" |
+| L08 | Pengecoh `range(3)`: Pyt menyebut 0, "Batu nol?" | `range(1, 4)`: lompat dan menyebut 1, 2, 3, lalu "Satu, dua, tiga!" |
+
+### Diperbaiki dari uji ini
+- **Kartu peta tidak maju:** setelah L02 selesai, kartu bawah tetap "L02 · Ulangi". Penyebabnya, level aktif yang dipilih otomatis disimpan seperti node yang diketuk pemain. Sekarang ketukan pemain hanya bertahan sampai status progres berubah (`PetaViewModel`, test `PetaViewModelTest`). Sudah dicek di perangkat: kartu maju dari L02 ke L03, lalu dari L03 ke L04 (pindah bab).
+- **Ilustrasi Misi selalu `level1&2`:** Misi sekarang memakai panggung level yang sama dengan Puzzle (`RiveKontrak.Artboard.PANGGUNG`). Dicek di perangkat untuk L03 dan L04.
+
+### Temuan yang belum diputuskan
+- **Ekspresi tidak bertahan setelah Pyt bergerak** (L03, L04, L05, L06): `excited`/`surprised` hanya tampil sesaat, lalu Pyt kembali netral, atau ekspresinya tidak berubah sama sekali. Di L01, L02, L07, dan L08 ekspresi bertahan. Dugaan: state machine artboard tersebut menimpa properti `expression` setelah animasi jalan. Perlu dicek di berkas Rive.
+- **Pyt keluar layar** di Benar L04 dan L05, jadi lembar Berhasil menampilkan panggung kosong dengan balon yang tidak menunjuk siapa pun. Pilihan: biarkan (sesuai cerita), pakai input lain (L04 `idMiddle` + `isWalking` berhenti di dekat jamur), atau sembunyikan balon setelah Pyt keluar.
+- **L03 `isFinish`** (tiga balon telur) belum dipakai. Usulan: nyalakan saat Benar L03, karena L03 menutup Bab 1.
+- **Langit di atas panggung** memakai satu warna tetap (#A2D8FF). Di L04 (hutan gelap) terlihat sambungan warna di Misi dan Puzzle. Perlu warna langit per artboard.
+- **Balon "Halo, Mira!"** (L06) sedikit menutupi kepala Pyt di posisi akhir. Jangkar balon masih satu titik untuk semua artboard.
+- **Area blok tersedia** terpotong di belakang tombol Jalankan saat bloknya banyak (L03, L05, L06). Area ini bisa digulir, tapi tidak ada tanda bahwa bisa digulir.
+- **Aksesibilitas rumpang:** deskripsi baris tetap berisi `__` setelah isian dipilih (mis. "Baris 2: if papan __ "kiri":"). Chip rumpangnya sendiri sudah benar ("Pilih isian, sekarang ==").
+- L08 sekali pindah ke Ringkasan tanpa ketukan Lanjut dari skrip uji. Di kode, hanya tombol Lanjut yang mengarah ke Ringkasan, dan di L01–L07 lembar Berhasil tetap terbuka sampai Lanjut diketuk. Kemungkinan layar tersentuh dari luar. Dipantau di uji berikutnya.
+
+### Build, test, lint
+`assembleDebug` lulus. `testDebugUnitTest` 73/73 lulus. `lint` 0 galat, 1 peringatan `OldTargetApi` (disengaja).
+
+## Masukan pemilik proyek (2026-12-02)
+
+### Dikerjakan
+- **Loading** memakai `pyt/head`. **PilihMasuk dan MasukEmail** memakai `pyt/full` di depan `pyt/cloud` di bawah layar.
+- **Misi** memakai panggung level itu dengan Fit COVER, jadi memenuhi area atas. Artboard 390 x 280 perlu diperbesar sekitar 1,6 kali, sehingga sekitar 40% lebar adegan terpotong. Rata kiri bila Pyt berdiri di kiri adegan, rata tengah untuk L05 dan L07 (`RiveKontrak.Artboard.rataMisi`).
+- **L03 dibalik**: Pyt berjalan dulu, baru menyapa. Blok di spec diurutkan ulang (b2 = `pyt.jalan()`), dan teks misi, instruksi, serta umpan balik disesuaikan. Precompute: 120 susunan, 3 benar (sebelumnya 1). Saat Benar, `isRoar` lalu `isFinish` dinyalakan berurutan (`RiveKontrak.inputBenar`, `PanggungRive.benar`). `isFinish` tidak berjalan tanpa `isRoar` (dicek di inspector).
+- **Petunjuk L01–L08 ditulis ulang** (format di docs/05 §Petunjuk): satu kalimat, langkah bernomor, lalu contoh serupa yang bukan jawaban. Label menjadi "LANGKAH" dan "CONTOH SERUPA", dan di bawah contoh ada keterangan. Semua contoh dijalankan dengan Python dan keluarannya sesuai.
+
+### Evaluasi petunjuk lama
+- Tingkat 1 mengulang misi dengan kalimat panjang.
+- Tingkat 2 sudah menyebut seluruh jawaban dalam satu paragraf.
+- Tingkat 3 adalah jawaban persis, jadi pemain cukup menyalin, dan tingkat 2 serta 3 isinya sama.
+
+### Uji di perangkat
+- Loading `head`, Masuk `full` + `cloud`, Misi L01 dan L03 penuh di bagian atas.
+- Lembar petunjuk L01 menampilkan ketiga tingkat dengan format baru.
+- L03: Pyt berjalan, menyapa dengan ekspresi `excited` yang bertahan, meraung, lalu kamera mendekat dan tiga balon telur muncul.
+
+### Catatan
+- Di Benar L03, balon "Halo, aku Pyt!" sedikit bertumpuk dengan balon telur kuning (jangkar balon masih satu titik untuk semua artboard).
+- Temuan "ekspresi tidak bertahan" di L03 hilang setelah urutannya dibalik. Di L03 lama, `isForward` dinyalakan setelah ekspresi `excited` diterapkan. Untuk L04–L06 masih perlu dicek.
+- Build, test 73/73, lint 0 galat (1 peringatan `OldTargetApi`, disengaja).
