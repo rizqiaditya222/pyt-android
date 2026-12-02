@@ -88,3 +88,42 @@ Migrasi memakai berkas SQL berurutan (mis. node-pg-migrate). `npm run seed` memb
 ## Pengujian
 
 Jest + Supertest dengan basis data uji (container terpisah atau skema sementara). Minimal: alur masuk email (baru, lama, sandi salah), refresh dan keluar, peta untuk pengguna baru, hasil membuka level berikutnya, idempotensi `idKlien`, penolakan hasil yang kunci susunannya bukan jejak BENAR.
+
+## Penerapan M4 (2026-12-02)
+
+Detail yang belum diatur di atas dan diputuskan saat M4.
+
+Body permintaan `/auth/google`: `{"idToken": "..."}`. Body `/auth/refresh` dan `/auth/keluar`: `{"tokenRefresh": "..."}`. Respons refresh: `{"tokenAkses", "tokenRefresh"}`. Keluar menjawab 204.
+
+Respons `POST /level/:id/hasil`:
+
+```json
+{"levelId": "L01", "status": "SELESAI", "levelBerikutnya": {"id": "L02", "status": "TERBUKA"}, "duplikat": false}
+```
+
+`duplikat: true` bila `idKlien` sudah pernah diterima. Respons tetap 200 dan berisi status terkini, jadi antrean di aplikasi boleh menganggapnya terkirim.
+
+| Kode galat | Status | Kapan |
+| --- | --- | --- |
+| `EMAIL_TIDAK_VALID`, `SANDI_TIDAK_VALID` | 400 | validasi `/auth/masuk` |
+| `PERMINTAAN_TIDAK_VALID` | 400 | bentuk body lain tidak sesuai |
+| `SANDI_SALAH` | 401 | sandi salah |
+| `MASUK_DENGAN_GOOGLE` | 401 | akun dibuat lewat Google (tanpa sandi), lalu masuk dengan email |
+| `TOKEN_GOOGLE_TIDAK_VALID` | 401 | ID token gagal diverifikasi atau email belum terverifikasi Google |
+| `TOKEN_TIDAK_VALID` | 401 | token akses atau refresh tidak sah, sudah dicabut, atau sudah dirotasi |
+| `TOKEN_KEDALUWARSA` | 401 | token akses habis. Aplikasi memanggil `/auth/refresh` |
+| `LEVEL_TERKUNCI` | 403 | hasil untuk level yang belum terbuka |
+| `LEVEL_TIDAK_ADA` | 404 | level tidak dikenal atau datanya belum diimpor |
+| `AKUN_BENTROK`, `ID_KLIEN_DIPAKAI` | 409 | email sudah tertaut ke akun Google lain, atau `idKlien` milik pengguna/level lain |
+| `HASIL_TIDAK_SAH` | 422 | puzzle bukan bagian level, atau percobaan terakhir sebuah puzzle bukan jejak BENAR |
+| `TERLALU_SERING` | 429 | batas laju `/auth/*` |
+| `GOOGLE_BELUM_SIAP` | 503 | `GOOGLE_CLIENT_ID` belum diisi |
+
+Aturan lain:
+- Email dinormalkan (trim, huruf kecil). Masuk dengan Google memakai akun email yang sama bila emailnya terverifikasi Google, lalu menautkan `google_sub`.
+- Rotasi refresh: token lama dicabut. Token yang sudah dicabut lalu dipakai lagi dianggap bocor, jadi semua token refresh pengguna itu dicabut.
+- "Percobaan terakhir" = urut menurut `waktu`, lalu urutan dalam array. Kiriman `selesai: false` hanya menyimpan percobaan. Kunci yang tidak ada di jejak (mis. indentasi yang ditolak lokal) boleh ada di percobaan selain yang terakhir.
+- Level berikutnya = level dengan `urutan` global berikutnya, termasuk lintas bab dan level yang belum tersedia (tampil "Segera"). Level SELESAI tidak diturunkan saat diulang.
+- `GET /level/:id` dan `/jejak` tidak memeriksa status terkunci, agar aplikasi bisa meng-cache semua level. Jejak memakai `ETag` (16 hex pertama SHA-256 berkas jejak, sama dengan kolom `versi`) dan menjawab 304 untuk `If-None-Match`.
+- Katalog 4 bab dan 12 judul level ada di `backend/src/db/katalog.js`, supaya level tanpa data tetap muncul di peta. Judul dari spec menimpa judul katalog saat seed. Seed gagal bila `bab`/`urutan` spec berbeda dari katalog.
+- Umur token akses 15 menit dan refresh 30 hari (sementara, `UMUR_TOKEN_AKSES`/`UMUR_TOKEN_REFRESH`). Batas laju 20 permintaan per 15 menit per IP (`BATAS_LAJU_AUTH`).

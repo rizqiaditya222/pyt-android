@@ -323,3 +323,47 @@ Setiap level dimainkan dengan satu percobaan salah lalu jawaban benar, kecuali L
 - Di Benar L03, balon "Halo, aku Pyt!" sedikit bertumpuk dengan balon telur kuning (jangkar balon masih satu titik untuk semua artboard).
 - Temuan "ekspresi tidak bertahan" di L03 hilang setelah urutannya dibalik. Di L03 lama, `isForward` dinyalakan setelah ekspresi `excited` diterapkan. Untuk L04–L06 masih perlu dicek.
 - Build, test 73/73, lint 0 galat (1 peringatan `OldTargetApi`, disengaja).
+
+## M4 · Backend (2026-12-02)
+
+### Dikerjakan
+- Lapisan routes → controllers → services → repositories (`pg`). Validasi body dengan zod (`src/skema.js`), bcrypt (cost 12), JWT HS256 (`jsonwebtoken`), `google-auth-library` untuk ID token Google, `express-rate-limit` untuk `/auth/*`.
+- Endpoint docs/06: `/auth/masuk`, `/auth/google`, `/auth/refresh` (rotasi), `/auth/keluar`, `/peta`, `/level/:id`, `/level/:id/jejak` (ETag), `/level/:id/hasil` (idempoten lewat `idKlien`).
+- Migrasi SQL berurutan di `backend/migrations/` dengan runner sendiri (`npm run migrate`, tabel `migrasi`), tanpa node-pg-migrate.
+- `npm run seed`: katalog 4 bab + 12 level, lalu spec dan jejak setiap berkas di `data/spec` (L01–L08). Data diperiksa dulu (id, bab/urutan sesuai katalog, ada jejak BENAR per puzzle) sebelum basis data disentuh. Satu transaksi, bisa diulang.
+- Keputusan detail API (kode galat, bentuk respons hasil, aturan percobaan terakhir, dll.) dicatat di docs/06 §Penerapan M4.
+
+### Basis data pengembangan dan uji
+- Laptop tidak punya Docker, dan PostgreSQL 18 lokal meminta sandi. Atas arahan pemilik proyek, dipakai `pyt-server`: container `postgres:18` di `/srv/pyt/db-dev` (Compose), port hanya `127.0.0.1:5433`, auth trust, DB `pyt` (dev) dan `pyt_uji` (test). Laptop mengakses lewat tunnel SSH `-L 5433:127.0.0.1:5433`. Bukan basis data produksi.
+- Setiap berkas test membuat skema `uji_<acak>`, menjalankan migrasi dan seed data asli, lalu menghapus skemanya. Berkas test bisa berjalan paralel. `globalSetup` memberi pesan jelas bila tunnel belum dibuka.
+- `backend/.env` lokal berisi URL di atas dan rahasia JWT acak khusus laptop (tidak di-commit).
+
+### Keputusan sementara
+| Penanda | Nilai |
+|---|---|
+| umur token akses / refresh (06) | 15 menit / 30 hari, bisa diubah lewat `.env` |
+| batas laju `/auth/*` | 20 permintaan per 15 menit per IP |
+| isi seed | semua `data/spec/*.json` (docs/06), sekarang L01–L08 |
+| status level di `GET /level/:id` | tidak diperiksa, agar semua level bisa di-cache di M5 |
+
+### Test: 57, semua lulus
+- `auth.test.js` (17): masuk email baru/lama/sandi salah/sandi pendek/email tidak valid, akun Google saja, Google baru dan penautan ke akun email, token Google ditolak, refresh dengan rotasi, pemakaian ulang token mencabut semua sesi, token akses dan refresh tidak bisa ditukar, keluar, token kedaluwarsa, batas laju 429.
+- `level.test.js` (13): peta pengguna baru (L01 TERBUKA, sisanya TERKUNCI, `tersedia` sesuai data), isi spec dan jejak L01–L08 sama dengan berkas, ETag/304, 404, wajib token.
+- `hasil.test.js` (20): L01 membuka L02 dan percobaan tersimpan, idempotensi `idKlien`, `idKlien` pengguna lain 409, kunci bukan BENAR 422, BENAR yang bukan terakhir 422, kirim ulang setelah ditolak, level terkunci 403, validasi bentuk, ulang level selesai, L01–L08 berurutan (L03 → L04 lintas bab, L09 terbuka "Segera"). `periksa` diuji untuk **setiap** kunci susunan L01–L08 (4.272 susunan): diterima tepat bila jejaknya BENAR.
+- `seed.test.js` (4) dan `kesehatan.test.js` (3).
+- Uji mutasi: menghapus pemeriksaan jejak BENAR di `periksa` membuat 10 test gagal.
+
+### Verifikasi
+| Perintah | Hasil |
+|---|---|
+| `npm test` | 57/57 lulus (sekitar 20 detik lewat tunnel) |
+| `npm run lint` | bersih |
+| `npm run seed` | L01–L08 diimpor ke DB dev (L01 6 susunan/5 jejak, L02 12/7, ..., L06 3.744/150). Dijalankan dua kali tanpa galat |
+| `npm run dev` + curl | `/kesehatan`, `/auth/masuk`, `/peta` menjawab benar |
+| `npm audit --omit=dev` | 0 kerentanan |
+
+### Belum
+- `google-auth-library` 11 butuh Node 22, jadi dipakai 10.9.1 karena laptop masih Node 20.18. Verifikasi Google sungguhan belum diuji (butuh `GOOGLE_CLIENT_ID` dan Credential Manager di M5). Di test, verifikasi diganti versi palsu.
+- Batas laju disimpan di memori, cukup untuk satu instance. Di balik nginx, isi `TRUST_PROXY=1`.
+- Dockerfile/Compose produksi dan `scripts/deploy.sh` belum dibuat (milestone deploy).
+- Aplikasi Android menyimpan `waktuMs` (epoch). Mapper M5 mengubahnya ke ISO 8601 untuk `waktu`.
