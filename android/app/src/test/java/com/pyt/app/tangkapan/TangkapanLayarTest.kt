@@ -77,7 +77,7 @@ class TangkapanLayarTest {
 
     @Test fun loading() = tangkap("Loading") { LoadingIsi(LoadingUiState(progres = 0.6f)) }
 
-    @Test fun pilihMasuk() = tangkap("PilihMasuk") { PilihMasukIsi({}, {}) }
+    @Test fun pilihMasuk() = tangkap("PilihMasuk") { PilihMasukIsi(MasukUiState(), {}, {}) }
 
     @Test fun masukEmail() = tangkap("MasukEmail") { MasukEmailIsi(MasukUiState(), {}, {}, {}, {}) }
 

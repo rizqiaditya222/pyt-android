@@ -27,6 +27,16 @@
     <string name="masuk_galat_sandi_pendek">Kata sandi minimal 8 karakter.</string>
     <string name="masuk_cd_tampilkan_sandi">Tampilkan kata sandi</string>
     <string name="masuk_cd_sembunyikan_sandi">Sembunyikan kata sandi</string>
+    <string name="masuk_sedang">Sebentar, sedang masuk…</string>
+    <string name="masuk_galat_sandi_salah">Kata sandinya salah. Coba lagi ya.</string>
+    <string name="masuk_galat_pakai_google">Email ini terdaftar lewat Google. Pilih Masuk dengan Google.</string>
+    <string name="masuk_galat_akun_bentrok">Email ini sudah tersambung ke akun Google lain.</string>
+    <string name="masuk_galat_google">Masuk dengan Google belum berhasil. Coba lagi atau pakai email.</string>
+    <string name="masuk_galat_google_belum_siap">Masuk dengan Google belum tersedia. Pakai email dulu ya.</string>
+    <string name="masuk_galat_google_tanpa_akun">Belum ada akun Google di HP ini. Pakai email dulu ya.</string>
+    <string name="masuk_galat_terlalu_sering">Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi.</string>
+    <string name="masuk_galat_tanpa_koneksi">Tidak tersambung ke internet. Periksa koneksi, lalu coba lagi.</string>
+    <string name="masuk_galat_lainnya">Ada masalah saat masuk. Coba lagi sebentar lagi.</string>
 
     <!-- Cerita pembuka -->
     <string name="cerita_lewati">Lewati</string>
@@ -51,6 +61,11 @@
     <string name="peta_cd_telur">Telur saudara ditemukan %1$d dari %2$d</string>
     <string name="peta_telur">%1$d/%2$d</string>
     <string name="peta_cd_akun">Akun</string>
+    <string name="akun_judul">Akun kamu</string>
+    <string name="akun_masuk_sebagai">Masuk sebagai</string>
+    <string name="akun_keluar">Keluar</string>
+    <string name="akun_batal">Batal</string>
+    <string name="akun_belum_terkirim">Ada progres yang belum terkirim. Sambungkan internet dulu, lalu coba keluar lagi.</string>
     <string name="peta_progres">%1$d/%2$d</string>
     <string name="peta_cd_progres">Progres: %1$d dari %2$d level selesai</string>
     <string name="peta_kartu_label">LEVEL %1$d · %2$s</string>

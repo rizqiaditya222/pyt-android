@@ -1,7 +1,7 @@
 package com.pyt.app.presentation
 
 import androidx.lifecycle.SavedStateHandle
-import com.pyt.app.data.repository.ProgresMemoriRepository
+import com.pyt.app.fixture.ProgresMemoriRepository
 import com.pyt.app.domain.model.Bab
 import com.pyt.app.domain.model.Hasil
 import com.pyt.app.domain.model.InfoLevel
@@ -48,6 +48,7 @@ class PuzzleViewModelTest {
     private object LevelPalsu : LevelRepository {
         override suspend fun level(id: String): Level = DataUji.level(id)
         override suspend fun jejak(id: String): JejakLevel = DataUji.jejak(id)
+        override suspend fun sinkronkan(id: String) = Unit
     }
 
     private object KatalogPalsu : KatalogRepository {

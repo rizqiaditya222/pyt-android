@@ -1,6 +1,13 @@
 package com.pyt.app.presentation.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -19,8 +26,23 @@ import com.pyt.app.presentation.ringkasan.RingkasanScreen
 
 /** Alur docs/02 §Navigasi. */
 @Composable
-fun NavGraph() {
+fun NavGraph(sesi: SesiViewModel = hiltViewModel()) {
     val nav = rememberNavController()
+
+    // Keluar, atau token refresh ditolak server: kembali ke PilihMasuk dari layar mana pun.
+    val sudahMasuk by sesi.sudahMasuk.collectAsStateWithLifecycle()
+    var pernahMasuk by remember { mutableStateOf(false) }
+    LaunchedEffect(sudahMasuk) {
+        when (sudahMasuk) {
+            true -> pernahMasuk = true
+            false -> if (pernahMasuk) {
+                pernahMasuk = false
+                nav.navigate(Rute.PilihMasuk) { popUpTo(nav.graph.id) { inclusive = true } }
+            }
+            null -> Unit
+        }
+    }
+
     NavHost(navController = nav, startDestination = Rute.Loading) {
         composable<Rute.Loading> {
             LoadingScreen(keTujuan = { tujuan ->

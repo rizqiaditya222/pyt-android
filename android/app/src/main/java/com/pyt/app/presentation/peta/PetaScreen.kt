@@ -85,17 +85,18 @@ import com.pyt.app.ui.theme.bayanganTebal
 @Composable
 fun PetaScreen(keMisi: (String) -> Unit, vm: PetaViewModel = hiltViewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
-    PetaIsi(state, onPilih = vm::pilih, onMain = keMisi)
+    PetaIsi(state, onPilih = vm::pilih, onMain = keMisi, onAkun = vm::bukaAkun)
+    state.akun?.let { DialogAkun(it, onKeluar = vm::keluar, onTutup = vm::tutupAkun) }
 }
 
 /** Peta.dc.html + PetaPenuh.dc.html */
 @Composable
-fun PetaIsi(state: PetaUiState, onPilih: (LevelPeta) -> Unit, onMain: (String) -> Unit) {
+fun PetaIsi(state: PetaUiState, onPilih: (LevelPeta) -> Unit, onMain: (String) -> Unit, onAkun: () -> Unit = {}) {
     val peta = state.peta
     Box(Modifier.fillMaxSize().background(PytWarna.latarPeta)) {
         if (peta == null) return@Box
         PetaPenuh(peta.level, peta.bab, peta.levelAktif, state.ekspresiPyt, onPilih, Modifier.fillMaxSize())
-        KepalaPeta(peta.babAktif, peta.telurDitemukan, peta.telurTotal, peta.levelSelesai, peta.levelTotal)
+        KepalaPeta(peta.babAktif, peta.telurDitemukan, peta.telurTotal, peta.levelSelesai, peta.levelTotal, onAkun)
         state.dipilih?.let {
             KartuLevel(it, onMain, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 12.dp, end = 12.dp, bottom = 18.dp))
         }
@@ -103,7 +104,7 @@ fun PetaIsi(state: PetaUiState, onPilih: (LevelPeta) -> Unit, onMain: (String) -
 }
 
 @Composable
-private fun KepalaPeta(bab: Bab, telur: Int, telurTotal: Int, selesai: Int, total: Int) {
+private fun KepalaPeta(bab: Bab, telur: Int, telurTotal: Int, selesai: Int, total: Int, onAkun: () -> Unit) {
     Column(
         Modifier.fillMaxWidth()
             .shadow(16.dp, RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp), ambientColor = PytWarna.bayanganLembut, spotColor = PytWarna.bayanganLembut)
@@ -132,8 +133,8 @@ private fun KepalaPeta(bab: Bab, telur: Int, telurTotal: Int, selesai: Int, tota
                 IkonTelur(22.dp)
                 Text(stringResource(R.string.peta_telur, telur, telurTotal), style = PytTeks.label.copy(fontWeight = FontWeight.Black), color = PytWarna.teks)
             }
-            // Layar akun belum masuk fase 1 (docs/01).
-            TombolBulat(stringResource(R.string.peta_cd_akun), {}, latar = PytWarna.permukaanBiruMuda) {
+            // Layar akun lengkap belum masuk fase 1 (docs/01). Tombol ini membuka dialog keluar (keputusan M5).
+            TombolBulat(stringResource(R.string.peta_cd_akun), onAkun, latar = PytWarna.permukaanBiruMuda) {
                 IkonGaris(PytIkon.akun, stringResource(R.string.peta_cd_akun), PytWarna.primer, ukuran = 22.dp)
             }
         }

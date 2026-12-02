@@ -1,0 +1,53 @@
+package com.pyt.app.data.network
+
+import com.pyt.app.data.network.dto.HasilDiterimaDto
+import com.pyt.app.data.network.dto.MasukDto
+import com.pyt.app.data.network.dto.MasukEmailDto
+import com.pyt.app.data.network.dto.MasukGoogleDto
+import com.pyt.app.data.network.dto.TokenDto
+import com.pyt.app.data.network.dto.TokenRefreshDto
+import okhttp3.RequestBody
+import okhttp3.ResponseBody
+import retrofit2.Call
+import retrofit2.Response
+import retrofit2.http.Body
+import retrofit2.http.GET
+import retrofit2.http.Header
+import retrofit2.http.POST
+import retrofit2.http.Path
+
+/** Endpoint docs/06. Token akses dipasang [AuthInterceptor], diperbarui [TokenAuthenticator]. */
+interface PytApi {
+    @POST("auth/masuk")
+    suspend fun masuk(@Body body: MasukEmailDto): MasukDto
+
+    @POST("auth/google")
+    suspend fun masukGoogle(@Body body: MasukGoogleDto): MasukDto
+
+    @POST("auth/keluar")
+    suspend fun keluar(@Body body: TokenRefreshDto): Response<Unit>
+
+    /** Mentah, agar bisa disimpan apa adanya di cache Room. */
+    @GET("peta")
+    suspend fun peta(): ResponseBody
+
+    @GET("level/{id}")
+    suspend fun level(@Path("id") id: String): ResponseBody
+
+    /** 304 bila [versi] (ETag) masih sama. */
+    @GET("level/{id}/jejak")
+    suspend fun jejak(@Path("id") id: String, @Header("If-None-Match") versi: String?): Response<ResponseBody>
+
+    /** [body] = isi antrean apa adanya, agar `idKlien` tidak berubah saat dikirim ulang. */
+    @POST("level/{id}/hasil")
+    suspend fun kirimHasil(@Path("id") levelId: String, @Body body: RequestBody): HasilDiterimaDto
+}
+
+/** Dipakai [TokenAuthenticator] secara sinkron, lewat klien tanpa authenticator. */
+interface RefreshApi {
+    @POST("auth/refresh")
+    fun refresh(@Body body: TokenRefreshDto): Call<TokenDto>
+}
+
+/** Jalur yang tidak memakai token akses. */
+internal val JALUR_TANPA_TOKEN = setOf("/auth/masuk", "/auth/google", "/auth/refresh")

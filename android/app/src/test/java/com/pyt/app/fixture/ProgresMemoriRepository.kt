@@ -1,21 +1,17 @@
-package com.pyt.app.data.repository
+package com.pyt.app.fixture
 
 import com.pyt.app.domain.model.Percobaan
 import com.pyt.app.domain.model.StatusLevel
 import com.pyt.app.domain.repository.KatalogRepository
 import com.pyt.app.domain.repository.ProgresRepository
-import com.pyt.app.domain.repository.SesiRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import javax.inject.Inject
-import javax.inject.Singleton
 
-/** M2: progres di memori. Diganti server + Room di M5. */
-@Singleton
-class ProgresMemoriRepository @Inject constructor(
+/** Progres palsu di memori untuk test ViewModel (implementasi M2, sebelum server). */
+class ProgresMemoriRepository(
     private val katalog: KatalogRepository,
 ) : ProgresRepository {
 
@@ -47,21 +43,6 @@ class ProgresMemoriRepository @Inject constructor(
             if (berikut != null && baru[berikut] != StatusLevel.SELESAI) baru + (berikut to StatusLevel.TERBUKA) else baru
         }
     }
-}
 
-/** M2: sesi di memori. M5: DataStore (`SesiDataStore`) dan token dari server. */
-@Singleton
-class SesiMemoriRepository @Inject constructor() : SesiRepository {
-    private val _sudahMasuk = MutableStateFlow(false)
-    private val _ceritaDilihat = MutableStateFlow(false)
-    override val sudahMasuk: Flow<Boolean> = _sudahMasuk.asStateFlow()
-    override val ceritaDilihat: Flow<Boolean> = _ceritaDilihat.asStateFlow()
-
-    override suspend fun masuk(email: String) {
-        _sudahMasuk.value = true
-    }
-
-    override suspend fun tandaiCeritaDilihat() {
-        _ceritaDilihat.value = true
-    }
+    override suspend fun segarkan(): Boolean = true
 }

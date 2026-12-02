@@ -1,6 +1,6 @@
 package com.pyt.app.presentation
 
-import com.pyt.app.data.repository.ProgresMemoriRepository
+import com.pyt.app.fixture.ProgresMemoriRepository
 import com.pyt.app.domain.model.Bab
 import com.pyt.app.domain.model.InfoLevel
 import com.pyt.app.domain.model.JejakLevel
@@ -8,7 +8,12 @@ import com.pyt.app.domain.model.Level
 import com.pyt.app.domain.repository.KatalogRepository
 import com.pyt.app.domain.repository.LevelRepository
 import com.pyt.app.domain.usecase.SusunPeta
+import com.pyt.app.fixture.AuthPalsu
 import com.pyt.app.fixture.DataUji
+import com.pyt.app.fixture.SesiPalsu
+import com.pyt.app.domain.repository.HasilKeluar
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import com.pyt.app.presentation.peta.PetaViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -31,6 +36,7 @@ class PetaViewModelTest {
     private object LevelPalsu : LevelRepository {
         override suspend fun level(id: String): Level = DataUji.level(id)
         override suspend fun jejak(id: String): JejakLevel = DataUji.jejak(id)
+        override suspend fun sinkronkan(id: String) = Unit
     }
 
     private object KatalogPalsu : KatalogRepository {
@@ -43,6 +49,7 @@ class PetaViewModelTest {
     }
 
     private lateinit var progres: ProgresMemoriRepository
+    private val auth = AuthPalsu()
 
     @Before
     fun siapkan() {
@@ -57,7 +64,7 @@ class PetaViewModelTest {
 
     @Test
     fun kartuMajuKeLevelAktifSetelahLevelSelesai() = runTest(dispatcher) {
-        val vm = PetaViewModel(KatalogPalsu, LevelPalsu, progres, SusunPeta())
+        val vm = PetaViewModel(KatalogPalsu, LevelPalsu, progres, SusunPeta(), SesiPalsu(), auth)
         advanceUntilIdle()
         assertEquals("L01", vm.kartu())
 
@@ -72,7 +79,7 @@ class PetaViewModelTest {
     @Test
     fun nodeYangDiketukBertahanSampaiProgresBerubah() = runTest(dispatcher) {
         progres.selesaikanLevel("L01")
-        val vm = PetaViewModel(KatalogPalsu, LevelPalsu, progres, SusunPeta())
+        val vm = PetaViewModel(KatalogPalsu, LevelPalsu, progres, SusunPeta(), SesiPalsu(), auth)
         advanceUntilIdle()
         assertEquals("L02", vm.kartu())
 
@@ -86,5 +93,31 @@ class PetaViewModelTest {
 
         progres.selesaikanLevel("L02"); advanceUntilIdle()
         assertEquals("L03", vm.kartu())
+    }
+
+    @Test
+    fun dialogAkunMenampilkanEmailDanTertutupSetelahKeluar() = runTest(dispatcher) {
+        val vm = PetaViewModel(KatalogPalsu, LevelPalsu, progres, SusunPeta(), SesiPalsu(), auth)
+        advanceUntilIdle()
+        vm.bukaAkun()
+        advanceUntilIdle()
+        assertEquals("pyt@contoh.id", vm.state.value.akun?.email)
+        vm.keluar()
+        advanceUntilIdle()
+        assertNull(vm.state.value.akun)
+        assertEquals(1, auth.jumlahKeluar)
+    }
+
+    @Test
+    fun keluarDitahanBilaHasilBelumTerkirim() = runTest(dispatcher) {
+        auth.hasilKeluar = HasilKeluar.HASIL_BELUM_TERKIRIM
+        val vm = PetaViewModel(KatalogPalsu, LevelPalsu, progres, SusunPeta(), SesiPalsu(), auth)
+        advanceUntilIdle()
+        vm.bukaAkun()
+        vm.keluar()
+        advanceUntilIdle()
+        val akun = vm.state.value.akun
+        assertTrue(akun!!.belumTerkirim)
+        assertEquals(false, akun.sedangKeluar)
     }
 }

@@ -3,7 +3,6 @@ package com.pyt.app.data.repository
 import android.content.Context
 import com.pyt.app.domain.model.Bab
 import com.pyt.app.domain.model.InfoLevel
-import com.pyt.app.domain.repository.KatalogRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -11,18 +10,23 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Katalog bab dan level dari docs/01 §Cerita, sampai `GET /peta` tersedia (M5).
+ * Katalog bawaan aplikasi (docs/01 §Cerita), dipakai sebelum `GET /peta` pernah berhasil.
  * Level dianggap tersedia bila spesifikasinya ada di assets/levels.
  */
 @Singleton
-class KatalogLokalRepository @Inject constructor(
+class KatalogLokal @Inject constructor(
     @param:ApplicationContext private val context: Context,
-) : KatalogRepository {
+) {
+    fun bab(): List<Bab> = BAB
 
-    override suspend fun bab(): List<Bab> = BAB
+    suspend fun levelDiAssets(): Set<String> = withContext(Dispatchers.IO) {
+        val ada = context.assets.list("levels").orEmpty().toSet()
+        ada.filter { it.endsWith(".jejak.json") }.map { it.removeSuffix(".jejak.json") }
+            .filter { "$it.json" in ada }.toSet()
+    }
 
-    override suspend fun level(): List<InfoLevel> {
-        val ada = withContext(Dispatchers.IO) { context.assets.list("levels").orEmpty().toSet() }
+    suspend fun level(): List<InfoLevel> {
+        val ada = levelDiAssets()
         return (1..JUMLAH_LEVEL).map { n ->
             val id = "L" + n.toString().padStart(2, '0')
             InfoLevel(
@@ -30,7 +34,7 @@ class KatalogLokalRepository @Inject constructor(
                 bab = (n - 1) / LEVEL_PER_BAB + 1,
                 nomor = n,
                 judul = JUDUL[id],
-                tersedia = "$id.json" in ada && "$id.jejak.json" in ada,
+                tersedia = id in ada,
             )
         }
     }

@@ -1,3 +1,4 @@
+import java.util.Properties
 import javax.inject.Inject
 
 plugins {
@@ -6,6 +7,14 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
+}
+
+val API_URL_BAWAAN = "https://43-157-223-94.sslip.io/"
+
+fun propertiLokal(nama: String): String? {
+    val berkas = rootProject.file("local.properties")
+    if (!berkas.exists()) return null
+    return Properties().apply { berkas.inputStream().use { load(it) } }.getProperty(nama)?.trim()?.ifEmpty { null }
 }
 
 android {
@@ -21,6 +30,12 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
+
+        // Alamat API (docs/06). Bawaan: pyt-server lewat HTTPS. Untuk backend di laptop, isi
+        // `pyt.apiUrl=http://127.0.0.1:3000/` di local.properties lalu `adb reverse tcp:3000 tcp:3000`.
+        buildConfigField("String", "API_URL", "\"${propertiLokal("pyt.apiUrl") ?: API_URL_BAWAAN}\"")
+        // Web Client ID Google (bukan rahasia). Kosong = tombol Google menampilkan "belum tersedia".
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${propertiLokal("pyt.googleWebClientId").orEmpty()}\"")
     }
 
     buildTypes {
@@ -37,6 +52,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     lint {
@@ -131,13 +147,34 @@ dependencies {
 
     implementation(libs.rive.android)
 
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.kotlinx.serialization)
+    implementation(libs.okhttp)
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.work.runtime)
+    implementation(libs.androidx.hilt.work)
+    ksp(libs.androidx.hilt.compiler)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services)
+    implementation(libs.googleid)
+
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.serialization.json)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
     testImplementation(libs.roborazzi)
+    testImplementation(libs.okhttp.mockwebserver)
+    testImplementation(libs.androidx.work.testing)
     testImplementation(libs.roborazzi.compose)
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+}
+
+ksp {
+    // Skema Room disimpan di repo agar migrasi versi berikutnya bisa diuji.
+    arg("room.schemaLocation", "$projectDir/schemas")
 }

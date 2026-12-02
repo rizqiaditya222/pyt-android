@@ -34,6 +34,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -109,12 +114,28 @@ private fun LatarMasuk(awanAtas: Boolean, awanBawahY: Int, isi: @Composable BoxS
 fun PilihMasukScreen(keEmail: () -> Unit, keTujuan: (TujuanMasuk) -> Unit, vm: MasukViewModel = hiltViewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
     LaunchedEffect(state.tujuan) { state.tujuan?.let { keTujuan(it); vm.navigasiSelesai() } }
-    PilihMasukIsi(onEmail = keEmail, onGoogle = vm::masukGoogle)
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    PilihMasukIsi(
+        state,
+        onEmail = keEmail,
+        onGoogle = {
+            if (!state.sedangMasuk) {
+                scope.launch {
+                    when (val t = ambilTokenGoogle(context)) {
+                        is TokenGoogle.Ada -> vm.masukGoogle(t.idToken)
+                        is TokenGoogle.Gagal -> vm.googleGagal(t.galat)
+                        TokenGoogle.Dibatalkan -> Unit
+                    }
+                }
+            }
+        },
+    )
 }
 
 /** PilihMasuk.dc.html */
 @Composable
-fun PilihMasukIsi(onEmail: () -> Unit, onGoogle: () -> Unit) {
+fun PilihMasukIsi(state: MasukUiState, onEmail: () -> Unit, onGoogle: () -> Unit) {
     LatarMasuk(awanAtas = true, awanBawahY = 300) {
         Column(
             Modifier.fillMaxWidth().statusBarsPadding().padding(start = 36.dp, end = 36.dp, top = 86.dp),
@@ -133,6 +154,7 @@ fun PilihMasukIsi(onEmail: () -> Unit, onGoogle: () -> Unit) {
             TombolMasuk(stringResource(R.string.masuk_google), onGoogle) {
                 Text("G", style = PytTeks.label.copy(fontWeight = FontWeight.Black), color = PytWarna.primer)
             }
+            PesanMasuk(state)
         }
     }
 }
@@ -209,9 +231,30 @@ fun MasukEmailIsi(
                     stringResource(R.string.masuk_tombol), masuk, Modifier.fillMaxWidth().padding(top = 16.dp),
                     aktif = !state.sedangMasuk, tinggi = 54.dp, gayaTeks = PytTeks.tombol.copy(fontSize = 17.sp),
                 )
+                PesanMasuk(state)
             }
         }
     }
+}
+
+/** Status masuk atau galat dari server, diumumkan pembaca layar. */
+@Composable
+private fun PesanMasuk(state: MasukUiState) {
+    val (teks, warna) = when {
+        state.sedangMasuk -> stringResource(R.string.masuk_sedang) to PytWarna.teksNarasi
+        state.galatMasuk != null -> stringResource(state.galatMasuk.pesan()) to PytWarna.galatTeks
+        else -> return
+    }
+    Text(
+        teks,
+        Modifier.fillMaxWidth()
+            .background(PytWarna.permukaan.copy(alpha = 0.9f), RoundedCornerShape(12.dp))
+            .padding(horizontal = 14.dp, vertical = 10.dp)
+            .semantics { liveRegion = LiveRegionMode.Polite },
+        style = PytTeks.label,
+        color = warna,
+        textAlign = TextAlign.Center,
+    )
 }
 
 @Composable
@@ -268,7 +311,7 @@ private fun Isian(
 @Preview(widthDp = 390, heightDp = 844)
 @Composable
 private fun PilihMasukPreview() {
-    PytTheme { PilihMasukIsi({}, {}) }
+    PytTheme { PilihMasukIsi(MasukUiState(), {}, {}) }
 }
 
 @Preview(widthDp = 390, heightDp = 844)

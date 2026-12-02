@@ -7,8 +7,8 @@ import com.pyt.app.domain.model.StatusLevel
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Progres pemain. M2: di memori (hilang saat aplikasi ditutup).
- * M5: server + Room, dengan antrean hasil.
+ * Progres pemain (M5): status dari `GET /peta` yang di-cache di Room, ditambah hasil di antrean
+ * yang belum terkirim. Percobaan level yang sedang dimainkan disimpan di memori.
  */
 interface ProgresRepository {
     val status: Flow<Map<String, StatusLevel>>
@@ -21,20 +21,27 @@ interface ProgresRepository {
     suspend fun catatPercobaan(levelId: String, percobaan: Percobaan)
     suspend fun percobaan(levelId: String): List<Percobaan>
 
-    /** Tandai level selesai dan buka level berikutnya. */
+    /**
+     * Tandai level selesai dan buka level berikutnya. Hasil (percobaan sesi ini) masuk antrean
+     * lalu dikirim ke server. Status di peta langsung berubah walau belum terkirim.
+     */
     suspend fun selesaikanLevel(levelId: String)
+
+    /** Ambil status terbaru dari server. False bila gagal (mis. luring); cache tetap dipakai. */
+    suspend fun segarkan(): Boolean
 }
 
-/** Katalog bab dan level untuk peta. M2: lokal. M5: dari `GET /peta`. */
+/** Katalog bab dan level untuk peta: dari `GET /peta` yang di-cache, atau katalog lokal bila belum ada. */
 interface KatalogRepository {
     suspend fun bab(): List<Bab>
     suspend fun level(): List<InfoLevel>
 }
 
-/** Sesi lokal: sudah masuk, cerita pembuka sudah dilihat. M5: DataStore + token. */
+/** Sesi tersimpan (DataStore): sudah masuk, email pengguna, cerita pembuka sudah dilihat. */
 interface SesiRepository {
     val sudahMasuk: Flow<Boolean>
+    /** Email pengguna yang masuk, null bila belum masuk. */
+    val email: Flow<String?>
     val ceritaDilihat: Flow<Boolean>
-    suspend fun masuk(email: String)
     suspend fun tandaiCeritaDilihat()
 }
