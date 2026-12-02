@@ -91,7 +91,7 @@ Teks harus tetap rapi saat font scale 1.3. Uji ini.
 | Benar | `Benar.png` | Lembar hijau. Semua baris berchip nilai |
 | Salah | `Salah.png` | Baris penyebab merah. Judul, isi, tombol Petunjuk dan Coba lagi |
 | Galat | `Galat.png` | Baris galat merah "berhenti", baris sesudahnya redup |
-| Petunjuk | `Petunjuk.png` | 3 tingkat dibuka bertahap. Tingkat 3 adalah contoh kode. Tidak menampilkan Pyt |
+| Petunjuk | `Petunjuk.png` | 3 tingkat dibuka bertahap: arah umum, langkah, contoh serupa (label diubah 2026-12-02, lihat docs/05 §Petunjuk). Tidak menampilkan Pyt |
 | Ringkasan | `Ringkasan.png` | Ilustrasi atas: `pyt/finish`. Telur bab dan progres bab, jumlah soal, percobaan, kesalahan diatasi, konsep, daftar kesalahan yang diatasi |
 
 Interaksi susun blok (desain hanya menggambar keadaan diam, jadi ini spesifikasinya):

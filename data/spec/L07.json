@@ -34,9 +34,9 @@
       ],
       "target": {"urutan": ["aksi:lompat", "aksi:lompat", "aksi:lompat", "aksi:lompat", "bicara:Sampai!"]},
       "petunjuk": [
-        "Pyt melompat ke batu 1, 2, 3, lalu ke seberang. Berapa kali lompatan itu?",
-        "Pakai `for i in range(4):` dengan `pyt.lompat()` digeser ke kanan. `print(\"Sampai!\")` tidak digeser, agar diucapkan sekali setelah semua lompatan.",
-        "for i in range(4):\n    pyt.lompat()\nprint(\"Sampai!\")"
+        "Pyt melompat ke batu 1, batu 2, batu 3, lalu ke seberang. Hitung lompatannya.",
+        "1. Isi `range` dengan jumlah lompatan.\n2. Geser `pyt.lompat()` ke kanan agar diulang.\n3. Baris yang cukup dijalankan sekali tidak digeser.",
+        "for i in range(2):\n    print(\"Hop!\")\nprint(\"Selesai\")"
       ],
       "umpanBalik": [
         {

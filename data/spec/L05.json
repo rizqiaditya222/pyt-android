@@ -37,9 +37,9 @@
       ],
       "target": {"urutan": ["aksi:ke_kiri"]},
       "petunjuk": [
-        "Papan berisi \"kiri\". Tanda mana yang berarti \"sama dengan\"?",
-        "Pakai `if papan == \"kiri\":` dengan `pyt.ke_kiri()` digeser ke kanan di bawahnya. `else:` dan `pyt.ke_kanan()` menyusul.",
-        "papan = \"kiri\"\nif papan == \"kiri\":\n    pyt.ke_kiri()\nelse:\n    pyt.ke_kanan()"
+        "Pyt belok kiri hanya kalau papan bertuliskan \"kiri\". Selain itu, Pyt belok kanan.",
+        "1. Isi `papan` dulu.\n2. Pilih tanda yang berarti \"sama dengan\".\n3. Geser perintah di bawah `if` dan di bawah `else` ke kanan.",
+        "cuaca = \"hujan\"\nif cuaca == \"hujan\":\n    print(\"Bawa payung\")\nelse:\n    print(\"Main di luar\")"
       ],
       "umpanBalik": [
         {

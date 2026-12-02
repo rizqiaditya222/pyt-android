@@ -34,9 +34,9 @@
       ],
       "target": {"urutan": ["aksi:jalan"]},
       "petunjuk": [
-        "Pyt baru boleh berjalan kalau `jamur_menyala` benar. Baris mana yang memeriksanya?",
-        "Isi `jamur_menyala` dulu. Lalu tulis `if jamur_menyala:` dan geser `pyt.jalan()` ke kanan agar masuk ke dalam `if`.",
-        "jamur_menyala = True\nif jamur_menyala:\n    pyt.jalan()"
+        "Pyt hanya boleh berjalan kalau jamurnya menyala.",
+        "1. Isi `jamur_menyala` lebih dulu.\n2. Periksa dengan `if`.\n3. Geser perintah yang mau dijalankan ke kanan agar masuk ke dalam `if`.",
+        "lapar = True\nif lapar:\n    print(\"Makan!\")"
       ],
       "umpanBalik": [
         {

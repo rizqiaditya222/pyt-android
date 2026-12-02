@@ -33,9 +33,9 @@
       "ketergantungan": [["b1", "b2"], ["b2", "b3"], ["b3", "b4"]],
       "target": {"keluaran": ["cicit", "raung"]},
       "petunjuk": [
-        "Pyt harus bersuara dua kali: cicit dulu, lalu raung. Kapan isi `suara` harus diganti?",
-        "`print(suara)` menyebut isi `suara` saat baris itu dijalankan. Sebutkan cicit sebelum isinya diganti menjadi raung.",
-        "suara = \"cicit\"\nprint(suara)\nsuara = \"raung\"\nprint(suara)"
+        "Isi variabel bisa diganti. `print` menyebut isi yang ada saat baris itu dijalankan.",
+        "1. Sebutkan suara pertama sebelum isinya diganti.\n2. Ganti isi `suara`.\n3. Sebutkan lagi agar suara kedua terdengar.",
+        "makanan = \"apel\"\nprint(makanan)\nmakanan = \"ikan\"\nprint(makanan)"
       ],
       "umpanBalik": [
         {

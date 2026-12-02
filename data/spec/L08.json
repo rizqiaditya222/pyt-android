@@ -34,9 +34,9 @@
       ],
       "target": {"urutan": ["aksi:lompat", "bicara:1", "aksi:lompat", "bicara:2", "aksi:lompat", "bicara:3"]},
       "petunjuk": [
-        "Nomor batunya 1, 2, 3. `range` berhenti sebelum angka batasnya. Batas mana yang tepat?",
-        "Pakai `for i in range(1, 4):`. Geser `pyt.lompat()` lalu `print(i)` ke kanan, berurutan, agar Pyt melompat dulu baru menyebut nomor.",
-        "for i in range(1, 4):\n    pyt.lompat()\n    print(i)"
+        "Pyt menyebut nomor batu 1, 2, 3. `range` berhenti sebelum angka batasnya.",
+        "1. `range` dimulai dari 1.\n2. Pilih batas yang satu lebih besar dari nomor terakhir.\n3. Geser kedua perintah ke kanan: lompat dulu, baru sebut nomornya.",
+        "for i in range(1, 6):\n    print(i)"
       ],
       "umpanBalik": [
         {

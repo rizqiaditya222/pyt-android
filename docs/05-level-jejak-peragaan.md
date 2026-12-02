@@ -30,7 +30,7 @@ Data level fase 1:
     "pengecoh": [{"id": "d1", "kode": "print(\"nama\")", "miskonsepsi": "M-01"}],
     "ketergantungan": [["b1", "b2"]],
     "target": {"keluaran": ["Pyt"]},            // atau "aksi": [...]
-    "petunjuk": ["arah umum", "lebih spesifik", "contoh kode"],
+    "petunjuk": ["arah umum", "langkah bernomor", "contoh serupa"],
     "umpanBalik": [{
       "cocok": {"hasil": "SALAH", "keluaranMemuat": "nama"},
       "ekspresi": "surprised",
@@ -146,7 +146,14 @@ L02 punya 12 susunan. Lihat `data/generated/L02.jejak.json`.
 
 ## Petunjuk
 
-Tiga tingkat dari `puzzle.petunjuk`. Tingkat berikutnya baru bisa dibuka setelah tingkat sebelumnya. Tingkat yang sudah terbuka tetap terbuka selama puzzle itu. Catat jumlah tingkat yang dibuka di data percobaan.
+Tiga tingkat dari `puzzle.petunjuk` (format diputuskan pemilik proyek 2026-12-02):
+
+1. **Arah umum**: satu kalimat pendek tentang apa yang harus terjadi atau konsepnya.
+2. **Langkah**: 2–3 butir bernomor, satu butir per baris (`1. …
+2. …`). Mengarahkan tanpa menyebut pilihan kunci (mis. tanda `==` atau angka `range`) secara langsung.
+3. **Contoh serupa**: kode dengan pola yang sama tetapi nama dan nilai berbeda, **bukan jawaban**. Harus Python yang sah dan bisa dijalankan. Aplikasi menambahkan keterangan "Polanya sama dengan soalmu, tapi nama dan isinya berbeda."
+
+Tingkat berikutnya baru bisa dibuka setelah tingkat sebelumnya. Tingkat yang sudah terbuka tetap terbuka selama puzzle itu. Catat jumlah tingkat yang dibuka di data percobaan.
 
 ## Ringkasan level
 

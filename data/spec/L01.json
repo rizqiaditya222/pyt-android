@@ -34,9 +34,9 @@
       "ketergantungan": [["b1", "b2"]],
       "target": {"keluaran": ["Pyt"]},
       "petunjuk": [
-        "Pyt harus menyebut namanya. Blok mana yang menyebut isi variabel, `nama` atau `\"nama\"`?",
-        "Variabel harus diisi dulu sebelum isinya bisa disebut. Taruh `nama = \"Pyt\"` di baris pertama.",
-        "nama = \"Pyt\"\nprint(nama)"
+        "Pyt harus menyebut isi variabel `nama`, bukan kata \"nama\".",
+        "1. Isi variabel `nama` dulu.\n2. Setelah itu, sebutkan isinya dengan `print`.\n3. Nama variabel ditulis tanpa tanda kutip.",
+        "warna = \"biru\"\nprint(warna)"
       ],
       "umpanBalik": [
         {

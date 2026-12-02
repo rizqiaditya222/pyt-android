@@ -535,6 +535,12 @@ private fun KartuPetunjuk(indeks: Int, teks: String, terbaru: Boolean) {
             ) {
                 teks.lines().forEach { Text(kodeBerwarna(it), style = PytTeks.kode) }
             }
+            // Tingkat 3 adalah contoh serupa, bukan jawaban (keputusan pemilik proyek 2026-12-02).
+            Text(
+                stringResource(R.string.petunjuk_contoh_catatan),
+                style = PytTeks.label,
+                color = if (terbaru) PytWarna.kuningTeks else PytWarna.teksSekunder,
+            )
         } else {
             Text(
                 teksBerkode(teks),

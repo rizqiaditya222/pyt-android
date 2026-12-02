@@ -39,9 +39,9 @@
       ],
       "target": {"urutan": ["aksi:jalan"]},
       "petunjuk": [
-        "Angkanya 7. Dari tiga kondisi, mana yang benar untuk 7: kurang dari 5, lebih dari 5, atau selain itu?",
-        "Urutannya `if`, lalu `elif`, lalu `else`, masing-masing dengan satu perintah yang digeser ke kanan. Untuk `elif`, pilih `>` agar 7 membawa Pyt jalan lurus.",
-        "if angka < 5:\n    pyt.ke_kiri()\nelif angka > 5:\n    pyt.jalan()\nelse:\n    pyt.ke_kanan()"
+        "Angkanya 7. Python memeriksa kondisi dari atas dan hanya menjalankan yang pertama benar.",
+        "1. Urutkan `if`, lalu `elif`, lalu `else`.\n2. Setiap kondisi punya satu perintah yang digeser ke kanan.\n3. Untuk `elif`, pilih tanda yang benar untuk angka 7.",
+        "nilai = 80\nif nilai < 60:\n    print(\"Belajar lagi\")\nelif nilai > 60:\n    print(\"Lulus\")\nelse:\n    print(\"Pas sekali\")"
       ],
       "umpanBalik": [
         {
