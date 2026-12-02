@@ -46,7 +46,12 @@ class KatalogLokalRepository @Inject constructor(
             Bab(4, "Tebing Angin", "Perulangan while"),
         )
 
-        /** Judul yang sudah ditetapkan di docs/01. Level lain belum punya judul. */
-        val JUDUL = mapOf("L01" to "Menetas", "L02" to "Suara Pertama", "L03" to "Salam")
+        /** Judul dari docs/01 dan docs/Alur 12 Level.md. */
+        val JUDUL = mapOf(
+            "L01" to "Menetas", "L02" to "Suara Pertama", "L03" to "Salam",
+            "L04" to "Jamur yang Menyala", "L05" to "Kiri atau Kanan", "L06" to "Tiga Jalan",
+            "L07" to "Menyeberangi Batu", "L08" to "Batu Bernomor", "L09" to "Menghitung Pohon",
+            "L10" to "Belajar Terbang", "L11" to "Tenaga Sayap", "L12" to "Rin di Tebing",
+        )
     }
 }
