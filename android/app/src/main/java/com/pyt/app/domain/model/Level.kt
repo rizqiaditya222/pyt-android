@@ -18,6 +18,8 @@ data class Puzzle(
     val id: String,
     val misi: Misi,
     val instruksi: String,
+    /** Baris tetap dari lingkungan yang dijalankan sebelum susunan (mis. `angka = 7`). Nomor baris 0 di jejak. */
+    val kodeAwal: List<String> = emptyList(),
     val jumlahBaris: Int,
     val indentMaksimal: Int,
     val blok: List<Blok>,
@@ -66,4 +68,7 @@ data class UmpanBalik(
     val judul: String,
     val isi: String,
     val kesalahan: String? = null,
+    /** Kriteria `cocok` yang dibutuhkan aplikasi: hasil dan galat (untuk IndentationError yang dinilai lokal). */
+    val cocokHasil: String? = null,
+    val cocokGalat: String? = null,
 )

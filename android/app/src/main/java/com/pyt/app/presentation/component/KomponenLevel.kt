@@ -1,5 +1,14 @@
 package com.pyt.app.presentation.component
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -125,6 +134,8 @@ data class BarisJendela(
     val chip: Chip? = null,
     /** Token yang disorot merah pada baris penyebab/berhenti. */
     val tokenSorot: String? = null,
+    /** Nomor yang ditampilkan. `null` = urutan baris. Baris tetap (`kodeAwal`) memakai string kosong. */
+    val nomor: String? = null,
 )
 
 /** Jendela kode peragaan: strip kepala 3 titik, baris bernomor dengan status dan chip (docs/03). */
@@ -150,13 +161,13 @@ fun JendelaKode(baris: List<BarisJendela>, modifier: Modifier = Modifier) {
             }
         }
         Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 16.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            baris.forEachIndexed { i, b -> BarisKodeJendela(i + 1, b) }
+            baris.forEachIndexed { i, b -> BarisKodeJendela(b.nomor ?: "${i + 1}", b) }
         }
     }
 }
 
 @Composable
-private fun BarisKodeJendela(nomor: Int, b: BarisJendela) {
+private fun BarisKodeJendela(nomor: String, b: BarisJendela) {
     val bentuk = PytBentuk.r10
     val (latar, garis, label, warnaLabel) = when (b.status) {
         StatusBaris.BERJALAN -> GayaBaris(PytWarna.kuningLembut, PytWarna.kuningSorot, R.string.puzzle_status_berjalan, PytWarna.kuningTeks)
@@ -174,7 +185,7 @@ private fun BarisKodeJendela(nomor: Int, b: BarisJendela) {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text(
-            "$nomor",
+            nomor,
             Modifier.width(14.dp),
             style = PytTeks.kode.copy(fontSize = 13.sp),
             color = if (redup) PytWarna.teksBarisRedup else PytWarna.teksRedup,
@@ -210,9 +221,19 @@ fun ChipNilai(chip: Chip, modifier: Modifier = Modifier) {
     )
 }
 
-/** Blok kode yang bisa diketuk/diseret. Penugasan kuning muda, selain itu biru muda (docs/03). */
+/**
+ * Blok kode yang bisa diketuk/diseret. Penugasan kuning muda, selain itu biru muda (docs/03).
+ * Bila kode memuat rumpang `__` dan [pilihan] diisi, rumpang tampil sebagai chip yang bisa diketuk untuk memilih isian.
+ */
 @Composable
-fun BlokKode(kode: String, modifier: Modifier = Modifier, lebarPenuh: Boolean = false) {
+fun BlokKode(
+    kode: String,
+    modifier: Modifier = Modifier,
+    lebarPenuh: Boolean = false,
+    token: String? = null,
+    pilihan: List<String> = emptyList(),
+    onPilih: ((String) -> Unit)? = null,
+) {
     val penugasan = apakahPenugasan(kode)
     val bentuk = PytBentuk.r12
     Box(
@@ -224,7 +245,48 @@ fun BlokKode(kode: String, modifier: Modifier = Modifier, lebarPenuh: Boolean = 
             .padding(horizontal = if (lebarPenuh) 12.dp else 14.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
-        Text(kodeBerwarna(kode), style = PytTeks.kode)
+        val bagian = kode.split(RUMPANG, limit = 2)
+        if (bagian.size == 2 && onPilih != null) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(kodeBerwarna(bagian[0]), style = PytTeks.kode)
+                ChipRumpang(token, pilihan, onPilih)
+                Text(kodeBerwarna(bagian[1]), style = PytTeks.kode)
+            }
+        } else {
+            Text(kodeBerwarna(token?.let { kode.replace(RUMPANG, it) } ?: kode), style = PytTeks.kode)
+        }
+    }
+}
+
+private const val RUMPANG = "__"
+
+/** Isian rumpang: kotak putus-putus "?" bila belum dipilih, ketuk untuk memilih dari [pilihan]. */
+@Composable
+private fun ChipRumpang(token: String?, pilihan: List<String>, onPilih: (String) -> Unit) {
+    var buka by remember { mutableStateOf(false) }
+    val cd = stringResource(R.string.puzzle_cd_pilih_isian, token ?: stringResource(R.string.puzzle_isian_kosong))
+    Box {
+        Box(
+            Modifier.padding(horizontal = 2.dp)
+                .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                .semantics { contentDescription = cd }
+                .clickable(role = Role.Button) { buka = true },
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                token ?: stringResource(R.string.puzzle_isian_kosong),
+                Modifier
+                    .then(if (token == null) Modifier.garisPutus(PytWarna.primer, 6.dp) else Modifier.background(PytWarna.permukaan, PytBentuk.r10))
+                    .padding(horizontal = 8.dp, vertical = 2.dp),
+                style = PytTeks.kode,
+                color = PytWarna.primer,
+            )
+        }
+        DropdownMenu(expanded = buka, onDismissRequest = { buka = false }) {
+            pilihan.forEach { p ->
+                DropdownMenuItem(text = { Text(p, style = PytTeks.kode) }, onClick = { buka = false; onPilih(p) })
+            }
+        }
     }
 }
 

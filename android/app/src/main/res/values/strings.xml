@@ -92,6 +92,11 @@
     <string name="puzzle_tidak_berhenti">Pyt terus mengulang. Peragaan dihentikan.</string>
     <string name="puzzle_coba_lagi">Coba lagi</string>
     <string name="puzzle_petunjuk">Petunjuk</string>
+    <string name="puzzle_cd_geser_kanan">Geser baris %1$d ke kanan</string>
+    <string name="puzzle_cd_geser_kiri">Geser baris %1$d ke kiri</string>
+    <string name="puzzle_cd_pilih_isian">Pilih isian, sekarang %1$s</string>
+    <string name="puzzle_isian_kosong">?</string>
+    <string name="puzzle_cd_kode_awal">Baris tetap: %1$s</string>
     <string name="puzzle_galat_data_judul">Ada yang aneh</string>
     <string name="puzzle_galat_data_isi">Susunan ini belum bisa diperagakan. Coba susunan lain, ya.</string>
 

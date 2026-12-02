@@ -20,4 +20,6 @@ data class DurasiPeragaan(
     val sorotMs: Long = 500,
     val balonMs: Long = 1200,
     val jedaHasilMs: Long = 600,
+    /** Lama satu gerak Pyt (jalan, belok, lompat). Berkas Rive tidak mengirim event selesai (docs/04). */
+    val aksiMs: Long = 1500,
 )

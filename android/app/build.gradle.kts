@@ -53,7 +53,7 @@ android {
 
 // Data level yang dibundel ke APK (mode luring dan pengembangan awal, docs/02).
 // Disalin dari data/ saat build, jangan disalin manual (docs/07 M0).
-val levelTerbundel = listOf("L01", "L02")
+val levelTerbundel = listOf("L01", "L02", "L03", "L04", "L05", "L06", "L07", "L08")
 val folderData = rootProject.layout.projectDirectory.dir("../data")
 
 abstract class SalinLevelTask : DefaultTask() {
@@ -78,7 +78,7 @@ abstract class SalinLevelTask : DefaultTask() {
 
 val salinLevel = tasks.register<SalinLevelTask>("salinLevel") {
     group = "pyt"
-    description = "Menyalin data/spec dan data/generated L01, L02 ke assets/levels."
+    description = "Menyalin data/spec dan data/generated level terbundel ke assets/levels."
     levelTerbundel.forEach { id ->
         sumber.from(folderData.file("spec/$id.json"))
         sumber.from(folderData.file("generated/$id.jejak.json"))

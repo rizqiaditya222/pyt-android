@@ -19,6 +19,14 @@ object DataUji {
     val folderData = File(System.getProperty("pyt.dataDir") ?: error("pyt.dataDir tidak diset"))
     val levelFase1 = listOf("L01", "L02")
 
+    /** Level yang datanya sudah dibuat (L09–L12 menunggu animasi Rive). */
+    val levelTersedia = listOf("L01", "L02", "L03", "L04", "L05", "L06", "L07", "L08")
+
+    /** Statistik precompute per puzzle, dibaca langsung dari JSON. */
+    fun statistik(id: String, puzzleId: String): Map<String, Int> =
+        Json.parseToJsonElement(teksJejak(id)).jsonObject["puzzle"]!!.jsonObject[puzzleId]!!
+            .jsonObject["statistik"]!!.jsonObject.mapValues { it.value.jsonPrimitive.content.toInt() }
+
     private val parser = LevelJsonParser()
 
     fun teksSpec(id: String) = File(folderData, "spec/$id.json").readText()
@@ -34,11 +42,13 @@ object DataUji {
             .mapValues { it.value.jsonPrimitive.content }
 
     /** Semua (level, puzzle, kunci, id jejak) dari berkas jejak fase 1. Harus 18. */
-    fun semuaSusunan(): List<KasusSusunan> = levelFase1.flatMap { levelId ->
+    fun semuaSusunan(levelIds: List<String> = levelFase1): List<KasusSusunan> = levelIds.flatMap { levelId ->
         val level = level(levelId)
+        val jejakLevel = jejak(levelId)
         level.puzzle.flatMap { puzzle ->
+            val jp = jejakLevel.puzzle.getValue(puzzle.id)
             kunciMentah(levelId, puzzle.id).map { (kunci, jejakId) ->
-                KasusSusunan(level, puzzle, jejak(levelId).puzzle.getValue(puzzle.id), kunci, jejakId)
+                KasusSusunan(level, puzzle, jp, kunci, jejakId)
             }
         }
     }

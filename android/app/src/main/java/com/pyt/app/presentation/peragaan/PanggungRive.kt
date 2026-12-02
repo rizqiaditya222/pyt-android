@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,15 +43,29 @@ import com.pyt.app.ui.theme.PytWarna
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.delay
+import com.pyt.app.domain.peragaan.DurasiPeragaan
 
 /**
- * Implementasi [PanggungPeragaan] untuk artboard Rive `level1` (docs/04 §Implementasi di Compose).
- * Ekspresi disimpan sebagai state, lalu diterapkan ke View Model `Dragon` oleh [PanggungLevel].
- * Panggung tidak dimuat ulang saat mode susun, peragaan, dan hasil berganti.
+ * Implementasi [PanggungPeragaan] untuk panggung Rive level (docs/04 §Implementasi di Compose).
+ * Ekspresi dan input aksi disimpan sebagai state, lalu diterapkan ke artboard oleh [PanggungLevel].
+ * Panggung tidak dimuat ulang saat mode susun, peragaan, dan hasil berganti. Karena input Rive hanya maju,
+ * [versi] naik (artboard dimuat ulang) saat percobaan baru dimulai setelah ada input yang dinyalakan.
  */
-class PanggungRive : PanggungPeragaan {
+class PanggungRive(
+    private val levelId: String,
+    private val durasi: DurasiPeragaan = DurasiPeragaan(),
+) : PanggungPeragaan {
     private val _ekspresi = MutableStateFlow(RiveKontrak.Ekspresi.NETRAL)
     val ekspresi: StateFlow<String> = _ekspresi.asStateFlow()
+
+    private val _input = MutableStateFlow<Map<String, Boolean>>(emptyMap())
+    val input: StateFlow<Map<String, Boolean>> = _input.asStateFlow()
+
+    private val _versi = MutableStateFlow(0)
+    val versi: StateFlow<Int> = _versi.asStateFlow()
+
+    private val hitungan = mutableMapOf<String, Int>()
 
     override suspend fun setEkspresi(ekspresi: String) {
         _ekspresi.value = ekspresi
@@ -59,11 +74,21 @@ class PanggungRive : PanggungPeragaan {
     /** Berkas tidak punya input bicara: fase 1 tanpa gerak mulut (docs/04 §Nama final). */
     override suspend fun bicara(aktif: Boolean) = Unit
 
-    /** Belum ada aksi di L01–L02, dan berkas tidak punya event selesai: pemutar memakai DurasiPeragaan. */
-    override suspend fun aksi(perintah: String) = Unit
+    /** Menyalakan input Rive untuk perintah ini (bila ada), lalu menunggu durasi gerak (berkas tanpa event selesai). */
+    override suspend fun aksi(perintah: String) {
+        val ke = (hitungan[perintah] ?: 0) + 1
+        hitungan[perintah] = ke
+        RiveKontrak.inputAksi(levelId, perintah, ke)?.let { nama -> _input.value = _input.value + (nama to true) }
+        delay(durasi.aksiMs)
+    }
 
     fun reset() {
         _ekspresi.value = RiveKontrak.Ekspresi.NETRAL
+        hitungan.clear()
+        if (_input.value.isNotEmpty()) {
+            _input.value = emptyMap()
+            _versi.value += 1
+        }
     }
 }
 
@@ -83,6 +108,9 @@ fun PanggungLevel(
     balon: String?,
     tinggi: Dp,
     modifier: Modifier = Modifier,
+    artboard: String = RiveKontrak.Artboard.PANGGUNG_LEVEL1,
+    input: Map<String, Boolean> = emptyMap(),
+    versi: Int = 0,
     tampilkanPyt: Boolean = true,
 ) {
     val tinggiAnimasi by animateDpAsState(tinggi, label = "tinggiPanggung")
@@ -90,9 +118,11 @@ fun PanggungLevel(
         val skala = maxWidth / RiveKontrak.Ukuran.LEVEL1_LEBAR
         val tinggiArtboard = skala * RiveKontrak.Ukuran.LEVEL1_TINGGI
         val atasArtboard = tinggiAnimasi - tinggiArtboard
-        RiveArtboard(
+        // Versi baru = artboard dimuat ulang (input Rive hanya maju).
+        key(artboard, versi) { RiveArtboard(
             berkas = RiveKontrak.Berkas.PYT,
-            artboard = RiveKontrak.Artboard.PANGGUNG_LEVEL1,
+            artboard = artboard,
+            input = input,
             // Saat petunjuk terbuka Pyt tidak ditampilkan (docs/03), tanpa membuang instance Rive.
             modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(tinggiArtboard)
                 .alpha(if (tampilkanPyt) 1f else 0f),
@@ -102,7 +132,7 @@ fun PanggungLevel(
             properti = RiveKontrak.PYT_DIAM,
             deskripsi = stringResource(R.string.cd_pyt),
             cadangan = { PanggungCadangan(ekspresi, tampilkanPyt) },
-        )
+        ) }
         if (balon != null) {
             val x = skala * JANGKAR_BALON.x
             Box(Modifier.offset(x = x, y = atasArtboard + skala * JANGKAR_BALON.y).widthIn(max = maxWidth - x - 12.dp)) {

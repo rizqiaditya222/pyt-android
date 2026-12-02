@@ -55,6 +55,7 @@ private data class PuzzleDto(
     val id: String,
     val misi: MisiDto,
     val instruksi: String,
+    val kodeAwal: List<String> = emptyList(),
     val jumlahBaris: Int,
     val indentMaksimal: Int = 0,
     val blok: List<BlokDto>,
@@ -87,7 +88,11 @@ private data class RumpangDto(val pilihan: List<String>, val jawaban: String)
 private data class TargetDto(val keluaran: List<String>? = null, val aksi: List<String>? = null)
 
 @Serializable
+private data class CocokDto(val hasil: String? = null, val galat: String? = null)
+
+@Serializable
 private data class UmpanBalikDto(
+    val cocok: CocokDto = CocokDto(),
     val ekspresi: String,
     val ucapan: String,
     val judul: String,
@@ -139,13 +144,14 @@ private fun PuzzleDto.keDomain() = Puzzle(
     id = id,
     misi = Misi(misi.judul, misi.teks, misi.perintahBaru.map { PerintahBaru(it.kode, it.arti) }),
     instruksi = instruksi,
+    kodeAwal = kodeAwal,
     jumlahBaris = jumlahBaris,
     indentMaksimal = indentMaksimal,
     blok = blok.map { it.keDomain() },
     pengecoh = pengecoh.map { it.keDomain() },
     target = Target(target.keluaran, target.aksi),
     petunjuk = petunjuk,
-    umpanBalik = umpanBalik.map { UmpanBalik(it.ekspresi, it.ucapan, it.judul, it.isi, it.kesalahan) },
+    umpanBalik = umpanBalik.map { UmpanBalik(it.ekspresi, it.ucapan, it.judul, it.isi, it.kesalahan, it.cocok.hasil, it.cocok.galat) },
 )
 
 private fun BlokDto.keDomain() = Blok(

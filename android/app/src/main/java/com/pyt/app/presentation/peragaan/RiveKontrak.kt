@@ -68,6 +68,30 @@ object RiveKontrak {
         object Langkah { val LANGKAH = listOf("step1", "step2", "step3", "step4"); const val MERAUNG = "isRoar" }
     }
 
+    /**
+     * Input Rive yang dinyalakan untuk perintah Pyt (PE-01) ke-[ke] dengan nama [perintah] di level [levelId]
+     * (docs/04 §Perilaku panggung level 3–12, docs/Alur 12 Level.md). `null` bila tidak ada animasi untuknya:
+     * peragaan tetap berjalan dengan durasi cadangan.
+     */
+    fun inputAksi(levelId: String, perintah: String, ke: Int): String? = when (levelId) {
+        "L03" -> if (perintah == "jalan" && ke == 1) Input.Level3.MAJU else null
+        "L04" -> if (perintah == "jalan" && ke == 1) Input.Level4.BERJALAN else null
+        "L05" -> when (perintah) {
+            "ke_kiri" -> Input.Level5.KIRI.takeIf { ke == 1 }
+            // Belok kanan berhenti di depan semak (Alur 12 Level).
+            "ke_kanan" -> Input.Level5.SETENGAH_KANAN.takeIf { ke == 1 }
+            else -> null
+        }
+        "L06" -> when (perintah) {
+            "ke_kiri" -> Input.Level6.KIRI
+            "jalan" -> Input.Level6.TENGAH
+            "ke_kanan" -> Input.Level6.KANAN
+            else -> null
+        }
+        "L07", "L08" -> if (perintah == "lompat") Input.Langkah.LANGKAH.getOrNull(ke - 1) else null
+        else -> null
+    }
+
     /** View Model `Dragon` (head, full, hatch, finish, level1&2, level3–5, 7, 8, 10 & 11) dan `Scene` (level 6, 9, 12). */
     object ViewModel {
         const val DRAGON = "Dragon"

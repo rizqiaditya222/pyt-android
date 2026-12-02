@@ -56,6 +56,12 @@ data class PuzzleUiState(
     val papan: PapanSusun? = null,
     val keadaan: KeadaanPeragaan? = null,
     val ekspresi: String = RiveKontrak.Ekspresi.NETRAL,
+    /** Artboard panggung level dan input Rive yang sedang menyala (docs/04). */
+    val artboard: String = RiveKontrak.Artboard.PANGGUNG_LEVEL1,
+    val inputPanggung: Map<String, Boolean> = emptyMap(),
+    val versiPanggung: Int = 0,
+    /** Baris tetap dari lingkungan (mis. `angka = 7`), tampil di atas baris susunan. */
+    val kodeAwal: List<String> = emptyList(),
     val umpanBalik: UmpanBalikTampil? = null,
     /** Token merah per nomor baris (1-based) saat hasil Salah/Galat. */
     val tokenSorot: Map<Int, String> = emptyMap(),
@@ -85,11 +91,13 @@ class PuzzleViewModel @Inject constructor(
     private val levelId: String = checkNotNull(simpan[Rute.ARG_LEVEL])
     private val soal: Int = simpan[Rute.ARG_SOAL] ?: 0
 
-    private val _state = MutableStateFlow(PuzzleUiState(nomorSoal = soal + 1))
+    private val _state = MutableStateFlow(
+        PuzzleUiState(nomorSoal = soal + 1, artboard = RiveKontrak.Artboard.PANGGUNG[levelId] ?: RiveKontrak.Artboard.PANGGUNG_LEVEL1),
+    )
     val state: StateFlow<PuzzleUiState> = _state.asStateFlow()
 
-    /** Panggung Rive `level1` (M3). */
-    val panggung = PanggungRive()
+    /** Panggung Rive level (docs/04). */
+    val panggung = PanggungRive(levelId)
     private val pemutar = PemutarPeragaan(panggung, DurasiPeragaan())
 
     private var puzzle: Puzzle? = null
@@ -110,6 +118,7 @@ class PuzzleViewModel @Inject constructor(
                         jumlahSoal = level.puzzle.size,
                         instruksi = p.instruksi,
                         papan = PapanSusun.kosong(p),
+                        kodeAwal = p.kodeAwal,
                         petunjuk = p.petunjuk,
                     )
                 }
@@ -119,12 +128,19 @@ class PuzzleViewModel @Inject constructor(
             }
         }
         viewModelScope.launch { panggung.ekspresi.collect { e -> _state.update { it.copy(ekspresi = e) } } }
+        viewModelScope.launch { panggung.input.collect { i -> _state.update { it.copy(inputPanggung = i) } } }
+        viewModelScope.launch { panggung.versi.collect { v -> _state.update { it.copy(versiPanggung = v) } } }
     }
 
     // ---- Menyusun ----
 
     fun ketukTersedia(blokId: String) = ubahPapan { it.taruh(blokId) }
     fun ketukBaris(indeks: Int) = ubahPapan { it.keluarkan(indeks) }
+
+    /** Geser baris ke kanan (+1) atau kiri (-1). Tombol tampil hanya bila indentMaksimal > 0 (docs/03). */
+    fun geser(indeks: Int, arah: Int) = ubahPapan { it.geser(indeks, arah) }
+
+    fun pilihToken(blokId: String, nilai: String) = ubahPapan { it.pilihToken(blokId, nilai) }
 
     fun lepasDiBaris(sumber: SumberSeret, indeks: Int) = ubahPapan { papan ->
         when (sumber) {
@@ -151,7 +167,7 @@ class PuzzleViewModel @Inject constructor(
         if (s.mode != ModePuzzle.MENYUSUN) return
         val susunan = s.papan?.susunan() ?: return
 
-        when (val hasil = cariJejak(susunan, jp)) {
+        when (val hasil = cariJejak(susunan, jp, p)) {
             is HasilCari.TidakDitemukan -> {
                 Log.e(TAG, "${p.id}: kunci susunan ${hasil.kunci} tidak ada di jejak (bug data)")
                 _state.update { it.copy(mode = ModePuzzle.HASIL, galatData = true) }
