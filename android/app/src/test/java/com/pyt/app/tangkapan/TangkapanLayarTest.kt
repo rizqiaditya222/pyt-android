@@ -94,6 +94,9 @@ class TangkapanLayarTest {
     /** Main.png: baris 1 terisi `nama = "Pyt"`, baris 2 kosong. */
     @Test fun main() = tangkap("Main") { PuzzleIsi(puzzle("b1"), AksiPuzzle.KOSONG) }
 
+    /** Misi sebagai S7 setelah 6 soal latihan: bilah 6 segmen biru + bintang misi aktif (K27). */
+    @Test fun mainS7() = tangkap("MainS7") { PuzzleIsi(puzzle("b1") { copy(jumlahLatihan = 6) }, AksiPuzzle.KOSONG) }
+
     /** Peragaan.png: baris 2 berjalan, chip nama = Pyt, balon "Pyt". */
     @Test fun peragaan() = tangkap("Peragaan") {
         PuzzleIsi(

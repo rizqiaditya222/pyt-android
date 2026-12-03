@@ -85,6 +85,8 @@ class PuzzleViewModelTest {
         progres.mulaiLevel("L01")
         val vm = buat("L01")
         assertEquals(ModePuzzle.MENYUSUN, vm.state.value.mode)
+        // L01 punya 6 soal latihan sebelum misi: bilah atas memakai 6 segmen + bintang.
+        assertEquals(6, vm.state.value.jumlahLatihan)
         assertFalse(vm.state.value.papan!!.lengkap)
 
         // Salah.png: nama = "Pyt" / print("nama")

@@ -10,6 +10,7 @@ import com.pyt.app.domain.model.KeadaanPeragaan
 import com.pyt.app.domain.model.PapanSusun
 import com.pyt.app.domain.model.Percobaan
 import com.pyt.app.domain.model.Puzzle
+import com.pyt.app.domain.model.SoalLatihan
 import com.pyt.app.domain.peragaan.DurasiPeragaan
 import com.pyt.app.domain.peragaan.PemutarPeragaan
 import com.pyt.app.domain.repository.LevelRepository
@@ -47,6 +48,8 @@ data class PuzzleUiState(
     /** 1-based. */
     val nomorSoal: Int = 1,
     val jumlahSoal: Int = 1,
+    /** Soal latihan sebelum misi ini. Lebih dari 0: bilah atas memakai 6 segmen + bintang misi (K27). */
+    val jumlahLatihan: Int = 0,
     val instruksi: String = "",
     val papan: PapanSusun? = null,
     val keadaan: KeadaanPeragaan? = null,
@@ -111,6 +114,7 @@ class PuzzleViewModel @Inject constructor(
                         mode = ModePuzzle.MENYUSUN,
                         levelUrutan = level.urutan,
                         jumlahSoal = level.puzzle.size,
+                        jumlahLatihan = level.soal.count { it is SoalLatihan },
                         instruksi = p.instruksi,
                         papan = PapanSusun.kosong(p),
                         kodeAwal = p.kodeAwal,

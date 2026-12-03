@@ -70,6 +70,8 @@ import com.pyt.app.presentation.component.KeadaanSeret
 import com.pyt.app.presentation.component.PapanSusunBlok
 import com.pyt.app.presentation.component.SumberSeret
 import com.pyt.app.presentation.component.BilahAtasLevel
+import com.pyt.app.presentation.component.BilahAtasSoal
+import com.pyt.app.presentation.component.StatusSegmen
 import com.pyt.app.presentation.component.BlokKode
 import com.pyt.app.presentation.component.IkonGaris
 import com.pyt.app.presentation.component.IkonLampu
@@ -169,7 +171,20 @@ fun PuzzleIsi(state: PuzzleUiState, aksi: AksiPuzzle) {
             versi = state.versiPanggung,
             tampilkanPyt = !state.petunjukTampil,
         )
-        BilahAtasLevel(
+        if (state.jumlahLatihan > 0) {
+            // Misi = S7: semua segmen latihan selesai, bintang misi aktif (K27, mockup 15–20).
+            BilahAtasSoal(
+                segmen = List(state.jumlahLatihan) { StatusSegmen.SELESAI },
+                misiAktif = true,
+                deskripsi = stringResource(
+                    R.string.latihan_cd_progres, state.jumlahLatihan + 1, state.jumlahLatihan + 1,
+                    state.jumlahLatihan + if (state.benar) 1 else 0,
+                ),
+                onTutup = aksi::tutup,
+                onPetunjuk = if (menyusun) aksi::bukaPetunjuk else null,
+                modifier = Modifier.statusBarsPadding().padding(top = 6.dp),
+            )
+        } else BilahAtasLevel(
             progres = if (state.progres > 0f) maxOf(state.progres, 0.04f) else 0f,
             deskripsiProgres = stringResource(
                 if (state.benar) R.string.puzzle_cd_progres_selesai else R.string.puzzle_cd_progres,

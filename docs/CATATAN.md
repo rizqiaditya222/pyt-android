@@ -459,18 +459,18 @@ Peta (atau Cerita 6 untuk L01) → **Pembuka** (mockup 15) → **Latihan** S1–
 - Level dimulai (percobaan dihapus) di Pembuka. Misi hanya memulai level bila level tidak punya soal latihan.
 - XP perkiraan lokal (`AturanXp`: latihan benar pertama kali 1, misi 10, tanpa salah 5, maksimal 21) ditandai "perkiraan" di layar sampai M10. "± 5 menit" di Pembuka adalah konstanta `PERKIRAAN_MENIT_LEVEL` **[tentukan setelah uji pengguna]**.
 - `adeganPembuka` L01–L08 mendapat satu kalimat Pyt (**draf**), tampil sebagai balon di Pembuka. Kalimat L07 dari mockup 15. Jejak precompute tetap identik.
+- Puzzle (S7) pada level bersoal latihan memakai bilah 6 segmen biru + bintang misi aktif (K27). Level tanpa soal latihan tetap memakai bilah progres lama.
 - Area susun seret-lepas dipindah dari `PuzzleScreen` ke komponen `PapanSusunBlok` agar dipakai ulang latihan.
 
 ### Hasil
 | Pemeriksaan | Hasil |
 | --- | --- |
-| Android `assembleDebug`, `testDebugUnitTest`, `lint` | lulus. 155 test (baru: `SesiLatihanTest`, `NilaiJawabanTest` untuk 48 soal + semua susunan latihan, statistik sesi di `HitungRingkasanTest`, `LatihanViewModelTest`, 21 tangkapan `TangkapanLatihanTest`). Lint 0 galat |
+| Android `assembleDebug`, `testDebugUnitTest`, `lint` | lulus. 156 test (baru: `SesiLatihanTest`, `NilaiJawabanTest` untuk 48 soal + semua susunan latihan, statistik sesi di `HitungRingkasanTest`, `LatihanViewModelTest`, 21 tangkapan `TangkapanLatihanTest`). Lint 0 galat |
 | Backend `npm test` / `npm run lint` | 67/67 lulus (6 baru: jawaban tersimpan, antrean lama tanpa jawaban diterima, jawaban mengaku benar ditolak 422, soal di luar level ditolak, validasi bentuk, `nilaiJawaban` untuk semua soal di data/spec), lint bersih |
 | `verifikasi_soal.py` | 48 soal, 0 masalah |
-| Tangkapan layar | `app/build/outputs/roborazzi/Latihan_*`, `PembukaLevel.png`, `SoalUlang.png`, `SesiSelesai.png` |
+| Tangkapan layar | `app/build/outputs/roborazzi/Latihan_*`, `PembukaLevel.png`, `SoalUlang.png`, `SesiSelesai.png`, `MainS7.png` |
+| Deploy pyt-server (2026-12-04) | backend `5ecf456`, data `410b5ad`. Migrasi 002 jalan, 8 level ter-seed dengan 7 soal, `/kesehatan` ok. DB dev (`npm run seed`) juga sudah termigrasi dan ter-seed |
 
 ### Belum
 - **Uji perangkat L01, L04, L07** (syarat selesai M8) belum dijalankan.
-- Deploy ke pyt-server (migrasi 002 + seed data baru) belum dijalankan: `scripts/deploy.sh` ditolak izin otomatis. Jalankan sendiri dari `backend/`.
-- Puzzle (S7) masih memakai bilah progres lama, belum bilah 6 segmen + bintang.
 - Panggung latihan menampilkan adegan utuh dengan Pyt kecil; mockup memakai bidikan dekat wajah Pyt. Perlu artboard/kamera Rive baru bila ingin sama.
