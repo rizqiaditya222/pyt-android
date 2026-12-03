@@ -5,7 +5,8 @@
   "judul": "Menetas",
   "konsep": "Variabel dan print",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Seekor naga kecil menetas. Ia belum punya nama."}
+    {"pembicara": "Narator", "teks": "Seekor naga kecil menetas. Ia belum punya nama."},
+    {"pembicara": "Pyt", "teks": "Aku baru menetas! Bantu aku berlatih dulu, ya!"}
   ],
   "adeganPenutup": [
     {"pembicara": "Pyt", "teks": "Namaku Pyt!"}

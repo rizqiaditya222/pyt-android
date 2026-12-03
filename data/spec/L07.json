@@ -5,7 +5,8 @@
   "judul": "Menyeberangi Batu",
   "konsep": "Perulangan for",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Ada tiga batu di sungai. Pyt harus melompat empat kali untuk sampai di seberang."}
+    {"pembicara": "Narator", "teks": "Ada tiga batu di sungai. Pyt harus melompat empat kali untuk sampai di seberang."},
+    {"pembicara": "Pyt", "teks": "Sungainya deras! Ada tiga batu dan tepi seberang. Bantu aku berlatih dulu, ya!"}
   ],
   "adeganPenutup": [
     {"pembicara": "Pyt", "teks": "Sampai!"}

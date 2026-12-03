@@ -5,7 +5,8 @@
   "judul": "Jamur yang Menyala",
   "konsep": "Percabangan if",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Jalan di Hutan Jamur gelap. Pyt hanya berani melangkah kalau jamurnya menyala."}
+    {"pembicara": "Narator", "teks": "Jalan di Hutan Jamur gelap. Pyt hanya berani melangkah kalau jamurnya menyala."},
+    {"pembicara": "Pyt", "teks": "Hutannya gelap sekali. Bantu aku berlatih dulu, ya!"}
   ],
   "adeganPenutup": [
     {"pembicara": "Pyt", "teks": "Jamurnya menyala, aku bisa lewat!"}

@@ -5,7 +5,8 @@
   "judul": "Suara Pertama",
   "konsep": "Mengganti nilai variabel",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Pyt ingin bersuara seperti naga dewasa. Suara pertamanya masih kecil."}
+    {"pembicara": "Narator", "teks": "Pyt ingin bersuara seperti naga dewasa. Suara pertamanya masih kecil."},
+    {"pembicara": "Pyt", "teks": "Aku mau bersuara seperti naga dewasa! Bantu aku berlatih dulu, ya!"}
   ],
   "adeganPenutup": [
     {"pembicara": "Pyt", "teks": "Aku bisa meraung!"}

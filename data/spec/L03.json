@@ -5,7 +5,8 @@
   "judul": "Salam",
   "konsep": "Menyambung teks",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Pyt ingin naik ke puncak bukit, lalu menyapa sambil memperkenalkan diri."}
+    {"pembicara": "Narator", "teks": "Pyt ingin naik ke puncak bukit, lalu menyapa sambil memperkenalkan diri."},
+    {"pembicara": "Pyt", "teks": "Puncak bukitnya tinggi! Bantu aku berlatih dulu, ya!"}
   ],
   "adeganPenutup": [
     {"pembicara": "Pyt", "teks": "Halo, aku Pyt!"}

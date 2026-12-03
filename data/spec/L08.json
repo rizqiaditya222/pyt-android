@@ -5,7 +5,8 @@
   "judul": "Batu Bernomor",
   "konsep": "Variabel perulangan",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Batu di sungai kini bernomor 1, 2, dan 3. Pyt ingin menyebut nomor setiap batu yang diinjaknya."}
+    {"pembicara": "Narator", "teks": "Batu di sungai kini bernomor 1, 2, dan 3. Pyt ingin menyebut nomor setiap batu yang diinjaknya."},
+    {"pembicara": "Pyt", "teks": "Batunya sekarang bernomor! Bantu aku berlatih dulu, ya!"}
   ],
   "adeganPenutup": [
     {"pembicara": "Pyt", "teks": "Satu, dua, tiga!"}

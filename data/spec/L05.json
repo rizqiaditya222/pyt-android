@@ -5,7 +5,8 @@
   "judul": "Kiri atau Kanan",
   "konsep": "Percabangan if dan else",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Di persimpangan ada papan penunjuk. Pyt harus berbelok sesuai papan."}
+    {"pembicara": "Narator", "teks": "Di persimpangan ada papan penunjuk. Pyt harus berbelok sesuai papan."},
+    {"pembicara": "Pyt", "teks": "Kiri atau kanan, ya? Bantu aku berlatih dulu!"}
   ],
   "adeganPenutup": [
     {"pembicara": "Pyt", "teks": "Papannya benar, aku tidak tersesat!"}

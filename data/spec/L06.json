@@ -5,7 +5,8 @@
   "judul": "Tiga Jalan",
   "konsep": "Percabangan if, elif, else",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Ada tiga jalan di tebing dan angka 7 di papan. Hanya satu jalan yang menuju Mira."}
+    {"pembicara": "Narator", "teks": "Ada tiga jalan di tebing dan angka 7 di papan. Hanya satu jalan yang menuju Mira."},
+    {"pembicara": "Pyt", "teks": "Tiga jalan, satu papan. Bantu aku berlatih dulu, ya!"}
   ],
   "adeganPenutup": [
     {"pembicara": "Pyt", "teks": "Mira! Akhirnya ketemu!"}
