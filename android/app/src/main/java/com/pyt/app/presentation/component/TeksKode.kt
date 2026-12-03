@@ -8,13 +8,14 @@ import androidx.compose.ui.text.withStyle
 import com.pyt.app.domain.model.pecahTeksBerkode
 import com.pyt.app.ui.theme.JetBrainsMono
 import com.pyt.app.ui.theme.PytWarna
+import com.pyt.app.ui.theme.TANPA_LIGATUR
 
 /**
  * Teks data level dengan kode bertanda backtick: kode ditampilkan JetBrains Mono (docs/05).
  */
 fun teksBerkode(teks: String, warnaKode: Color = Color.Unspecified): AnnotatedString = buildAnnotatedString {
     pecahTeksBerkode(teks).forEach { p ->
-        if (p.kode) withStyle(SpanStyle(fontFamily = JetBrainsMono, color = warnaKode)) { append(p.teks) }
+        if (p.kode) withStyle(SpanStyle(fontFamily = JetBrainsMono, fontFeatureSettings = TANPA_LIGATUR, color = warnaKode)) { append(p.teks) }
         else append(p.teks)
     }
 }

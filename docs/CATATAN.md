@@ -491,8 +491,8 @@ Temuan dan perbaikannya:
 - Kartu Peta menulis "1 SOAL" (jumlah puzzle). Sekarang `Level.jumlahSoal` = 7 untuk level bersoal latihan, juga dipakai Ringkasan.
 - Pembuka dan latihan L04 menampilkan pita langit terang di atas hutan gelap karena panggung lebih tinggi dari artboard selebar layar. `PanggungLevel(penuh = true)` kini memakai Fit COVER rata kiri-bawah bila panggung lebih tinggi (sisi kanan adegan terpotong, sejalan dengan keputusan COVER di Misi). Bila lebih pendek, hasilnya sama dengan FIT_WIDTH.
 - Ikon status bar gelap tak terbaca di atas hutan L04. `IkonStatusBarTerang` membuat ikon terang di Pembuka, Latihan, dan Misi untuk artboard di `RiveKontrak.Artboard.PANGGUNG_GELAP`. Diukur dari luminans tepi atas di perangkat: L04 51, L05 130, L01–L03 dan L06–L07 di atas 199. Hanya `level4` yang masuk.
+- JetBrains Mono menampilkan `==` dan `!=` sebagai ligatur. Karena bedanya `=` dan `==` adalah miskonsepsi M-04, ligatur dimatikan untuk semua teks kode (`TANPA_LIGATUR` di `PytTeks.kode` dan span kode `teksBerkode`; keputusan pemilik proyek 2026-12-04). Tangkapan `Latihan_IsiRumpangL05_menjawab.png` dan `Latihan_BenarSalahL05_menjawab.png`.
 
 ### Belum
-- JetBrains Mono menampilkan `==` sebagai ligatur (dua garis menyatu) di blok L05/L06 dan chip Pembuka. Karena bedanya `=` dan `==` adalah miskonsepsi M-04, ligatur mungkin sebaiknya dimatikan untuk teks kode. **[tentukan]**
 - L08 tidak diukur luminansnya, tetapi tangkapan Pembuka L08 terang (langit dan sungai), jadi tidak masuk `PANGGUNG_GELAP`.
 - Panggung latihan menampilkan adegan utuh dengan Pyt kecil; mockup memakai bidikan dekat wajah Pyt. Perlu artboard/kamera Rive baru bila ingin sama.

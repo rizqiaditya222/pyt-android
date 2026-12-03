@@ -114,6 +114,10 @@ class TangkapanLatihanTest {
     @Test fun isiRumpangBenar() = tiga("IsiRumpang", "L07", soal<SoalIsiRumpang>("L07"), Tahap.BENAR)
     @Test fun isiRumpangSalah() = tiga("IsiRumpang", "L07", soal<SoalIsiRumpang>("L07"), Tahap.SALAH)
 
+    /** Chip `!=`, `==`, `=` dan kode `==`: tanpa ligatur, dua tanda sama dengan tetap terpisah (M-04). */
+    @Test fun isiRumpangTandaSamaDengan() = tiga("IsiRumpangL05", "L05", soal<SoalIsiRumpang>("L05"), Tahap.MENJAWAB)
+    @Test fun benarSalahTandaSamaDengan() = tiga("BenarSalahL05", "L05", soal<SoalBenarSalah>("L05"), Tahap.MENJAWAB)
+
     @Test fun lacakVariabelMenjawab() = tiga("LacakVariabel", "L08", soal<SoalLacakVariabel>("L08"), Tahap.MENJAWAB)
     @Test fun lacakVariabelBenar() = tiga("LacakVariabel", "L08", soal<SoalLacakVariabel>("L08"), Tahap.BENAR)
     @Test fun lacakVariabelSalah() = tiga("LacakVariabel", "L08", soal<SoalLacakVariabel>("L08"), Tahap.SALAH)

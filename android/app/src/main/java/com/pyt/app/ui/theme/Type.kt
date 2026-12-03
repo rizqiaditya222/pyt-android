@@ -25,6 +25,12 @@ private fun fontVariabel(resId: Int, berat: Int) = Font(
 val Nunito = FontFamily(beratNunito.map { fontVariabel(R.font.nunito, it) })
 val JetBrainsMono = FontFamily(beratMono.map { fontVariabel(R.font.jetbrains_mono, it) })
 
+/**
+ * Ligatur JetBrains Mono dimatikan untuk semua teks kode: `==` tidak boleh tampil menyatu karena bedanya
+ * dengan `=` adalah miskonsepsi M-04 yang diajarkan (keputusan pemilik proyek 2026-12-04).
+ */
+const val TANPA_LIGATUR = "liga 0, calt 0"
+
 /** Gaya teks dari docs/03 §Tipografi. 1 px desain = 1 sp. */
 object PytTeks {
     val judulBesar = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 28.sp, lineHeight = 1.2.em)
@@ -33,7 +39,10 @@ object PytTeks {
     val narasi = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp, lineHeight = 1.4.em)
     val tombol = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 19.sp, lineHeight = 1.2.em)
     val isiLembar = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 16.sp, lineHeight = 1.5.em)
-    val kode = TextStyle(fontFamily = JetBrainsMono, fontWeight = FontWeight.Bold, fontSize = 15.sp, lineHeight = 1.4.em)
+    val kode = TextStyle(
+        fontFamily = JetBrainsMono, fontWeight = FontWeight.Bold, fontSize = 15.sp, lineHeight = 1.4.em,
+        fontFeatureSettings = TANPA_LIGATUR,
+    )
     val label = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, lineHeight = 1.3.em)
     val labelKecil = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, lineHeight = 1.3.em)
 }
