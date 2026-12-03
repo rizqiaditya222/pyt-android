@@ -22,9 +22,9 @@ Lanjutan penomoran K di CATATAN. Isi sebelum milestone yang terdampak.
 
 | Kode | Pertanyaan | Usulan | Dibutuhkan di |
 | --- | --- | --- | --- |
-| **K15** | Navigasi: bottom nav 5 tab (Beranda, Peta, Latihan, Peringkat, Profil) atau Peta tetap layar utama dengan XP/streak di kepala peta | Bottom nav, karena Review, Tantangan, dan Profil butuh pintu masuk tetap | M11 |
-| **K16** | Batas "hari" untuk streak, target harian, dan tantangan | Server menyimpan `zonaWaktu` pengguna (dikirim perangkat saat masuk), hari dihitung dengan zona itu | M10 |
-| **K17** | XP dihitung di server atau klien | Server, dari hasil yang dikirim, supaya peringkat tidak bisa dicurangi. Klien hanya menampilkan perkiraan saat luring | M10 |
+| **K15** | Navigasi: bottom nav 5 tab (Beranda, Peta, Latihan, Peringkat, Profil) atau Peta tetap layar utama dengan XP/streak di kepala peta | **Diputuskan 2026-12-04: bottom nav 5 tab persis mockup.** Latihan dan Peringkat menampilkan layar "Segera" sampai M12/M13 | M11 |
+| **K16** | Batas "hari" untuk streak, target harian, dan tantangan | **Diputuskan 2026-12-04:** server menyimpan `zonaWaktu` pengguna (dikirim perangkat saat masuk dan bersama hasil), hari dihitung dengan zona itu | M10 |
+| **K17** | XP dihitung di server atau klien | **Diputuskan 2026-12-04: server**, dari hasil yang dikirim. Klien hanya menampilkan perkiraan saat luring. Mengulang level: maks. 5 XP per kali ulang | M10 |
 | **K18** | Penilaian `susun_blok` latihan | **Precompute**, sama dengan misi (aplikasi tidak menjalankan Python). Aturan 5 di Susunan Soal versi baru sudah sesuai | M7 |
 | **K19** | Soal latihan disesuaikan dengan keputusan level yang sudah ada | L07 memakai `range(4)` (tiga batu + tepi), jadi bingkai cerita L07 menyebut 4 lompatan. L06 S3–S6 tetap sah karena hanya membahas aturan `elif`. L03 sudah sesuai urutan baru (jalan dulu, baru menyapa) | M7 |
 | **K20** | Soal salah diulang sampai benar, atau sekali saja | **Diputuskan 2026-12-03: diulang sampai benar** (aturan 4 Susunan Soal). Soal yang pernah salah tetap dicatat untuk Review. Urutan pilihan diacak ulang setiap kali soal tampil | M8 |
@@ -34,7 +34,7 @@ Lanjutan penomoran K di CATATAN. Isi sebelum milestone yang terdampak.
 | **K21** | Hearts/nyawa | Tidak ada (keputusan desain) | M8 |
 | **K22** | Precompute L12 (257.040 susunan sah) terlalu besar untuk berkas jejak | (a) kurangi pengecoh L12 sampai jejak < 2 MB, atau (b) porting pelacak ke Kotlin untuk L12 saja. Usulan (a) | M9 |
 | **K23** | Peringkat mingguan butuh banyak pengguna, sementara uji tertutup kecil | Jadikan opsional (M13). Tampilkan hanya bila liga berisi ≥ 5 pengguna | M13 |
-| **K24** | Onboarding target harian ditampilkan kapan | Setelah Cerita 6, sebelum Misi L01 pertama kali | M11 |
+| **K24** | Onboarding target harian ditampilkan kapan | **Diputuskan 2026-12-04:** setelah Cerita 6, sebelum Pembuka L01 pertama kali | M11 |
 
 ---
 

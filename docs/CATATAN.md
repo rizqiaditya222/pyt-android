@@ -524,4 +524,53 @@ Temuan dan perbaikannya:
 | Android `assembleDebug`, `testDebugUnitTest`, `lint` | lulus, 160 test, lint 0 galat (`zonaWaktu` dikirim di masuk dan hasil level) |
 
 ### Belum
-- Aplikasi belum menampilkan XP, streak, dan lencana dari server (M11).
+- ~~Aplikasi belum menampilkan XP, streak, dan lencana dari server (M11).~~ Dikerjakan di M11.
+
+## M11 · Layar gamifikasi (2026-12-04)
+
+### Keputusan pemilik proyek
+- **K15:** bilah bawah 5 tab persis mockup (Beranda, Peta, Latihan, Peringkat, Profil). Latihan dan Peringkat berisi layar "Segera hadir" sampai M12/M13.
+- **K24:** Onboarding target harian tampil setelah Cerita 6, sebelum Pembuka L01. Pengguna lama yang sudah melewati cerita melihatnya sekali dari Beranda.
+- **Pengaturan hanya berisi yang berfungsi:** target harian, pengingat + jam, Animasi Pyt, Getaran, Email, Keluar. Efek suara, ganti kata sandi, dan reset progres menyusul.
+
+### Keputusan teknis (diputuskan Claude, ubah bila perlu)
+- Profil, lencana, dan respons XP tiap kiriman di-cache di Room (`cache_json`, skema v2 lewat AutoMigration), hanya tampil untuk pengguna pemiliknya, dihapus saat keluar atau ganti akun.
+- Target yang belum sampai ke server disimpan "tertunda" dan sudah berlaku di layar (Beranda, Pengaturan, dengan catatan oranye). Terkirim saat profil disegarkan berikutnya. Onboarding tidak menunggu jaringan.
+- Profil dari cache hari lain: XP hari ini dianggap 0, dan streak dianggap putus bila hari terakhirnya tanpa XP (`AturanGamifikasi.streakHariIni`).
+- Nama sapaan diambil dari huruf depan email (akun belum punya nama tampilan).
+- Tombol akun di Peta sekarang membuka tab Profil. Dialog keluar dihapus, Keluar pindah ke Pengaturan.
+- Level ditutup atau selesai kembali ke tab tempat level dibuka (Beranda atau Peta).
+- Pengingat harian: WorkManager periodik 24 jam pada jam pilihan, `CANCEL_AND_REENQUEUE` saat jam berubah. Dengan `UPDATE`, jam baru baru berlaku sekitar 24 jam kemudian (uji perangkat). Notifikasi hanya muncul bila pemain masuk dan target hari ini belum tercapai. Izin POST_NOTIFICATIONS diminta saat pengingat dinyalakan. Bila ditolak, pengingat mati.
+- Animasi Pyt mati: kepala Beranda/Profil/Sesi Selesai memakai gambar diam, tanpa confetti dan animasi peti. Peragaan di panggung level tetap jalan karena isinya bagian dari soal.
+- Getaran: haptik `Reject` saat jawaban latihan salah atau hasil puzzle tidak benar.
+- `RiveArtboard` mendapat parameter `pemicu` (trigger View Model). Peti dibuka dengan `Efek.mulai` 0,7 detik setelah tampil.
+
+### Perbedaan dengan mockup (design/screens/v2)
+| Layar | Perbedaan | Alasan |
+| --- | --- | --- |
+| Semua | Ikon fitur, telur, lencana, dan ikon tab Latihan memakai aset P1 (`design/assets/visual`), bukan gambar sederhana di mockup | Aset P1 adalah versi final |
+| Semua tab | Ikon Peringkat dibuat dari SVG mockup (tidak ada di aset) | `ic_nav_peringkat(_aktif)` baru |
+| Beranda | Kartu Review, Tantangan, Kamus berlabel "Segera" dan tidak bisa diketuk. Lencana "x / 9 terbuka" | Fitur M12/M13. P1 punya 9 lencana, mockup 18 |
+| Beranda | Balon sapaan berisi nama bab level aktif, bukan nama tokoh | Data tokoh per bab belum ada di katalog |
+| Beranda | Titik di kartu level = level bab yang selesai, bukan sesi | Level tidak punya sesi |
+| Beranda, Profil | Kepala memakai artboard `finish` (cover), bukan gambar mockup | Mockup menulis "Animasi senang Pyt (pakai ulang)" |
+| Profil | Chip "Liga Telur Biru" tidak ada. Penguasaan menampilkan semua bab dari server (bab tanpa data "–") | Liga di M13 |
+| Lencana | Latar tanpa awan | Belum dibuat |
+| Onboarding | Tanpa tombol kembali dan bilah progres | Onboarding hanya satu langkah |
+| Sesi Selesai | Tata letak M8 dipertahankan, ditambah kartu streak 7 hari, kartu peti, dan lencana baru. Kepala `anim_pyt_rayakan` + `anim_fx_confetti`. Tombol "Lanjut" | XP resmi menggantikan perkiraan saat respons server tiba; luring tetap perkiraan |
+
+### Hasil
+| Pemeriksaan | Hasil |
+| --- | --- |
+| Android `assembleDebug`, `testDebugUnitTest`, `lint` | lulus, 192 test (32 baru: `AturanGamifikasiTest`, `GamifikasiDataTest` terhadap MockWebServer + Room, `GamifikasiViewModelTest`, 7 tangkapan `TangkapanGamifikasiTest`), lint 0 galat |
+| Tangkapan vs mockup | Beranda, Profil, Lencana, Pengaturan, Onboarding, Sesi Selesai dibandingkan; perbedaan di tabel atas |
+
+### Uji perangkat (2026-12-04, Infinix X6880)
+- Pengguna lama: Beranda membuka Onboarding sekali. Pilih Intens → izin notifikasi diminta → Beranda. Bilah bawah dan kepala Rive tampil.
+- Target Intens tertunda (server belum punya `/profil/target`) tampil di Beranda (0/50) dan Pengaturan dengan catatan.
+- Pengingat: jam diubah ke 2 menit ke depan, notifikasi "Pyt menunggumu!" muncul tepat waktu, jadwal berikutnya +24 jam. Dikembalikan ke 19.00.
+- Animasi Pyt mati → kepala Beranda gambar diam.
+- Server belum di-deploy (M10): `/profil` 404, jadi Profil menampilkan pesan gagal muat dan angka XP/streak 0.
+
+### Belum
+- Deploy backend M10 (`scripts/deploy.sh`), lalu uji di perangkat: satu hari penuh (Beranda → level → Sesi Selesai dengan XP server → target tercapai → peti) dan streak bertambah keesokan hari (ubah jam perangkat).

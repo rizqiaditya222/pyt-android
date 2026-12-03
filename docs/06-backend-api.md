@@ -176,6 +176,7 @@ Aturan perhitungan:
 
 ```json
 {
+  "email": "pyt@contoh.id", "bergabung": "2026-11-28T06:00:00.000Z",
   "totalXp": 120, "streak": {"sekarang": 3, "terbaik": 5},
   "targetHarian": {"target": 20, "xpHariIni": 12, "tercapai": false}, "zonaWaktu": "Asia/Jakarta",
   "levelSelesai": 4, "akurasi": 82,
