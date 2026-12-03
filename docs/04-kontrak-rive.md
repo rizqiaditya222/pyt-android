@@ -101,9 +101,9 @@ View Model `ViewModel1` (instance `Instance`, tanpa properti, tidak terikat). En
 | `level 6` | 390 x 280 | `State Machine 1` | `isLeft`, `isRIght`, `isMid`, `isStop`, `isCorrect` | `Scene` |
 | `level 7` | 390 x 280 | `State Machine 1` | `step1`, `step2`, `step3`, `step4`, `isRoar` | `Dragon` |
 | `level 8` | 390 x 280 | `State Machine 1` | `step1`, `step2`, `step3`, `step4`, `isRoar` | `Dragon` |
-| `level 9` | 390 x 280 | `State Machine 1` | – | `Scene` |
-| `level 10 & 11` | 390 x 280 | `State Machine 1` | – | `Dragon` |
-| `level 12` | 390 x 280 | `State Machine 1` | – | `Scene` |
+| `level 9` | 390 x 280 | `State Machine 1` | Properti `Scene` (lihat "Kontrak panggung level 9–12") | `Scene` |
+| `level 10 & 11` | 390 x 280 | `State Machine 1` | Properti `Scene` (lihat "Kontrak panggung level 9–12") | `Scene` (dulu `Dragon`, diubah 2026-12-03) |
+| `level 12` | 390 x 280 | `State Machine 1` | Properti `Scene` (lihat "Kontrak panggung level 9–12") | `Scene` |
 
 View Model `Dragon` (instance `Pyt`, `Mira`, `Kai`, `Rin`):
 
@@ -177,10 +177,49 @@ Isi level mengikuti `docs/Alur 12 Level.md` (rancangan pemilik proyek). Tabel in
 | L06 | Kiri, lurus, kanan ke Mira (benar), mentok | `isLeft`, `isMid` (sampai ke Mira), `isRIght`, `isStop`, `isCorrect` | **Konflik**: di Rive Mira di jalan tengah, di Alur Mira di kanan. Mentok tidak ada |
 | L07 | Lompat ke batu 1, batu 2, tepi kanan, darat setelah tepi | `step1`–`step4` (tiga batu lalu seberang) | **Konflik jumlah posisi**: Rive 3 batu + seberang, Alur 2 batu + tepi + darat |
 | L08 | Lompat ke batu 1, 2, 3 | `step1`–`step3` (batu bernomor) | Cocok |
-| L09 | Jalan ke pohon 1–3, sapa Kai, sapa kosong, mentok | Tidak ada input. `Scene` bersarang | **Belum ada animasi gerak** |
-| L10, L11 | Kepak per tinggi 0→4, kepak di tempat, hinggap, terpental, kelewatan, hinggap di tanah | `Dragon.activity=fly` saja | **Belum ada animasi per tinggi** |
-| L12 | Seperti L10 + sapa Rin di tinggi 2, sapa kosong | `Rin.activity`, `Rin.expression`, `Pyt.activity` | **Belum ada animasi per tinggi dan sapa** |
+| L09 | Jalan ke pohon 1–3, sapa Kai, sapa kosong, mentok | `Scene.posisi`, `sapa`, `mentok` (2026-12-03) | Lengkap. Versi singkat "sapa Kai lagi" memakai animasi sapa Kai yang sama |
+| L10, L11 | Kepak per tinggi 0→4, kepak di tempat, hinggap, terpental, kelewatan, hinggap di tanah | `Scene.posisi`, `hinggap`, `kepakDiTempat` (2026-12-03) | Lengkap. L11 memakai artboard yang sama |
+| L12 | Seperti L10 + sapa Rin di tinggi 2, sapa kosong | `Scene.posisi`, `sapa`, `hinggap`, `kepakDiTempat` (2026-12-03) | Lengkap. Rin berdiri di rumput puncak tebing |
 | Semua | Mulut bergerak saat bicara | Tidak ada | Sesuai keputusan fase 1 (balon tanpa gerak mulut) |
+
+## Kontrak panggung level 9–12 (dibuat 2026-12-03, belum diuji di perangkat)
+
+State machine level 9–12 dikerjakan Claude di editor Rive mengikuti `docs/Alur 12 Level.md`. Ketiga artboard memakai View Model `Scene` yang sama, dengan properti baru:
+
+| Properti `Scene` | Tipe | Arti |
+| --- | --- | --- |
+| `posisi` | Number | L09: 0 awal, 1–3 pohon 1–3 (pohon 3 = Kai). L10–L12: tinggi 0–4. Naikkan satu per satu dan tunggu gerak selesai (±1 dtk). Mengatur `0` mengembalikan Pyt ke awal seketika (untuk Coba lagi) |
+| `sapa` | Trigger | L09: `posisi=3` → sapa Kai (Kai ikut melompat), selain itu sapa kosong (Pyt menoleh ke belakang). L12: `posisi=2` → sapa Rin (Rin di puncak ikut melompat), `posisi` 0, 1, 3, 4 di udara atau di tanah → sapa kosong. Sudah hinggap di puncak → sapa Rin, karena Rin ada di sebelahnya |
+| `mentok` | Trigger | L09: jalan di tempat |
+| `hinggap` | Trigger | L10–L12: `posisi=0` hinggap di tempat (di tanah); `1`–`2` terpental dari tebing; `3` hinggap di langkan (L10–11) / puncak (L12); `4` kelewatan lalu kembali melayang di tinggi 4. Setelah di langkan/puncak, `hinggap` lagi = hinggap di tempat di atas langkan |
+| `kepakDiTempat` | Trigger | L10–L12: kepak di tempat, di udara maupun di langkan/puncak |
+| `Pyt`, `Kai`, `Rin` | View Model `Dragon` | Ekspresi dan `activity` tetap diatur aplikasi: `walk` saat berjalan (L09), `fly` saat di udara (L10–L12), `idle` saat diam |
+
+Susunan di Rive: setiap panggung punya dua layer. `Layer 1` memindahkan grup `pyt_pos` (posisi/tinggi), `aksi` menggerakkan grup `pyt_aksi` di dalamnya (sapa, terpental, hinggap, mentok). Trigger yang datang saat aksi lain masih berjalan diabaikan, jadi aplikasi menunggu durasi aksi.
+
+| Aksi | Durasi | Aksi | Durasi |
+| --- | --- | --- | --- |
+| Jalan ke pohon 1 | 1,0 dtk | Jalan ke pohon 2 / 3 | 1,2 dtk |
+| Naik satu tinggi | 1,0 dtk | Sapa Kai / Rin | 1,2 / 1,0 dtk |
+| Sapa kosong | 1,4 dtk | Mentok | 0,9 dtk |
+| Terpental | 0,85 dtk | Kelewatan | 1,25 dtk |
+| Hinggap di langkan / puncak | 0,95 dtk | Hinggap di tempat | 0,6 dtk |
+| Kepak di tempat | 0,85 dtk | | |
+
+Perubahan adegan:
+
+- `level 12`: Rin berdiri di rumput puncak tebing, sisi kanan (`rin_pos` x 348, y 78), menghadap Pyt. Pyt hinggap di sisi kiri puncak (`pyt_aksi` x +105 dari posisi tinggi 3), jadi keduanya berdampingan. Pyt menyapa Rin dari tinggi 2, sebelum sampai di puncak.
+- `level 10 & 11`: View Model diganti dari `Dragon` ke `Scene` (Pyt bersarang terikat ke `Scene.Pyt`), supaya ketiga panggung punya kontrak yang sama. Satu artboard dipakai untuk L10 dan L11. Meter tenaga L11 tetap dari Compose.
+- Diuji dengan simulator state machine di editor (semua jalur L10–L12, termasuk exit time). L09 diperiksa strukturnya karena simulator tertahan mode Animate di editor. Perlu uji dinamis di perangkat dengan `RiveInspectorActivity`.
+
+## Artboard aset animasi (dibuat 2026-12-03, `Aset_Visual.md` P1)
+
+| Artboard | Ukuran | Isi | Kontrol |
+| --- | --- | --- | --- |
+| `anim_pyt_idle` | 300 x 400 | Pyt (instance `Dragon/Pyt`) bernapas, sesekali menoleh atau menguap secara acak, berkedip dari `head` | Otomatis, berulang |
+| `anim_pyt_rayakan` | 300 x 400 | Pyt (instance `Dragon/Pyt Happy`) melompat senang dengan semburan api kecil | Otomatis, berulang |
+| `anim_fx_confetti` | 390 x 390, latar transparan | 16 kepingan confetti warna palet meledak lalu jatuh (1,7 dtk) | Main sekali saat dimuat. View Model `Efek`, trigger `mulai` untuk mengulang |
+| `anim_fx_peti` | 256 x 256, latar transparan | Peti misi harian | `tertutup` (bergoyang sesekali). Trigger `Efek.mulai` → `buka` → `terbuka` (berkilau, berulang) |
 
 ## Nama final versi 2026-11-28 (berkas lama, untuk riwayat)
 
