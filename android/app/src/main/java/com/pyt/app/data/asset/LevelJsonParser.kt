@@ -4,6 +4,8 @@ import com.pyt.app.domain.model.Adegan
 import com.pyt.app.domain.model.Blok
 import com.pyt.app.domain.model.Hasil
 import com.pyt.app.domain.model.Jejak
+import com.pyt.app.domain.model.JejakLatihan
+import com.pyt.app.domain.model.JejakSusunLatihan
 import com.pyt.app.domain.model.JejakLevel
 import com.pyt.app.domain.model.JejakPuzzle
 import com.pyt.app.domain.model.JenisPeristiwa
@@ -13,9 +15,19 @@ import com.pyt.app.domain.model.PerintahBaru
 import com.pyt.app.domain.model.Peristiwa
 import com.pyt.app.domain.model.Puzzle
 import com.pyt.app.domain.model.Rumpang
+import com.pyt.app.domain.model.Soal
+import com.pyt.app.domain.model.SoalBenarSalah
+import com.pyt.app.domain.model.SoalCariBug
+import com.pyt.app.domain.model.SoalIsiRumpang
+import com.pyt.app.domain.model.SoalLacakVariabel
+import com.pyt.app.domain.model.SoalMisi
+import com.pyt.app.domain.model.SoalSusunBlok
+import com.pyt.app.domain.model.SoalTebakOutput
+import com.pyt.app.domain.model.TabelLacak
 import com.pyt.app.domain.model.StatistikPuzzle
 import com.pyt.app.domain.model.Target
 import com.pyt.app.domain.model.UmpanBalik
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
@@ -26,7 +38,11 @@ import javax.inject.Inject
  */
 class LevelJsonParser @Inject constructor() {
 
-    private val json = Json { ignoreUnknownKeys = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        // Soal latihan dibedakan lewat field "jenis" (docs/05 §Soal latihan).
+        classDiscriminator = "jenis"
+    }
 
     fun level(teks: String): Level = json.decodeFromString<LevelDto>(teks).keDomain()
 
@@ -45,7 +61,99 @@ private data class LevelDto(
     val adeganPembuka: List<AdeganDto> = emptyList(),
     val adeganPenutup: List<AdeganDto> = emptyList(),
     val puzzle: List<PuzzleDto>,
+    val soal: List<SoalDto> = emptyList(),
 )
+
+// Field `harapan` dan `verifikasi` hanya untuk tools/verifikasi_soal, jadi diabaikan di sini.
+@Serializable
+private sealed interface SoalDto {
+    val id: String
+}
+
+@Serializable
+@SerialName("misi")
+private data class SoalMisiDto(override val id: String, val puzzle: String) : SoalDto
+
+@Serializable
+@SerialName("tebak_output")
+private data class SoalTebakOutputDto(
+    override val id: String,
+    val konsep: String,
+    val bingkai: String? = null,
+    val pertanyaan: String? = null,
+    val kode: String,
+    val pilihan: List<String>,
+    val jawaban: Int,
+    val umpanBalik: String,
+) : SoalDto
+
+@Serializable
+@SerialName("benar_salah")
+private data class SoalBenarSalahDto(
+    override val id: String,
+    val konsep: String,
+    val bingkai: String? = null,
+    val pernyataan: String,
+    val jawaban: Boolean,
+    val umpanBalik: String,
+) : SoalDto
+
+@Serializable
+@SerialName("isi_rumpang")
+private data class SoalIsiRumpangDto(
+    override val id: String,
+    val konsep: String,
+    val bingkai: String? = null,
+    val pertanyaan: String,
+    val kode: String,
+    val pilihan: List<String>,
+    val jawaban: Int,
+    val umpanBalik: String,
+) : SoalDto
+
+@Serializable
+@SerialName("lacak_variabel")
+private data class SoalLacakVariabelDto(
+    override val id: String,
+    val konsep: String,
+    val bingkai: String? = null,
+    val pertanyaan: String? = null,
+    val kode: String,
+    val tabel: TabelLacakDto? = null,
+    val pilihan: List<String>,
+    val jawaban: Int,
+    val umpanBalik: String,
+) : SoalDto
+
+@Serializable
+private data class TabelLacakDto(val kolom: List<String>, val baris: List<List<String?>>)
+
+@Serializable
+@SerialName("cari_bug")
+private data class SoalCariBugDto(
+    override val id: String,
+    val konsep: String,
+    val bingkai: String? = null,
+    val pertanyaan: String? = null,
+    val kode: String,
+    val barisSalah: Int,
+    val perbaikan: String,
+    val umpanBalik: String,
+) : SoalDto
+
+@Serializable
+@SerialName("susun_blok")
+private data class SoalSusunBlokDto(
+    override val id: String,
+    val konsep: String,
+    val bingkai: String? = null,
+    val jumlahBaris: Int,
+    val indentMaksimal: Int = 0,
+    val blok: List<BlokDto>,
+    val pengecoh: List<BlokDto> = emptyList(),
+    val target: TargetDto,
+    val umpanBalik: String,
+) : SoalDto
 
 @Serializable
 private data class AdeganDto(val pembicara: String, val teks: String)
@@ -101,7 +209,27 @@ private data class UmpanBalikDto(
 )
 
 @Serializable
-private data class JejakLevelDto(val level: String, val puzzle: Map<String, JejakPuzzleDto>)
+private data class JejakLevelDto(
+    val level: String,
+    val puzzle: Map<String, JejakPuzzleDto>,
+    val latihan: Map<String, JejakLatihanDto> = emptyMap(),
+)
+
+@Serializable
+private data class JejakLatihanDto(
+    val susunan: Map<String, String>,
+    val jejak: Map<String, JejakSusunLatihanDto>,
+    val statistik: StatistikDto,
+)
+
+@Serializable
+private data class JejakSusunLatihanDto(
+    val hasil: String,
+    val keluaran: List<String> = emptyList(),
+    val galat: String? = null,
+    val barisGalat: Int? = null,
+    val barisPenyebab: Int? = null,
+)
 
 @Serializable
 private data class JejakPuzzleDto(
@@ -138,7 +266,30 @@ private fun LevelDto.keDomain() = Level(
     adeganPembuka = adeganPembuka.map { Adegan(it.pembicara, it.teks) },
     adeganPenutup = adeganPenutup.map { Adegan(it.pembicara, it.teks) },
     puzzle = puzzle.map { it.keDomain() },
+    soal = soal.map { it.keDomain() },
 )
+
+private fun SoalDto.keDomain(): Soal = when (this) {
+    is SoalMisiDto -> SoalMisi(id, puzzle)
+    is SoalTebakOutputDto -> SoalTebakOutput(id, konsep, bingkai, pertanyaan, kode, pilihan, jawaban, umpanBalik)
+    is SoalBenarSalahDto -> SoalBenarSalah(id, konsep, bingkai, pernyataan, jawaban, umpanBalik)
+    is SoalIsiRumpangDto -> SoalIsiRumpang(id, konsep, bingkai, pertanyaan, kode, pilihan, jawaban, umpanBalik)
+    is SoalLacakVariabelDto -> SoalLacakVariabel(
+        id, konsep, bingkai, pertanyaan, kode, tabel?.let { TabelLacak(it.kolom, it.baris) }, pilihan, jawaban, umpanBalik,
+    )
+    is SoalCariBugDto -> SoalCariBug(id, konsep, bingkai, pertanyaan, kode, barisSalah, perbaikan, umpanBalik)
+    is SoalSusunBlokDto -> SoalSusunBlok(
+        id = id,
+        konsep = konsep,
+        bingkai = bingkai,
+        jumlahBaris = jumlahBaris,
+        indentMaksimal = indentMaksimal,
+        blok = blok.map { it.keDomain() },
+        pengecoh = pengecoh.map { it.keDomain() },
+        target = Target(target.keluaran, target.aksi),
+        umpanBalik = umpanBalik,
+    )
+}
 
 private fun PuzzleDto.keDomain() = Puzzle(
     id = id,
@@ -170,12 +321,22 @@ private fun JejakLevelDto.keDomain() = JejakLevel(
             puzzleId = puzzleId,
             susunan = p.susunan,
             jejak = p.jejak.mapValues { (id, j) -> j.keDomain(id) },
-            statistik = StatistikPuzzle(
-                p.statistik.susunan, p.statistik.jejakBerbeda, p.statistik.susunanBenar, p.statistik.indentasiTidakSah,
-            ),
+            statistik = p.statistik.keDomain(),
+        )
+    },
+    latihan = latihan.mapValues { (soalId, l) ->
+        JejakLatihan(
+            soalId = soalId,
+            susunan = l.susunan,
+            jejak = l.jejak.mapValues { (id, j) ->
+                JejakSusunLatihan(id, Hasil.valueOf(j.hasil), j.keluaran, j.galat, j.barisGalat, j.barisPenyebab)
+            },
+            statistik = l.statistik.keDomain(),
         )
     },
 )
+
+private fun StatistikDto.keDomain() = StatistikPuzzle(susunan, jejakBerbeda, susunanBenar, indentasiTidakSah)
 
 private fun JejakDto.keDomain(id: String) = Jejak(
     id = id,

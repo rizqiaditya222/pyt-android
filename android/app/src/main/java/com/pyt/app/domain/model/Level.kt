@@ -10,6 +10,8 @@ data class Level(
     val adeganPembuka: List<Adegan>,
     val adeganPenutup: List<Adegan>,
     val puzzle: List<Puzzle>,
+    /** Tujuh soal berurutan (S1–S6 latihan, S7 misi). Kosong untuk level yang belum punya soal latihan. */
+    val soal: List<Soal> = emptyList(),
 )
 
 data class Adegan(val pembicara: String, val teks: String)
