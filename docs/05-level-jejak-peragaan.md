@@ -18,7 +18,7 @@ Data level fase 1:
 ```jsonc
 {
   "id": "L01", "bab": 1, "urutan": 1, "judul": "Menetas", "konsep": "Variabel dan print",
-  "adeganPembuka": [{"pembicara": "Narator", "teks": "..."}],
+  "adeganPembuka": [{"pembicara": "Narator", "teks": "..."}, {"pembicara": "Pyt", "teks": "..."}],  // kalimat Pyt terakhir = balon di Pembuka level (M8)
   "adeganPenutup": [{"pembicara": "Pyt", "teks": "..."}],
   "puzzle": [{
     "id": "L01-P1",

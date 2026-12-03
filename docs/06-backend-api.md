@@ -52,9 +52,14 @@ Sandi salah untuk email yang sudah ada → 401 `SANDI_SALAH`. Sandi kurang dari 
   "selesai": true,
   "percobaan": [
     {"puzzleId": "L01-P1", "kunciSusunan": "b1:0|d1:0", "hasil": "SALAH", "petunjukDipakai": 1, "waktu": "2026-11-28T06:00:00Z"}
+  ],
+  "jawabanSoal": [                   // opsional (M8): jawaban soal latihan, termasuk ulangan
+    {"soalId": "L01-S1", "jawaban": "Halo", "benar": true, "waktu": "2026-11-28T05:58:00Z", "durasiMs": 4200}
   ]
 }
 ```
+
+`jawaban` ditulis dalam bentuk yang bisa dinilai ulang server: teks pilihan (tebak output, isi rumpang, lacak variabel), `true`/`false` (benar/salah), nomor baris mulai dari 1 (cari bug), atau kunci susunan (susun blok, dicocokkan ke `latihan` di berkas jejak). Server menghitung ulang `benar` dari spesifikasi level dan menolak kiriman bila berbeda. Kelengkapan tidak diwajibkan, agar antrean dari versi aplikasi lama tetap diterima.
 
 Bila `selesai`, server menandai level SELESAI dan membuka level berikutnya (TERBUKA). Server memeriksa bahwa percobaan terakhir untuk setiap puzzle berhasil, dengan mencocokkan kunci susunannya ke jejak BENAR. Permintaan dengan `idKlien` yang sama tidak diproses dua kali.
 
@@ -70,6 +75,7 @@ Bila `selesai`, server menandai level SELESAI dan membuka level berikutnya (TERB
 | `progres_level` | `pengguna_id`, `level_id`, `status` (TERBUKA/SELESAI), `selesai_pada` |
 | `percobaan` | `pengguna_id`, `puzzle_id`, `kunci_susunan`, `hasil`, `petunjuk_dipakai`, `waktu` |
 | `kiriman_hasil` | `id_klien` unik, `pengguna_id`, `diterima_pada` |
+| `percobaan_soal` | `pengguna_id`, `level_id`, `soal_id`, `jawaban`, `benar`, `waktu`, `durasi_ms`, `id_klien` (migrasi 002, M8) |
 
 Level tanpa baris `progres_level` dianggap terkunci, kecuali L01 yang selalu terbuka. Telur bab dihitung dari jumlah level selesai per bab, tidak disimpan.
 
@@ -115,7 +121,7 @@ Respons `POST /level/:id/hasil`:
 | `LEVEL_TERKUNCI` | 403 | hasil untuk level yang belum terbuka |
 | `LEVEL_TIDAK_ADA` | 404 | level tidak dikenal atau datanya belum diimpor |
 | `AKUN_BENTROK`, `ID_KLIEN_DIPAKAI` | 409 | email sudah tertaut ke akun Google lain, atau `idKlien` milik pengguna/level lain |
-| `HASIL_TIDAK_SAH` | 422 | puzzle bukan bagian level, atau percobaan terakhir sebuah puzzle bukan jejak BENAR |
+| `HASIL_TIDAK_SAH` | 422 | puzzle bukan bagian level, percobaan terakhir sebuah puzzle bukan jejak BENAR, jawaban untuk soal yang bukan soal latihan level ini, atau nilai `benar` jawaban latihan berbeda dengan penilaian server |
 | `TERLALU_SERING` | 429 | batas laju `/auth/*` |
 | `GOOGLE_BELUM_SIAP` | 503 | `GOOGLE_CLIENT_ID` belum diisi |
 

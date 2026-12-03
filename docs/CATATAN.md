@@ -435,3 +435,42 @@ Mengikuti `docs/Susunan_Soal_12_Level.md` versi baru. Format lengkap di docs/05 
 - Urutan pilihan di data selalu menaruh kunci di depan (mengikuti Susunan Soal). Pengacakan tampilan dikerjakan di M8.
 - Beberapa soal latihan memakai perintah `pyt.*` sebelum misi levelnya (L03-S5 `jalan`, L07-S6 `lompat`). Aturan 2 Susunan Soal membolehkan perintah dari misi level yang sama, jadi tetap dipakai. Belum ada keputusan apakah perintah baru perlu dikenalkan di adegan pembuka.
 - L09–L12 (24 soal latihan, termasuk susun blok L11-S6) menyusul di M9.
+
+## M8 · Alur level 7 soal (2026-12-04)
+
+Acuan tampilan `design/screens/v2` (10–20, 05). Keputusan K20, K25–K27 di docs/08.
+
+### Alur
+Peta (atau Cerita 6 untuk L01) → **Pembuka** (mockup 15) → **Latihan** S1–S6, lalu soal yang salah diulang (layar "Satu lagi sebelum misi!", mockup 20) → Misi (layar briefing yang sudah ada) → Puzzle sebagai S7 → **Sesi Selesai** (Ringkasan yang diperluas).
+
+### Konflik desain dan docs yang dicatat
+- docs/08 menulis "Layar Misi yang sudah ada menjadi pembuka level". Mockup v2 punya layar Pembuka tersendiri (15) yang tidak memuat teks misi. Diputuskan Claude: Pembuka dibuat baru sesuai mockup, dan layar Misi tetap tampil sebelum S7 sebagai briefing cerita misi (judul, teks, perintah baru). Ubah bila Misi sebaiknya dihapus dari alur.
+- Lembar umpan balik latihan mengikuti mockup v2 (hijau muda "Tepat sekali!" / merah muda "Hampir!" dengan tombol Lanjut), bukan `LembarBenar`/`LembarSalah` milik misi seperti tertulis di docs/08, karena tombol Petunjuk/Coba lagi tidak berlaku di latihan.
+- Mockup 10–12 memakai judul + subjudul tanpa label jenis; mockup 16–19 memakai label jenis + "Soal n dari 7". Semua jenis memakai bentuk kedua agar seragam.
+- Petunjuk susun blok latihan (K26, satu tingkat) tampil di balon ucapan Pyt saat bohlam diketuk, bukan lembar petunjuk misi.
+- Balon ucapan di soal dan pembuka ditempatkan di kanan atas panggung (posisi mockup), tidak menempel ke kepala Pyt seperti di Puzzle, karena panggung latihan lebih pendek dari artboard.
+- Sesi Selesai menampilkan XP, akurasi, waktu, bab, dan soal yang diulang. Streak dan lencana baru (mockup 05) menyusul di M10–M11. Mockup menulis "Sesi 2 dari 4"; diganti "Level n" karena satu level = satu sesi.
+
+### Keputusan teknis
+- `SesiLatihan` (domain): antrean K20, status BELUM/BENAR/SALAH/DIPERBAIKI. Layar soal ulang tampil sekali, saat putaran pertama habis dan masih ada soal salah.
+- Pilihan diacak setiap kali soal tampil (`AcakPilihan`), dan kunci tidak pernah berada di posisi datanya (data selalu menaruh kunci di depan).
+- Penilaian `NilaiJawaban`: kunci statis, atau jejak `latihan` untuk susun blok (K18). Indentasi tidak sah dinilai salah.
+- `PercobaanSoal` dicatat setiap Periksa, termasuk ulangan, dan dikirim sebagai `jawabanSoal` di antrean hasil (JSON, tanpa migrasi Room). Backend menilai ulang dan menyimpan di tabel baru `percobaan_soal` (migrasi 002).
+- Level dimulai (percobaan dihapus) di Pembuka. Misi hanya memulai level bila level tidak punya soal latihan.
+- XP perkiraan lokal (`AturanXp`: latihan benar pertama kali 1, misi 10, tanpa salah 5, maksimal 21) ditandai "perkiraan" di layar sampai M10. "± 5 menit" di Pembuka adalah konstanta `PERKIRAAN_MENIT_LEVEL` **[tentukan setelah uji pengguna]**.
+- `adeganPembuka` L01–L08 mendapat satu kalimat Pyt (**draf**), tampil sebagai balon di Pembuka. Kalimat L07 dari mockup 15. Jejak precompute tetap identik.
+- Area susun seret-lepas dipindah dari `PuzzleScreen` ke komponen `PapanSusunBlok` agar dipakai ulang latihan.
+
+### Hasil
+| Pemeriksaan | Hasil |
+| --- | --- |
+| Android `assembleDebug`, `testDebugUnitTest`, `lint` | lulus. 155 test (baru: `SesiLatihanTest`, `NilaiJawabanTest` untuk 48 soal + semua susunan latihan, statistik sesi di `HitungRingkasanTest`, `LatihanViewModelTest`, 21 tangkapan `TangkapanLatihanTest`). Lint 0 galat |
+| Backend `npm test` / `npm run lint` | 67/67 lulus (6 baru: jawaban tersimpan, antrean lama tanpa jawaban diterima, jawaban mengaku benar ditolak 422, soal di luar level ditolak, validasi bentuk, `nilaiJawaban` untuk semua soal di data/spec), lint bersih |
+| `verifikasi_soal.py` | 48 soal, 0 masalah |
+| Tangkapan layar | `app/build/outputs/roborazzi/Latihan_*`, `PembukaLevel.png`, `SoalUlang.png`, `SesiSelesai.png` |
+
+### Belum
+- **Uji perangkat L01, L04, L07** (syarat selesai M8) belum dijalankan.
+- Deploy ke pyt-server (migrasi 002 + seed data baru) belum dijalankan: `scripts/deploy.sh` ditolak izin otomatis. Jalankan sendiri dari `backend/`.
+- Puzzle (S7) masih memakai bilah progres lama, belum bilah 6 segmen + bintang.
+- Panggung latihan menampilkan adegan utuh dengan Pyt kecil; mockup memakai bidikan dekat wajah Pyt. Perlu artboard/kamera Rive baru bila ingin sama.
