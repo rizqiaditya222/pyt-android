@@ -41,7 +41,7 @@ class HitungRingkasan @Inject constructor() {
         return Ringkasan(
             levelUrutan = level.urutan,
             subjudul = level.adeganPenutup.firstOrNull()?.teks,
-            jumlahSoal = level.puzzle.size,
+            jumlahSoal = level.jumlahSoal,
             jumlahPercobaan = percobaan.size,
             kesalahanDiatasi = kesalahanDiatasi,
             perintahDipelajari = level.puzzle.flatMap { it.misi.perintahBaru }.distinctBy { it.kode },

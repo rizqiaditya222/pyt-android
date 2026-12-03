@@ -62,7 +62,7 @@ class PetaViewModel @Inject constructor(
             val bab = katalog.bab()
             val level = katalog.level()
             val jumlahSoal = level.filter { it.tersedia }.mapNotNull { info ->
-                runCatching { info.id to levelRepo.level(info.id).puzzle.size }
+                runCatching { info.id to levelRepo.level(info.id).jumlahSoal }
                     .onFailure { Log.e(TAG, "Gagal memuat ${info.id}", it) }
                     .getOrNull()
             }.toMap()

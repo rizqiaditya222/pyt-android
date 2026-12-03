@@ -32,7 +32,7 @@ class HitungRingkasanTest {
         )
         assertEquals(1, r.levelUrutan)
         assertEquals("Namaku Pyt!", r.subjudul)
-        assertEquals(1, r.jumlahSoal)
+        assertEquals(7, r.jumlahSoal) // S1–S6 latihan + S7 misi
         assertEquals(4, r.jumlahPercobaan)
         // Label unik, urut kemunculan.
         assertEquals(

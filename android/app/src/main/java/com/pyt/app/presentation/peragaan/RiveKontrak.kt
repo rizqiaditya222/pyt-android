@@ -59,6 +59,12 @@ object RiveKontrak {
             "L05", "L07" -> app.rive.runtime.kotlin.core.Alignment.CENTER
             else -> app.rive.runtime.kotlin.core.Alignment.CENTER_LEFT
         }
+
+        /**
+         * Artboard yang tepi atasnya gelap: ikon status bar di atasnya dibuat terang
+         * (diukur dari tangkapan perangkat 2026-12-04).
+         */
+        val PANGGUNG_GELAP = setOf("level4")
     }
 
     /** Input Boolean state machine. Prolog dan hatch hanya maju: kembali ke false tidak membalik adegan. */

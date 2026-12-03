@@ -12,7 +12,10 @@ data class Level(
     val puzzle: List<Puzzle>,
     /** Tujuh soal berurutan (S1–S6 latihan, S7 misi). Kosong untuk level yang belum punya soal latihan. */
     val soal: List<Soal> = emptyList(),
-)
+) {
+    /** Jumlah soal yang dimainkan: tujuh untuk level bersoal latihan, selain itu jumlah puzzle. */
+    val jumlahSoal: Int get() = soal.size.takeIf { it > 0 } ?: puzzle.size
+}
 
 data class Adegan(val pembicara: String, val teks: String)
 

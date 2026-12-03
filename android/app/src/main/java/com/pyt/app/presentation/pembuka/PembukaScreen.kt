@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pyt.app.R
+import com.pyt.app.presentation.component.IkonStatusBarTerang
 import com.pyt.app.presentation.component.BalonUcapan
 import com.pyt.app.presentation.component.IkonGaris
 import com.pyt.app.presentation.component.PytIkon
@@ -66,8 +67,9 @@ fun PembukaScreen(keTujuan: (String, TujuanPembuka) -> Unit, tutup: () -> Unit, 
 /** PembukaLevel.dc.html: panggung level dengan balon Pyt, lalu kartu isi level. */
 @Composable
 fun PembukaIsi(state: PembukaUiState, onMulai: () -> Unit, onTutup: () -> Unit) {
+    IkonStatusBarTerang(state.artboard in RiveKontrak.Artboard.PANGGUNG_GELAP)
     Box(Modifier.fillMaxSize().background(PytWarna.permukaan)) {
-        PanggungLevel(ekspresi = RiveKontrak.Ekspresi.NETRAL, balon = null, tinggi = 380.dp, artboard = state.artboard)
+        PanggungLevel(ekspresi = RiveKontrak.Ekspresi.NETRAL, balon = null, tinggi = 380.dp, artboard = state.artboard, penuh = true)
         state.balon?.let {
             BalonUcapan(
                 it, Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 70.dp, end = 16.dp),

@@ -41,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pyt.app.R
 import com.pyt.app.domain.model.Misi
 import com.pyt.app.domain.model.PerintahBaru
+import com.pyt.app.presentation.component.IkonStatusBarTerang
 import com.pyt.app.presentation.component.IkonGaris
 import com.pyt.app.presentation.component.PytIkon
 import com.pyt.app.presentation.component.TombolBulat
@@ -70,6 +71,7 @@ fun MisiScreen(keSusun: (String, Int) -> Unit, tutup: () -> Unit, vm: MisiViewMo
 /** Misi.dc.html */
 @Composable
 fun MisiIsi(state: MisiUiState, onMulai: () -> Unit, onTutup: () -> Unit) {
+    IkonStatusBarTerang(state.artboard in RiveKontrak.Artboard.PANGGUNG_GELAP)
     BoxWithConstraints(Modifier.fillMaxSize().background(PytWarna.latarLangit)) {
         // Ilustrasi atas: panggung Rive level ini (neutral), diperbesar sampai memenuhi area atas
         // (keputusan pemilik proyek 2026-12-02). Sisi adegan yang terpotong diatur RiveKontrak.Artboard.rataMisi.

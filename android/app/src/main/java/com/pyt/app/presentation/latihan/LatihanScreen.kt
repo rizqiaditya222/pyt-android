@@ -56,6 +56,7 @@ import com.pyt.app.domain.model.SoalLatihan
 import com.pyt.app.domain.model.SoalPilihan
 import com.pyt.app.domain.model.SoalSusunBlok
 import com.pyt.app.domain.model.SoalTebakOutput
+import com.pyt.app.presentation.component.IkonStatusBarTerang
 import com.pyt.app.presentation.component.AksiSusun
 import com.pyt.app.presentation.component.BalonUcapan
 import com.pyt.app.presentation.component.BayanganSeret
@@ -81,6 +82,7 @@ import com.pyt.app.presentation.component.TombolTebal
 import com.pyt.app.presentation.component.VarianTombol
 import com.pyt.app.presentation.component.teksBerkode
 import com.pyt.app.presentation.peragaan.PanggungLevel
+import com.pyt.app.presentation.peragaan.RiveKontrak
 import com.pyt.app.ui.theme.PytBayangan
 import com.pyt.app.ui.theme.PytBentuk
 import com.pyt.app.ui.theme.PytTeks
@@ -145,12 +147,13 @@ fun LatihanIsi(state: LatihanUiState, aksi: AksiLatihan, onTutup: () -> Unit) {
         SoalUlangIsi(state, ulang, aksi::cobaLagi, onTutup)
         return
     }
+    IkonStatusBarTerang(state.artboard in RiveKontrak.Artboard.PANGGUNG_GELAP)
     val soal = state.soal
     val seret = remember { KeadaanSeret() }
     val deskripsi = stringResource(R.string.latihan_cd_progres, state.nomor, state.jumlahSoal, state.soalSelesai)
     Box(Modifier.fillMaxSize().background(PytWarna.permukaan).onGloballyPositioned { seret.akar = it }) {
         val tinggi = tinggiPanggung(soal)
-        PanggungLevel(ekspresi = state.ekspresi, balon = null, tinggi = tinggi + 26.dp, artboard = state.artboard)
+        PanggungLevel(ekspresi = state.ekspresi, balon = null, tinggi = tinggi + 26.dp, artboard = state.artboard, penuh = true)
         // Balon di kanan atas panggung, di bawah bilah atas (BenarSalah.dc.html: right 16, top 76).
         state.balon?.let {
             BalonUcapan(

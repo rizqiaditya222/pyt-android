@@ -121,10 +121,15 @@ fun PanggungLevel(
     versi: Int = 0,
     tampilkanPyt: Boolean = true,
     lebarBalon: Dp = 220.dp,
+    penuh: Boolean = false,
 ) {
     val tinggiAnimasi by animateDpAsState(tinggi, label = "tinggiPanggung")
     BoxWithConstraints(modifier.fillMaxWidth().height(tinggiAnimasi).clipToBounds().background(PytWarna.langitLevel1)) {
-        val skala = maxWidth / RiveKontrak.Ukuran.LEVEL1_LEBAR
+        // penuh: bila panggung lebih tinggi dari artboard selebar layar, adegan diperbesar sampai penuh
+        // (rata kiri-bawah, sisi kanan terpotong) agar tidak ada pita langit di atas adegan gelap
+        // (uji perangkat 2026-12-04, L04). Bila lebih pendek, hasilnya sama dengan FIT_WIDTH.
+        val skalaLebar = maxWidth / RiveKontrak.Ukuran.LEVEL1_LEBAR
+        val skala = if (penuh) maxOf(skalaLebar, tinggiAnimasi / RiveKontrak.Ukuran.LEVEL1_TINGGI) else skalaLebar
         val tinggiArtboard = skala * RiveKontrak.Ukuran.LEVEL1_TINGGI
         val atasArtboard = tinggiAnimasi - tinggiArtboard
         // Versi baru = artboard dimuat ulang (input Rive hanya maju).
@@ -133,10 +138,10 @@ fun PanggungLevel(
             artboard = artboard,
             input = input,
             // Saat petunjuk terbuka Pyt tidak ditampilkan (docs/03), tanpa membuang instance Rive.
-            modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(tinggiArtboard)
+            modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(minOf(tinggiArtboard, tinggiAnimasi))
                 .alpha(if (tampilkanPyt) 1f else 0f),
-            fit = Fit.FIT_WIDTH,
-            alignment = app.rive.runtime.kotlin.core.Alignment.BOTTOM_CENTER,
+            fit = if (penuh) Fit.COVER else Fit.FIT_WIDTH,
+            alignment = if (penuh) app.rive.runtime.kotlin.core.Alignment.BOTTOM_LEFT else app.rive.runtime.kotlin.core.Alignment.BOTTOM_CENTER,
             ekspresi = ekspresi,
             properti = RiveKontrak.PYT_DIAM,
             deskripsi = stringResource(R.string.cd_pyt),
