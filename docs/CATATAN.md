@@ -398,3 +398,40 @@ Atas permintaan pemilik proyek: menyelesaikan state machine level 9–12 di `pyt
 
 ### Belum
 - Panggung L09–L12 dan artboard animasi baru belum diuji di perangkat (RiveInspector) dan belum dipakai aplikasi. Data level L09–L12 dan pemetaan `RiveKontrak` untuk properti baru belum dibuat.
+
+## M7 · Format data soal latihan (2026-12-03)
+
+Mengikuti `docs/Susunan_Soal_12_Level.md` versi baru. Format lengkap di docs/05 §Soal latihan.
+
+### Keputusan pemilik proyek (sesi ini)
+- **Lacak variabel bentuk tabel** dijawab dengan chip pilihan, bukan diketik. Panduan hanya memberi kunci, jadi pengecoh tabel ditulis Claude (**draf**): L02-S2 `cicit`, `cicit raung`; L06-S5 `False`; L08-S4 `5`, `3`.
+- **`bingkai`** opsional dan belum diisi. Field sudah ada di format dan parser.
+- **`konsep`** memakai daftar tetap 20 kode (docs/05 §Konsep), **draf** dari baris "Konsep:" di Susunan Soal. Daftar ini disiapkan juga untuk 20 kartu Kamus.
+- Hasil sesi sebelumnya di-commit terpisah lebih dulu (Rive L09–L12, aset P1, ikon aplikasi, KNF-03, AGP 9.4.0, docs fase 2). `android/.idea/` dan `gradle-daemon-jvm.properties` tidak di-commit (berkas IDE).
+
+### Keputusan teknis
+- Soal disimpan di array `soal` pada `data/spec/Lxx.json`, sehingga `salinLevel` dan seed ikut membawanya tanpa perubahan. Nama field camelCase dan `jenis`, mengikuti spec dan docs/08. Usulan `tipe`/`umpan_balik`/`output_target` di Susunan Soal tidak dipakai.
+- Penanda rumpang memakai `__`, sama dengan blok misi (Susunan Soal menulis `___`).
+- Keluaran beberapa baris ditulis dengan `\n` di data (Susunan Soal memakai ` / `).
+- Soal yang pilihannya bukan keluaran tetap `tebak_output`, dengan `pertanyaan` dan `verifikasi`: L03-S5 ("Apa yang terjadi?", diperiksa lewat urutan gerak/ucapan). L11-S4 (jumlah aksi) dan L10-S3 (lacak tanpa tabel, `hitungBaris`) sudah didukung alat untuk M9.
+- `cari_bug.perbaikan` berisi kode utuh, bukan satu baris, karena perbaikan L09-S5 memindahkan baris.
+- K18 tidak perlu koreksi lagi: aturan 5 di Susunan Soal versi baru sudah menyebut precompute. Rujukan nama berkas di docs/08 disesuaikan.
+- K19: Susunan Soal versi baru sudah memakai `range(4)` di L07 (S2, S5), jadi tidak ada penyesuaian soal.
+- Backend: tanpa migrasi. Soal ikut di JSONB spesifikasi, dan seed memeriksa bentuknya. Ringkasan seed menampilkan jumlah soal.
+
+### Hasil
+| Pemeriksaan | Hasil |
+| --- | --- |
+| `verifikasi_soal.py ../../data/spec` | 48 soal latihan L01–L08, 0 masalah |
+| Uji mutasi alat (12 kesalahan sengaja: kunci salah, pengecoh sama, sel tabel salah, barisSalah salah, target susun salah, pilihan kembar) | semua tertangkap, keluar dengan kode 1 |
+| Precompute | L02-S5: 12 susunan / 7 jejak / 1 benar. L08-S6: 12 / 11 / 1, 180 indentasi tidak sah |
+| Jejak misi L01–L08 | L01, L03–L07 identik byte demi byte. L02 dan L08 identik sampai sebelum kunci `latihan` yang ditambahkan di akhir |
+| Android `assembleDebug`, `testDebugUnitTest`, `lint` | lulus. 113 test (8 baru di `SoalLatihanParserTest`: 7 soal per level, sebaran jenis sama dengan tabel Susunan Soal, isi per jenis, kunci susunan Kotlin dan aturan indentasi sama dengan precompute untuk susun blok latihan). Lint 0 galat |
+| Backend `npm test` / `npm run lint` | 61/61 lulus (57 lama + 4 soal), lint bersih |
+
+### Belum
+- `npm run seed` ke DB dev belum dijalankan (ditolak izin otomatis di sesi ini). Seed dengan data baru sudah diuji di skema sementara `pyt_uji`. Jalankan `npm run seed` dari `backend/` dengan tunnel terbuka.
+- Teks soal, umpan balik, pengecoh tabel lacak, dan daftar konsep berstatus **draf** sampai direview pemilik proyek.
+- Urutan pilihan di data selalu menaruh kunci di depan (mengikuti Susunan Soal). Pengacakan tampilan dikerjakan di M8.
+- Beberapa soal latihan memakai perintah `pyt.*` sebelum misi levelnya (L03-S5 `jalan`, L07-S6 `lompat`). Aturan 2 Susunan Soal membolehkan perintah dari misi level yang sama, jadi tetap dipakai. Belum ada keputusan apakah perintah baru perlu dikenalkan di adegan pembuka.
+- L09–L12 (24 soal latihan, termasuk susun blok L11-S6) menyusul di M9.

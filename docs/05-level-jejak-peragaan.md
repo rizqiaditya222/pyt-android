@@ -162,3 +162,92 @@ Tingkat berikutnya baru bisa dibuka setelah tingkat sebelumnya. Tingkat yang sud
 - Kesalahan diatasi: label `kesalahan` unik dari umpan balik yang muncul sebelum puzzle itu akhirnya benar.
 - Yang dipelajari: `misi.perintahBaru` dari semua puzzle, ditambah `konsep` level.
 - Judul: "Level n selesai!" dengan subjudul dari `adeganPenutup` [tentukan].
+
+## Soal latihan
+
+Fase 2 (docs/08 M7). Satu level berisi 7 soal di array `soal` pada `data/spec/Lxx.json`: S1–S6 soal latihan, S7 misi (puzzle di atas). Isi dan urutannya mengikuti `docs/Susunan_Soal_12_Level.md`. Format datanya memakai camelCase dan `jenis`, sama dengan spec, bukan usulan `tipe`/`umpan_balik` di dokumen itu.
+
+```jsonc
+"soal": [
+  {"id": "L01-S1", "jenis": "tebak_output", "konsep": "print",
+   "kode": "print(\"Halo\")", "pilihan": ["Halo", "\"Halo\"", "print Halo", "Galat"], "jawaban": 0,
+   "umpanBalik": "Tanda kutip hanya penanda teks, jadi tidak ikut tampil."},
+  {"id": "L01-S7", "jenis": "misi", "puzzle": "L01-P1"}
+]
+```
+
+Field umum soal latihan: `id` (`Lxx-Sn`, berurutan), `jenis`, `konsep` (§Konsep), `umpanBalik` (satu kalimat, tampil setelah menjawab benar maupun salah), `bingkai` (opsional, kalimat Pyt yang mengaitkan soal dengan cerita, belum diisi), dan `pertanyaan` (opsional, mis. "Agar yang tampil `Pyt`, isi dengan:"; bila kosong aplikasi memakai teks bawaan per jenis). Kode di teks ditandai backtick seperti umpan balik misi.
+
+| Jenis | Field | Jawaban |
+| --- | --- | --- |
+| `tebak_output` | `kode`, `pilihan`, `jawaban` | indeks pilihan. Keluaran beberapa baris dipisah `\n`. Label khusus: `Galat`, nama galat (`NameError`), `(tidak ada output)`, `Tidak berhenti` |
+| `benar_salah` | `pernyataan`, `jawaban` | `true`/`false` |
+| `isi_rumpang` | `kode` dengan satu `__`, `pilihan`, `jawaban` | indeks pilihan |
+| `lacak_variabel` | `kode`, `tabel` (opsional), `pilihan`, `jawaban` | indeks pilihan (chip, tanpa keyboard). `tabel` = `{jenis, kolom, baris}` dengan tepat satu sel `null` |
+| `cari_bug` | `kode`, `barisSalah` (mulai 1), `perbaikan` (kode utuh yang sudah benar) | nomor baris |
+| `susun_blok` | `jumlahBaris`, `indentMaksimal`, `blok`, `pengecoh`, `target.keluaran` | dinilai lewat jejak precompute, sama dengan misi |
+| `misi` | `puzzle` (id puzzle di level itu) | – |
+
+Urutan `pilihan` di data mengikuti Susunan Soal, yang selalu meletakkan kunci di depan. Aplikasi harus mengacak urutan tampilnya (M8).
+
+Field khusus alat verifikasi, diabaikan aplikasi:
+- `harapan` (`isi_rumpang`, `cari_bug`): `{keluaran: [...]}`, `{aksi: [...]}`, atau `{variabel: {nama: nilai}}`, yaitu syarat kode yang benar.
+- `verifikasi` (`tebak_output`, `lacak_variabel` tanpa tabel): `{urutan: ["aksi:jalan", "bicara:Halo"]}` untuk pilihan berupa kalimat (L03-S5), `{jumlahAksi: n}`, `{ekspresi: "salam"}` (nilai di akhir program), atau `{hitungBaris: n}` (berapa kali baris n berjalan).
+- `tabel.jenis`: cara menghitung isi tabel. `setelahBaris` (kolom pertama nomor baris), `putaran` (kolom pertama nomor putaran, keadaan saat kepala perulangan diperiksa berikutnya), atau `kondisi` (kolom pertama ekspresi, dinilai di akhir program). Judul kolom lain adalah ekspresi Python.
+
+### Verifikasi
+
+`tools/verifikasi_soal/verifikasi_soal.py` menjalankan kode setiap soal dengan Python dan stub `pyt.*` (batas 1.000 langkah untuk perulangan yang tidak berhenti), lalu gagal dengan pesan per soal bila:
+- kunci `tebak_output` tidak sama dengan hasil eksekusi, atau ada pengecoh yang sama;
+- kunci `isi_rumpang` tidak memenuhi `harapan`, atau ada pengecoh yang memenuhinya;
+- ada sel tabel `lacak_variabel` (termasuk yang sudah terisi) yang berbeda dari hasil eksekusi, kunci tidak sama dengan nilai sel kosong, atau ada pengecoh yang sama;
+- kode `cari_bug` tidak salah, `perbaikan` tidak memenuhi `harapan`, perbaikan mengubah baris lain selain `barisSalah` (bila perbaikan hanya menukar baris, `barisSalah` harus salah satu baris yang berpindah), atau galat kode asli tidak di `barisSalah`;
+- blok `susun_blok` yang disusun sesuai urutan data tidak menghasilkan `target.keluaran`;
+- bentuk level salah (bukan 7 soal, id tidak berurutan, misi tidak di S7, konsep tidak dikenal).
+
+### Jejak susun blok latihan
+
+`precompute.py` memproses `susun_blok` dengan kunci susunan dan aturan indentasi yang sama, lalu menulisnya ke kunci `latihan` di berkas jejak. Kunci itu hanya ada bila level punya soal susun blok (L02, L08), jadi berkas jejak level lain tidak berubah. Isinya tanpa peristiwa dan aturan umpan balik, karena soal latihan tidak diperagakan:
+
+```jsonc
+"latihan": {
+  "L02-S5": {
+    "susunan": {"b1:0|b2:0|b3:0|b2:0": "j1"},
+    "jejak": {"j1": {"hasil": "BENAR", "keluaran": ["raung", "cicit"], "galat": null, "barisGalat": null, "barisPenyebab": null}},
+    "statistik": {"susunan": 12, "jejakBerbeda": 7, "susunanBenar": 1, "indentasiTidakSah": 0}
+  }
+}
+```
+
+Susun blok latihan tidak boleh memakai perintah `pyt.*` (precompute berhenti dengan galat).
+
+### Backend
+
+Soal ikut tersimpan di kolom JSONB spesifikasi level, tanpa tabel baru. `npm run seed` memeriksa bentuknya (7 soal, id berurutan, misi di S7 yang merujuk puzzle level itu, dan jejak latihan BENAR untuk setiap `susun_blok`). Isi soal diperiksa oleh `verifikasi_soal`, tidak oleh seed.
+
+### Konsep
+
+Daftar tetap kode `konsep` (konstanta `KONSEP` di `verifikasi_soal.py`). Dipakai Review, penguasaan per konsep di Profil, dan 20 kartu Kamus (M12). Status: **draf**, menunggu review pemilik proyek.
+
+| Kode | Konsep | Dikenalkan |
+| --- | --- | --- |
+| `print` | Menampilkan dengan `print()` | L01 |
+| `teks` | Teks dalam tanda kutip | L01 |
+| `variabel` | Variabel dan isinya | L01 |
+| `urutan` | Urutan eksekusi dari atas ke bawah | L01 |
+| `ganti-nilai` | Mengganti nilai variabel | L02 |
+| `gabung-teks` | Menyambung teks dengan `+` | L03 |
+| `huruf-besar-kecil` | Huruf besar dan kecil dibedakan | L03 |
+| `perintah-pyt` | Perintah aksi `pyt.*` | L03 |
+| `boolean` | `True` dan `False` | L04 |
+| `if` | `if` dan titik dua | L04 |
+| `indentasi` | Baris menjorok di dalam blok | L04 |
+| `perbandingan` | `==`, `!=`, `<`, `>` | L05 |
+| `else` | `else` | L05 |
+| `elif` | `elif`, hanya satu cabang yang berjalan | L06 |
+| `for-range` | `for` dengan `range(n)` | L07 |
+| `variabel-perulangan` | Variabel perulangan `i` | L08 |
+| `range-awal-akhir` | `range(awal, akhir)` | L08 |
+| `akumulator` | Pola `jumlah = jumlah + 1` | L09 |
+| `while` | `while` dan kondisi berhenti | L10 |
+| `if-dalam-perulangan` | `if` di dalam perulangan | L12 |

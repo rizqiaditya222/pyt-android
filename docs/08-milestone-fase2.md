@@ -8,7 +8,7 @@ Fase 2 mengubah satu level dari satu puzzle menjadi **7 soal** (6 soal latihan +
 
 | Berkas | Isi | Simpan di |
 | --- | --- | --- |
-| `Susunan_Soal_12_Level.md` | 6 soal latihan per level, aturan, usulan format | `docs/Susunan Soal 12 Level.md` |
+| `Susunan_Soal_12_Level.md` | 6 soal latihan per level, aturan, usulan format | `docs/Susunan_Soal_12_Level.md` |
 | `Aset_Visual.md` | Daftar aset, nama berkas, prioritas | `docs/Aset Visual.md` |
 | Mockup kanvas "Pyt — Mockup Layar Pelengkap" | 14 layar baru | Ekspor tiap artboard (390×844 @2x) ke `design/screens-v2/` |
 
@@ -25,7 +25,7 @@ Lanjutan penomoran K di CATATAN. Isi sebelum milestone yang terdampak.
 | **K15** | Navigasi: bottom nav 5 tab (Beranda, Peta, Latihan, Peringkat, Profil) atau Peta tetap layar utama dengan XP/streak di kepala peta | Bottom nav, karena Review, Tantangan, dan Profil butuh pintu masuk tetap | M11 |
 | **K16** | Batas "hari" untuk streak, target harian, dan tantangan | Server menyimpan `zonaWaktu` pengguna (dikirim perangkat saat masuk), hari dihitung dengan zona itu | M10 |
 | **K17** | XP dihitung di server atau klien | Server, dari hasil yang dikirim, supaya peringkat tidak bisa dicurangi. Klien hanya menampilkan perkiraan saat luring | M10 |
-| **K18** | Penilaian `susun_blok` latihan | **Precompute**, sama dengan misi (aplikasi tidak menjalankan Python). Ini mengoreksi aturan 5 di Susunan Soal, yang menyebut pelacak berjalan di perangkat | M7 |
+| **K18** | Penilaian `susun_blok` latihan | **Precompute**, sama dengan misi (aplikasi tidak menjalankan Python). Aturan 5 di Susunan Soal versi baru sudah sesuai | M7 |
 | **K19** | Soal latihan disesuaikan dengan keputusan level yang sudah ada | L07 memakai `range(4)` (tiga batu + tepi), jadi bingkai cerita L07 menyebut 4 lompatan. L06 S3–S6 tetap sah karena hanya membahas aturan `elif`. L03 sudah sesuai urutan baru (jalan dulu, baru menyapa) | M7 |
 | **K20** | Soal salah diulang sampai benar, atau sekali saja | Diulang sekali sebelum misi. Bila masih salah, tetap lanjut dan soal masuk Review | M8 |
 | **K21** | Hearts/nyawa | Tidak ada (keputusan desain) | M8 |
@@ -187,4 +187,4 @@ Bila waktu tidak cukup, potong dari bawah: Peringkat, varian soal tantangan, ilu
 
 Beri instruksi singkat per sesi, misalnya:
 
-> Kerjakan M7 di `docs/08-milestone-fase2.md`. Baca dulu docs/05 dan `docs/Susunan Soal 12 Level.md`. Keputusan K18 dan K19 sudah diisi di §Keputusan. Tulis rencana dulu, tunggu persetujuan, lalu kerjakan sampai kriteria "Selesai bila" terpenuhi dan catat di CATATAN.
+> Kerjakan M7 di `docs/08-milestone-fase2.md`. Baca dulu docs/05 dan `docs/Susunan_Soal_12_Level.md`. Keputusan K18 dan K19 sudah diisi di §Keputusan. Tulis rencana dulu, tunggu persetujuan, lalu kerjakan sampai kriteria "Selesai bila" terpenuhi dan catat di CATATAN.
