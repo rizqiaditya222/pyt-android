@@ -510,7 +510,7 @@ Temuan dan perbaikannya:
 - Definisi latihan, misi, dan tanpa salah sama dengan perkiraan di aplikasi. Combo memakai urutan semua jawaban (latihan dan percobaan misi, termasuk ulangan) menurut waktu.
 - Hari XP = hari lokal dari jawaban terakhir di kiriman (antrean luring masuk ke hari dimainkan), tidak melewati waktu server. Tanggal disimpan di `xp_log.tanggal`, jadi pindah zona tidak menggeser riwayat.
 - Bonus target harian +10 dicatat sekali per hari saat XP hari itu (tanpa bonus) mencapai target. Mengubah target tidak memberi bonus mundur.
-- Target harian: 10, 20, 30 (Onboarding: Santai/Biasa/Serius), bawaan 20 (mockup Pengaturan "Biasa · 20 XP").
+- Target harian: 10, 20, 30, 50 (Onboarding: Santai/Biasa/Serius/Intens), bawaan 20 (mockup Pengaturan "Biasa · 20 XP").
 - Lencana streak memakai streak **terbaik**, jadi tetap diberikan walau streak sudah putus sebelum diperiksa.
 - `penguasaan` per bab = soal latihan bab yang pernah dijawab benar ÷ soal latihan bab yang datanya sudah diimpor. `akurasi` = semua jawaban latihan.
 - `tantangan_harian` dibuat di migrasi 003, logikanya di M12. Konstanta XP Review dan Tantangan sudah ada di `aturan/xp.js`.
@@ -519,7 +519,7 @@ Temuan dan perbaikannya:
 ### Hasil
 | Pemeriksaan | Hasil |
 | --- | --- |
-| Backend `npm test` | 88/88 lulus (67 lama + 21 baru di `gamifikasi.test.js`: aturan XP/combo/ulang, tanggal di tengah malam WIB vs WIT, streak, lencana bab dan reuni, XP sekali per `idKlien`, bonus target sekali sehari, lencana tidak dobel, jawaban palsu ditolak tanpa XP, target 10/20/30, zona tak dikenal, waktu masa depan, seed ulang tidak mengubah XP/streak/lencana) |
+| Backend `npm test` | 88/88 lulus (67 lama + 21 baru di `gamifikasi.test.js`: aturan XP/combo/ulang, tanggal di tengah malam WIB vs WIT, streak, lencana bab dan reuni, XP sekali per `idKlien`, bonus target sekali sehari, lencana tidak dobel, jawaban palsu ditolak tanpa XP, target 10/20/30/50, zona tak dikenal, waktu masa depan, seed ulang tidak mengubah XP/streak/lencana) |
 | Backend `npm run lint` | bersih |
 | Android `assembleDebug`, `testDebugUnitTest`, `lint` | lulus, 160 test, lint 0 galat (`zonaWaktu` dikirim di masuk dan hasil level) |
 

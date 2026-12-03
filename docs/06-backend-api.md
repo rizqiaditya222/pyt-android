@@ -15,7 +15,7 @@ Express.js + PostgreSQL. REST, JSON, HTTPS. Endpoint yang butuh autentikasi memb
 | GET | `/level/:id/jejak` | Isi `data/generated/<id>.jejak.json` | ya |
 | POST | `/level/:id/hasil` | Kirim daftar percobaan dan tandai level selesai. Respons memuat XP, streak, target harian, dan lencana baru (M10) | ya |
 | GET | `/profil` | Total XP, streak, target harian, level selesai, akurasi, XP 7 hari, penguasaan per bab (M10) | ya |
-| PUT | `/profil/target` | Ubah target harian (10, 20, atau 30 XP) | ya |
+| PUT | `/profil/target` | Ubah target harian (10, 20, 30, atau 50 XP) | ya |
 | GET | `/lencana` | Semua lencana P1 dengan status terbuka dan progresnya | ya |
 
 Respons galat seragam: `{"galat": {"kode": "EMAIL_TIDAK_VALID", "pesan": "..."}}`. Pesan dalam bahasa Indonesia tanpa jargon, karena bisa tampil ke pengguna.
@@ -79,7 +79,7 @@ Bila `selesai`, server menandai level SELESAI dan membuka level berikutnya (TERB
 | `percobaan` | `pengguna_id`, `puzzle_id`, `kunci_susunan`, `hasil`, `petunjuk_dipakai`, `waktu` |
 | `kiriman_hasil` | `id_klien` unik, `pengguna_id`, `diterima_pada` |
 | `percobaan_soal` | `pengguna_id`, `level_id`, `soal_id`, `jawaban`, `benar`, `waktu`, `durasi_ms`, `id_klien` (migrasi 002, M8). Juga dipakai sebagai riwayat soal untuk Review (M12) |
-| `pengguna` (migrasi 003) | tambahan `zona_waktu` (IANA, bawaan `Asia/Jakarta`) dan `target_harian` (10/20/30, bawaan 20) |
+| `pengguna` (migrasi 003) | tambahan `zona_waktu` (IANA, bawaan `Asia/Jakarta`) dan `target_harian` (10/20/30/50, bawaan 20) |
 | `xp_log` | `pengguna_id`, `sumber`, `jumlah`, `waktu`, `tanggal` (hari lokal saat XP didapat), `level_id`, `id_klien`. Unik per (`id_klien`, `sumber`) dan satu `TARGET_HARIAN` per pengguna per tanggal |
 | `lencana_pengguna` | `pengguna_id` + `kode` (kunci), `waktu`, `id_klien` |
 | `tantangan_harian` | `pengguna_id` + `tanggal` (kunci), `soal_id` text[], `selesai`. Diisi di M12 |
@@ -125,7 +125,7 @@ Respons `POST /level/:id/hasil`:
 | `TOKEN_GOOGLE_TIDAK_VALID` | 401 | ID token gagal diverifikasi atau email belum terverifikasi Google |
 | `TOKEN_TIDAK_VALID` | 401 | token akses atau refresh tidak sah, sudah dicabut, atau sudah dirotasi |
 | `TOKEN_KEDALUWARSA` | 401 | token akses habis. Aplikasi memanggil `/auth/refresh` |
-| `TARGET_TIDAK_VALID` | 400 | `PUT /profil/target` dengan nilai selain 10, 20, 30 |
+| `TARGET_TIDAK_VALID` | 400 | `PUT /profil/target` dengan nilai selain 10, 20, 30, 50 |
 | `LEVEL_TERKUNCI` | 403 | hasil untuk level yang belum terbuka |
 | `LEVEL_TIDAK_ADA` | 404 | level tidak dikenal atau datanya belum diimpor |
 | `AKUN_BENTROK`, `ID_KLIEN_DIPAKAI` | 409 | email sudah tertaut ke akun Google lain, atau `idKlien` milik pengguna/level lain |
