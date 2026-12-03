@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pyt — Soal Cari Bug</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2E6AB8;text-decoration:none}a:hover{color:#1F4F8F}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#fff;font-family:Nunito,sans-serif;color:#13213A;display:flex;flex-direction:column;overflow:hidden;position:relative">
+
+<div style="height:230px;flex-shrink:0;background:url(/_blob/bf2297a74595365242e804d0b9392409) center 40%/cover;position:relative">
+<div style="position:absolute;left:12px;right:12px;top:14px;display:flex;align-items:center;gap:12px">
+<a href="#" aria-label="Tutup" style="width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:#13213A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+<div style="flex:1;height:14px;background:rgba(255,255,255,.75);border-radius:999px"><div style="width:75%;height:100%;background:#2E6AB8;border-radius:999px"></div></div>
+<a href="#" aria-label="Petunjuk" style="width:46px;height:46px;border-radius:50%;background:#F8C846;box-shadow:0 3px 0 #DE8F1E;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A3305" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg></a>
+</div>
+<div style="position:absolute;left:12px;bottom:36px;background:rgba(255,255,255,.92);border-radius:12px;padding:4px 10px;font-size:11px;font-weight:800;color:#4F5F78">Reaksi "benar" Pyt (pakai ulang)</div>
+</div>
+
+<div style="flex:1;margin-top:-26px;background:#fff;border-radius:28px 28px 0 0;padding:20px 20px 0;display:flex;flex-direction:column;gap:12px;position:relative">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:20px;font-weight:900">Cari bug-nya</span>
+<span style="font-size:15px;font-weight:700;color:#4F5F78">Ketuk baris yang membuat Pyt bingung.</span>
+</div>
+
+<div style="background:#F1F7FD;border-radius:18px;padding:8px;font-family:'JetBrains Mono',monospace;font-size:15px;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;gap:12px;padding:6px 8px;border-radius:10px"><span style="color:#8494AA;width:14px">1</span><span>suhu = <span style="color:#B5520B">30</span></span></div>
+<div style="display:flex;gap:12px;padding:6px 8px;border-radius:10px;background:#DDF3D3;box-shadow:inset 0 0 0 2px #4E9A3A"><span style="color:#2E6B1F;width:14px">2</span><span><span style="color:#2E6AB8">if</span> suhu &gt; <span style="color:#B5520B">25</span></span></div>
+<div style="display:flex;gap:12px;padding:6px 8px;border-radius:10px"><span style="color:#8494AA;width:14px">3</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#2E6AB8">print</span>(<span style="color:#B5520B">"Panas!"</span>)</span></div>
+<div style="display:flex;gap:12px;padding:6px 8px;border-radius:10px"><span style="color:#8494AA;width:14px">4</span><span><span style="color:#2E6AB8">else</span>:</span></div>
+<div style="display:flex;gap:12px;padding:6px 8px;border-radius:10px"><span style="color:#8494AA;width:14px">5</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#2E6AB8">print</span>(<span style="color:#B5520B">"Sejuk"</span>)</span></div>
+</div>
+</div>
+
+<div style="background:#DDF3D3;border-radius:28px 28px 0 0;padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="width:36px;height:36px;border-radius:50%;background:#4E9A3A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+<span style="font-size:20px;font-weight:900;color:#1E4D14">Tepat sekali!</span>
+</div>
+<span style="font-size:15px;font-weight:700;color:#24521A;line-height:1.4">Baris 2 kurang tanda titik dua. Perbaikannya:</span>
+<div style="background:#fff;border-radius:12px;padding:8px 12px;font-family:'JetBrains Mono',monospace;font-size:15px"><span style="color:#2E6AB8">if</span> suhu &gt; <span style="color:#B5520B">25</span><b style="color:#2E6B1F">:</b></div>
+<a href="#" style="background:#4E9A3A;color:#fff;border-radius:18px;padding:15px;text-align:center;font-weight:900;font-size:18px;box-shadow:0 5px 0 #2F6B22">Lanjut</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

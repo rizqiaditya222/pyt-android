@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pyt — Soal Tebak Output</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2E6AB8;text-decoration:none}a:hover{color:#1F4F8F}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#fff;font-family:Nunito,sans-serif;color:#13213A;display:flex;flex-direction:column;overflow:hidden">
+
+<div style="height:270px;flex-shrink:0;background:url(/_blob/bf2297a74595365242e804d0b9392409) center 40%/cover;position:relative">
+<div style="position:absolute;left:12px;right:12px;top:14px;display:flex;align-items:center;gap:12px">
+<a href="#" aria-label="Tutup" style="width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:#13213A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+<div style="flex:1;height:14px;background:rgba(255,255,255,.75);border-radius:999px"><div style="width:30%;height:100%;background:#2E6AB8;border-radius:999px"></div></div>
+<a href="#" aria-label="Petunjuk" style="width:46px;height:46px;border-radius:50%;background:#F8C846;box-shadow:0 3px 0 #DE8F1E;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A3305" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg></a>
+</div>
+</div>
+
+<div style="flex:1;margin-top:-26px;background:#fff;border-radius:28px 28px 0 0;padding:22px 20px 22px;display:flex;flex-direction:column;gap:14px;position:relative">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:20px;font-weight:900">Tebak output-nya</span>
+<span style="font-size:15px;font-weight:700;color:#4F5F78">Apa yang akan Pyt ucapkan?</span>
+</div>
+
+<div style="background:#F1F7FD;border-radius:18px;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.7">
+nama = <span style="color:#B5520B">"Pyt"</span><br>
+umur = <span style="color:#B5520B">3</span><br>
+<span style="color:#2E6AB8">print</span>(nama + <span style="color:#B5520B">" umur "</span> + <span style="color:#2E6AB8">str</span>(umur))
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<button type="button" style="text-align:left;background:#E3F0FC;border:2px solid #2E6AB8;border-bottom-width:5px;border-radius:16px;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:#1F4F8F;cursor:pointer">Pyt umur 3</button>
+<button type="button" style="text-align:left;background:#fff;border:2px solid #E3EBF3;border-bottom-width:5px;border-radius:16px;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:500;color:#13213A;cursor:pointer">nama umur umur</button>
+<button type="button" style="text-align:left;background:#fff;border:2px solid #E3EBF3;border-bottom-width:5px;border-radius:16px;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:500;color:#13213A;cursor:pointer">Pyt umur str(3)</button>
+<button type="button" style="text-align:left;background:#fff;border:2px solid #E3EBF3;border-bottom-width:5px;border-radius:16px;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:500;color:#13213A;cursor:pointer">TypeError</button>
+</div>
+
+<a href="#" style="margin-top:auto;background:#2E6AB8;color:#fff;border-radius:18px;padding:16px;text-align:center;font-weight:900;font-size:18px;box-shadow:0 5px 0 #1F4F8F">Periksa</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
