@@ -161,6 +161,7 @@ class PuzzleViewModel @Inject constructor(
     // ---- Jalankan dan peragaan ----
 
     fun jalankan() {
+        val mulaiNs = System.nanoTime()
         val s = _state.value
         val p = puzzle ?: return
         val jp = jejakPuzzle ?: return
@@ -188,7 +189,15 @@ class PuzzleViewModel @Inject constructor(
                     _state.update {
                         it.copy(mode = ModePuzzle.MEMERAGAKAN, keadaan = KeadaanPeragaan.awal(p.jumlahBaris), petunjukTampil = false)
                     }
-                    pemutar.putar(langkah, p.jumlahBaris) { k -> _state.update { it.copy(keadaan = k) } }
+                    var terukur = false
+                    pemutar.putar(langkah, p.jumlahBaris) { k ->
+                        if (!terukur) {
+                            terukur = true
+                            // KNF-03: Jalankan diketuk sampai langkah peragaan pertama tampil.
+                            Log.i(TAG_KNF03, "${p.id} ${(System.nanoTime() - mulaiNs) / 1_000_000} ms")
+                        }
+                        _state.update { it.copy(keadaan = k) }
+                    }
                     if (jejak.hasil == Hasil.BENAR) panggung.benar()
                     _state.update {
                         it.copy(mode = ModePuzzle.HASIL, umpanBalik = ub, tokenSorot = listOfNotNull(sorot).toMap())
@@ -253,5 +262,6 @@ class PuzzleViewModel @Inject constructor(
 
     private companion object {
         const val TAG = "Puzzle"
+        const val TAG_KNF03 = "KNF03"
     }
 }
