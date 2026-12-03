@@ -101,5 +101,66 @@
         }
       ]
     }
+  ],
+  "soal": [
+    {
+      "id": "L06-S1",
+      "jenis": "tebak_output",
+      "konsep": "perbandingan",
+      "kode": "print(7 > 5)",
+      "pilihan": ["True", "False", "7"],
+      "jawaban": 0,
+      "umpanBalik": "7 memang lebih besar dari 5."
+    },
+    {
+      "id": "L06-S2",
+      "jenis": "benar_salah",
+      "konsep": "elif",
+      "pernyataan": "Pada `if`–`elif`–`else`, Python bisa menjalankan lebih dari satu cabang.",
+      "jawaban": false,
+      "umpanBalik": "Python memeriksa dari atas dan hanya menjalankan cabang pertama yang kondisinya `True`."
+    },
+    {
+      "id": "L06-S3",
+      "jenis": "tebak_output",
+      "konsep": "elif",
+      "kode": "angka = 3\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
+      "pilihan": ["kiri", "kanan", "lurus"],
+      "jawaban": 0,
+      "umpanBalik": "`3 < 5` bernilai `True`, jadi cabang pertama yang berjalan."
+    },
+    {
+      "id": "L06-S4",
+      "jenis": "tebak_output",
+      "konsep": "elif",
+      "kode": "angka = 5\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
+      "pilihan": ["lurus", "kiri", "kanan"],
+      "jawaban": 0,
+      "umpanBalik": "5 tidak lebih kecil dan tidak lebih besar dari 5, jadi yang berjalan `else`."
+    },
+    {
+      "id": "L06-S5",
+      "jenis": "lacak_variabel",
+      "konsep": "perbandingan",
+      "kode": "angka = 7\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
+      "tabel": {"jenis": "kondisi", "kolom": ["Kondisi", "Hasil"], "baris": [["angka < 5", "False"], ["angka > 5", null]]},
+      "pilihan": ["True", "False"],
+      "jawaban": 0,
+      "umpanBalik": "Cabang `elif` berjalan, jadi Pyt belok kanan."
+    },
+    {
+      "id": "L06-S6",
+      "jenis": "tebak_output",
+      "konsep": "elif",
+      "kode": "angka = 9\nif angka > 5:\n    print(\"besar\")\nelif angka > 8:\n    print(\"sangat besar\")",
+      "pilihan": ["besar", "sangat besar", "besar\nsangat besar"],
+      "jawaban": 0,
+      "umpanBalik": "Kedua kondisi `True`, tetapi setelah cabang pertama berjalan, sisanya dilewati."
+    },
+    {
+      "id": "L06-S7",
+      "jenis": "misi",
+      "puzzle": "L06-P1"
+    }
   ]
 }

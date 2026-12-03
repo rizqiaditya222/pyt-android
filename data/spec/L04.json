@@ -80,5 +80,69 @@
         }
       ]
     }
+  ],
+  "soal": [
+    {
+      "id": "L04-S1",
+      "jenis": "benar_salah",
+      "konsep": "boolean",
+      "pernyataan": "`True` dan `False` ditulis tanpa tanda kutip dan diawali huruf besar.",
+      "jawaban": true,
+      "umpanBalik": "`true` (huruf kecil) dianggap nama variabel dan menghasilkan `NameError`."
+    },
+    {
+      "id": "L04-S2",
+      "jenis": "tebak_output",
+      "konsep": "if",
+      "kode": "menyala = True\nif menyala:\n    print(\"Jalan!\")",
+      "pilihan": ["Jalan!", "(tidak ada output)", "True"],
+      "jawaban": 0,
+      "umpanBalik": "Kondisinya `True`, jadi baris yang menjorok di bawah `if` dijalankan."
+    },
+    {
+      "id": "L04-S3",
+      "jenis": "tebak_output",
+      "konsep": "indentasi",
+      "kode": "menyala = False\nif menyala:\n    print(\"Jalan!\")\nprint(\"Selesai\")",
+      "pilihan": ["Selesai", "Jalan!\nSelesai", "Jalan!", "(tidak ada output)"],
+      "jawaban": 0,
+      "umpanBalik": "Baris yang menjorok dilewati karena kondisinya `False`. Baris yang tidak menjorok tetap berjalan."
+    },
+    {
+      "id": "L04-S4",
+      "jenis": "isi_rumpang",
+      "konsep": "if",
+      "pertanyaan": "Agar Pyt berjalan, isi dengan:",
+      "kode": "jamur_menyala = __\nif jamur_menyala:\n    pyt.jalan()",
+      "pilihan": ["True", "False", "true"],
+      "jawaban": 0,
+      "harapan": {"aksi": ["jalan"]},
+      "umpanBalik": "`if` hanya menjalankan isinya bila kondisinya `True`."
+    },
+    {
+      "id": "L04-S5",
+      "jenis": "cari_bug",
+      "konsep": "indentasi",
+      "kode": "menyala = True\nif menyala:\nprint(\"Jalan!\")",
+      "barisSalah": 3,
+      "perbaikan": "menyala = True\nif menyala:\n    print(\"Jalan!\")",
+      "harapan": {"keluaran": ["Jalan!"]},
+      "umpanBalik": "Isi `if` harus menjorok 4 spasi. Tanpa itu muncul `IndentationError`."
+    },
+    {
+      "id": "L04-S6",
+      "jenis": "cari_bug",
+      "konsep": "if",
+      "kode": "menyala = True\nif menyala = True:\n    pyt.jalan()",
+      "barisSalah": 2,
+      "perbaikan": "menyala = True\nif menyala:\n    pyt.jalan()",
+      "harapan": {"aksi": ["jalan"]},
+      "umpanBalik": "`=` hanya untuk memberi nilai, bukan di dalam `if`. Cukup tulis `if menyala:`."
+    },
+    {
+      "id": "L04-S7",
+      "jenis": "misi",
+      "puzzle": "L04-P1"
+    }
   ]
 }

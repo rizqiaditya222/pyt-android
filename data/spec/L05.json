@@ -91,5 +91,68 @@
         }
       ]
     }
+  ],
+  "soal": [
+    {
+      "id": "L05-S1",
+      "jenis": "tebak_output",
+      "konsep": "perbandingan",
+      "kode": "print(\"kiri\" == \"kiri\")",
+      "pilihan": ["True", "False", "kiri", "Galat"],
+      "jawaban": 0,
+      "umpanBalik": "`==` membandingkan dua nilai dan menghasilkan `True` atau `False`."
+    },
+    {
+      "id": "L05-S2",
+      "jenis": "tebak_output",
+      "konsep": "huruf-besar-kecil",
+      "kode": "print(\"Kiri\" == \"kiri\")",
+      "pilihan": ["False", "True", "Galat"],
+      "jawaban": 0,
+      "umpanBalik": "Huruf besar dan kecil dibedakan, jadi kedua teks tidak sama."
+    },
+    {
+      "id": "L05-S3",
+      "jenis": "benar_salah",
+      "konsep": "perbandingan",
+      "pernyataan": "`=` dipakai untuk memberi nilai, sedangkan `==` dipakai untuk membandingkan.",
+      "jawaban": true,
+      "umpanBalik": "Tertukar antara keduanya adalah salah satu kesalahan paling umum."
+    },
+    {
+      "id": "L05-S4",
+      "jenis": "tebak_output",
+      "konsep": "else",
+      "kode": "papan = \"kanan\"\nif papan == \"kiri\":\n    print(\"belok kiri\")\nelse:\n    print(\"belok kanan\")",
+      "pilihan": ["belok kanan", "belok kiri", "belok kiri\nbelok kanan"],
+      "jawaban": 0,
+      "umpanBalik": "Kondisi `if` bernilai `False`, jadi yang berjalan bagian `else`."
+    },
+    {
+      "id": "L05-S5",
+      "jenis": "isi_rumpang",
+      "konsep": "perbandingan",
+      "pertanyaan": "Agar tampil `aman`, isi dengan:",
+      "kode": "papan = \"kanan\"\nif papan __ \"kiri\":\n    print(\"aman\")",
+      "pilihan": ["!=", "==", "="],
+      "jawaban": 0,
+      "harapan": {"keluaran": ["aman"]},
+      "umpanBalik": "`!=` artinya \"tidak sama dengan\". `kanan` memang tidak sama dengan `kiri`."
+    },
+    {
+      "id": "L05-S6",
+      "jenis": "cari_bug",
+      "konsep": "else",
+      "kode": "papan = \"kiri\"\nif papan == \"kiri\":\n    pyt.ke_kiri()\nelse\n    pyt.ke_kanan()",
+      "barisSalah": 4,
+      "perbaikan": "papan = \"kiri\"\nif papan == \"kiri\":\n    pyt.ke_kiri()\nelse:\n    pyt.ke_kanan()",
+      "harapan": {"aksi": ["ke_kiri"]},
+      "umpanBalik": "`else` juga harus diakhiri titik dua: `else:`."
+    },
+    {
+      "id": "L05-S7",
+      "jenis": "misi",
+      "puzzle": "L05-P1"
+    }
   ]
 }

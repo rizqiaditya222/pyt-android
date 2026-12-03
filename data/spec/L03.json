@@ -89,5 +89,73 @@
         }
       ]
     }
+  ],
+  "soal": [
+    {
+      "id": "L03-S1",
+      "jenis": "tebak_output",
+      "konsep": "gabung-teks",
+      "kode": "print(\"Halo, \" + \"Pyt\")",
+      "pilihan": ["Halo, Pyt", "Halo,Pyt", "\"Halo, \" + \"Pyt\"", "Galat"],
+      "jawaban": 0,
+      "umpanBalik": "`+` menyambung dua teks persis apa adanya, termasuk spasi di dalam tanda kutip."
+    },
+    {
+      "id": "L03-S2",
+      "jenis": "tebak_output",
+      "konsep": "gabung-teks",
+      "kode": "nama = \"Pyt\"\nprint(\"Halo, aku \" + nama)",
+      "pilihan": ["Halo, aku Pyt", "Halo, aku nama", "Halo, akuPyt"],
+      "jawaban": 0,
+      "umpanBalik": "`nama` tanpa tanda kutip diganti dengan isinya, yaitu Pyt."
+    },
+    {
+      "id": "L03-S3",
+      "jenis": "isi_rumpang",
+      "konsep": "gabung-teks",
+      "pertanyaan": "Agar `salam` berisi `Halo, Pyt`, isi dengan:",
+      "kode": "nama = \"Pyt\"\nsalam = \"Halo, \" __ nama",
+      "pilihan": ["+", "-", "*"],
+      "jawaban": 0,
+      "harapan": {"variabel": {"salam": "Halo, Pyt"}},
+      "umpanBalik": "Teks hanya bisa disambung dengan `+`. Tanda `-` dan `*` di antara dua teks menghasilkan `TypeError`."
+    },
+    {
+      "id": "L03-S4",
+      "jenis": "lacak_variabel",
+      "konsep": "variabel",
+      "pertanyaan": "Nilai `salam` di akhir:",
+      "kode": "nama = \"Pyt\"\nsalam = \"Hai \" + nama\nnama = \"Mira\"",
+      "pilihan": ["Hai Pyt", "Hai Mira", "Hai nama"],
+      "jawaban": 0,
+      "verifikasi": {"ekspresi": "salam"},
+      "umpanBalik": "`salam` dibuat saat baris 2 berjalan. Mengganti `nama` sesudahnya tidak mengubah `salam`."
+    },
+    {
+      "id": "L03-S5",
+      "jenis": "tebak_output",
+      "konsep": "perintah-pyt",
+      "pertanyaan": "Apa yang terjadi?",
+      "kode": "pyt.jalan()\nprint(\"Halo\")",
+      "pilihan": ["Pyt berjalan, lalu berkata Halo", "Pyt berkata Halo, lalu berjalan", "Keduanya bersamaan"],
+      "jawaban": 0,
+      "verifikasi": {"urutan": ["aksi:jalan", "bicara:Halo"]},
+      "umpanBalik": "Perintah dijalankan satu per satu dari atas ke bawah."
+    },
+    {
+      "id": "L03-S6",
+      "jenis": "cari_bug",
+      "konsep": "huruf-besar-kecil",
+      "kode": "nama = \"Pyt\"\nsalam = \"Halo, aku \" + nama\nprint(Salam)",
+      "barisSalah": 3,
+      "perbaikan": "nama = \"Pyt\"\nsalam = \"Halo, aku \" + nama\nprint(salam)",
+      "harapan": {"keluaran": ["Halo, aku Pyt"]},
+      "umpanBalik": "`Salam` tidak sama dengan `salam`. Huruf besar dan kecil dibedakan, jadi muncul `NameError`."
+    },
+    {
+      "id": "L03-S7",
+      "jenis": "misi",
+      "puzzle": "L03-P1"
+    }
   ]
 }

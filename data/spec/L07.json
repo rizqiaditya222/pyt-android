@@ -88,5 +88,69 @@
         }
       ]
     }
+  ],
+  "soal": [
+    {
+      "id": "L07-S1",
+      "jenis": "tebak_output",
+      "konsep": "for-range",
+      "kode": "for i in range(3):\n    print(\"lompat\")",
+      "pilihan": ["lompat\nlompat\nlompat", "lompat", "lompat\nlompat"],
+      "jawaban": 0,
+      "umpanBalik": "`range(3)` membuat isi perulangan berjalan 3 kali."
+    },
+    {
+      "id": "L07-S2",
+      "jenis": "benar_salah",
+      "konsep": "for-range",
+      "pernyataan": "`range(4)` membuat perulangan berjalan 4 kali.",
+      "jawaban": true,
+      "umpanBalik": "Angka di `range()` adalah jumlah putaran."
+    },
+    {
+      "id": "L07-S3",
+      "jenis": "tebak_output",
+      "konsep": "indentasi",
+      "kode": "for i in range(2):\n    print(\"lompat\")\nprint(\"Sampai!\")",
+      "pilihan": ["lompat\nlompat\nSampai!", "lompat\nSampai!\nlompat\nSampai!", "lompat\nlompat"],
+      "jawaban": 0,
+      "umpanBalik": "`print(\"Sampai!\")` tidak menjorok, jadi hanya berjalan sekali setelah perulangan selesai."
+    },
+    {
+      "id": "L07-S4",
+      "jenis": "tebak_output",
+      "konsep": "indentasi",
+      "kode": "for i in range(2):\n    print(\"lompat\")\n    print(\"Sampai!\")",
+      "pilihan": ["lompat\nSampai!\nlompat\nSampai!", "lompat\nlompat\nSampai!", "lompat\nSampai!"],
+      "jawaban": 0,
+      "umpanBalik": "Kedua baris menjorok, jadi keduanya ikut diulang."
+    },
+    {
+      "id": "L07-S5",
+      "jenis": "isi_rumpang",
+      "konsep": "for-range",
+      "pertanyaan": "Agar `lompat` tampil 4 kali, isi dengan:",
+      "kode": "for i in range(__):\n    print(\"lompat\")",
+      "pilihan": ["4", "3", "5"],
+      "jawaban": 0,
+      "harapan": {"keluaran": ["lompat", "lompat", "lompat", "lompat"]},
+      "umpanBalik": "`range(4)` berarti 4 putaran."
+    },
+    {
+      "id": "L07-S6",
+      "jenis": "cari_bug",
+      "konsep": "indentasi",
+      "pertanyaan": "Kode ini seharusnya membuat Pyt lompat 3 kali, tetapi Pyt hanya lompat sekali.",
+      "kode": "for i in range(3):\n    print(\"siap\")\npyt.lompat()",
+      "barisSalah": 3,
+      "perbaikan": "for i in range(3):\n    print(\"siap\")\n    pyt.lompat()",
+      "harapan": {"aksi": ["lompat", "lompat", "lompat"]},
+      "umpanBalik": "`pyt.lompat()` harus menjorok supaya masuk ke dalam perulangan."
+    },
+    {
+      "id": "L07-S7",
+      "jenis": "misi",
+      "puzzle": "L07-P1"
+    }
   ]
 }

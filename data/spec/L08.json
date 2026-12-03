@@ -88,5 +88,76 @@
         }
       ]
     }
+  ],
+  "soal": [
+    {
+      "id": "L08-S1",
+      "jenis": "tebak_output",
+      "konsep": "variabel-perulangan",
+      "kode": "for i in range(3):\n    print(i)",
+      "pilihan": ["0\n1\n2", "1\n2\n3", "0\n1\n2\n3"],
+      "jawaban": 0,
+      "umpanBalik": "`range(3)` dimulai dari 0 dan berhenti sebelum 3."
+    },
+    {
+      "id": "L08-S2",
+      "jenis": "tebak_output",
+      "konsep": "range-awal-akhir",
+      "kode": "for i in range(1, 4):\n    print(i)",
+      "pilihan": ["1\n2\n3", "1\n2\n3\n4", "0\n1\n2\n3"],
+      "jawaban": 0,
+      "umpanBalik": "`range(1, 4)` dimulai dari 1 dan berhenti sebelum 4."
+    },
+    {
+      "id": "L08-S3",
+      "jenis": "benar_salah",
+      "konsep": "range-awal-akhir",
+      "pernyataan": "`range(1, 4)` menghasilkan 1, 2, 3, 4.",
+      "jawaban": false,
+      "umpanBalik": "Batas akhir tidak ikut. Hasilnya 1, 2, 3."
+    },
+    {
+      "id": "L08-S4",
+      "jenis": "lacak_variabel",
+      "konsep": "variabel-perulangan",
+      "kode": "for i in range(2, 5):\n    print(i)",
+      "tabel": {"jenis": "putaran", "kolom": ["Putaran", "i"], "baris": [["1", "2"], ["2", "3"], ["3", null]]},
+      "pilihan": ["4", "5", "3"],
+      "jawaban": 0,
+      "umpanBalik": "Nilai `i` naik satu setiap putaran dan berhenti sebelum 5."
+    },
+    {
+      "id": "L08-S5",
+      "jenis": "isi_rumpang",
+      "konsep": "range-awal-akhir",
+      "pertanyaan": "Agar tampil 1 sampai 5, isi dengan:",
+      "kode": "for i in range(1, __):\n    print(i)",
+      "pilihan": ["6", "5", "4"],
+      "jawaban": 0,
+      "harapan": {"keluaran": ["1", "2", "3", "4", "5"]},
+      "umpanBalik": "Batas akhir harus satu lebih besar dari angka terakhir yang ingin ditampilkan."
+    },
+    {
+      "id": "L08-S6",
+      "jenis": "susun_blok",
+      "konsep": "range-awal-akhir",
+      "jumlahBaris": 3,
+      "indentMaksimal": 1,
+      "blok": [
+        {"id": "b1", "kode": "for i in range(1, 4):", "indent": 0},
+        {"id": "b2", "kode": "print(i)", "indent": 1},
+        {"id": "b3", "kode": "print(\"Selesai\")", "indent": 0}
+      ],
+      "pengecoh": [
+        {"id": "d1", "kode": "for i in range(3):", "miskonsepsi": "M-08"}
+      ],
+      "target": {"keluaran": ["1", "2", "3", "Selesai"]},
+      "umpanBalik": "`range(3)` dimulai dari 0, jadi tidak cocok untuk menghitung 1, 2, 3."
+    },
+    {
+      "id": "L08-S7",
+      "jenis": "misi",
+      "puzzle": "L08-P1"
+    }
   ]
 }

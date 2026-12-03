@@ -363,5 +363,98 @@
     "indentasiTidakSah": 0
    }
   }
+ },
+ "latihan": {
+  "L02-S5": {
+   "susunan": {
+    "b1:0|b2:0|b3:0|b2:0": "j1",
+    "b1:0|b2:0|b2:0|b3:0": "j2",
+    "b1:0|b3:0|b2:0|b2:0": "j3",
+    "b2:0|b1:0|b3:0|b2:0": "j4",
+    "b2:0|b1:0|b2:0|b3:0": "j4",
+    "b2:0|b3:0|b1:0|b2:0": "j4",
+    "b2:0|b3:0|b2:0|b1:0": "j4",
+    "b2:0|b2:0|b1:0|b3:0": "j4",
+    "b2:0|b2:0|b3:0|b1:0": "j4",
+    "b3:0|b1:0|b2:0|b2:0": "j5",
+    "b3:0|b2:0|b1:0|b2:0": "j6",
+    "b3:0|b2:0|b2:0|b1:0": "j7"
+   },
+   "jejak": {
+    "j1": {
+     "hasil": "BENAR",
+     "keluaran": [
+      "raung",
+      "cicit"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": null
+    },
+    "j2": {
+     "hasil": "SALAH",
+     "keluaran": [
+      "raung",
+      "raung"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 3
+    },
+    "j3": {
+     "hasil": "SALAH",
+     "keluaran": [
+      "cicit",
+      "cicit"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 3
+    },
+    "j4": {
+     "hasil": "GALAT",
+     "keluaran": [],
+     "galat": "NameError",
+     "barisGalat": 1,
+     "barisPenyebab": 1
+    },
+    "j5": {
+     "hasil": "SALAH",
+     "keluaran": [
+      "raung",
+      "raung"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 4
+    },
+    "j6": {
+     "hasil": "SALAH",
+     "keluaran": [
+      "cicit",
+      "raung"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 2
+    },
+    "j7": {
+     "hasil": "SALAH",
+     "keluaran": [
+      "cicit",
+      "cicit"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 2
+    }
+   },
+   "statistik": {
+    "susunan": 12,
+    "jejakBerbeda": 7,
+    "susunanBenar": 1,
+    "indentasiTidakSah": 0
+   }
+  }
  }
 }

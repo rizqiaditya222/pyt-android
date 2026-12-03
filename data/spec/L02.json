@@ -79,5 +79,73 @@
         }
       ]
     }
+  ],
+  "soal": [
+    {
+      "id": "L02-S1",
+      "jenis": "tebak_output",
+      "konsep": "variabel",
+      "kode": "suara = \"cicit\"\nprint(suara)",
+      "pilihan": ["cicit", "suara", "\"cicit\""],
+      "jawaban": 0,
+      "umpanBalik": "`print(suara)` menampilkan isi variabel `suara`."
+    },
+    {
+      "id": "L02-S2",
+      "jenis": "lacak_variabel",
+      "konsep": "ganti-nilai",
+      "kode": "suara = \"cicit\"\nsuara = \"raung\"",
+      "tabel": {"jenis": "setelahBaris", "kolom": ["Setelah baris", "suara"], "baris": [["1", "cicit"], ["2", null]]},
+      "pilihan": ["raung", "cicit", "cicit raung"],
+      "jawaban": 0,
+      "umpanBalik": "Nilai baru menimpa nilai lama. Variabel hanya menyimpan satu nilai."
+    },
+    {
+      "id": "L02-S3",
+      "jenis": "tebak_output",
+      "konsep": "ganti-nilai",
+      "kode": "suara = \"cicit\"\nsuara = \"raung\"\nprint(suara)",
+      "pilihan": ["raung", "cicit", "cicit raung", "cicit\nraung"],
+      "jawaban": 0,
+      "umpanBalik": "Saat `print` berjalan, isi `suara` sudah berganti menjadi raung."
+    },
+    {
+      "id": "L02-S4",
+      "jenis": "tebak_output",
+      "konsep": "urutan",
+      "kode": "suara = \"cicit\"\nprint(suara)\nsuara = \"raung\"\nprint(suara)",
+      "pilihan": ["cicit\nraung", "raung\nraung", "cicit\ncicit", "raung"],
+      "jawaban": 0,
+      "umpanBalik": "Setiap `print` menampilkan isi variabel pada saat baris itu dijalankan."
+    },
+    {
+      "id": "L02-S5",
+      "jenis": "susun_blok",
+      "konsep": "urutan",
+      "jumlahBaris": 4,
+      "indentMaksimal": 0,
+      "blok": [
+        {"id": "b1", "kode": "suara = \"raung\"", "indent": 0},
+        {"id": "b2", "kode": "print(suara)", "indent": 0},
+        {"id": "b3", "kode": "suara = \"cicit\"", "indent": 0},
+        {"id": "b4", "kode": "print(suara)", "indent": 0, "kunci": "b2"}
+      ],
+      "pengecoh": [],
+      "target": {"keluaran": ["raung", "cicit"]},
+      "umpanBalik": "Beri nilai dulu, baru tampilkan. Urutan baris menentukan urutan output."
+    },
+    {
+      "id": "L02-S6",
+      "jenis": "benar_salah",
+      "konsep": "ganti-nilai",
+      "pernyataan": "Saat variabel diberi nilai baru, nilai lamanya tetap tersimpan juga.",
+      "jawaban": false,
+      "umpanBalik": "Nilai lama hilang dan diganti nilai baru."
+    },
+    {
+      "id": "L02-S7",
+      "jenis": "misi",
+      "puzzle": "L02-P1"
+    }
   ]
 }

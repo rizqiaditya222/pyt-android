@@ -1376,5 +1376,166 @@
     "indentasiTidakSah": 318
    }
   }
+ },
+ "latihan": {
+  "L08-S6": {
+   "susunan": {
+    "b1:0|b2:1|b3:0": "j1",
+    "b1:0|b2:1|b3:1": "j2",
+    "b1:0|b3:1|b2:0": "j3",
+    "b1:0|b3:1|b2:1": "j4",
+    "b2:0|b1:0|b3:1": "j5",
+    "b2:0|d1:0|b3:1": "j5",
+    "b3:0|b1:0|b2:1": "j6",
+    "b3:0|d1:0|b2:1": "j7",
+    "d1:0|b2:1|b3:0": "j8",
+    "d1:0|b2:1|b3:1": "j9",
+    "d1:0|b3:1|b2:0": "j10",
+    "d1:0|b3:1|b2:1": "j11"
+   },
+   "jejak": {
+    "j1": {
+     "hasil": "BENAR",
+     "keluaran": [
+      "1",
+      "2",
+      "3",
+      "Selesai"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": null
+    },
+    "j2": {
+     "hasil": "SALAH",
+     "keluaran": [
+      "1",
+      "Selesai",
+      "2",
+      "Selesai",
+      "3",
+      "Selesai"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 3
+    },
+    "j3": {
+     "hasil": "SALAH",
+     "keluaran": [
+      "Selesai",
+      "Selesai",
+      "Selesai",
+      "3"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 2
+    },
+    "j4": {
+     "hasil": "SALAH",
+     "keluaran": [
+      "Selesai",
+      "1",
+      "Selesai",
+      "2",
+      "Selesai",
+      "3"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 2
+    },
+    "j5": {
+     "hasil": "GALAT",
+     "keluaran": [],
+     "galat": "NameError",
+     "barisGalat": 1,
+     "barisPenyebab": 1
+    },
+    "j6": {
+     "hasil": "SALAH",
+     "keluaran": [
+      "Selesai",
+      "1",
+      "2",
+      "3"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 1
+    },
+    "j7": {
+     "hasil": "SALAH",
+     "keluaran": [
+      "Selesai",
+      "0",
+      "1",
+      "2"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 1
+    },
+    "j8": {
+     "hasil": "SALAH",
+     "keluaran": [
+      "0",
+      "1",
+      "2",
+      "Selesai"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 2
+    },
+    "j9": {
+     "hasil": "SALAH",
+     "keluaran": [
+      "0",
+      "Selesai",
+      "1",
+      "Selesai",
+      "2",
+      "Selesai"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 2
+    },
+    "j10": {
+     "hasil": "SALAH",
+     "keluaran": [
+      "Selesai",
+      "Selesai",
+      "Selesai",
+      "2"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 2
+    },
+    "j11": {
+     "hasil": "SALAH",
+     "keluaran": [
+      "Selesai",
+      "0",
+      "Selesai",
+      "1",
+      "Selesai",
+      "2"
+     ],
+     "galat": null,
+     "barisGalat": null,
+     "barisPenyebab": 2
+    }
+   },
+   "statistik": {
+    "susunan": 12,
+    "jejakBerbeda": 11,
+    "susunanBenar": 1,
+    "indentasiTidakSah": 180
+   }
+  }
  }
 }
