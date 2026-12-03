@@ -29,6 +29,11 @@ object RiveKontrak {
         /** Dipakai dari story.riv. `hatch` di pyt.riv tampil kosong (docs/04). */
         const val MENETAS = "hatch"
         const val SELESAI = "finish"
+        /** Aset animasi P1 (docs/04 §Artboard aset animasi). */
+        const val PYT_IDLE = "anim_pyt_idle"
+        const val PYT_RAYAKAN = "anim_pyt_rayakan"
+        const val FX_KONFETI = "anim_fx_confetti"
+        const val FX_PETI = "anim_fx_peti"
         const val AWAN = "cloud"
 
         /** Panggung level 1 dan 2 (dulu `level1`). */
@@ -125,6 +130,9 @@ object RiveKontrak {
         const val PROPERTI_EKSPRESI = "expression"
         const val PROPERTI_KARAKTER = "char"
         const val PROPERTI_AKTIVITAS = "activity"
+        /** View Model `Efek` milik `anim_fx_confetti` dan `anim_fx_peti`. */
+        const val EFEK = "Efek"
+        const val TRIGGER_MULAI = "mulai"
     }
 
     /** Nilai enum `Expression`. Nilai umpan balik di data level memakai nama yang sama. */
@@ -173,5 +181,9 @@ object RiveKontrak {
         const val KEPALA_TINGGI = 443f
         const val UTUH_LEBAR = 464f
         const val UTUH_TINGGI = 786f
+        const val RAYAKAN_LEBAR = 300f
+        const val RAYAKAN_TINGGI = 400f
+        const val KONFETI_SISI = 390f
+        const val PETI_SISI = 256f
     }
 }

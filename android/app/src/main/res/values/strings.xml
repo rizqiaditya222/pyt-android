@@ -61,10 +61,6 @@
     <string name="peta_cd_telur">Telur saudara ditemukan %1$d dari %2$d</string>
     <string name="peta_telur">%1$d/%2$d</string>
     <string name="peta_cd_akun">Akun</string>
-    <string name="akun_judul">Akun kamu</string>
-    <string name="akun_masuk_sebagai">Masuk sebagai</string>
-    <string name="akun_keluar">Keluar</string>
-    <string name="akun_batal">Batal</string>
     <string name="akun_belum_terkirim">Ada progres yang belum terkirim. Sambungkan internet dulu, lalu coba keluar lagi.</string>
     <string name="peta_progres">%1$d/%2$d</string>
     <string name="peta_cd_progres">Progres: %1$d dari %2$d level selesai</string>
@@ -211,4 +207,122 @@
     <string name="sesi_xp_perkiraan">XP masih perkiraan. Nilai resminya dihitung server.</string>
     <string name="sesi_soal_diulang">Soal yang diulang</string>
     <string name="sesi_soal_nomor">S%1$d</string>
+
+    <!-- Bilah navigasi (Main.dc.html) -->
+    <string name="nav_beranda">Beranda</string>
+    <string name="nav_peta">Peta</string>
+    <string name="nav_latihan">Latihan</string>
+    <string name="nav_peringkat">Peringkat</string>
+    <string name="nav_profil">Profil</string>
+    <string name="segera_judul">Segera hadir</string>
+    <string name="segera_latihan">Latihan ulang soal yang keliru sedang disiapkan Pyt.</string>
+    <string name="segera_peringkat">Papan peringkat mingguan sedang disiapkan Pyt.</string>
+    <string name="segera_chip">Segera</string>
+
+    <!-- Beranda (Main.dc.html) -->
+    <string name="beranda_cd_streak">Streak %1$d hari</string>
+    <string name="beranda_cd_xp">Total %1$d XP</string>
+    <string name="beranda_cd_telur">Telur ditemukan %1$d dari %2$d</string>
+    <string name="beranda_telur">%1$d/%2$d</string>
+    <string name="beranda_sapaan">Hai! Petualangan berlanjut di %1$s.</string>
+    <string name="beranda_sapaan_selesai">Hai! Semua level sudah kamu tuntaskan.</string>
+    <string name="beranda_misi_harian">Misi harian</string>
+    <string name="beranda_misi_xp">%1$d/%2$d XP</string>
+    <string name="beranda_misi_peti">Buka peti untuk +%1$d XP bonus</string>
+    <string name="beranda_misi_tercapai">Peti terbuka! +%1$d XP bonus</string>
+    <string name="beranda_bab">BAB %1$d · %2$s</string>
+    <string name="beranda_main">Main</string>
+    <string name="beranda_ulangi">Ulangi</string>
+    <string name="beranda_review">Review</string>
+    <string name="beranda_review_isi">Ulangi soal yang salah</string>
+    <string name="beranda_tantangan">Tantangan</string>
+    <string name="beranda_tantangan_isi">Soal acak harian</string>
+    <string name="beranda_kamus">Kamus Pyt</string>
+    <string name="beranda_kamus_isi">Kartu perintah</string>
+    <string name="beranda_lencana">Lencana</string>
+    <string name="beranda_lencana_isi">%1$d / %2$d terbuka</string>
+
+    <!-- Profil & Statistik (Statistik.dc.html) -->
+    <string name="profil_cd_pengaturan">Pengaturan</string>
+    <string name="profil_sejak">Sejak %1$s</string>
+    <string name="profil_total_xp">Total XP</string>
+    <string name="profil_streak_nilai">%1$d hari</string>
+    <string name="profil_streak">Streak (terbaik %1$d)</string>
+    <string name="profil_level_nilai">%1$d / %2$d</string>
+    <string name="profil_level">Level selesai</string>
+    <string name="profil_akurasi_nilai">%1$d%%</string>
+    <string name="profil_akurasi">Akurasi</string>
+    <string name="profil_kosong">–</string>
+    <string name="profil_xp_minggu">XP minggu ini</string>
+    <string name="profil_xp_nilai">%1$d XP</string>
+    <string name="profil_penguasaan">Penguasaan konsep</string>
+    <string name="profil_persen">%1$d%%</string>
+    <string name="profil_belum_ada">Profil belum bisa dimuat. Periksa koneksi lalu buka lagi.</string>
+    <string name="profil_cd_grafik">%1$s: %2$d XP</string>
+    <string-array name="hari_pendek">
+        <item>Sen</item>
+        <item>Sel</item>
+        <item>Rab</item>
+        <item>Kam</item>
+        <item>Jum</item>
+        <item>Sab</item>
+        <item>Min</item>
+    </string-array>
+
+    <!-- Lencana (Lencana.dc.html) -->
+    <string name="lencana_judul">Lencana</string>
+    <string name="lencana_jumlah">%1$d dari %2$d terbuka</string>
+    <string name="lencana_hampir">HAMPIR TERBUKA</string>
+    <string name="lencana_hampir_judul">%1$s · %2$s</string>
+    <string name="lencana_progres">%1$d/%2$d</string>
+    <string name="lencana_koleksi">Koleksi</string>
+    <string name="lencana_cd_terkunci">%1$s, terkunci</string>
+    <string name="cd_kembali">Kembali</string>
+
+    <!-- Pengaturan (Pengaturan.dc.html, hanya yang berfungsi) -->
+    <string name="atur_judul">Pengaturan</string>
+    <string name="atur_belajar">BELAJAR</string>
+    <string name="atur_target">Target harian</string>
+    <string name="atur_target_nilai">%1$s · %2$d XP ›</string>
+    <string name="atur_pengingat">Pengingat harian</string>
+    <string name="atur_tampilan">TAMPILAN</string>
+    <string name="atur_animasi">Animasi Pyt</string>
+    <string name="atur_getaran">Getaran</string>
+    <string name="atur_akun">AKUN</string>
+    <string name="atur_email">Email</string>
+    <string name="atur_keluar">Keluar</string>
+    <string name="atur_keluar_proses">Keluar…</string>
+    <string name="atur_target_gagal">Target tersimpan di perangkat dan dikirim saat online.</string>
+    <string name="atur_pilih_target">Pilih target harian</string>
+    <string name="atur_batal">Batal</string>
+
+    <!-- Onboarding target harian (Onboarding.dc.html) -->
+    <string name="onboarding_tanya">Mau belajar berapa lama tiap hari? Aku akan mengingatkanmu!</string>
+    <string name="onboarding_pilihan">%1$d menit · %2$d XP</string>
+    <string name="onboarding_pengingat">Pengingat harian</string>
+    <string name="onboarding_pengingat_jam">Setiap hari pukul %1$s</string>
+    <string name="onboarding_lanjut">Lanjut</string>
+    <string name="target_santai">Santai</string>
+    <string name="target_biasa">Biasa</string>
+    <string name="target_serius">Serius</string>
+    <string name="target_intens">Intens</string>
+    <string name="cd_aktif">Aktif</string>
+    <string name="cd_nonaktif">Nonaktif</string>
+
+    <!-- Sesi Selesai final (SesiSelesai.dc.html, M11) -->
+    <string name="sesi_lanjut">Lanjut</string>
+    <string name="sesi_streak">Streak %1$d hari!</string>
+    <string name="sesi_streak_mulai">Streak dimulai lagi hari ini!</string>
+    <string name="sesi_lencana_baru">LENCANA BARU</string>
+    <string name="sesi_target_tercapai">Target harian tercapai!</string>
+    <string name="sesi_target_bonus">Peti terbuka: +%1$d XP bonus</string>
+    <string name="sesi_target_progres">Target harian %1$d/%2$d XP</string>
+    <string name="sesi_cd_hari_streak">%1$s, ada XP</string>
+    <string name="sesi_cd_hari_kosong">%1$s, tanpa XP</string>
+
+    <!-- Pengingat harian (notifikasi) -->
+    <string name="pengingat_kanal">Pengingat belajar</string>
+    <string name="pengingat_kanal_isi">Pengingat harian bila target belum tercapai</string>
+    <string name="pengingat_judul">Pyt menunggumu!</string>
+    <string name="pengingat_isi">Target harianmu belum tercapai. Yuk main satu level.</string>
 </resources>

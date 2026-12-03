@@ -1,20 +1,16 @@
 package com.pyt.app.presentation.ringkasan
 
-import androidx.compose.foundation.layout.aspectRatio
-import app.rive.runtime.kotlin.core.Fit
-import com.pyt.app.presentation.peragaan.RiveKontrak
-import com.pyt.app.presentation.peragaan.RiveArtboard
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.background
-import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -30,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -45,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.rive.runtime.kotlin.core.Fit
 import com.pyt.app.R
 import com.pyt.app.domain.model.Bab
 import com.pyt.app.domain.model.InfoLevel
@@ -60,6 +58,8 @@ import com.pyt.app.presentation.component.PytIkon
 import com.pyt.app.presentation.component.TombolTebal
 import com.pyt.app.presentation.component.apakahPenugasan
 import com.pyt.app.presentation.component.teksBerkode
+import com.pyt.app.presentation.peragaan.RiveArtboard
+import com.pyt.app.presentation.peragaan.RiveKontrak
 import com.pyt.app.presentation.peta.IkonTelur
 import com.pyt.app.ui.theme.JetBrainsMono
 import com.pyt.app.ui.theme.PytBayangan
@@ -87,20 +87,25 @@ fun RingkasanIsi(state: RingkasanUiState, onKembali: () -> Unit) {
                 Modifier.weight(1f).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(18.dp),
             ) {
-                // Ilustrasi atas: Rive `pyt/finish` selebar layar (rasio artboard 390 x 387), berjalan berulang.
-                RiveArtboard(
-                    RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.SELESAI,
-                    Modifier.fillMaxWidth().aspectRatio(RiveKontrak.Ukuran.SELESAI_LEBAR / RiveKontrak.Ukuran.SELESAI_TINGGI),
-                    fit = Fit.FIT_WIDTH,
-                    properti = RiveKontrak.PYT_DIAM,
-                    deskripsi = stringResource(R.string.cd_pyt),
-                ) {
-                    Box(Modifier.fillMaxSize()) {
-                        Canvas(Modifier.fillMaxSize()) {
-                            val k = size.width / 390f
-                            drawCircle(Color.White.copy(alpha = 0.55f), 110f * k, Offset(195f * k, 200f * k))
+                if (r.sesi != null) {
+                    // Sesi Selesai versi akhir (M11): Pyt merayakan + confetti.
+                    KepalaSesiSelesai()
+                } else {
+                    // Ilustrasi atas: Rive `pyt/finish` selebar layar (rasio artboard 390 x 387), berjalan berulang.
+                    RiveArtboard(
+                        RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.SELESAI,
+                        Modifier.fillMaxWidth().aspectRatio(RiveKontrak.Ukuran.SELESAI_LEBAR / RiveKontrak.Ukuran.SELESAI_TINGGI),
+                        fit = Fit.FIT_WIDTH,
+                        properti = RiveKontrak.PYT_DIAM,
+                        deskripsi = stringResource(R.string.cd_pyt),
+                    ) {
+                        Box(Modifier.fillMaxSize()) {
+                            Canvas(Modifier.fillMaxSize()) {
+                                val k = size.width / 390f
+                                drawCircle(Color.White.copy(alpha = 0.55f), 110f * k, Offset(195f * k, 200f * k))
+                            }
+                            GambarSelebar(R.drawable.pyt_senang, 140.dp, null, Modifier.align(Alignment.Center))
                         }
-                        GambarSelebar(R.drawable.pyt_senang, 140.dp, null, Modifier.align(Alignment.Center))
                     }
                 }
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -117,7 +122,7 @@ fun RingkasanIsi(state: RingkasanUiState, onKembali: () -> Unit) {
                 Box(Modifier.padding(horizontal = 14.dp)) { KartuRingkasan(state, r) }
             }
             TombolTebal(
-                stringResource(R.string.ringkasan_kembali), onKembali,
+                stringResource(if (r.sesi != null) R.string.sesi_lanjut else R.string.ringkasan_kembali), onKembali,
                 Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 16.dp, bottom = 32.dp),
             )
         }
@@ -136,7 +141,12 @@ private fun KartuRingkasan(state: RingkasanUiState, r: Ringkasan) {
     ) {
         val sesi = r.sesi
         if (sesi != null) {
-            StatistikSesiBaris(sesi)
+            StatistikSesiBaris(sesi, state.hasilXp?.xpDidapat)
+            state.hasilXp?.let { h ->
+                KartuStreak(h, state.hariIni)
+                if (h.targetTercapai) KartuPeti()
+                h.lencanaBaru.forEach { KartuLencanaBaru(it) }
+            }
         }
         state.bab?.let { KotakBab(it, state) }
         if (sesi == null) {
@@ -231,15 +241,15 @@ private fun Statistik(angka: String, label: String, modifier: Modifier, hijau: B
 
 /** Tiga kotak Sesi Selesai: XP (perkiraan), akurasi, waktu (SesiSelesai.dc.html). */
 @Composable
-private fun StatistikSesiBaris(s: StatistikSesi) {
+private fun StatistikSesiBaris(s: StatistikSesi, xpResmi: Int?) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val detik = s.durasiMs / 1000
-            KotakSesi(stringResource(R.string.sesi_xp), stringResource(R.string.sesi_xp_nilai, s.xpPerkiraan), PytWarna.statXp, PytWarna.statXpJudul, PytWarna.statXpNilai, Modifier.weight(1f))
+            KotakSesi(stringResource(R.string.sesi_xp), stringResource(R.string.sesi_xp_nilai, xpResmi ?: s.xpPerkiraan), PytWarna.statXp, PytWarna.statXpJudul, PytWarna.statXpNilai, Modifier.weight(1f))
             KotakSesi(stringResource(R.string.sesi_akurasi), stringResource(R.string.sesi_akurasi_nilai, s.akurasiPersen), PytWarna.statAkurasi, PytWarna.statAkurasiJudul, PytWarna.statAkurasiNilai, Modifier.weight(1f))
             KotakSesi(stringResource(R.string.sesi_waktu), stringResource(R.string.sesi_waktu_nilai, (detik / 60).toInt(), (detik % 60).toInt()), PytWarna.statWaktu, PytWarna.statWaktuJudul, PytWarna.statWaktuNilai, Modifier.weight(1f))
         }
-        Text(stringResource(R.string.sesi_xp_perkiraan), style = PytTeks.labelKecil.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold), color = PytWarna.teksRedup)
+        if (xpResmi == null) Text(stringResource(R.string.sesi_xp_perkiraan), style = PytTeks.labelKecil.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold), color = PytWarna.teksRedup)
     }
 }
 

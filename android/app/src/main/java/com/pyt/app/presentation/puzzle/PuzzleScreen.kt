@@ -1,31 +1,31 @@
 package com.pyt.app.presentation.puzzle
 
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.heightIn
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -66,24 +66,25 @@ import com.pyt.app.domain.model.StatusBaris
 import com.pyt.app.presentation.component.AksiSusun
 import com.pyt.app.presentation.component.BarisJendela
 import com.pyt.app.presentation.component.BayanganSeret
-import com.pyt.app.presentation.component.KeadaanSeret
-import com.pyt.app.presentation.component.PapanSusunBlok
-import com.pyt.app.presentation.component.SumberSeret
 import com.pyt.app.presentation.component.BilahAtasLevel
 import com.pyt.app.presentation.component.BilahAtasSoal
-import com.pyt.app.presentation.component.StatusSegmen
 import com.pyt.app.presentation.component.BlokKode
 import com.pyt.app.presentation.component.IkonGaris
 import com.pyt.app.presentation.component.IkonLampu
 import com.pyt.app.presentation.component.JendelaKode
+import com.pyt.app.presentation.component.KeadaanSeret
 import com.pyt.app.presentation.component.LembarBenar
 import com.pyt.app.presentation.component.LembarSalah
+import com.pyt.app.presentation.component.PapanSusunBlok
 import com.pyt.app.presentation.component.PytIkon
 import com.pyt.app.presentation.component.SlotKosong
+import com.pyt.app.presentation.component.StatusSegmen
+import com.pyt.app.presentation.component.SumberSeret
 import com.pyt.app.presentation.component.TombolTebal
 import com.pyt.app.presentation.component.garisPutus
 import com.pyt.app.presentation.component.kodeBerwarna
 import com.pyt.app.presentation.component.teksBerkode
+import com.pyt.app.presentation.gamifikasi.GetarSaatSalah
 import com.pyt.app.presentation.peragaan.PanggungLevel
 import com.pyt.app.ui.theme.PytBayangan
 import com.pyt.app.ui.theme.PytBentuk
@@ -147,6 +148,7 @@ fun PuzzleScreen(keNavigasi: (NavigasiPuzzle) -> Unit, vm: PuzzleViewModel = hil
         state.navigasi?.let { keNavigasi(it); vm.navigasiSelesai() }
     }
     BackHandler(enabled = state.petunjukTampil) { vm.tutupPetunjuk() }
+    GetarSaatSalah(state.umpanBalik != null && !state.benar)
     val aksi = remember(vm) { vm.sebagaiAksi() }
     PuzzleIsi(state, aksi)
 }

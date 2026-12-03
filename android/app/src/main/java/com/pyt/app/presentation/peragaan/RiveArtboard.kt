@@ -42,6 +42,11 @@ fun RiveArtboard(
     /** Properti enum View Model lain, mis. [RiveKontrak.PYT_DIAM] untuk artboard ber-`Dragon`. */
     properti: Map<String, String> = emptyMap(),
     input: Map<String, Boolean> = emptyMap(),
+    /**
+     * Trigger View Model: nama → hitungan. Trigger ditembak setiap kali hitungannya naik,
+     * mis. `mapOf(RiveKontrak.ViewModel.TRIGGER_MULAI to n)` untuk `anim_fx_peti`.
+     */
+    pemicu: Map<String, Int> = emptyMap(),
     jeda: Boolean = false,
     deskripsi: String? = null,
     cadangan: @Composable () -> Unit = {},
@@ -68,6 +73,7 @@ fun RiveArtboard(
             val semua = if (ekspresi != null) properti + (RiveKontrak.ViewModel.PROPERTI_EKSPRESI to ekspresi) else properti
             terapan.enum(v, semua)
             terapan.input(v, input)
+            terapan.pemicu(v, pemicu)
             terapan.jeda(v, jeda)
         },
         modifier = modifier.then(semantik),
@@ -79,6 +85,7 @@ private class Terapan {
     private val enumTerakhir = mutableMapOf<String, String>()
     private val inputTerakhir = mutableMapOf<String, Boolean>()
     private var jedaTerakhir = false
+    private val pemicuTerakhir = mutableMapOf<String, Int>()
 
     fun enum(v: RiveAnimationView, nilai: Map<String, String>) {
         val berubah = nilai.filter { (nama, n) -> enumTerakhir[nama] != n }
@@ -106,6 +113,21 @@ private class Terapan {
             runCatching { v.setBooleanState(RiveKontrak.STATE_MACHINE, nama, b) }
                 .onSuccess { inputTerakhir[nama] = b }
                 .onFailure { Log.w(TAG, "Input '$nama' tidak ada", it) }
+        }
+    }
+
+    fun pemicu(v: RiveAnimationView, hitungan: Map<String, Int>) {
+        val naik = hitungan.filter { (nama, n) -> n > (pemicuTerakhir[nama] ?: 0) }
+        if (naik.isEmpty()) return
+        val vmi = v.stateMachines.firstOrNull()?.viewModelInstance
+        if (vmi == null) {
+            v.post { pemicu(v, hitungan) }
+            return
+        }
+        naik.forEach { (nama, n) ->
+            pemicuTerakhir[nama] = n
+            runCatching { vmi.getTriggerProperty(nama).trigger() }
+                .onFailure { Log.w(TAG, "Trigger '$nama' tidak bisa ditembak", it) }
         }
     }
 

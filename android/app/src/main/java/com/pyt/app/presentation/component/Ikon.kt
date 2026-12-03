@@ -46,5 +46,10 @@ object PytIkon {
     val bintang = isi("bintang", "M12 2l3 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3l-6.2 3.3 1.4-6.8L2.1 9.1 9 8.3z")
     val jam = garis("jam", 2.4f, "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0", "M12 7v5l3 2")
     val petir = isi("petir", "M13 2L4 14h7l-1 8 9-12h-7z")
+    val pengaturan = garis(
+        "pengaturan", 2.4f, "M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0",
+        "M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1",
+    )
+    val lonceng = garis("lonceng", 2.4f, "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9", "M10.3 21a1.9 1.9 0 0 0 3.4 0")
     val ulang = garis("ulang", 2.6f, "M4 12a8 8 0 1 0 2.4-5.7", "M4 4v4h4")
 }

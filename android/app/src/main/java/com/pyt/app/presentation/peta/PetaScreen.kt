@@ -83,10 +83,9 @@ import com.pyt.app.ui.theme.PytWarna
 import com.pyt.app.ui.theme.bayanganTebal
 
 @Composable
-fun PetaScreen(keMisi: (String) -> Unit, vm: PetaViewModel = hiltViewModel()) {
+fun PetaScreen(keMisi: (String) -> Unit, keProfil: () -> Unit, vm: PetaViewModel = hiltViewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
-    PetaIsi(state, onPilih = vm::pilih, onMain = keMisi, onAkun = vm::bukaAkun)
-    state.akun?.let { DialogAkun(it, onKeluar = vm::keluar, onTutup = vm::tutupAkun) }
+    PetaIsi(state, onPilih = vm::pilih, onMain = keMisi, onAkun = keProfil)
 }
 
 /** Peta.dc.html + PetaPenuh.dc.html */
@@ -133,7 +132,7 @@ private fun KepalaPeta(bab: Bab, telur: Int, telurTotal: Int, selesai: Int, tota
                 IkonTelur(22.dp)
                 Text(stringResource(R.string.peta_telur, telur, telurTotal), style = PytTeks.label.copy(fontWeight = FontWeight.Black), color = PytWarna.teks)
             }
-            // Layar akun lengkap belum masuk fase 1 (docs/01). Tombol ini membuka dialog keluar (keputusan M5).
+            // Tombol akun membuka tab Profil (M11). Keluar ada di Pengaturan.
             TombolBulat(stringResource(R.string.peta_cd_akun), onAkun, latar = PytWarna.permukaanBiruMuda) {
                 IkonGaris(PytIkon.akun, stringResource(R.string.peta_cd_akun), PytWarna.primer, ukuran = 22.dp)
             }

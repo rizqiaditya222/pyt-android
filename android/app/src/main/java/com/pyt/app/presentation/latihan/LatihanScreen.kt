@@ -56,12 +56,12 @@ import com.pyt.app.domain.model.SoalLatihan
 import com.pyt.app.domain.model.SoalPilihan
 import com.pyt.app.domain.model.SoalSusunBlok
 import com.pyt.app.domain.model.SoalTebakOutput
-import com.pyt.app.presentation.component.IkonStatusBarTerang
 import com.pyt.app.presentation.component.AksiSusun
 import com.pyt.app.presentation.component.BalonUcapan
 import com.pyt.app.presentation.component.BayanganSeret
 import com.pyt.app.presentation.component.BilahAtasSoal
 import com.pyt.app.presentation.component.IkonGaris
+import com.pyt.app.presentation.component.IkonStatusBarTerang
 import com.pyt.app.presentation.component.KartuBenarSalah
 import com.pyt.app.presentation.component.KartuPilihan
 import com.pyt.app.presentation.component.KeadaanPilihan
@@ -81,6 +81,7 @@ import com.pyt.app.presentation.component.TabelLacakSoal
 import com.pyt.app.presentation.component.TombolTebal
 import com.pyt.app.presentation.component.VarianTombol
 import com.pyt.app.presentation.component.teksBerkode
+import com.pyt.app.presentation.gamifikasi.GetarSaatSalah
 import com.pyt.app.presentation.peragaan.PanggungLevel
 import com.pyt.app.presentation.peragaan.RiveKontrak
 import com.pyt.app.ui.theme.PytBayangan
@@ -111,6 +112,7 @@ fun LatihanScreen(keMisi: (String) -> Unit, tutup: () -> Unit, vm: LatihanViewMo
         }
     }
     LaunchedEffect(state.gagal) { if (state.gagal) tutup() }
+    GetarSaatSalah(state.hasil?.benar == false)
     BackHandler(onBack = tutup)
     val aksi = remember(vm) {
         object : AksiLatihan {

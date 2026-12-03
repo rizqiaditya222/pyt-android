@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <!-- Statistik.dc.html, kartu "Level selesai". -->
+  <path
+      android:pathData="M5,22V3"
+      android:strokeWidth="2.4"
+      android:strokeColor="#1F4F8F"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M5,4h12l-3,4 3,4H5z"
+      android:fillColor="#2E6AB8"/>
+</vector>

@@ -9,6 +9,15 @@ sealed interface Rute {
     @Serializable data object MasukEmail : Rute
     @Serializable data object Cerita : Rute
     @Serializable data object Peta : Rute
+    // Tab bilah bawah (K15). Latihan dan Peringkat berisi layar "Segera" sampai M12/M13.
+    @Serializable data object Beranda : Rute
+    @Serializable data object LatihanTab : Rute
+    @Serializable data object Peringkat : Rute
+    @Serializable data object Profil : Rute
+    @Serializable data object Lencana : Rute
+    @Serializable data object Pengaturan : Rute
+    /** Target harian (K24). [keLevelPertama] = datang dari Cerita, lanjut ke Pembuka L01. */
+    @Serializable data class Onboarding(val keLevelPertama: Boolean = false) : Rute
     /** Pembuka level (PembukaLevel.dc.html), lalu soal latihan S1–S6 (docs/08 M8). */
     @Serializable data class Pembuka(val levelId: String) : Rute
     @Serializable data class Latihan(val levelId: String) : Rute
