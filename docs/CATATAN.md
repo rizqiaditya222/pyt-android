@@ -570,7 +570,13 @@ Temuan dan perbaikannya:
 - Target Intens tertunda (server belum punya `/profil/target`) tampil di Beranda (0/50) dan Pengaturan dengan catatan.
 - Pengingat: jam diubah ke 2 menit ke depan, notifikasi "Pyt menunggumu!" muncul tepat waktu, jadwal berikutnya +24 jam. Dikembalikan ke 19.00.
 - Animasi Pyt mati → kepala Beranda gambar diam.
-- Server belum di-deploy (M10): `/profil` 404, jadi Profil menampilkan pesan gagal muat dan angka XP/streak 0.
+- Setelah deploy M10 (migrasi 003): target Intens yang tertunda terkirim saat Beranda dibuka. Target diganti ke Santai (10 XP) agar satu hari penuh cukup dengan dua kali ulang level.
+- Satu hari penuh: Beranda → Ulangi L08 → Sesi Selesai **+5 XP** (batas ulang), streak dimulai, target 5/10, lencana baru Baru Menetas dan Penjaga Sarang → Beranda 5/10, streak 1, lencana 4/9 → ulangi lagi → **+15 XP** (5 + bonus 10), "Target harian tercapai!", peti terbuka → Profil 20 XP, streak 1, grafik Jumat 20, Lencana 4 dari 9 dengan kartu "Hampir terbuka".
+- Ditemukan dan diperbaiki: chip Penguasaan konsep memotong nama dari server ("Variabe"). Chip sekarang berisi token kode per bab (`x=`, `if`, `for`, `while`, `R.array.profil_kode_bab`) seperti mockup, nama konsep lengkap jadi deskripsi pembaca layar.
+
+### Streak keesokan hari tidak bisa diuji dengan mengubah jam perangkat
+Server membatasi waktu kiriman ke jam server (`waktuKiriman`: `min(jawaban terakhir, sekarang)`) dan menghitung "hari ini" dari jam server. Ini sengaja (K17, anti-curang), jadi jam perangkat yang dimajukan tetap mencatat XP di hari server. Pergantian hari sudah diuji di backend dengan jam yang disuntik (`gamifikasi.test.js`). Uji perangkat dilakukan dengan hari sungguhan: main satu level pada 2026-12-05, streak harus menjadi 2 dan baris 7 hari menyala di Jumat dan Sabtu.
 
 ### Belum
-- Deploy backend M10 (`scripts/deploy.sh`), lalu uji di perangkat: satu hari penuh (Beranda → level → Sesi Selesai dengan XP server → target tercapai → peti) dan streak bertambah keesokan hari (ubah jam perangkat).
+- Uji streak hari berikutnya di perangkat (2026-12-05).
+- Pembuka level ulang masih menulis "hingga 21 XP", padahal server memberi paling banyak 5 XP untuk level yang sudah selesai.

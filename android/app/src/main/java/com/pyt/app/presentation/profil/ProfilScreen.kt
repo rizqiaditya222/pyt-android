@@ -241,12 +241,14 @@ private fun KartuPenguasaan(daftar: List<Penguasaan>) {
         verticalArrangement = Arrangement.spacedBy(9.dp),
     ) {
         Text(stringResource(R.string.profil_penguasaan), Modifier.semantics { heading() }, style = teks(16.sp, FontWeight.Black), color = PytWarna.teks)
+        val kode = stringArrayResource(R.array.profil_kode_bab)
         daftar.forEach { k ->
             val rendah = k.persen != null && k.persen < BATAS_RENDAH
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                // Chip berisi token kode bab seperti mockup; nama konsep lengkap untuk pembaca layar.
                 Text(
-                    k.konsep,
-                    Modifier.width(44.dp).background(if (rendah) PytWarna.fiturReviewLatar else PytWarna.fiturKamusLatar, PytBentuk.r10)
+                    kode.getOrNull(k.bab - 1) ?: k.konsep,
+                    Modifier.width(44.dp).semantics { contentDescription = k.konsep }.background(if (rendah) PytWarna.fiturReviewLatar else PytWarna.fiturKamusLatar, PytBentuk.r10)
                         .padding(vertical = 4.dp),
                     style = PytTeks.kode.copy(fontFamily = JetBrainsMono, fontSize = 12.sp, fontFeatureSettings = TANPA_LIGATUR),
                     color = if (rendah) PytWarna.jenisOranyeTeks else PytWarna.jenisBiruTeks,
@@ -287,7 +289,7 @@ val profilContoh: ProfilUiState = run {
                 XpHari(kamis.minusDays(6), 20), XpHari(kamis.minusDays(5), 30), XpHari(kamis.minusDays(4), 10),
                 XpHari(kamis.minusDays(3), 45), XpHari(kamis.minusDays(2), 70), XpHari(kamis.minusDays(1), 25), XpHari(kamis, 80),
             ),
-            penguasaan = listOf(Penguasaan(1, "x=", 88), Penguasaan(2, "if", 72), Penguasaan(3, "for", 41), Penguasaan(4, "while", null)),
+            penguasaan = listOf(Penguasaan(1, "Variabel", 88), Penguasaan(2, "Percabangan", 72), Penguasaan(3, "Perulangan for", 41), Penguasaan(4, "Perulangan while", null)),
             diperbarui = kamis,
         ),
     )

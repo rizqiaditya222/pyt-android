@@ -259,6 +259,13 @@
     <string name="profil_persen">%1$d%%</string>
     <string name="profil_belum_ada">Profil belum bisa dimuat. Periksa koneksi lalu buka lagi.</string>
     <string name="profil_cd_grafik">%1$s: %2$d XP</string>
+    <!-- Token kode per bab di chip Penguasaan konsep (Profil.dc.html); urut bab 1..4. -->
+    <string-array name="profil_kode_bab" translatable="false">
+        <item>x=</item>
+        <item>if</item>
+        <item>for</item>
+        <item>while</item>
+    </string-array>
     <string-array name="hari_pendek">
         <item>Sen</item>
         <item>Sel</item>
