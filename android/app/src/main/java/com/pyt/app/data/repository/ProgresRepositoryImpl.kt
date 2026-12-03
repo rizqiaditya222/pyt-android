@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.serialization.json.Json
+import java.util.TimeZone
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -112,6 +113,7 @@ class ProgresRepositoryImpl @Inject constructor(
             selesai = true,
             percobaan = percobaan(levelId).map { it.keDto() },
             jawabanSoal = percobaanSoal(levelId).map { it.keDto() },
+            zonaWaktu = TimeZone.getDefault().id,
         )
         antreanDao.tambah(
             AntreanHasil(

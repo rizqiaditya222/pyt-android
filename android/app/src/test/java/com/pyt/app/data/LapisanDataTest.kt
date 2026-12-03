@@ -47,7 +47,9 @@ class LapisanDataTest {
         val req = u.server.takeRequest()
         assertEquals("/auth/masuk", req.url.encodedPath)
         assertNull("masuk tidak memakai token", req.headers["Authorization"])
-        assertEquals("""{"email":"pyt@contoh.id","kataSandi":"rahasia123"}""", req.body!!.utf8())
+        // Zona waktu perangkat ikut dikirim (K16).
+        val zona = java.util.TimeZone.getDefault().id
+        assertEquals("""{"email":"pyt@contoh.id","kataSandi":"rahasia123","zonaWaktu":"$zona"}""", req.body!!.utf8())
         assertEquals(PENGGUNA, u.sesi.sesiSekarang()?.penggunaId)
         assertFalse("akun baru melihat cerita", u.sesi.ceritaDilihat.first())
     }

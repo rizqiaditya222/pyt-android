@@ -5,10 +5,10 @@ import kotlinx.serialization.Serializable
 // Bentuk JSON mengikuti docs/06. Nama field sama dengan JSON.
 
 @Serializable
-data class MasukEmailDto(val email: String, val kataSandi: String)
+data class MasukEmailDto(val email: String, val kataSandi: String, val zonaWaktu: String? = null)
 
 @Serializable
-data class MasukGoogleDto(val idToken: String)
+data class MasukGoogleDto(val idToken: String, val zonaWaktu: String? = null)
 
 @Serializable
 data class TokenRefreshDto(val tokenRefresh: String)
@@ -52,6 +52,8 @@ data class KirimHasilDto(
     val percobaan: List<PercobaanDto>,
     /** Jawaban soal latihan sesi ini (docs/06 §Hasil level). Kosong untuk antrean lama. */
     val jawabanSoal: List<JawabanSoalDto> = emptyList(),
+    /** Zona waktu perangkat (IANA) untuk hari streak dan target harian (K16). */
+    val zonaWaktu: String? = null,
 )
 
 @Serializable

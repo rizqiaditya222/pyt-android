@@ -496,3 +496,32 @@ Temuan dan perbaikannya:
 ### Belum
 - L08 tidak diukur luminansnya, tetapi tangkapan Pembuka L08 terang (langit dan sungai), jadi tidak masuk `PANGGUNG_GELAP`.
 - Panggung latihan menampilkan adegan utuh dengan Pyt kecil; mockup memakai bidikan dekat wajah Pyt. Perlu artboard/kamera Rive baru bila ingin sama.
+
+## M10 · Gamifikasi di backend (2026-12-04)
+
+### Keputusan pemilik proyek
+- **K16:** hari untuk streak, target harian, dan bonus dihitung di zona waktu perangkat (nama IANA). Aplikasi mengirim `zonaWaktu` saat masuk dan bersama setiap hasil level. Bawaan `Asia/Jakarta`.
+- **K17:** XP resmi dihitung server. Aplikasi tetap menampilkan perkiraan (`AturanXp.kt`) sampai M11 memakai respons server.
+- **Mengulang level yang sudah selesai:** paling banyak 5 XP per kali ulang.
+- **Ligatur kode dimatikan** (lihat M8).
+
+### Keputusan teknis (diputuskan Claude, ubah bila perlu)
+- `riwayat_soal` di docs/08 tidak dibuat: `percobaan_soal` (M8) sudah menyimpan pengguna, soal, benar, dan waktu untuk Review.
+- Definisi latihan, misi, dan tanpa salah sama dengan perkiraan di aplikasi. Combo memakai urutan semua jawaban (latihan dan percobaan misi, termasuk ulangan) menurut waktu.
+- Hari XP = hari lokal dari jawaban terakhir di kiriman (antrean luring masuk ke hari dimainkan), tidak melewati waktu server. Tanggal disimpan di `xp_log.tanggal`, jadi pindah zona tidak menggeser riwayat.
+- Bonus target harian +10 dicatat sekali per hari saat XP hari itu (tanpa bonus) mencapai target. Mengubah target tidak memberi bonus mundur.
+- Target harian: 10, 20, 30 (Onboarding: Santai/Biasa/Serius), bawaan 20 (mockup Pengaturan "Biasa · 20 XP").
+- Lencana streak memakai streak **terbaik**, jadi tetap diberikan walau streak sudah putus sebelum diperiksa.
+- `penguasaan` per bab = soal latihan bab yang pernah dijawab benar ÷ soal latihan bab yang datanya sudah diimpor. `akurasi` = semua jawaban latihan.
+- `tantangan_harian` dibuat di migrasi 003, logikanya di M12. Konstanta XP Review dan Tantangan sudah ada di `aturan/xp.js`.
+- Zona waktu yang tidak dikenal diabaikan (tidak menggagalkan masuk).
+
+### Hasil
+| Pemeriksaan | Hasil |
+| --- | --- |
+| Backend `npm test` | 88/88 lulus (67 lama + 21 baru di `gamifikasi.test.js`: aturan XP/combo/ulang, tanggal di tengah malam WIB vs WIT, streak, lencana bab dan reuni, XP sekali per `idKlien`, bonus target sekali sehari, lencana tidak dobel, jawaban palsu ditolak tanpa XP, target 10/20/30, zona tak dikenal, waktu masa depan, seed ulang tidak mengubah XP/streak/lencana) |
+| Backend `npm run lint` | bersih |
+| Android `assembleDebug`, `testDebugUnitTest`, `lint` | lulus, 160 test, lint 0 galat (`zonaWaktu` dikirim di masuk dan hasil level) |
+
+### Belum
+- Aplikasi belum menampilkan XP, streak, dan lencana dari server (M11).

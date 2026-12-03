@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.Json
 import retrofit2.HttpException
 import java.io.IOException
+import java.util.TimeZone
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -40,10 +41,10 @@ class AuthRepositoryImpl @Inject constructor(
 ) : AuthRepository {
 
     override suspend fun masukEmail(email: String, kataSandi: String): HasilMasuk =
-        masuk { api.masuk(MasukEmailDto(email.trim(), kataSandi)) }
+        masuk { api.masuk(MasukEmailDto(email.trim(), kataSandi, TimeZone.getDefault().id)) }
 
     override suspend fun masukGoogle(idToken: String): HasilMasuk =
-        masuk { api.masukGoogle(MasukGoogleDto(idToken)) }
+        masuk { api.masukGoogle(MasukGoogleDto(idToken, TimeZone.getDefault().id)) }
 
     private suspend fun masuk(panggil: suspend () -> MasukDto): HasilMasuk = try {
         val r = panggil()
