@@ -12,9 +12,11 @@ import com.pyt.app.data.mapper.statusLevel
 import com.pyt.app.data.network.PytApi
 import com.pyt.app.data.network.dto.KirimHasilDto
 import com.pyt.app.domain.model.Percobaan
+import com.pyt.app.domain.model.PercobaanSoal
 import com.pyt.app.domain.model.StatusLevel
 import com.pyt.app.domain.repository.KatalogRepository
 import com.pyt.app.domain.repository.ProgresRepository
+import com.pyt.app.domain.repository.WaktuSesi
 import com.pyt.app.domain.usecase.StatusDenganAntrean
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -73,11 +75,23 @@ class ProgresRepositoryImpl @Inject constructor(
     override val levelBaruSelesai: StateFlow<String?> = _baruSelesai.asStateFlow()
 
     private val percobaanPerLevel = MutableStateFlow<Map<String, List<Percobaan>>>(emptyMap())
+    private val percobaanSoalPerLevel = MutableStateFlow<Map<String, List<PercobaanSoal>>>(emptyMap())
+    private val waktuPerLevel = MutableStateFlow<Map<String, WaktuSesi>>(emptyMap())
 
     override suspend fun mulaiLevel(levelId: String) {
         _baruSelesai.value = null
         percobaanPerLevel.update { it + (levelId to emptyList()) }
+        percobaanSoalPerLevel.update { it + (levelId to emptyList()) }
+        waktuPerLevel.update { it + (levelId to WaktuSesi(mulaiMs = System.currentTimeMillis())) }
     }
+
+    override suspend fun catatPercobaanSoal(levelId: String, percobaan: PercobaanSoal) {
+        percobaanSoalPerLevel.update { it + (levelId to (it[levelId].orEmpty() + percobaan)) }
+    }
+
+    override suspend fun percobaanSoal(levelId: String): List<PercobaanSoal> = percobaanSoalPerLevel.value[levelId].orEmpty()
+
+    override suspend fun waktuSesi(levelId: String): WaktuSesi = waktuPerLevel.value[levelId] ?: WaktuSesi()
 
     override suspend fun catatPercobaan(levelId: String, percobaan: Percobaan) {
         percobaanPerLevel.update { it + (levelId to (it[levelId].orEmpty() + percobaan)) }
@@ -87,6 +101,7 @@ class ProgresRepositoryImpl @Inject constructor(
 
     override suspend fun selesaikanLevel(levelId: String) {
         _baruSelesai.value = levelId
+        waktuPerLevel.update { it + (levelId to (it[levelId] ?: WaktuSesi()).copy(selesaiMs = System.currentTimeMillis())) }
         val s = sesi.sesiSekarang()
         if (s == null) {
             Log.w(TAG, "Level selesai tanpa sesi, hasil tidak dikirim")
@@ -96,6 +111,7 @@ class ProgresRepositoryImpl @Inject constructor(
             idKlien = UUID.randomUUID().toString(),
             selesai = true,
             percobaan = percobaan(levelId).map { it.keDto() },
+            jawabanSoal = percobaanSoal(levelId).map { it.keDto() },
         )
         antreanDao.tambah(
             AntreanHasil(
@@ -132,6 +148,8 @@ class ProgresRepositoryImpl @Inject constructor(
     fun bersihkanMemori() {
         _baruSelesai.value = null
         percobaanPerLevel.value = emptyMap()
+        percobaanSoalPerLevel.value = emptyMap()
+        waktuPerLevel.value = emptyMap()
     }
 
     private companion object {

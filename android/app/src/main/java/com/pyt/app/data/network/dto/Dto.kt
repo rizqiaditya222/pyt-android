@@ -46,7 +46,23 @@ data class LevelPetaDto(
 )
 
 @Serializable
-data class KirimHasilDto(val idKlien: String, val selesai: Boolean, val percobaan: List<PercobaanDto>)
+data class KirimHasilDto(
+    val idKlien: String,
+    val selesai: Boolean,
+    val percobaan: List<PercobaanDto>,
+    /** Jawaban soal latihan sesi ini (docs/06 §Hasil level). Kosong untuk antrean lama. */
+    val jawabanSoal: List<JawabanSoalDto> = emptyList(),
+)
+
+@Serializable
+data class JawabanSoalDto(
+    val soalId: String,
+    val jawaban: String,
+    val benar: Boolean,
+    /** ISO 8601 UTC. */
+    val waktu: String,
+    val durasiMs: Long,
+)
 
 @Serializable
 data class PercobaanDto(

@@ -21,7 +21,7 @@ import com.pyt.app.presentation.peragaan.RiveKontrak
 import com.pyt.app.presentation.puzzle.ModePuzzle
 import com.pyt.app.presentation.puzzle.NavigasiPuzzle
 import com.pyt.app.presentation.puzzle.PuzzleViewModel
-import com.pyt.app.presentation.puzzle.SumberSeret
+import com.pyt.app.presentation.component.SumberSeret
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher

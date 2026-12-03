@@ -19,6 +19,7 @@ import com.pyt.app.domain.usecase.HasilCari
 import com.pyt.app.domain.usecase.PilihUmpanBalik
 import com.pyt.app.domain.usecase.SusunLangkahPeragaan
 import com.pyt.app.domain.usecase.UmpanBalikTampil
+import com.pyt.app.presentation.component.SumberSeret
 import com.pyt.app.presentation.navigation.Rute
 import com.pyt.app.presentation.peragaan.PanggungRive
 import com.pyt.app.presentation.peragaan.RiveKontrak
@@ -38,12 +39,6 @@ sealed interface NavigasiPuzzle {
     data object KePeta : NavigasiPuzzle
     data class KeMisi(val levelId: String, val soal: Int) : NavigasiPuzzle
     data class KeRingkasan(val levelId: String) : NavigasiPuzzle
-}
-
-/** Asal blok yang diseret. */
-sealed interface SumberSeret {
-    data class Tersedia(val blokId: String) : SumberSeret
-    data class Baris(val indeks: Int) : SumberSeret
 }
 
 data class PuzzleUiState(

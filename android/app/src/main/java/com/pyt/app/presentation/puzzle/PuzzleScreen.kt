@@ -63,7 +63,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pyt.app.R
 import com.pyt.app.domain.model.Blok
 import com.pyt.app.domain.model.StatusBaris
+import com.pyt.app.presentation.component.AksiSusun
 import com.pyt.app.presentation.component.BarisJendela
+import com.pyt.app.presentation.component.BayanganSeret
+import com.pyt.app.presentation.component.KeadaanSeret
+import com.pyt.app.presentation.component.PapanSusunBlok
+import com.pyt.app.presentation.component.SumberSeret
 import com.pyt.app.presentation.component.BilahAtasLevel
 import com.pyt.app.presentation.component.BlokKode
 import com.pyt.app.presentation.component.IkonGaris
@@ -85,13 +90,7 @@ import com.pyt.app.ui.theme.PytWarna
 import com.pyt.app.ui.theme.bayanganTebal
 
 /** Aksi layar Puzzle, agar isi layar bisa dipratinjau tanpa ViewModel. */
-interface AksiPuzzle {
-    fun ketukTersedia(blokId: String)
-    fun ketukBaris(indeks: Int)
-    fun geser(indeks: Int, arah: Int)
-    fun pilihToken(blokId: String, nilai: String)
-    fun lepasDiBaris(sumber: SumberSeret, indeks: Int)
-    fun lepasDiTersedia(sumber: SumberSeret)
+interface AksiPuzzle : AksiSusun {
     fun jalankan()
     fun cobaLagi()
     fun lanjut()
@@ -242,58 +241,7 @@ private fun AreaPeragaan(state: PuzzleUiState, modifier: Modifier) {
     }
 }
 
-// ---- Menyusun: ketuk dan seret (docs/03 §Interaksi susun blok) ----
-
-/** Keadaan seret bersama: posisi jari dalam koordinat akar, sasaran jatuh, dan bayangan blok. */
-private class KeadaanSeret {
-    var akar: LayoutCoordinates? = null
-    var sumber by mutableStateOf<SumberSeret?>(null)
-    var kode by mutableStateOf("")
-    var lebarPenuh by mutableStateOf(false)
-    var jari by mutableStateOf(Offset.Zero)
-    var pegangan by mutableStateOf(Offset.Zero)
-    val slot = mutableStateMapOf<Int, Rect>()
-    var tersedia by mutableStateOf<Rect?>(null)
-
-    fun slotDiJari(): Int? = slot.entries.firstOrNull { it.value.contains(jari) }?.key
-}
-
-private fun Modifier.bisaDiseret(
-    seret: KeadaanSeret,
-    sumber: SumberSeret,
-    kode: String,
-    lebarPenuh: Boolean,
-    aksi: AksiPuzzle,
-): Modifier {
-    var koordinat: LayoutCoordinates? = null
-    return this
-        .onGloballyPositioned { koordinat = it }
-        .pointerInput(sumber, kode) {
-            detectDragGestures(
-                onDragStart = { titik ->
-                    val k = koordinat ?: return@detectDragGestures
-                    seret.sumber = sumber
-                    seret.kode = kode
-                    seret.lebarPenuh = lebarPenuh
-                    seret.pegangan = titik
-                    seret.jari = k.positionInRoot() + titik
-                },
-                onDrag = { perubahan, geser ->
-                    perubahan.consume()
-                    seret.jari += geser
-                },
-                onDragEnd = {
-                    val sasaran = seret.slotDiJari()
-                    when {
-                        sasaran != null -> aksi.lepasDiBaris(sumber, sasaran)
-                        seret.tersedia?.contains(seret.jari) == true -> aksi.lepasDiTersedia(sumber)
-                    }
-                    seret.sumber = null
-                },
-                onDragCancel = { seret.sumber = null },
-            )
-        }
-}
+// ---- Menyusun (docs/03 §Interaksi susun blok) ----
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -311,150 +259,13 @@ private fun AreaSusun(state: PuzzleUiState, aksi: AksiPuzzle, seret: KeadaanSere
                 Text(stringResource(R.string.puzzle_judul), style = PytTeks.label.copy(fontSize = 18.sp, fontWeight = FontWeight.Black), color = PytWarna.teks)
                 Text(state.instruksi, style = PytTeks.label.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold), color = PytWarna.teksSekunder)
             }
-            if (papan != null) {
-                Column(
-                    Modifier.fillMaxWidth().background(PytWarna.permukaanLembut, PytBentuk.r18)
-                        .padding(start = 8.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    state.kodeAwal.forEach { BarisTetap(it) }
-                    papan.baris.indices.forEach { i ->
-                        BarisSusun(i, papan.blokDi(i), papan.indent[i], papan.indentMaksimal, papan.token, aksi, seret)
-                    }
-                }
-                Column(
-                    Modifier.fillMaxWidth()
-                        .onGloballyPositioned { seret.tersedia = it.boundsInRoot() }
-                        .garisPutus(PytWarna.garisLembut, 18.dp)
-                        .padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(stringResource(R.string.puzzle_blok_tersedia), style = PytTeks.label.copy(fontSize = 14.sp), color = PytWarna.teksSekunder)
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        papan.tersedia.forEach { b -> BlokTersedia(b, papan.token[b.id], aksi, seret) }
-                    }
-                    // Tinggi minimum agar area tetap bisa jadi sasaran seret saat kosong.
-                    if (papan.tersedia.isEmpty()) Spacer(Modifier.height(44.dp))
-                }
-            }
+            if (papan != null) PapanSusunBlok(papan, aksi, seret, kodeAwal = state.kodeAwal)
         }
         TombolTebal(
             stringResource(R.string.puzzle_jalankan), aksi::jalankan, Modifier.fillMaxWidth(),
             aktif = papan?.lengkap == true && state.mode == ModePuzzle.MENYUSUN,
             awal = { IkonGaris(PytIkon.jalankan, null, PytWarna.permukaan); Spacer(Modifier.width(10.dp)) },
         )
-    }
-}
-
-@Composable
-private fun BarisTetap(kode: String) {
-    // Baris dari lingkungan (mis. `angka = 7`): tidak bisa dipindah, tanpa nomor.
-    val cd = stringResource(R.string.puzzle_cd_kode_awal, kode)
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Spacer(Modifier.width(18.dp))
-        Box(
-            Modifier.weight(1f).heightIn(min = 44.dp).semantics { contentDescription = cd }
-                .background(PytWarna.trekNetral, PytBentuk.r12).padding(horizontal = 12.dp),
-            contentAlignment = Alignment.CenterStart,
-        ) { Text(kodeBerwarna(kode), style = PytTeks.kode) }
-    }
-}
-
-@Composable
-private fun BarisSusun(
-    indeks: Int,
-    blok: Blok?,
-    indent: Int,
-    indentMaksimal: Int,
-    token: Map<String, String>,
-    aksi: AksiPuzzle,
-    seret: KeadaanSeret,
-) {
-    val disorot = seret.sumber != null && seret.slotDiJari() == indeks
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            "${indeks + 1}", Modifier.width(18.dp),
-            style = PytTeks.kode.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal),
-            color = PytWarna.teksRedup, textAlign = TextAlign.End,
-        )
-        Box(
-            Modifier.weight(1f).onGloballyPositioned { seret.slot[indeks] = it.boundsInRoot() }
-                .padding(start = LEBAR_GESER * indent),
-        ) {
-            if (blok == null) {
-                val cd = stringResource(R.string.puzzle_cd_baris_kosong, indeks + 1)
-                SlotKosong(Modifier.semantics { contentDescription = cd }, disorot = disorot)
-            } else {
-                val sumber = SumberSeret.Baris(indeks)
-                val cd = stringResource(R.string.puzzle_cd_baris, indeks + 1) + ": " + blok.kode
-                BlokKode(
-                    blok.kode,
-                    Modifier
-                        .alpha(if (seret.sumber == sumber) 0.3f else 1f)
-                        .semantics { contentDescription = cd }
-                        .clickable(role = Role.Button) { aksi.ketukBaris(indeks) }
-                        .bisaDiseret(seret, sumber, blok.kode, lebarPenuh = true, aksi),
-                    lebarPenuh = true,
-                    token = token[blok.id],
-                    pilihan = blok.rumpang?.pilihan.orEmpty(),
-                    onPilih = blok.rumpang?.let { { t: String -> aksi.pilihToken(blok.id, t) } },
-                )
-            }
-        }
-        // Tombol geser hanya bila level memakai indentasi (docs/03).
-        if (indentMaksimal > 0) {
-            val cdKiri = stringResource(R.string.puzzle_cd_geser_kiri, indeks + 1)
-            val cdKanan = stringResource(R.string.puzzle_cd_geser_kanan, indeks + 1)
-            TombolGeser(cdKiri, aktif = blok != null && indent > 0, kiri = true) { aksi.geser(indeks, -1) }
-            TombolGeser(cdKanan, aktif = blok != null && indent < indentMaksimal, kiri = false) { aksi.geser(indeks, +1) }
-        }
-    }
-}
-
-/** Lebar satu langkah geser di area susun. */
-private val LEBAR_GESER = 24.dp
-
-@Composable
-private fun TombolGeser(deskripsi: String, aktif: Boolean, kiri: Boolean, onClick: () -> Unit) {
-    Box(
-        Modifier.size(width = 32.dp, height = 48.dp)
-            .semantics { contentDescription = deskripsi }
-            .clickable(enabled = aktif, role = Role.Button, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        IkonGaris(
-            if (kiri) PytIkon.kembali else PytIkon.lanjut, null,
-            if (aktif) PytWarna.primer else PytWarna.garisLembut, ukuran = 20.dp,
-        )
-    }
-}
-
-@Composable
-private fun BlokTersedia(blok: Blok, token: String?, aksi: AksiPuzzle, seret: KeadaanSeret) {
-    val sumber = SumberSeret.Tersedia(blok.id)
-    val cd = stringResource(R.string.puzzle_cd_blok, blok.kode)
-    BlokKode(
-        blok.kode,
-        Modifier
-            .alpha(if (seret.sumber == sumber) 0.3f else 1f)
-            .semantics { contentDescription = cd }
-            .clickable(role = Role.Button) { aksi.ketukTersedia(blok.id) }
-            .bisaDiseret(seret, sumber, blok.kode, lebarPenuh = false, aksi),
-        token = token,
-        pilihan = blok.rumpang?.pilihan.orEmpty(),
-        onPilih = blok.rumpang?.let { { t: String -> aksi.pilihToken(blok.id, t) } },
-    )
-}
-
-/** Blok yang sedang diseret, mengikuti jari. */
-@Composable
-private fun BoxScope.BayanganSeret(seret: KeadaanSeret) {
-    if (seret.sumber == null) return
-    val akar = seret.akar?.positionInRoot() ?: Offset.Zero
-    val posisi = seret.jari - seret.pegangan - akar
-    val lebar = with(LocalDensity.current) { seret.slot.values.firstOrNull()?.width?.toDp() }
-    Box(Modifier.offset { IntOffset(posisi.x.toInt(), posisi.y.toInt()) }.alpha(0.9f)) {
-        BlokKode(seret.kode, if (seret.lebarPenuh && lebar != null) Modifier.width(lebar) else Modifier)
     }
 }
 
