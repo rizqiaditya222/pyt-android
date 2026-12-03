@@ -9,6 +9,9 @@ sealed interface Rute {
     @Serializable data object MasukEmail : Rute
     @Serializable data object Cerita : Rute
     @Serializable data object Peta : Rute
+    /** Pembuka level (PembukaLevel.dc.html), lalu soal latihan S1–S6 (docs/08 M8). */
+    @Serializable data class Pembuka(val levelId: String) : Rute
+    @Serializable data class Latihan(val levelId: String) : Rute
     @Serializable data class Misi(val levelId: String, val soal: Int = 0) : Rute
     @Serializable data class Puzzle(val levelId: String, val soal: Int) : Rute
     @Serializable data class Ringkasan(val levelId: String) : Rute

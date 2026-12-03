@@ -8,6 +8,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,6 +51,7 @@ import com.pyt.app.domain.model.InfoLevel
 import com.pyt.app.domain.model.LevelPeta
 import com.pyt.app.domain.model.PerintahBaru
 import com.pyt.app.domain.model.Ringkasan
+import com.pyt.app.domain.model.StatistikSesi
 import com.pyt.app.domain.model.StatusLevel
 import com.pyt.app.presentation.component.BilahProgres
 import com.pyt.app.presentation.component.GambarSelebar
@@ -101,7 +104,12 @@ fun RingkasanIsi(state: RingkasanUiState, onKembali: () -> Unit) {
                     }
                 }
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(stringResource(R.string.ringkasan_judul, r.levelUrutan), style = PytTeks.judulBesar, color = PytWarna.teks)
+                    if (r.sesi != null) {
+                        Text(stringResource(R.string.sesi_judul), style = PytTeks.judulBesar, color = PytWarna.primer)
+                        Text(stringResource(R.string.sesi_level, r.levelUrutan), style = PytTeks.label.copy(fontWeight = FontWeight.Bold), color = PytWarna.teksSekunder)
+                    } else {
+                        Text(stringResource(R.string.ringkasan_judul, r.levelUrutan), style = PytTeks.judulBesar, color = PytWarna.teks)
+                    }
                     r.subjudul?.let {
                         Text(teksBerkode(it), style = PytTeks.label.copy(fontWeight = FontWeight.Bold), color = PytWarna.teksSekunder, textAlign = TextAlign.Center)
                     }
@@ -126,11 +134,29 @@ private fun KartuRingkasan(state: RingkasanUiState, r: Ringkasan) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        val sesi = r.sesi
+        if (sesi != null) {
+            StatistikSesiBaris(sesi)
+        }
         state.bab?.let { KotakBab(it, state) }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Statistik("${r.jumlahSoal}", stringResource(R.string.ringkasan_soal), Modifier.weight(1f))
-            Statistik("${r.jumlahPercobaan}", stringResource(R.string.ringkasan_percobaan), Modifier.weight(1f))
-            Statistik("${r.kesalahanDiatasi.size}", stringResource(R.string.ringkasan_salah_diatasi), Modifier.weight(1f), hijau = true)
+        if (sesi == null) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Statistik("${r.jumlahSoal}", stringResource(R.string.ringkasan_soal), Modifier.weight(1f))
+                Statistik("${r.jumlahPercobaan}", stringResource(R.string.ringkasan_percobaan), Modifier.weight(1f))
+                Statistik("${r.kesalahanDiatasi.size}", stringResource(R.string.ringkasan_salah_diatasi), Modifier.weight(1f), hijau = true)
+            }
+        }
+        if (sesi != null && sesi.soalDiulang.isNotEmpty()) {
+            Judul2(stringResource(R.string.sesi_soal_diulang))
+            sesi.soalDiulang.forEach { d ->
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    IkonGaris(PytIkon.centang, null, PytWarna.sukses, ukuran = 18.dp)
+                    Text(
+                        stringResource(R.string.sesi_soal_nomor, d.nomor) + " · " + d.soal.umpanBalik.let(::teksBerkode).text,
+                        style = PytTeks.label.copy(fontWeight = FontWeight.Bold), color = PytWarna.teks,
+                    )
+                }
+            }
         }
         Judul2(stringResource(R.string.ringkasan_dipelajari))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -200,6 +226,31 @@ private fun Statistik(angka: String, label: String, modifier: Modifier, hijau: B
     ) {
         Text(angka, style = PytTeks.judulLayar.copy(fontSize = 24.sp), color = if (hijau) PytWarna.suksesTua else PytWarna.primerBayangan)
         Text(label, style = PytTeks.labelKecil.copy(fontWeight = FontWeight.Bold), color = if (hijau) PytWarna.suksesTua else PytWarna.teksSekunder, textAlign = TextAlign.Center)
+    }
+}
+
+/** Tiga kotak Sesi Selesai: XP (perkiraan), akurasi, waktu (SesiSelesai.dc.html). */
+@Composable
+private fun StatistikSesiBaris(s: StatistikSesi) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            val detik = s.durasiMs / 1000
+            KotakSesi(stringResource(R.string.sesi_xp), stringResource(R.string.sesi_xp_nilai, s.xpPerkiraan), PytWarna.statXp, PytWarna.statXpJudul, PytWarna.statXpNilai, Modifier.weight(1f))
+            KotakSesi(stringResource(R.string.sesi_akurasi), stringResource(R.string.sesi_akurasi_nilai, s.akurasiPersen), PytWarna.statAkurasi, PytWarna.statAkurasiJudul, PytWarna.statAkurasiNilai, Modifier.weight(1f))
+            KotakSesi(stringResource(R.string.sesi_waktu), stringResource(R.string.sesi_waktu_nilai, (detik / 60).toInt(), (detik % 60).toInt()), PytWarna.statWaktu, PytWarna.statWaktuJudul, PytWarna.statWaktuNilai, Modifier.weight(1f))
+        }
+        Text(stringResource(R.string.sesi_xp_perkiraan), style = PytTeks.labelKecil.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold), color = PytWarna.teksRedup)
+    }
+}
+
+@Composable
+private fun KotakSesi(judul: String, nilai: String, warna: Color, warnaJudul: Color, warnaNilai: Color, modifier: Modifier) {
+    Column(modifier.border(2.dp, warna, PytBentuk.r18).clip(PytBentuk.r18), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            judul, Modifier.fillMaxWidth().background(warna).padding(4.dp),
+            style = PytTeks.labelKecil.copy(fontSize = 11.sp, fontWeight = FontWeight.Black), color = warnaJudul, textAlign = TextAlign.Center,
+        )
+        Text(nilai, Modifier.padding(vertical = 10.dp), style = PytTeks.judulLayar.copy(fontSize = 22.sp), color = warnaNilai)
     }
 }
 

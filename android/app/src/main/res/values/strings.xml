@@ -139,4 +139,76 @@
     <string name="ringkasan_dipelajari">Yang kamu pelajari</string>
     <string name="ringkasan_kesalahan">Kesalahan yang sudah kamu atasi</string>
     <string name="ringkasan_kembali">Kembali ke peta</string>
+    <!-- Soal latihan (M8, design/screens/v2) -->
+    <string name="latihan_jenis_tebak_output">TEBAK OUTPUT</string>
+    <string name="latihan_jenis_benar_salah">BENAR ATAU SALAH</string>
+    <string name="latihan_jenis_isi_rumpang">ISI RUMPANG</string>
+    <string name="latihan_jenis_lacak_variabel">LACAK VARIABEL</string>
+    <string name="latihan_jenis_cari_bug">CARI BUG</string>
+    <string name="latihan_jenis_susun_blok">SUSUN BLOK</string>
+    <string name="latihan_nama_tebak_output">Tebak output</string>
+    <string name="latihan_nama_benar_salah">Benar atau salah</string>
+    <string name="latihan_nama_isi_rumpang">Isi rumpang</string>
+    <string name="latihan_nama_lacak_variabel">Lacak variabel</string>
+    <string name="latihan_nama_cari_bug">Cari bug</string>
+    <string name="latihan_nama_susun_blok">Susun blok</string>
+    <string name="latihan_soal_ke">Soal %1$d dari %2$d</string>
+    <string name="latihan_diulang">diulang</string>
+    <string name="latihan_tanya_tebak_output">Apa output-nya?</string>
+    <string name="latihan_tanya_benar_salah">Pernyataan ini benar atau salah?</string>
+    <string name="latihan_tanya_lacak_variabel">Isi nilai yang kosong</string>
+    <string name="latihan_tanya_cari_bug">Ketuk baris yang membuat Pyt bingung.</string>
+    <string name="latihan_tanya_susun_blok">Susun kode sampai keluarannya seperti ini</string>
+    <string name="latihan_pilih_isian">Pilih isian</string>
+    <string name="latihan_pilih_nilai">Pilih nilai</string>
+    <string name="latihan_benar">Benar</string>
+    <string name="latihan_salah">Salah</string>
+    <string name="latihan_target">TARGET</string>
+    <string name="latihan_periksa">Periksa</string>
+    <string name="latihan_tepat">Tepat sekali!</string>
+    <string name="latihan_hampir">Hampir!</string>
+    <string name="latihan_muncul_lagi">Soal ini akan muncul lagi sebelum misi</string>
+    <string name="latihan_perbaikan">Perbaikannya:</string>
+    <string name="latihan_keluaran_susunan">Keluaran susunanmu: %1$s</string>
+    <string name="latihan_susunan_galat">Susunanmu belum bisa dijalankan Pyt sampai selesai.</string>
+    <string name="latihan_tidak_ada_keluaran">(tidak ada output)</string>
+    <string name="latihan_cd_jawabanmu">Jawabanmu</string>
+    <string name="latihan_cd_jawaban_benar">Jawaban yang benar</string>
+    <string name="latihan_cd_baris">Baris %1$d</string>
+    <string name="latihan_cd_sel_kosong">Sel kosong</string>
+    <string name="latihan_cd_sudah_dipakai">%1$s, sudah dipakai</string>
+    <string name="latihan_cd_progres">Soal %1$d dari %2$d. %3$d soal selesai.</string>
+    <plurals name="ulang_judul">
+        <item quantity="one">Satu lagi sebelum misi!</item>
+        <item quantity="other">%d lagi sebelum misi!</item>
+    </plurals>
+    <string name="ulang_isi">Ayo coba lagi soal yang tadi keliru. Setelah itu misi menunggu!</string>
+    <string name="ulang_coba">Coba lagi</string>
+
+    <!-- Pembuka level (PembukaLevel.dc.html) -->
+    <string name="pembuka_level_bab">LEVEL %1$d · BAB %2$d</string>
+    <string name="pembuka_isi_level">Isi level</string>
+    <plurals name="pembuka_latihan">
+        <item quantity="one">%d latihan singkat</item>
+        <item quantity="other">%d latihan singkat</item>
+    </plurals>
+    <string name="pembuka_misi">1 misi cerita</string>
+    <string name="pembuka_menit">± %1$d menit</string>
+    <string name="pembuka_xp">hingga %1$d XP</string>
+    <string name="pembuka_perintah_baru">Perintah baru: %1$s</string>
+    <string name="pembuka_mulai">Mulai</string>
+    <string name="pembuka_cd_isi">%1$d latihan, lalu 1 misi</string>
+
+    <!-- Sesi Selesai (SesiSelesai.dc.html) -->
+    <string name="sesi_judul">Sesi selesai!</string>
+    <string name="sesi_level">Level %1$d</string>
+    <string name="sesi_xp">TOTAL XP</string>
+    <string name="sesi_akurasi">AKURASI</string>
+    <string name="sesi_waktu">WAKTU</string>
+    <string name="sesi_xp_nilai">+%1$d</string>
+    <string name="sesi_akurasi_nilai">%1$d%%</string>
+    <string name="sesi_waktu_nilai">%1$d:%2$02d</string>
+    <string name="sesi_xp_perkiraan">XP masih perkiraan. Nilai resminya dihitung server.</string>
+    <string name="sesi_soal_diulang">Soal yang diulang</string>
+    <string name="sesi_soal_nomor">S%1$d</string>
 </resources>

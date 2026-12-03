@@ -140,4 +140,80 @@ object PytWarna {
     val zonaBab4 = listOf(Color(0xFFDDEFFC), Color(0xFFEEF6FD))
     val lencanaBab = listOf(Color(0xFF2F6DB8), Color(0xFFC4487A), Color(0xFF1F7A80), Color(0xFF6A55B0))
     val nodeTerkunciIkon = Color(0xFF5E7389)
+
+    // ---- Soal latihan (design/screens/v2, M8) ----
+
+    /** Bilah segmen level (K27): segmen soal aktif kuning, soal salah merah, sisanya putih tembus. */
+    val segmenAktif = Color(0xFFFFC83D)
+    val segmenSalah = Color(0xFFE5484D)
+    val segmenKosong = Color(0xCCFFFFFF)
+    val segmenPembuka = Color(0xFFB9D6F2)
+    val bintangMisi = Color(0xFFE39A12)
+
+    /** Label jenis soal: latar dan teks. */
+    val jenisBiruLatar = Color(0xFFE3F0FC)
+    val jenisBiruTeks = Color(0xFF1F4F8F)
+    val jenisUnguLatar = Color(0xFFECE6FF)
+    val jenisUnguTeks = Color(0xFF4E33B8)
+    val jenisOranyeLatar = Color(0xFFFFE9D2)
+    val jenisOranyeTeks = Color(0xFF8A3A05)
+    val jenisHijauLatar = Color(0xFFDDF3D3)
+    val jenisHijauTeks = Color(0xFF2E6B1F)
+
+    /** Kartu pilihan: netral, dipilih, benar, salah, dan sudah dipakai (isi rumpang). */
+    val pilihanGaris = Color(0xFFE3EBF3)
+    val pilihanDipilihLatar = Color(0xFFE3F0FC)
+    val pilihanBenarLatar = Color(0xFFEEF9E9)
+    val pilihanBenarGaris = Color(0xFF4E9A3A)
+    val pilihanBenarTeks = Color(0xFF24521A)
+    val pilihanSalahLatar = Color(0xFFFFF1EF)
+    val pilihanSalahGaris = Color(0xFFE5484D)
+    val pilihanSalahTeks = Color(0xFFB42318)
+    val pilihanSalahIkonLatar = Color(0xFFFDDCD8)
+    val pilihanPakaiLatar = Color(0xFFF1F5F9)
+    val pilihanPakaiGaris = Color(0xFFC5D2DF)
+    val pilihanPakaiTeks = Color(0xFF9AA8BA)
+
+    /** Pernyataan benar/salah dan kotak kode soal. */
+    val pernyataanGaris = Color(0xFFCFE2F5)
+    val nomorBarisSoal = Color(0xFF8494AA)
+
+    /** Tabel lacak variabel. */
+    val tabelKepala = Color(0xFFF1F5F9)
+    val tabelGaris = Color(0xFFEEF3F8)
+
+    /** Kotak target keluaran susun blok. */
+    val targetLatar = Color(0xFF13213A)
+    val targetLabel = Color(0xFF8FB3DB)
+
+    /** Lembar umpan balik latihan (SalahLatihan.dc.html, CariBug.dc.html). */
+    val lembarBenarLatar = Color(0xFFDDF3D3)
+    val lembarBenarJudul = Color(0xFF1E4D14)
+    val lembarBenarTombol = Color(0xFF4E9A3A)
+    val lembarBenarTombolBayangan = Color(0xFF2F6B22)
+    val lembarSalahLatar = Color(0xFFFDE8E5)
+    val lembarSalahJudul = Color(0xFF8E1B12)
+    val lembarSalahTeks = Color(0xFF7A1A10)
+    val lembarSalahTombolBayangan = Color(0xFFA8261C)
+
+    /** Pembuka level dan layar soal ulang. */
+    val kotakIsiLevel = Color(0xFFF4F8FC)
+    val chipPerintahBaruLatar = Color(0xFFFFF2D6)
+    val chipPerintahBaruTeks = Color(0xFF7A3305)
+    val balonBayangan = Color(0xFFA3C8E8)
+    val ulangLangit = listOf(Color(0xFFA9D8F8), Color(0xFFD3ECFC), Color(0xFFEEF8FE))
+    val ulangLencana = Color(0xFFFF9F43)
+    val tombolKuning = Color(0xFFF8C846)
+    val tombolKuningBayangan = Color(0xFFDE8F1E)
+
+    /** Kotak statistik Sesi Selesai (SesiSelesai.dc.html). */
+    val statXp = Color(0xFFF8C846)
+    val statXpJudul = Color(0xFF8A3A05)
+    val statXpNilai = Color(0xFFB5520B)
+    val statAkurasi = Color(0xFF7FC26B)
+    val statAkurasiJudul = Color(0xFF173F0E)
+    val statAkurasiNilai = Color(0xFF2E6B1F)
+    val statWaktu = Color(0xFF7FB8EE)
+    val statWaktuJudul = Color(0xFF0F3566)
+    val statWaktuNilai = Color(0xFF1F4F8F)
 }

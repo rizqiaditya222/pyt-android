@@ -114,11 +114,11 @@ fun BilahAtasLevel(
 
 /** Balon ucapan Pyt: putih, sudut kiri bawah 4 dp, bayangan padat 3 dp (docs/03). */
 @Composable
-fun BalonUcapan(teks: String, modifier: Modifier = Modifier) {
+fun BalonUcapan(teks: String, modifier: Modifier = Modifier, lebarMaksimal: Dp = 220.dp) {
     Text(
-        teks,
+        teksBerkode(teks),
         modifier = modifier
-            .widthIn(max = 220.dp)
+            .widthIn(max = lebarMaksimal)
             .bayanganTebal(PytWarna.garisLembut, PytBayangan.y3, PytBentuk.balonUcapan)
             .background(PytWarna.permukaan, PytBentuk.balonUcapan)
             .padding(horizontal = 14.dp, vertical = 8.dp),

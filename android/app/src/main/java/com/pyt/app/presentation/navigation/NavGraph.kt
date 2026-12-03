@@ -20,6 +20,9 @@ import com.pyt.app.presentation.masuk.PilihMasukScreen
 import com.pyt.app.presentation.masuk.TujuanMasuk
 import com.pyt.app.presentation.misi.MisiScreen
 import com.pyt.app.presentation.peta.PetaScreen
+import com.pyt.app.presentation.pembuka.PembukaScreen
+import com.pyt.app.presentation.pembuka.TujuanPembuka
+import com.pyt.app.presentation.latihan.LatihanScreen
 import com.pyt.app.presentation.puzzle.NavigasiPuzzle
 import com.pyt.app.presentation.puzzle.PuzzleScreen
 import com.pyt.app.presentation.ringkasan.RingkasanScreen
@@ -63,11 +66,26 @@ fun NavGraph(sesi: SesiViewModel = hiltViewModel()) {
             CeritaScreen(keMisiPertama = {
                 // Peta di bawah Misi agar tombol tutup Misi kembali ke Peta.
                 nav.navigate(Rute.Peta) { popUpTo<Rute.Cerita> { inclusive = true } }
-                nav.navigate(Rute.Misi(Rute.LEVEL_PERTAMA))
+                nav.navigate(Rute.Pembuka(Rute.LEVEL_PERTAMA))
             })
         }
         composable<Rute.Peta> {
-            PetaScreen(keMisi = { levelId -> nav.navigate(Rute.Misi(levelId)) })
+            PetaScreen(keMisi = { levelId -> nav.navigate(Rute.Pembuka(levelId)) })
+        }
+        composable<Rute.Pembuka> {
+            PembukaScreen(
+                keTujuan = { levelId, tujuan ->
+                    val ke: Rute = if (tujuan == TujuanPembuka.LATIHAN) Rute.Latihan(levelId) else Rute.Misi(levelId)
+                    nav.navigate(ke) { popUpTo<Rute.Pembuka> { inclusive = true } }
+                },
+                tutup = { nav.kePeta() },
+            )
+        }
+        composable<Rute.Latihan> {
+            LatihanScreen(
+                keMisi = { levelId -> nav.navigate(Rute.Misi(levelId)) { popUpTo<Rute.Latihan> { inclusive = true } } },
+                tutup = { nav.kePeta() },
+            )
         }
         composable<Rute.Misi> {
             MisiScreen(

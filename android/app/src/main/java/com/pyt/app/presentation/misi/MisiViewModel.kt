@@ -5,6 +5,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pyt.app.domain.model.Misi
+import com.pyt.app.domain.model.SoalLatihan
 import com.pyt.app.domain.repository.LevelRepository
 import com.pyt.app.domain.repository.ProgresRepository
 import com.pyt.app.presentation.navigation.Rute
@@ -27,6 +28,8 @@ data class MisiUiState(
     val mulai: Boolean = false,
     /** Panggung Rive level ini, sama dengan layar Puzzle. */
     val artboard: String = RiveKontrak.Artboard.PANGGUNG_LEVEL1,
+    /** Level dengan soal latihan sudah dimulai di layar Pembuka (docs/08 M8). */
+    val adaLatihan: Boolean = false,
 )
 
 @HiltViewModel
@@ -52,7 +55,10 @@ class MisiViewModel @Inject constructor(
             runCatching { levelRepo.level(levelId) }
                 .onSuccess { level ->
                     _state.update {
-                        it.copy(levelUrutan = level.urutan, jumlahSoal = level.puzzle.size, misi = level.puzzle[soal].misi)
+                        it.copy(
+                            levelUrutan = level.urutan, jumlahSoal = level.puzzle.size, misi = level.puzzle[soal].misi,
+                            adaLatihan = level.soal.any { s -> s is SoalLatihan },
+                        )
                     }
                 }
                 .onFailure { e ->
@@ -62,10 +68,13 @@ class MisiViewModel @Inject constructor(
         }
     }
 
-    /** Mulai soal. Soal pertama memulai level dari awal (percobaan dihitung ulang). */
+    /**
+     * Mulai misi. Untuk level tanpa soal latihan, soal pertama memulai level dari awal (percobaan dihitung ulang);
+     * level dengan soal latihan sudah dimulai di Pembuka, agar jawaban latihan tidak terhapus.
+     */
     fun mulai() {
         viewModelScope.launch {
-            if (soal == 0) progres.mulaiLevel(levelId)
+            if (soal == 0 && !_state.value.adaLatihan) progres.mulaiLevel(levelId)
             _state.update { it.copy(mulai = true) }
         }
     }

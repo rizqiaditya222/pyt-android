@@ -53,7 +53,8 @@ class RingkasanViewModel @Inject constructor(
         viewModelScope.launch {
             runCatching {
                 val level = levelRepo.level(levelId)
-                val ringkasan = hitung(level, progres.percobaan(levelId))
+                val waktu = progres.waktuSesi(levelId)
+                val ringkasan = hitung(level, progres.percobaan(levelId), progres.percobaanSoal(levelId), waktu.mulaiMs, waktu.selesaiMs)
                 val peta = susunPeta(katalog.bab(), katalog.level(), progres.status.first())
                 RingkasanUiState(
                     ringkasan = ringkasan,

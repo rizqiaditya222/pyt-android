@@ -120,6 +120,7 @@ fun PanggungLevel(
     input: Map<String, Boolean> = emptyMap(),
     versi: Int = 0,
     tampilkanPyt: Boolean = true,
+    lebarBalon: Dp = 220.dp,
 ) {
     val tinggiAnimasi by animateDpAsState(tinggi, label = "tinggiPanggung")
     BoxWithConstraints(modifier.fillMaxWidth().height(tinggiAnimasi).clipToBounds().background(PytWarna.langitLevel1)) {
@@ -144,7 +145,7 @@ fun PanggungLevel(
         if (balon != null) {
             val x = skala * JANGKAR_BALON.x
             Box(Modifier.offset(x = x, y = atasArtboard + skala * JANGKAR_BALON.y).widthIn(max = maxWidth - x - 12.dp)) {
-                BalonUcapan(balon)
+                BalonUcapan(balon, lebarMaksimal = lebarBalon)
             }
         }
     }

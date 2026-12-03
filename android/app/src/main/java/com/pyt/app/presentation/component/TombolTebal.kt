@@ -53,6 +53,11 @@ enum class VarianTombol(val isi: Color, val bayangan: Color, val teks: Color) {
     PUTIH(PytWarna.permukaan, PytWarna.suksesTua, PytWarna.suksesTua),
     /** Putih tembus 92% tanpa bayangan (Lewati di cerita). */
     KACA(PytWarna.permukaan.copy(alpha = 0.92f), Color.Transparent, PytWarna.teks),
+    /** Lanjut di lembar umpan balik latihan (v2). */
+    HIJAU(PytWarna.lembarBenarTombol, PytWarna.lembarBenarTombolBayangan, PytWarna.permukaan),
+    MERAH(PytWarna.segmenSalah, PytWarna.lembarSalahTombolBayangan, PytWarna.permukaan),
+    /** Coba lagi di layar soal ulang (SoalUlang.dc.html). */
+    KUNING(PytWarna.tombolKuning, PytWarna.tombolKuningBayangan, PytWarna.chipPerintahBaruTeks),
 }
 
 /**
