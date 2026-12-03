@@ -24,4 +24,19 @@ data class Ringkasan(
     val kesalahanDiatasi: List<String>,
     val perintahDipelajari: List<PerintahBaru>,
     val konsep: String,
+    /** Statistik sesi 7 soal (Sesi Selesai, docs/08 M8). Null untuk level tanpa soal latihan. */
+    val sesi: StatistikSesi? = null,
 )
+
+data class StatistikSesi(
+    /** Jawaban benar dibagi semua jawaban (latihan, termasuk ulangan, dan setiap Jalankan misi), 0–100. */
+    val akurasiPersen: Int,
+    /** Dari mulai level sampai misi selesai. */
+    val durasiMs: Long,
+    /** Perkiraan lokal, ditandai di layar. Nilai resmi dari server di M10. */
+    val xpPerkiraan: Int,
+    /** Soal latihan yang pernah salah lalu diulang, urut nomor soal. */
+    val soalDiulang: List<SoalDiulang>,
+)
+
+data class SoalDiulang(val nomor: Int, val soal: SoalLatihan)

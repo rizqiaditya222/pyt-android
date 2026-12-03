@@ -3,6 +3,7 @@ package com.pyt.app.domain.repository
 import com.pyt.app.domain.model.Bab
 import com.pyt.app.domain.model.InfoLevel
 import com.pyt.app.domain.model.Percobaan
+import com.pyt.app.domain.model.PercobaanSoal
 import com.pyt.app.domain.model.StatusLevel
 import kotlinx.coroutines.flow.Flow
 
@@ -20,6 +21,13 @@ interface ProgresRepository {
     suspend fun mulaiLevel(levelId: String)
     suspend fun catatPercobaan(levelId: String, percobaan: Percobaan)
     suspend fun percobaan(levelId: String): List<Percobaan>
+
+    /** Jawaban soal latihan sesi level ini, termasuk ulangan (docs/08 M8). */
+    suspend fun catatPercobaanSoal(levelId: String, percobaan: PercobaanSoal)
+    suspend fun percobaanSoal(levelId: String): List<PercobaanSoal>
+
+    /** Waktu mulai (dari [mulaiLevel]) dan selesai (dari [selesaikanLevel]) sesi level ini. */
+    suspend fun waktuSesi(levelId: String): WaktuSesi
 
     /**
      * Tandai level selesai dan buka level berikutnya. Hasil (percobaan sesi ini) masuk antrean
@@ -45,3 +53,6 @@ interface SesiRepository {
     val ceritaDilihat: Flow<Boolean>
     suspend fun tandaiCeritaDilihat()
 }
+
+/** Epoch milidetik; null bila sesi belum mulai atau belum selesai. */
+data class WaktuSesi(val mulaiMs: Long? = null, val selesaiMs: Long? = null)

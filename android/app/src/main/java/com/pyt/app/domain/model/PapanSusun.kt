@@ -92,13 +92,19 @@ data class PapanSusun(
          * Papan kosong untuk [puzzle]. Blok diacak dengan benih dari id puzzle agar urutan tampil
          * tetap sama setiap kali, dan tidak pernah sama dengan urutan jawaban (keputusan K14).
          */
-        fun kosong(puzzle: Puzzle): PapanSusun {
-            val asli = puzzle.semuaBlok
-            var acak = asli.shuffled(Random(puzzle.id.hashCode()))
+        fun kosong(puzzle: Puzzle): PapanSusun =
+            kosong(puzzle.id, puzzle.semuaBlok, puzzle.jumlahBaris, puzzle.indentMaksimal)
+
+        /** Papan kosong untuk soal latihan susun blok, dengan aturan acak yang sama. */
+        fun kosong(soal: SoalSusunBlok): PapanSusun =
+            kosong(soal.id, soal.semuaBlok, soal.jumlahBaris, soal.indentMaksimal)
+
+        private fun kosong(id: String, asli: List<Blok>, jumlahBaris: Int, indentMaksimal: Int): PapanSusun {
+            var acak = asli.shuffled(Random(id.hashCode()))
             if (asli.size > 1 && acak.map { it.kunciBlok } == asli.map { it.kunciBlok }) {
                 acak = acak.drop(1) + acak.first()
             }
-            return PapanSusun(blok = acak, baris = List(puzzle.jumlahBaris) { null }, indentMaksimal = puzzle.indentMaksimal)
+            return PapanSusun(blok = acak, baris = List(jumlahBaris) { null }, indentMaksimal = indentMaksimal)
         }
     }
 }
