@@ -327,6 +327,11 @@ def periksa_level(spec):
             salah(f"konsep {s.get('konsep')!r} tidak ada di daftar konsep")
         if not isinstance(s.get("umpanBalik"), str) or not s["umpanBalik"].strip():
             salah("umpanBalik kosong")
+        if "bingkai" in s and (not isinstance(s["bingkai"], str) or not s["bingkai"].strip()):
+            salah("bingkai kosong (hapus field bila belum diisi)")
+        if "petunjuk" in s and (jenis != "susun_blok" or not s["petunjuk"]
+                                or not all(isinstance(x, str) and x.strip() for x in s["petunjuk"])):
+            salah("petunjuk hanya untuk susun_blok, berupa daftar teks yang tidak kosong")
         if jenis == "benar_salah":
             if not isinstance(s.get("jawaban"), bool) or not s.get("pernyataan"):
                 salah("benar_salah butuh pernyataan dan jawaban true/false")

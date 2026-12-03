@@ -88,7 +88,7 @@ class SoalLatihanParserTest {
         semuaSoal.filterIsInstance<SoalLatihan>().forEach { s ->
             assertTrue(s.id, s.konsep.isNotBlank())
             assertTrue(s.id, s.umpanBalik.isNotBlank())
-            assertNull(s.id, s.bingkai) // bingkai opsional, belum diisi
+            assertTrue(s.id, !s.bingkai.isNullOrBlank())
             if (s is SoalPilihan) {
                 assertTrue(s.id, s.pilihan.size >= 2)
                 assertTrue(s.id, s.jawaban in s.pilihan.indices)
@@ -144,6 +144,8 @@ class SoalLatihanParserTest {
         assertEquals(listOf("b1", "b2", "b3", "d1"), susun.semuaBlok.map { it.id })
         assertEquals("M-08", susun.pengecoh.single().miskonsepsi)
         assertEquals(listOf("1", "2", "3", "Selesai"), susun.target.keluaran)
+        assertEquals(1, susun.petunjuk.size)
+        assertEquals("Batunya kuberi nomor mulai dari 1. Apa ini betul?", (level.getValue("L08").soal[2] as SoalLatihan).bingkai)
     }
 
     @Test

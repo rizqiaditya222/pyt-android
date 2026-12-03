@@ -152,6 +152,7 @@ private data class SoalSusunBlokDto(
     val blok: List<BlokDto>,
     val pengecoh: List<BlokDto> = emptyList(),
     val target: TargetDto,
+    val petunjuk: List<String> = emptyList(),
     val umpanBalik: String,
 ) : SoalDto
 
@@ -287,6 +288,7 @@ private fun SoalDto.keDomain(): Soal = when (this) {
         blok = blok.map { it.keDomain() },
         pengecoh = pengecoh.map { it.keDomain() },
         target = Target(target.keluaran, target.aksi),
+        petunjuk = petunjuk,
         umpanBalik = umpanBalik,
     )
 }

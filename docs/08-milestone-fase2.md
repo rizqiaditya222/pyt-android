@@ -10,7 +10,7 @@ Fase 2 mengubah satu level dari satu puzzle menjadi **7 soal** (6 soal latihan +
 | --- | --- | --- |
 | `Susunan_Soal_12_Level.md` | 6 soal latihan per level, aturan, usulan format | `docs/Susunan_Soal_12_Level.md` |
 | `Aset_Visual.md` | Daftar aset, nama berkas, prioritas | `docs/Aset Visual.md` |
-| Mockup kanvas "Pyt — Mockup Layar Pelengkap" | 14 layar baru | Ekspor tiap artboard (390×844 @2x) ke `design/screens-v2/` |
+| Mockup kanvas "Pyt — Mockup Layar Pelengkap" | 20 layar baru | `design/screens/v2/png` (780×1688, 390×844 dp @2x), sumber di `design/screens/v2/sumber` |
 
 Penamaan di mockup yang mengikuti data: label lencana mengikuti `Aset_Visual.md` (bukan "Penyimpan Nilai"/"Penjinak Loop" di mockup), dan judul/teks level mengikuti `data/spec`.
 
@@ -27,7 +27,10 @@ Lanjutan penomoran K di CATATAN. Isi sebelum milestone yang terdampak.
 | **K17** | XP dihitung di server atau klien | Server, dari hasil yang dikirim, supaya peringkat tidak bisa dicurangi. Klien hanya menampilkan perkiraan saat luring | M10 |
 | **K18** | Penilaian `susun_blok` latihan | **Precompute**, sama dengan misi (aplikasi tidak menjalankan Python). Aturan 5 di Susunan Soal versi baru sudah sesuai | M7 |
 | **K19** | Soal latihan disesuaikan dengan keputusan level yang sudah ada | L07 memakai `range(4)` (tiga batu + tepi), jadi bingkai cerita L07 menyebut 4 lompatan. L06 S3–S6 tetap sah karena hanya membahas aturan `elif`. L03 sudah sesuai urutan baru (jalan dulu, baru menyapa) | M7 |
-| **K20** | Soal salah diulang sampai benar, atau sekali saja | Diulang sekali sebelum misi. Bila masih salah, tetap lanjut dan soal masuk Review | M8 |
+| **K20** | Soal salah diulang sampai benar, atau sekali saja | **Diputuskan 2026-12-03: diulang sampai benar** (aturan 4 Susunan Soal). Soal yang pernah salah tetap dicatat untuk Review. Urutan pilihan diacak ulang setiap kali soal tampil | M8 |
+| **K25** | Balon ucapan Pyt di soal latihan (mockup 16–18) | **Diputuskan:** field `bingkai` diisi untuk semua soal latihan (draf), tampil sebagai `BalonUcapan` | M8 |
+| **K26** | Petunjuk (bohlam) di soal latihan | **Diputuskan:** hanya `susun_blok` latihan (satu tingkat, field `petunjuk`) dan misi. Soal pilihan tanpa petunjuk | M8 |
+| **K27** | Bilah progres level | **Diputuskan:** 6 segmen + bintang misi (mockup 15–20). Segmen soal aktif kuning, soal yang salah merah, soal selesai biru | M8 |
 | **K21** | Hearts/nyawa | Tidak ada (keputusan desain) | M8 |
 | **K22** | Precompute L12 (257.040 susunan sah) terlalu besar untuk berkas jejak | (a) kurangi pengecoh L12 sampai jejak < 2 MB, atau (b) porting pelacak ke Kotlin untuk L12 saja. Usulan (a) | M9 |
 | **K23** | Peringkat mingguan butuh banyak pengguna, sementara uji tertutup kecil | Jadikan opsional (M13). Tampilkan hanya bila liga berisi ≥ 5 pengguna | M13 |
@@ -130,7 +133,7 @@ Selesai bila: semua test lulus, termasuk 57 test M4, dan data XP, streak, dan le
 ## M11 · Layar gamifikasi
 
 - Navigasi sesuai K15. Tab aktif memakai ikon terisi dari `design/assets/visual`.
-- Layar baru, dibandingkan dengan `design/screens-v2`:
+- Layar baru, dibandingkan dengan `design/screens/v2`:
   - **Beranda:** kepala dengan streak, XP, dan telur; misi harian (peti); kartu Lanjutkan level; empat pintasan.
   - **Profil & Statistik:** total XP, streak, level selesai, akurasi, grafik XP 7 hari, penguasaan konsep.
   - **Lencana:** koleksi terbuka/terkunci dan "hampir terbuka".

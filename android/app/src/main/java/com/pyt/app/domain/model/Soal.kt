@@ -16,7 +16,7 @@ sealed interface SoalLatihan : Soal {
     /** Kode konsep dari daftar tetap di docs/05 §Konsep. */
     val konsep: String
 
-    /** Kalimat Pyt yang mengaitkan soal dengan cerita. Opsional, belum diisi. */
+    /** Kalimat Pyt yang mengaitkan soal dengan cerita, tampil di balon ucapan. Opsional. */
     val bingkai: String?
 
     /** Satu kalimat penjelasan yang tampil setelah menjawab, benar maupun salah. */
@@ -113,6 +113,8 @@ data class SoalSusunBlok(
     val blok: List<Blok>,
     val pengecoh: List<Blok>,
     val target: Target,
+    /** Petunjuk latihan (satu tingkat). Soal latihan lain tidak punya petunjuk. */
+    val petunjuk: List<String>,
     override val umpanBalik: String,
 ) : SoalLatihan {
     /** Blok yang tersedia: blok benar lalu pengecoh, urutan sama dengan precompute. */
