@@ -471,6 +471,28 @@ Peta (atau Cerita 6 untuk L01) → **Pembuka** (mockup 15) → **Latihan** S1–
 | Tangkapan layar | `app/build/outputs/roborazzi/Latihan_*`, `PembukaLevel.png`, `SoalUlang.png`, `SesiSelesai.png`, `MainS7.png` |
 | Deploy pyt-server (2026-12-04) | backend `5ecf456`, data `410b5ad`. Migrasi 002 jalan, 8 level ter-seed dengan 7 soal, `/kesehatan` ok. DB dev (`npm run seed`) juga sudah termigrasi dan ter-seed |
 
+### Uji perangkat (2026-12-04, Infinix X6880, Android, 1080 x 2436)
+Semua level L01–L08 dimainkan dari Peta → Pembuka → S1–S6 → soal ulang → Misi → S7 → Sesi Selesai, dengan beberapa soal sengaja dijawab salah. L04 dimainkan manual, sisanya dengan skrip adb yang membaca kunci dari data/spec.
+
+| Level | Sengaja salah | Layar soal ulang | Misi | Sesi Selesai (XP / akurasi) | Jawaban di server (baris / benar) |
+| --- | --- | --- | --- | --- | --- |
+| L01 | S1, S6 | "2 lagi sebelum misi!" | berhasil | +14 / 78% | 8 / 6 |
+| L02 | S3 | "Satu lagi…" | berhasil | +15 / 88% | |
+| L03 | S3 | "Satu lagi…" | berhasil | +15 / 88% | |
+| L04 | S1 | "Satu lagi…", S1 tampil "diulang" | berhasil | +15 / 88% | 7 / 6 |
+| L05 | S5 | "Satu lagi…" | berhasil | +15 / 88% | 7 / 6 |
+| L06 | – | tidak tampil | berhasil | +21 / 100% | 6 / 6 |
+| L07 | S2, S5 | "2 lagi sebelum misi!" | berhasil | +14 / 78% | 8 / 6 |
+| L08 | S6 (susun blok) | "Satu lagi…" | berhasil | +15 / 88% | |
+
+Kolom server diperiksa di tabel `percobaan_soal` sesudah L07 dan L01: jumlah baris dan jawaban benar sama dengan yang dimainkan, termasuk ulangan (mis. L04-S1 `false` lalu `true`). Pilihan teracak, perbaikan cari bug menampilkan indentasi, bilah 6 segmen + bintang tampil di S7.
+
+Temuan dan perbaikannya:
+- Kartu Peta menulis "1 SOAL" (jumlah puzzle). Sekarang `Level.jumlahSoal` = 7 untuk level bersoal latihan, juga dipakai Ringkasan.
+- Pembuka dan latihan L04 menampilkan pita langit terang di atas hutan gelap karena panggung lebih tinggi dari artboard selebar layar. `PanggungLevel(penuh = true)` kini memakai Fit COVER rata kiri-bawah bila panggung lebih tinggi (sisi kanan adegan terpotong, sejalan dengan keputusan COVER di Misi). Bila lebih pendek, hasilnya sama dengan FIT_WIDTH.
+- Ikon status bar gelap tak terbaca di atas hutan L04. `IkonStatusBarTerang` membuat ikon terang di Pembuka, Latihan, dan Misi untuk artboard di `RiveKontrak.Artboard.PANGGUNG_GELAP`. Diukur dari luminans tepi atas di perangkat: L04 51, L05 130, L01–L03 dan L06–L07 di atas 199. Hanya `level4` yang masuk.
+
 ### Belum
-- **Uji perangkat L01, L04, L07** (syarat selesai M8) belum dijalankan.
+- JetBrains Mono menampilkan `==` sebagai ligatur (dua garis menyatu) di blok L05/L06 dan chip Pembuka. Karena bedanya `=` dan `==` adalah miskonsepsi M-04, ligatur mungkin sebaiknya dimatikan untuk teks kode. **[tentukan]**
+- L08 tidak diukur luminansnya, tetapi tangkapan Pembuka L08 terang (langit dan sungai), jadi tidak masuk `PANGGUNG_GELAP`.
 - Panggung latihan menampilkan adegan utuh dengan Pyt kecil; mockup memakai bidikan dekat wajah Pyt. Perlu artboard/kamera Rive baru bila ingin sama.
