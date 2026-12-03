@@ -367,3 +367,34 @@ Setiap level dimainkan dengan satu percobaan salah lalu jawaban benar, kecuali L
 - Batas laju disimpan di memori, cukup untuk satu instance. Di balik nginx, isi `TRUST_PROXY=1`.
 - Dockerfile/Compose produksi dan `scripts/deploy.sh` belum dibuat (milestone deploy).
 - Aplikasi Android menyimpan `waktuMs` (epoch). Mapper M5 mengubahnya ke ISO 8601 untuk `waktu`.
+
+## Panggung L09–L12 dan aset visual P1 (2026-12-03)
+
+Atas permintaan pemilik proyek: menyelesaikan state machine level 9–12 di `pyt.riv` sesuai `docs/Alur 12 Level.md`, dan membuat aset P1 dari `Aset_Visual.md` dengan gaya artboard `pyt.riv`. Kontrak lengkapnya ada di docs/04 §Kontrak panggung level 9–12 dan §Artboard aset animasi.
+
+### pyt.riv
+- View Model `Scene` mendapat properti `posisi` (angka) serta trigger `sapa`, `mentok`, `hinggap`, `kepakDiTempat`. Ketiga panggung memakai cara kendali yang sama, dengan dua layer: posisi Pyt (`pyt_pos`) dan gerakan (`pyt_aksi`). `posisi=0` mengembalikan Pyt ke awal (Coba lagi).
+- `level 9`: berjalan ke pohon 1–3, `mentok`, sapa Kai di pohon 3, sapa kosong di pohon lain.
+- `level 10 & 11`: View Model diganti dari `Dragon` ke `Scene`, supaya sama dengan L09 dan L12. Aplikasi belum memakai panggung ini, jadi belum ada kode yang terdampak. Gerakan: naik tinggi 1–4, terpental (tinggi 1–2), hinggap di langkan (3), kelewatan (4), hinggap di tempat (0), kepak di tempat.
+- `level 12`: seperti L10, ditambah sapa Rin di tinggi 2. Keputusan pemilik proyek:
+  - Rin berdiri di rumput puncak tebing, bukan di langkan. Langkan batu yang sempat ditambahkan untuk Rin sudah dihapus. Pyt hinggap di sisi kiri puncak supaya tidak menumpuk dengan Rin.
+  - `sapa` setelah Pyt hinggap di puncak memutar sapa Rin, bukan sapa kosong, karena Rin ada di sebelahnya. Benar-tidaknya susunan tetap ditentukan aplikasi.
+- Artboard animasi baru: `anim_pyt_idle` (napas, menoleh, menguap secara acak), `anim_pyt_rayakan`, `anim_fx_confetti` dan `anim_fx_peti` (keduanya diputar ulang dengan trigger `mulai` di View Model `Efek`).
+- Berkas diekspor ulang ke `res/raw/pyt.riv`. Ukurannya turun dari 1,85 MB ke 0,53 MB karena gambar mockup level 6 ("Three Paths, Two Dragons") sudah tidak ada di dokumen Rive. Font Nunito tetap tertanam.
+- Diverifikasi dengan simulasi state machine di editor, untuk semua jalur di L09, L10, L12, `anim_pyt_idle`, `anim_fx_confetti` dan `anim_fx_peti`.
+
+### Aset visual P1
+- Sumber ada di `design/assets/visual/` (lihat README di sana): ikon navigasi, status, fitur dan UI; 9 lencana, masing-masing dengan versi `_terkunci`; ilustrasi Pyt (wajah dan badan utuh, dirender dari `pyt.riv`); latar `bg_bab1`–`bg_bab4` dari panggung level 3, 4, 7 dan 12; `bg_langit`; logo dan ikon aplikasi.
+- 46 ikon dan lencana dikonversi ke Vector Drawable (`Svg2Vector` dari sdk-common, sama dengan Import Drawables di Android Studio) dan disalin ke `res/drawable`. Belum dipakai di layar mana pun, jadi lint mencatat `UnusedResources`.
+- Ilustrasi, latar dan identitas belum diimpor ke `res`. Aset P2 dan P3 belum dibuat.
+- Satu-satunya penyimpangan gaya: pose `neutral` Pyt di `pyt.riv` selalu menyertakan garis kilau kuning, dan garis itu dihapus dari gambar wajah dan badan utuh.
+
+### Ikon aplikasi
+- Pemilik proyek mengganti ikon aplikasi dengan `res/drawable/ic_launcher.png` (556×531) dan menghapus `ic_launcher.xml`. Manifest memakai `@drawable/ic_launcher`.
+- Set adaptif di `mipmap-*` (`ic_launcher`, `ic_launcher_round`, `ic_launcher_foreground`) juga ada, tetapi belum dipakai manifest. Lint memberi peringatan `IconLauncherShape` dan `IconLocation` untuk PNG itu. Usulan, menunggu keputusan: arahkan manifest ke `@mipmap/ic_launcher` dan `@mipmap/ic_launcher_round`.
+
+### Build, test, lint
+`assembleDebug`, `testDebugUnitTest` dan `lint` lulus. Lint tanpa galat; peringatannya hanya `UnusedResources` untuk aset baru dan ikon `mipmap`, peringatan ikon aplikasi di atas, serta peringatan versi yang sudah ada sebelumnya.
+
+### Belum
+- Panggung L09–L12 dan artboard animasi baru belum diuji di perangkat (RiveInspector) dan belum dipakai aplikasi. Data level L09–L12 dan pemetaan `RiveKontrak` untuk properti baru belum dibuat.

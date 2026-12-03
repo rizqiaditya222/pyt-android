@@ -59,3 +59,4 @@ Selesai bila: pengguna baru bisa masuk, menyelesaikan L01, L02 terbuka di peta, 
 - Uji di API 24 dan API terbaru.
 - Ukur waktu dari Jalankan sampai peragaan mulai (KNF-03).
 - Perbarui `docs/CATATAN.md` dan tabel ketertelusuran KF ke modul kode.
+
