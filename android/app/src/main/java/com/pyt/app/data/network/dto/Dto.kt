@@ -85,7 +85,65 @@ data class HasilDiterimaDto(
     val status: String,
     val levelBerikutnya: StatusLevelDto? = null,
     val duplikat: Boolean = false,
+    // Gamifikasi (M10). Kosong bila server belum diperbarui.
+    val xpDidapat: Int? = null,
+    val rincianXp: List<RincianXpDto> = emptyList(),
+    val streak: StreakDto? = null,
+    val targetHarian: TargetHarianDto? = null,
+    val targetTercapai: Boolean = false,
+    val lencanaBaru: List<LencanaBaruDto> = emptyList(),
 )
+
+@Serializable
+data class RincianXpDto(val sumber: String, val jumlah: Int)
+
+@Serializable
+data class StreakDto(val sekarang: Int, val terbaik: Int)
+
+@Serializable
+data class TargetHarianDto(val target: Int, val xpHariIni: Int, val tercapai: Boolean)
+
+@Serializable
+data class LencanaBaruDto(val kode: String, val nama: String)
+
+/** `GET /profil` (docs/06 §Gamifikasi M10). */
+@Serializable
+data class ProfilDto(
+    val email: String = "",
+    val bergabung: String? = null,
+    val totalXp: Int,
+    val streak: StreakDto,
+    val targetHarian: TargetHarianDto,
+    val zonaWaktu: String? = null,
+    val levelSelesai: Int,
+    val akurasi: Int? = null,
+    val xp7Hari: List<XpHariDto> = emptyList(),
+    val penguasaan: List<PenguasaanDto> = emptyList(),
+)
+
+@Serializable
+data class XpHariDto(val tanggal: String, val xp: Int)
+
+@Serializable
+data class PenguasaanDto(val bab: Int, val konsep: String, val persen: Int? = null)
+
+@Serializable
+data class DaftarLencanaDto(val lencana: List<LencanaDto>)
+
+@Serializable
+data class LencanaDto(
+    val kode: String,
+    val nama: String,
+    val syarat: String,
+    val terbuka: Boolean,
+    val progres: ProgresLencanaDto,
+)
+
+@Serializable
+data class ProgresLencanaDto(val nilai: Int, val target: Int)
+
+@Serializable
+data class TargetDto(val targetHarian: Int)
 
 @Serializable
 data class GalatDto(val galat: IsiGalatDto)

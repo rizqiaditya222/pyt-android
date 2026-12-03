@@ -1,4 +1,5 @@
 [versions]
+desugarJdkLibs = "2.1.5"
 agp = "9.4.0"
 kotlin = "2.4.21"
 ksp = "2.3.14"
@@ -24,6 +25,7 @@ credentials = "1.6.0"
 googleid = "1.2.1"
 
 [libraries]
+desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugarJdkLibs" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
 androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }

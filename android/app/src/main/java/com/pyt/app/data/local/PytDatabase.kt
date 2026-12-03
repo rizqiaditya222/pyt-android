@@ -1,5 +1,6 @@
 package com.pyt.app.data.local
 
+import androidx.room.AutoMigration
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
@@ -16,13 +17,16 @@ import kotlinx.coroutines.flow.Flow
  * dan antrean hasil yang belum terkirim.
  */
 @Database(
-    entities = [LevelCache::class, JejakCache::class, PetaCache::class, AntreanHasil::class],
-    version = 1,
+    entities = [LevelCache::class, JejakCache::class, PetaCache::class, AntreanHasil::class, CacheJson::class],
+    version = 2,
+    // v2 (M11): cache_json untuk profil, lencana, dan XP resmi per kiriman.
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
 )
 abstract class PytDatabase : RoomDatabase() {
     abstract fun levelDao(): LevelDao
     abstract fun petaDao(): PetaDao
     abstract fun antreanHasilDao(): AntreanHasilDao
+    abstract fun cacheJsonDao(): CacheJsonDao
 
     companion object {
         const val NAMA = "pyt.db"
@@ -100,5 +104,24 @@ interface AntreanHasilDao {
     suspend fun hapus(idKlien: String)
 
     @Query("DELETE FROM antrean_hasil")
+    suspend fun hapusSemua()
+}
+
+/**
+ * Respons server apa adanya per [kunci] milik [penggunaId] (M11): `profil`, `lencana`, `hasil:<idKlien>`.
+ * [diperbaruiMs] = waktu diambil, untuk menilai apakah XP hari ini masih berlaku.
+ */
+@Entity(tableName = "cache_json")
+data class CacheJson(@PrimaryKey val kunci: String, val penggunaId: String, val isi: String, val diperbaruiMs: Long)
+
+@Dao
+interface CacheJsonDao {
+    @Query("SELECT * FROM cache_json WHERE kunci = :kunci")
+    fun amati(kunci: String): Flow<CacheJson?>
+
+    @Upsert
+    suspend fun simpan(item: CacheJson)
+
+    @Query("DELETE FROM cache_json")
     suspend fun hapusSemua()
 }

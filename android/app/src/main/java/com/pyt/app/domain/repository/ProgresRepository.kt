@@ -35,6 +35,9 @@ interface ProgresRepository {
      */
     suspend fun selesaikanLevel(levelId: String)
 
+    /** `idKlien` kiriman hasil terakhir level ini (untuk XP resmi di Sesi Selesai), null bila belum ada. */
+    suspend fun idKirimanTerakhir(levelId: String): String?
+
     /** Ambil status terbaru dari server. False bila gagal (mis. luring); cache tetap dipakai. */
     suspend fun segarkan(): Boolean
 }

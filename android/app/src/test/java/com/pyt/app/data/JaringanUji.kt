@@ -7,6 +7,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.pyt.app.data.asset.LevelAssetSource
 import com.pyt.app.data.asset.LevelJsonParser
 import com.pyt.app.data.kirim.PengirimAntrean
+import com.pyt.app.data.local.PengaturanDataStore
 import com.pyt.app.data.local.PytDatabase
 import com.pyt.app.data.local.Sesi
 import com.pyt.app.data.local.SesiDataStore
@@ -15,6 +16,7 @@ import com.pyt.app.data.network.PytApi
 import com.pyt.app.data.network.RefreshApi
 import com.pyt.app.data.network.TokenAuthenticator
 import com.pyt.app.data.repository.AuthRepositoryImpl
+import com.pyt.app.data.repository.GamifikasiRepositoryImpl
 import com.pyt.app.data.repository.KatalogLokal
 import com.pyt.app.data.repository.KatalogRepositoryImpl
 import com.pyt.app.data.repository.LevelRepositoryImpl
@@ -69,10 +71,12 @@ class JaringanUji : AutoCloseable {
         api, db.petaDao(), db.antreanHasilDao(), petaTersimpan, sesi, katalog,
         StatusDenganAntrean(), { jumlahJadwal++ }, json,
     )
-    val pengirim = PengirimAntrean(api, db.antreanHasilDao(), db.petaDao(), petaTersimpan, sesi, json)
+    val pengirim = PengirimAntrean(api, db.antreanHasilDao(), db.petaDao(), db.cacheJsonDao(), petaTersimpan, sesi, json)
     val auth = AuthRepositoryImpl(
-        api, sesi, db.petaDao(), db.antreanHasilDao(), pengirim, progres, { jumlahJadwal++ }, json,
+        api, sesi, db.petaDao(), db.antreanHasilDao(), db.cacheJsonDao(), pengirim, progres, { jumlahJadwal++ }, json,
     )
+    val pengaturan = PengaturanDataStore(PreferenceDataStoreFactory.create { File(folder, "pengaturan.preferences_pb") })
+    val gamifikasi = GamifikasiRepositoryImpl(api, db.cacheJsonDao(), sesi, pengaturan, json)
     val level = LevelRepositoryImpl(LevelAssetSource(context, parser), db.levelDao(), api, parser)
 
     fun masukSebagai(id: String = PENGGUNA, akses: String = "akses-1", refresh: String = "refresh-1") = runBlocking {

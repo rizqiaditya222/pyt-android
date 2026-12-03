@@ -2,12 +2,15 @@ package com.pyt.app.data.kirim
 
 import android.util.Log
 import com.pyt.app.data.local.AntreanHasilDao
+import com.pyt.app.data.local.CacheJson
+import com.pyt.app.data.local.CacheJsonDao
 import com.pyt.app.data.local.PetaCache
 import com.pyt.app.data.local.PetaDao
 import com.pyt.app.data.local.SesiDataStore
 import com.pyt.app.data.network.PytApi
 import com.pyt.app.data.network.dto.HasilDiterimaDto
 import com.pyt.app.data.network.kodeGalat
+import com.pyt.app.data.repository.KunciCache
 import com.pyt.app.data.repository.PetaTersimpan
 import com.pyt.app.data.repository.denganStatus
 import kotlinx.serialization.json.Json
@@ -41,6 +44,7 @@ class PengirimAntrean @Inject constructor(
     private val api: PytApi,
     private val antreanDao: AntreanHasilDao,
     private val petaDao: PetaDao,
+    private val cache: CacheJsonDao,
     private val petaTersimpan: PetaTersimpan,
     private val sesi: SesiDataStore,
     private val json: Json,
@@ -51,6 +55,13 @@ class PengirimAntrean @Inject constructor(
             try {
                 val diterima = api.kirimHasil(item.levelId, item.isi.toRequestBody(JSON))
                 terapkanKePeta(s.penggunaId, diterima)
+                // XP resmi (M10) untuk Sesi Selesai, disimpan per kiriman.
+                cache.simpan(
+                    CacheJson(
+                        KunciCache.hasil(item.idKlien), s.penggunaId,
+                        json.encodeToString(HasilDiterimaDto.serializer(), diterima), System.currentTimeMillis(),
+                    ),
+                )
                 antreanDao.hapus(item.idKlien)
             } catch (e: IOException) {
                 return HasilPengiriman.ULANGI

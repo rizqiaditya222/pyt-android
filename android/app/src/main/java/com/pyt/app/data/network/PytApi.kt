@@ -4,6 +4,7 @@ import com.pyt.app.data.network.dto.HasilDiterimaDto
 import com.pyt.app.data.network.dto.MasukDto
 import com.pyt.app.data.network.dto.MasukEmailDto
 import com.pyt.app.data.network.dto.MasukGoogleDto
+import com.pyt.app.data.network.dto.TargetDto
 import com.pyt.app.data.network.dto.TokenDto
 import com.pyt.app.data.network.dto.TokenRefreshDto
 import okhttp3.RequestBody
@@ -14,6 +15,7 @@ import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
+import retrofit2.http.PUT
 import retrofit2.http.Path
 
 /** Endpoint docs/06. Token akses dipasang [AuthInterceptor], diperbarui [TokenAuthenticator]. */
@@ -41,6 +43,16 @@ interface PytApi {
     /** [body] = isi antrean apa adanya, agar `idKlien` tidak berubah saat dikirim ulang. */
     @POST("level/{id}/hasil")
     suspend fun kirimHasil(@Path("id") levelId: String, @Body body: RequestBody): HasilDiterimaDto
+
+    /** Mentah, agar bisa disimpan apa adanya di cache Room (M11). */
+    @GET("profil")
+    suspend fun profil(): ResponseBody
+
+    @GET("lencana")
+    suspend fun lencana(): ResponseBody
+
+    @PUT("profil/target")
+    suspend fun aturTarget(@Body body: TargetDto): TargetDto
 }
 
 /** Dipakai [TokenAuthenticator] secara sinkron, lewat klien tanpa authenticator. */

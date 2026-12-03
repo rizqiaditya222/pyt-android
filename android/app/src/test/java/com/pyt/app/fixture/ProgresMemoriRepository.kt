@@ -56,6 +56,7 @@ class ProgresMemoriRepository(
         val berikut = urut.getOrNull(urut.indexOfFirst { it.id == levelId } + 1)?.id
         _baruSelesai.value = levelId
         terkirim += levelId to percobaanSoal(levelId)
+        kiriman[levelId] = "kiriman-$levelId-${terkirim.size}"
         _status.update { s ->
             val baru = s + (levelId to StatusLevel.SELESAI)
             if (berikut != null && baru[berikut] != StatusLevel.SELESAI) baru + (berikut to StatusLevel.TERBUKA) else baru
@@ -63,4 +64,9 @@ class ProgresMemoriRepository(
     }
 
     override suspend fun segarkan(): Boolean = true
+
+    /** idKlien palsu per level, berubah setiap [selesaikanLevel]. */
+    val kiriman = mutableMapOf<String, String>()
+
+    override suspend fun idKirimanTerakhir(levelId: String): String? = kiriman[levelId]
 }

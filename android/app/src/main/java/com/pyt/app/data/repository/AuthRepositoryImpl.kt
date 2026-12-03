@@ -4,6 +4,7 @@ import android.util.Log
 import com.pyt.app.data.kirim.PengirimAntrean
 import com.pyt.app.data.kirim.PenjadwalKirim
 import com.pyt.app.data.local.AntreanHasilDao
+import com.pyt.app.data.local.CacheJsonDao
 import com.pyt.app.data.local.PetaDao
 import com.pyt.app.data.local.Sesi
 import com.pyt.app.data.local.SesiDataStore
@@ -34,6 +35,7 @@ class AuthRepositoryImpl @Inject constructor(
     private val sesi: SesiDataStore,
     private val petaDao: PetaDao,
     private val antreanDao: AntreanHasilDao,
+    private val cacheJson: CacheJsonDao,
     private val pengirim: PengirimAntrean,
     private val progres: ProgresRepositoryImpl,
     private val penjadwal: PenjadwalKirim,
@@ -50,6 +52,7 @@ class AuthRepositoryImpl @Inject constructor(
         val r = panggil()
         if (sesi.sesiSekarang()?.penggunaId != r.pengguna.id) {
             petaDao.hapus()
+            cacheJson.hapusSemua()
             progres.bersihkanMemori()
         }
         sesi.simpan(Sesi(r.tokenAkses, r.tokenRefresh, r.pengguna.id, r.pengguna.email))
@@ -85,6 +88,7 @@ class AuthRepositoryImpl @Inject constructor(
         sesi.hapusSesi()
         petaDao.hapus()
         antreanDao.hapusSemua()
+        cacheJson.hapusSemua()
         progres.bersihkanMemori()
         return HasilKeluar.BERHASIL
     }

@@ -4,7 +4,10 @@ import android.content.Context
 import androidx.room.Room
 import com.pyt.app.BuildConfig
 import com.pyt.app.data.local.AntreanHasilDao
+import com.pyt.app.data.local.CacheJsonDao
 import com.pyt.app.data.local.LevelDao
+import com.pyt.app.data.local.PengaturanDataStore
+import com.pyt.app.data.local.PengaturanDataStore.Companion.dataStorePengaturan
 import com.pyt.app.data.local.PetaDao
 import com.pyt.app.data.local.PytDatabase
 import com.pyt.app.data.local.SesiDataStore
@@ -13,6 +16,7 @@ import com.pyt.app.data.network.AuthInterceptor
 import com.pyt.app.data.network.PytApi
 import com.pyt.app.data.network.RefreshApi
 import com.pyt.app.data.network.TokenAuthenticator
+import com.pyt.app.domain.repository.PengaturanRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -23,6 +27,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import java.time.Clock
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
@@ -38,6 +43,18 @@ object DataModule {
     @Singleton
     fun sesiDataStore(@ApplicationContext context: Context): SesiDataStore = SesiDataStore(context.dataStoreSesi)
 
+    /** Jam sistem, zona perangkat (K16). Diganti di test. */
+    @Provides
+    fun jam(): Clock = Clock.systemDefaultZone()
+
+    @Provides
+    @Singleton
+    fun pengaturanDataStore(@ApplicationContext context: Context): PengaturanDataStore =
+        PengaturanDataStore(context.dataStorePengaturan)
+
+    @Provides
+    fun pengaturanRepository(store: PengaturanDataStore): PengaturanRepository = store
+
     @Provides
     @Singleton
     fun database(@ApplicationContext context: Context): PytDatabase =
@@ -51,6 +68,9 @@ object DataModule {
 
     @Provides
     fun antreanHasilDao(db: PytDatabase): AntreanHasilDao = db.antreanHasilDao()
+
+    @Provides
+    fun cacheJsonDao(db: PytDatabase): CacheJsonDao = db.cacheJsonDao()
 
     /** Klien dasar tanpa token. Dipakai langsung hanya untuk refresh token. */
     @Provides

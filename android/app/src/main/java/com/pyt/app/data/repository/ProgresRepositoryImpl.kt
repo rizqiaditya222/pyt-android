@@ -78,6 +78,7 @@ class ProgresRepositoryImpl @Inject constructor(
     private val percobaanPerLevel = MutableStateFlow<Map<String, List<Percobaan>>>(emptyMap())
     private val percobaanSoalPerLevel = MutableStateFlow<Map<String, List<PercobaanSoal>>>(emptyMap())
     private val waktuPerLevel = MutableStateFlow<Map<String, WaktuSesi>>(emptyMap())
+    private val kirimanTerakhir = MutableStateFlow<Map<String, String>>(emptyMap())
 
     override suspend fun mulaiLevel(levelId: String) {
         _baruSelesai.value = null
@@ -93,6 +94,8 @@ class ProgresRepositoryImpl @Inject constructor(
     override suspend fun percobaanSoal(levelId: String): List<PercobaanSoal> = percobaanSoalPerLevel.value[levelId].orEmpty()
 
     override suspend fun waktuSesi(levelId: String): WaktuSesi = waktuPerLevel.value[levelId] ?: WaktuSesi()
+
+    override suspend fun idKirimanTerakhir(levelId: String): String? = kirimanTerakhir.value[levelId]
 
     override suspend fun catatPercobaan(levelId: String, percobaan: Percobaan) {
         percobaanPerLevel.update { it + (levelId to (it[levelId].orEmpty() + percobaan)) }
@@ -115,6 +118,7 @@ class ProgresRepositoryImpl @Inject constructor(
             jawabanSoal = percobaanSoal(levelId).map { it.keDto() },
             zonaWaktu = TimeZone.getDefault().id,
         )
+        kirimanTerakhir.update { it + (levelId to kiriman.idKlien) }
         antreanDao.tambah(
             AntreanHasil(
                 idKlien = kiriman.idKlien,
