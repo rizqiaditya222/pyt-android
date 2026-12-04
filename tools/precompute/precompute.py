@@ -6,6 +6,8 @@ Pemakaian:
 Keluaran: <out>/<id level>.jejak.json berisi
   - susunan: peta kunci susunan -> id jejak
   - jejak:   id jejak -> {hasil, peristiwa, keluaran, galat, barisGalat, umpanBalik}
+  Peristiwa ditulis ringkas (docs/05 §Peristiwa): BARIS = nomor baris saja, peristiwa lain
+  = [kode, baris, nilai] (nilai dihilangkan bila kosong). Berkas ditulis tanpa indentasi.
 
 Aturan:
   - Kunci susunan per baris = "<kunci blok>:<indent>[:<token>]", digabung dengan "|".
@@ -24,11 +26,17 @@ Aturan:
     yang sama, lalu ditulis ke "latihan" tanpa peristiwa dan aturan umpan balik: soal latihan
     tidak diperagakan dan umpan baliknya satu kalimat di spec. Kunci "latihan" hanya ditulis bila
     level punya soal susun_blok, jadi berkas jejak level lain tidak berubah.
+  - Perulangan tanpa akhir (BATAS_LANGKAH): peristiwa disimpan sampai PUTARAN_DISIMPAN putaran
+    (baris melompat mundur), lalu PE-11. Aplikasi hanya memeragakan 3 putaran.
+  - Blok `sintaksSalah: true` (K22, mis. `if tinggi = 2:` di L12): susunan berindentasi sah yang
+    memakainya tidak disimpan. Precompute memastikan Python menolaknya dengan SyntaxError tepat di
+    baris blok itu, dan aplikasi menilainya lokal seperti indentasi (statistik.sintaksSalah).
 """
 import itertools, json, os, sys
 from pelacak import jalankan
 
 RUMPANG = "__"
+PUTARAN_DISIMPAN = 5
 
 
 def blok_semua(p):
@@ -155,6 +163,40 @@ def cocok(aturan, j):
     return True
 
 
+def potong_putaran(peristiwa):
+    """Peristiwa perulangan tanpa akhir sampai PUTARAN_DISIMPAN putaran, ditambah PE-11.
+
+    Putaran baru = peristiwa BARIS yang barisnya sama atau di atas baris sebelumnya, aturan yang
+    sama dengan SusunLangkahPeragaan di aplikasi.
+    """
+    hasil, sebelum, putaran = [], None, 0
+    for e in peristiwa:
+        if e["jenis"] == "BARIS":
+            if sebelum is not None and e["baris"] <= sebelum:
+                putaran += 1
+                if putaran >= PUTARAN_DISIMPAN:
+                    break
+            sebelum = e["baris"]
+        hasil.append(e)
+    return hasil + [e for e in peristiwa if e["jenis"] == "PE-11"]
+
+
+def ringkas(peristiwa):
+    """Bentuk tersimpan: BARIS -> nomor baris, lainnya -> [kode, baris, nilai]."""
+    hasil = []
+    for e in peristiwa:
+        if e["jenis"] == "BARIS":
+            hasil.append(e["baris"])
+        else:
+            hasil.append([e["jenis"], e["baris"]] + ([] if e["nilai"] is None else [e["nilai"]]))
+    return hasil
+
+
+def baris_sintaks_salah(urut):
+    """Nomor baris (1..n) blok `sintaksSalah` pertama dalam susunan, atau None."""
+    return next((i for i, b in enumerate(urut, start=1) if b.get("sintaksSalah")), None)
+
+
 def geser_baris(peristiwa, offset):
     """Nomor baris relatif terhadap baris susunan pertama. Baris kodeAwal menjadi 0."""
     if not offset:
@@ -203,15 +245,28 @@ def proses(spec_path, out_dir):
     hasil_level = {"level": spec["id"], "puzzle": {}}
     for p in spec["puzzle"]:
         susunan, jejak, isi_ke_id = {}, {}, {}
-        indent_tidak_sah = 0
+        indent_tidak_sah = sintaks_salah = 0
         awal = p.get("kodeAwal", [])
         prefiks = "".join(b + "\n" for b in awal)
         for kunci, kode, urut in susunan_semua(p):
             if indentasi_sah(kode) is not None:
                 indent_tidak_sah += 1
                 continue
+            baris_sintaks = baris_sintaks_salah(urut)
+            if baris_sintaks is not None:
+                try:
+                    compile(prefiks + kode, "<susunan>", "exec")
+                    raise SystemExit(f"{p['id']}: susunan {kunci} memakai blok sintaksSalah tetapi diterima Python")
+                except SyntaxError as galat:
+                    if type(galat) is not SyntaxError or galat.lineno - len(awal) != baris_sintaks:
+                        raise SystemExit(f"{p['id']}: susunan {kunci}: {type(galat).__name__} di baris "
+                                         f"{galat.lineno - len(awal)}, bukan SyntaxError di baris {baris_sintaks}")
+                sintaks_salah += 1
+                continue
             peristiwa, h = jalankan(prefiks + kode)
             peristiwa = geser_baris(peristiwa, len(awal))
+            if h == "BATAS_LANGKAH":
+                peristiwa = potong_putaran(peristiwa)
             if h == "GALAT_AWAL" and peristiwa[0]["nilai"] in ("IndentationError", "TabError"):
                 raise SystemExit(f"{p['id']}: susunan {kunci} lolos aturan indentasi tetapi ditolak Python: {peristiwa}")
             j = {
@@ -226,6 +281,7 @@ def proses(spec_path, out_dir):
             if idx is None:
                 raise SystemExit(f"{p['id']}: jejak tanpa aturan umpanBalik untuk susunan {kunci}: {j['hasil']} {j['keluaran']} {j['galat']}")
             j["umpanBalik"] = idx
+            j["peristiwa"] = ringkas(peristiwa)
             isi = json.dumps(j, sort_keys=True, ensure_ascii=False)
             if isi not in isi_ke_id:
                 isi_ke_id[isi] = f"j{len(isi_ke_id) + 1}"
@@ -234,20 +290,23 @@ def proses(spec_path, out_dir):
         benar = [k for k, v in susunan.items() if jejak[v]["hasil"] == "BENAR"]
         if not benar:
             raise SystemExit(f"{p['id']}: tidak ada susunan BENAR")
-        hasil_level["puzzle"][p["id"]] = {
-            "susunan": susunan,
-            "jejak": jejak,
-            "statistik": {"susunan": len(susunan), "jejakBerbeda": len(jejak),
-                          "susunanBenar": len(benar), "indentasiTidakSah": indent_tidak_sah},
-        }
-        print(f"{p['id']}: {len(susunan)} susunan, {len(jejak)} jejak, {len(benar)} benar, {indent_tidak_sah} indentasi tidak sah")
+        if sintaks_salah and not any(a["cocok"].get("galat") == "SyntaxError" for a in p["umpanBalik"]):
+            raise SystemExit(f"{p['id']}: ada blok sintaksSalah tetapi tidak ada aturan umpanBalik galat SyntaxError")
+        statistik = {"susunan": len(susunan), "jejakBerbeda": len(jejak),
+                     "susunanBenar": len(benar), "indentasiTidakSah": indent_tidak_sah}
+        if sintaks_salah:
+            statistik["sintaksSalah"] = sintaks_salah
+        hasil_level["puzzle"][p["id"]] = {"susunan": susunan, "jejak": jejak, "statistik": statistik}
+        print(f"{p['id']}: {len(susunan)} susunan, {len(jejak)} jejak, {len(benar)} benar, "
+              f"{indent_tidak_sah} indentasi tidak sah, {sintaks_salah} SyntaxError lokal")
     latihan = {s["id"]: proses_latihan(s) for s in spec.get("soal", []) if s["jenis"] == "susun_blok"}
     if latihan:
         hasil_level["latihan"] = latihan
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, f"{spec['id']}.jejak.json")
     with open(out, "w", encoding="utf-8", newline="\n") as f:  # LF di semua OS
-        json.dump(hasil_level, f, ensure_ascii=False, indent=1)
+        json.dump(hasil_level, f, ensure_ascii=False, separators=(",", ":"))
+        f.write("\n")
     print("ditulis", out)
 
 

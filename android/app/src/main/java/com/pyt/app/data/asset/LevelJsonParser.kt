@@ -30,6 +30,12 @@ import com.pyt.app.domain.model.UmpanBalik
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.intOrNull
 import javax.inject.Inject
 
 /**
@@ -245,7 +251,8 @@ private data class StatistikDto(val susunan: Int, val jejakBerbeda: Int, val sus
 @Serializable
 private data class JejakDto(
     val hasil: String,
-    val peristiwa: List<PeristiwaDto>,
+    /** Bentuk ringkas (docs/05 §Peristiwa): BARIS = nomor baris, lainnya = [kode, baris, nilai?]. */
+    val peristiwa: List<JsonElement>,
     val keluaran: List<String> = emptyList(),
     val galat: String? = null,
     val barisGalat: Int? = null,
@@ -253,8 +260,15 @@ private data class JejakDto(
     val umpanBalik: Int,
 )
 
-@Serializable
-private data class PeristiwaDto(val jenis: String, val baris: Int? = null, val nilai: String? = null)
+private fun peristiwaRingkas(e: JsonElement): Peristiwa = when (e) {
+    is JsonPrimitive -> Peristiwa(JenisPeristiwa.BARIS, e.int, null)
+    is JsonArray -> Peristiwa(
+        jenis = JenisPeristiwa.dariKode((e[0] as JsonPrimitive).content),
+        baris = (e.getOrNull(1) as? JsonPrimitive)?.intOrNull,
+        nilai = (e.getOrNull(2) as? JsonPrimitive)?.takeUnless { it is JsonNull }?.content,
+    )
+    else -> throw IllegalArgumentException("Peristiwa tidak dikenal: $e")
+}
 
 // ---- Pemetaan ke domain ----
 
@@ -343,7 +357,7 @@ private fun StatistikDto.keDomain() = StatistikPuzzle(susunan, jejakBerbeda, sus
 private fun JejakDto.keDomain(id: String) = Jejak(
     id = id,
     hasil = Hasil.valueOf(hasil),
-    peristiwa = peristiwa.map { Peristiwa(JenisPeristiwa.dariKode(it.jenis), it.baris, it.nilai) },
+    peristiwa = peristiwa.map(::peristiwaRingkas),
     keluaran = keluaran,
     galat = galat,
     barisGalat = barisGalat,

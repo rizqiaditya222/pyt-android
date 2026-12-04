@@ -65,12 +65,7 @@ Catatan field:
       "jejak": {
         "j1": {
           "hasil": "BENAR",                 // BENAR | SALAH | GALAT | GALAT_AWAL | BATAS_LANGKAH
-          "peristiwa": [
-            {"jenis": "BARIS", "baris": 1, "nilai": null},
-            {"jenis": "PE-02", "baris": 1, "nilai": "nama='Pyt'"},
-            {"jenis": "BARIS", "baris": 2, "nilai": null},
-            {"jenis": "PE-04", "baris": 2, "nilai": "Pyt"}
-          ],
+          "peristiwa": [1, ["PE-02", 1, "nama='Pyt'"], 2, ["PE-04", 2, "Pyt"]],
           "keluaran": ["Pyt"],
           "galat": null, "barisGalat": null,
           "barisPenyebab": null,
@@ -110,6 +105,10 @@ Kalau kunci tidak ditemukan di tabel:
 | PE-09 | Galat saat berjalan | `NameError`, `TypeError`, … |
 | PE-10 | Galat sebelum berjalan | `SyntaxError`, `IndentationError` |
 | PE-11 | Batas langkah (perulangan tanpa akhir) | – |
+
+Di berkas jejak, peristiwa ditulis ringkas (M9, agar L09–L12 tidak membengkak): BARIS cukup nomor barisnya (`3`), peristiwa lain `[kode, baris, nilai]` dengan `nilai` dihilangkan bila kosong (`["PE-11", 4]`). Berkas ditulis tanpa indentasi.
+
+Perulangan tanpa akhir (`BATAS_LANGKAH`): precompute hanya menyimpan peristiwa sampai 5 putaran (`PUTARAN_DISIMPAN`, putaran baru = BARIS yang nomornya ≤ BARIS sebelumnya), lalu PE-11. Aplikasi memeragakan 3 putaran (`PUTARAN_TIDAK_BERHENTI`).
 
 Perhatikan urutannya. PE-02 dan PE-03 dicatat setelah baris penugasan selesai, dengan `baris` milik penugasan itu. PE-04 dicatat dengan `baris` milik baris print.
 

@@ -32,7 +32,7 @@ Lanjutan penomoran K di CATATAN. Isi sebelum milestone yang terdampak.
 | **K26** | Petunjuk (bohlam) di soal latihan | **Diputuskan:** hanya `susun_blok` latihan (satu tingkat, field `petunjuk`) dan misi. Soal pilihan tanpa petunjuk | M8 |
 | **K27** | Bilah progres level | **Diputuskan:** 6 segmen + bintang misi (mockup 15–20). Segmen soal aktif kuning, soal yang salah merah, soal selesai biru | M8 |
 | **K21** | Hearts/nyawa | Tidak ada (keputusan desain) | M8 |
-| **K22** | Precompute L12 (257.040 susunan sah) terlalu besar untuk berkas jejak | (a) kurangi pengecoh L12 sampai jejak < 2 MB, atau (b) porting pelacak ke Kotlin untuk L12 saja. Usulan (a) | M9 |
+| **K22** | Precompute L12 (257.040 susunan sah) terlalu besar untuk berkas jejak | **Diputuskan 2026-12-04:** susunan yang memakai blok `sintaksSalah` (`if tinggi = 2:`) dinilai lokal sebagai SyntaxError seperti indentasi, sisanya di-precompute. Berkas jejak tetap satu JSONB per level, dikirim dan dibundel dengan gzip | M9 |
 | **K23** | Peringkat mingguan butuh banyak pengguna, sementara uji tertutup kecil | Jadikan opsional (M13). Tampilkan hanya bila liga berisi ≥ 5 pengguna | M13 |
 | **K24** | Onboarding target harian ditampilkan kapan | **Diputuskan 2026-12-04:** setelah Cerita 6, sebelum Pembuka L01 pertama kali | M11 |
 
