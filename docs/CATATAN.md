@@ -580,3 +580,40 @@ Server membatasi waktu kiriman ke jam server (`waktuKiriman`: `min(jawaban terak
 ### Belum
 - Uji streak hari berikutnya di perangkat (2026-12-05).
 - Pembuka level ulang masih menulis "hingga 21 XP", padahal server memberi paling banyak 5 XP untuk level yang sudah selesai.
+
+## M9 · Level 9–12 (2026-12-04)
+
+### Keputusan pemilik proyek
+- **K22:** susunan L12 yang memakai pengecoh `if tinggi = 2:` (blok `sintaksSalah`) dinilai lokal sebagai SyntaxError, sisanya di-precompute.
+- **Penyimpanan jejak:** tetap satu berkas/JSONB per level, dikirim gzip. Tidak dipecah menjadi tabel `susunan` dan `jejak`.
+
+### Keputusan teknis (diputuskan Claude, ubah bila perlu)
+- Format jejak ringkas: BARIS = nomor baris, peristiwa lain `[kode, baris, nilai]`, tanpa indentasi. Jejak L01–L08 isinya sama, hanya bentuknya (docs/05 §Peristiwa).
+- Perulangan tanpa akhir: precompute menyimpan 5 putaran (`PUTARAN_DISIMPAN`), aplikasi memeragakan 3 (`PUTARAN_TIDAK_BERHENTI`).
+- Precompute hanya membangkitkan indentasi yang sah dan menghitung sisanya. Hasil L01–L11 identik byte demi byte, semua level selesai < 1 menit (L12 27 detik).
+- Panggung `Scene` (L09–L12): `AdeganScene` mengubah perintah menjadi `posisi`/trigger sambil mengingat posisi Pyt. Durasi = tabel docs/04 + 200 ms. `RiveArtboard` mengarahkan `expression`/`activity` ke `Pyt/…` bersarang untuk ketiga artboard ini (juga di Misi, Pembuka, dan Latihan). Level 6 juga ber-`Scene` tetapi tidak diubah karena belum diuji.
+- Meter tenaga L11 tidak ada di desain: pil kuning "Tenaga" berisi 4 kotak + angka di kanan atas panggung, tampil selama peragaan dan hasil, mengikuti nilai terakhir `tenaga` (`KeadaanPeragaan.variabel`).
+- APK sudah mengompres assets (L09 3,7 MB → 249 KB), jadi tidak perlu gzip tambahan di assets.
+
+### Data L09–L12 (semua teks **draf**, ditulis Claude)
+| Level | Susunan | Jejak | Benar | Indentasi tidak sah | SyntaxError lokal | Berkas |
+| --- | --- | --- | --- | --- | --- | --- |
+| L09 | 16.560 | 8.320 | 2 | 421.200 | – | 3,7 MB |
+| L10 | 4.920 | 364 | 2 | 133.320 | – | 287 KB |
+| L11 | 3.480 | 569 | 2 | 57.960 | – | 392 KB |
+| L12 | 50.400 | 1.793 | 6 | 165.080.160 | 206.640 | 3,0 MB |
+
+Jumlah susunan, NameError, dan Tidak berhenti sama dengan tabel di `docs/Alur 12 Level.md`. Soal latihan mengikuti `docs/Susunan_Soal_12_Level.md`. Bingkai, pengecoh tabel lacak (L11-S2 `1`, `-1`; L12-S5 `True`), adegan pembuka/penutup, misi, petunjuk, dan umpan balik misi ditulis Claude. L12 punya aturan tambahan "Pyt tidak bergerak" (642 susunan tanpa aksi).
+
+### Hasil
+| Pemeriksaan | Hasil |
+| --- | --- |
+| `verifikasi_soal.py ../../data/spec` | 72 soal latihan L01–L12, 0 masalah |
+| Android `assembleDebug`, `testDebugUnitTest`, `lint` | lulus, 200 test (baru: `AdeganSceneTest`, meter tenaga, sampel indentasi + SyntaxError L12 yang memeriksa ±750 kelompok × 2.187 indentasi dan total statistik). Lint 0 galat |
+| Backend `npm test` / `npm run lint` | 98/98 lulus (baru: gzip jejak; test level tidak lagi menganggap L12 belum ada), lint bersih |
+| `npm run seed` (DB dev) | 12 level diimpor |
+
+### Belum
+- **Uji di perangkat** (syarat selesai M9): HP tidak terhubung di sesi ini. Perlu RiveInspector untuk `level 9`, `level 10 & 11`, `level 12`, `anim_pyt_idle`, `anim_fx_confetti`, `anim_fx_peti`, lalu L09–L12 dimainkan sampai menyapa Rin. Cek juga posisi meter tenaga dan waktu muat jejak L09/L12 di perangkat.
+- Server produksi belum di-deploy dan di-seed dengan L09–L12, jadi peta di HP masih menandai L09–L12 belum tersedia.
+- Teks L09–L12 menunggu review pemilik proyek.
