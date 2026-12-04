@@ -39,6 +39,8 @@ data class StatistikPuzzle(
     val jejakBerbeda: Int,
     val susunanBenar: Int,
     val indentasiTidakSah: Int,
+    /** Susunan berindentasi sah yang memakai blok `sintaksSalah` (tidak disimpan di tabel). */
+    val sintaksSalah: Int = 0,
 )
 
 enum class Hasil { BENAR, SALAH, GALAT, GALAT_AWAL, BATAS_LANGKAH }

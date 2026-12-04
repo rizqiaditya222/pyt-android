@@ -90,8 +90,9 @@ Kalau kunci tidak ditemukan di tabel:
    - baris lain tidak boleh bergeser lebih jauh dari baris sebelumnya;
    - baris terakhir tidak boleh berakhiran `:`.
 
-   Precompute tidak menyimpan susunan yang melanggar aturan ini, tetapi menghitungnya di `statistik.indentasiTidakSah`. Precompute berhenti dengan galat bila ada susunan yang lolos aturan ini tetapi tetap ditolak Python karena indentasi. Unit test memastikan aturan Kotlin menerima tepat kunci yang ada di tabel dan menolak sejumlah `indentasiTidakSah`.
-2. Selain itu: bug data. Catat galat, tampilkan pesan umum, jangan crash.
+   Precompute tidak menyimpan susunan yang melanggar aturan ini, tetapi menghitungnya di `statistik.indentasiTidakSah`. Precompute berhenti dengan galat bila ada susunan yang lolos aturan ini tetapi tetap ditolak Python karena indentasi. Unit test memastikan aturan Kotlin menerima tepat kunci yang ada di tabel dan menolak sejumlah `indentasiTidakSah`. Precompute hanya membangkitkan indentasi yang sah dan menghitung sisanya (L12 punya 165 juta kombinasi tidak sah). Untuk L12, test memeriksa sampel kelompok susunan.
+2. Blok `sintaksSalah` (K22, pengecoh `if tinggi = 2:` di L12): susunan berindentasi sah yang memakainya tidak disimpan, tetapi dihitung di `statistik.sintaksSalah`. Aplikasi menilainya lokal: `GALAT_AWAL` dengan `SyntaxError` di baris blok itu, memakai aturan pertama yang `cocok.galat`-nya `SyntaxError`. Precompute memastikan Python memang menolaknya dengan SyntaxError tepat di baris itu.
+3. Selain itu: bug data. Catat galat, tampilkan pesan umum, jangan crash.
 
 ### Peristiwa
 

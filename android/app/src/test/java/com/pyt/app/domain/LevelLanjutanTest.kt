@@ -23,7 +23,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Seluruh susunan L01–L08 dari data/generated, plus aturan indentasi yang dinilai di aplikasi. */
+/** Seluruh susunan level yang tersedia dari data/generated, plus aturan indentasi dan sintaks yang dinilai di aplikasi. */
 class LevelLanjutanTest {
 
     private val semua by lazy { DataUji.semuaSusunan(DataUji.levelTersedia) }
@@ -31,7 +31,7 @@ class LevelLanjutanTest {
     private val pilih = PilihUmpanBalik()
 
     @Test
-    fun setiap_susunan_l01_l08_menemukan_jejaknya() {
+    fun setiap_susunan_menemukan_jejaknya() {
         assertTrue(semua.size > 4000)
         semua.forEach { k ->
             val h = cari(DataUji.susunanDariKunci(k.puzzle, k.kunci), k.jejakPuzzle, k.puzzle)
@@ -54,7 +54,8 @@ class LevelLanjutanTest {
      */
     @Test
     fun validasi_indentasi_identik_dengan_precompute() {
-        DataUji.levelTersedia.forEach { levelId ->
+        // L12 punya 165 juta kombinasi indentasi, diperiksa lewat sampel di test berikutnya.
+        DataUji.levelTersedia.filter { it !in LEVEL_SAMPEL }.forEach { levelId ->
             DataUji.level(levelId).puzzle.forEach { p ->
                 val jp = DataUji.jejak(levelId).puzzle.getValue(p.id)
                 var tidakSah = 0
@@ -64,6 +65,53 @@ class LevelLanjutanTest {
                 }
                 assertEquals(p.id, jp.susunan.keys, sah)
                 assertEquals(p.id, jp.statistik.indentasiTidakSah, tidakSah)
+            }
+        }
+    }
+
+    /**
+     * L12 (K22): untuk sampel kelompok urutan blok + isian, semua 3^7 indentasi dinilai seperti precompute.
+     * Indentasi tidak sah → IndentationError lokal, sah dengan blok `sintaksSalah` → SyntaxError lokal di baris
+     * blok itu, selain itu harus ada di tabel. Jumlah totalnya sama dengan statistik.
+     */
+    @Test
+    fun indentasi_dan_sintaks_salah_l12_dinilai_lokal_seperti_precompute() {
+        LEVEL_SAMPEL.filter { it in DataUji.levelTersedia }.forEach { levelId ->
+            val p = DataUji.level(levelId).puzzle.single()
+            val jp = DataUji.jejak(levelId).puzzle.getValue(p.id)
+            val kombinasiIndentasi = Math.pow((p.indentMaksimal + 1).toDouble(), p.jumlahBaris.toDouble()).toLong()
+            var kelompok = 0L
+            var sampel = 0
+            kelompokSusunan(p) { urut ->
+                kelompok++
+                if (kelompok % 101 != 0L) return@kelompokSusunan
+                sampel++
+                semuaIndentasi(p, urut) { s ->
+                    val h = cari(s, jp, p)
+                    assertTrue("${s.kunci()}", h is HasilCari.Ditemukan)
+                    val j = (h as HasilCari.Ditemukan).jejak
+                    val barisIndentasi = ValidasiIndentasi.barisSalah(s)
+                    val barisSintaks = s.baris.indexOfFirst { it.blok.sintaksSalah } + 1
+                    when {
+                        barisIndentasi != null -> assertEquals(s.kunci(), CariJejak.ID_INDENTASI, j.id)
+                        barisSintaks > 0 -> {
+                            assertEquals(s.kunci(), CariJejak.ID_SINTAKS, j.id)
+                            assertEquals(s.kunci(), barisSintaks, j.barisPenyebab)
+                            assertEquals("SyntaxError", p.umpanBalik[j.umpanBalik].cocokGalat)
+                            assertFalse(jp.susunan.containsKey(s.kunci()))
+                        }
+                        else -> assertEquals(s.kunci(), jp.susunan[s.kunci()], j.id)
+                    }
+                }
+            }
+            assertTrue(sampel > 300)
+            val st = jp.statistik
+            assertEquals(levelId, kelompok * kombinasiIndentasi, (st.susunan + st.sintaksSalah + st.indentasiTidakSah).toLong())
+            assertTrue(levelId, st.sintaksSalah > 0)
+            jp.susunan.keys.forEach { k ->
+                val s = DataUji.susunanDariKunci(p, k)
+                assertEquals(k, null, ValidasiIndentasi.barisSalah(s))
+                assertFalse(k, s.baris.any { it.blok.sintaksSalah })
             }
         }
     }
@@ -139,6 +187,35 @@ class LevelLanjutanTest {
         // Geser dibatasi indentMaksimal dan tidak berlaku untuk baris kosong.
         assertTrue(papan.geser(1, +1).geser(1, +1).indent[1] <= p.indentMaksimal)
         assertEquals(0, papan.keluarkan(1).indent[1])
+    }
+
+    /** Kelompok urutan blok + isian unik (tanpa indentasi), seperti `kelompok` di precompute.py. */
+    private fun kelompokSusunan(p: Puzzle, terima: (List<BarisSusunan>) -> Unit) {
+        val lihat = HashSet<String>()
+        fun pilihBlok(urut: List<BarisSusunan>, dipakai: Set<String>) {
+            if (urut.size == p.jumlahBaris) {
+                if (lihat.add(Susunan(urut).kunci())) terima(urut)
+                return
+            }
+            for (b in p.semuaBlok) {
+                if (b.id in dipakai) continue
+                val token = b.rumpang?.takeIf { PapanSusun.RUMPANG in b.kode }?.pilihan ?: listOf(null)
+                for (t in token) pilihBlok(urut + BarisSusunan(b, 0, t), dipakai + b.id)
+            }
+        }
+        pilihBlok(emptyList(), emptySet())
+    }
+
+    private fun semuaIndentasi(p: Puzzle, urut: List<BarisSusunan>, terima: (Susunan) -> Unit) {
+        fun indent(baris: List<BarisSusunan>, i: Int) {
+            if (i == p.jumlahBaris) { terima(Susunan(baris)); return }
+            for (ind in 0..p.indentMaksimal) indent(baris.toMutableList().also { it[i] = it[i].copy(indent = ind) }, i + 1)
+        }
+        indent(urut, 0)
+    }
+
+    private companion object {
+        val LEVEL_SAMPEL = setOf("L12")
     }
 
     /** Menelusuri semua susunan seperti `susunan_semua` di precompute.py (kunci unik). */

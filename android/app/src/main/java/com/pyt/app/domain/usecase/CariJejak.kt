@@ -26,28 +26,39 @@ class CariJejak @Inject constructor() {
         val jejak = jejakPuzzle.susunan[kunci]?.let { jejakPuzzle.jejak[it] }
         if (jejak != null) return HasilCari.Ditemukan(kunci, jejak)
         // Indentasi tidak sah tidak disimpan di tabel: dinilai lokal (docs/05 §Kunci susunan).
-        val baris = ValidasiIndentasi.barisSalah(susunan)
-        val aturan = puzzle?.umpanBalik?.indexOfFirst { it.cocokGalat == GALAT_INDENTASI } ?: -1
-        if (baris != null && aturan >= 0) {
-            return HasilCari.Ditemukan(
-                kunci,
-                Jejak(
-                    id = ID_INDENTASI,
-                    hasil = Hasil.GALAT_AWAL,
-                    peristiwa = listOf(Peristiwa(JenisPeristiwa.GALAT_AWAL, baris, GALAT_INDENTASI)),
-                    keluaran = emptyList(),
-                    galat = GALAT_INDENTASI,
-                    barisGalat = baris,
-                    barisPenyebab = baris,
-                    umpanBalik = aturan,
-                ),
-            )
+        ValidasiIndentasi.barisSalah(susunan)?.let { baris ->
+            return galatLokal(kunci, puzzle, ID_INDENTASI, GALAT_INDENTASI, baris) ?: HasilCari.TidakDitemukan(kunci)
+        }
+        // Lalu blok `sintaksSalah` (K22), sama urutannya dengan precompute: baris blok pertama itu ditolak Python.
+        val barisSintaks = susunan.baris.indexOfFirst { it.blok.sintaksSalah }.takeIf { it >= 0 }?.plus(1)
+        if (barisSintaks != null) {
+            return galatLokal(kunci, puzzle, ID_SINTAKS, GALAT_SINTAKS, barisSintaks) ?: HasilCari.TidakDitemukan(kunci)
         }
         return HasilCari.TidakDitemukan(kunci)
+    }
+
+    /** Jejak GALAT_AWAL buatan untuk [galat] di [baris], memakai aturan umpan balik pertama untuk galat itu. */
+    private fun galatLokal(kunci: String, puzzle: Puzzle?, id: String, galat: String, baris: Int): HasilCari? {
+        val aturan = puzzle?.umpanBalik?.indexOfFirst { it.cocokGalat == galat }?.takeIf { it >= 0 } ?: return null
+        return HasilCari.Ditemukan(
+            kunci,
+            Jejak(
+                id = id,
+                hasil = Hasil.GALAT_AWAL,
+                peristiwa = listOf(Peristiwa(JenisPeristiwa.GALAT_AWAL, baris, galat)),
+                keluaran = emptyList(),
+                galat = galat,
+                barisGalat = baris,
+                barisPenyebab = baris,
+                umpanBalik = aturan,
+            ),
+        )
     }
 
     companion object {
         const val GALAT_INDENTASI = "IndentationError"
         const val ID_INDENTASI = "indentasi-lokal"
+        const val GALAT_SINTAKS = "SyntaxError"
+        const val ID_SINTAKS = "sintaks-lokal"
     }
 }

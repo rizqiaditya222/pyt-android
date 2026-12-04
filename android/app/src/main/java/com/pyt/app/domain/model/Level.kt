@@ -52,6 +52,8 @@ data class Blok(
     val rumpang: Rumpang? = null,
     /** Hanya untuk pengecoh. */
     val miskonsepsi: String? = null,
+    /** Pengecoh yang selalu ditolak Python (`if tinggi = 2:`, K22): dinilai lokal sebagai SyntaxError. */
+    val sintaksSalah: Boolean = false,
 ) {
     /** Kunci blok = `kunci` bila ada, selain itu `id` (docs/05 §Kunci susunan). */
     val kunciBlok: String get() = kunci ?: id

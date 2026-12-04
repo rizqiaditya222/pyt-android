@@ -194,6 +194,7 @@ private data class BlokDto(
     val kunci: String? = null,
     val rumpang: RumpangDto? = null,
     val miskonsepsi: String? = null,
+    val sintaksSalah: Boolean = false,
 )
 
 @Serializable
@@ -246,7 +247,13 @@ private data class JejakPuzzleDto(
 )
 
 @Serializable
-private data class StatistikDto(val susunan: Int, val jejakBerbeda: Int, val susunanBenar: Int, val indentasiTidakSah: Int)
+private data class StatistikDto(
+    val susunan: Int,
+    val jejakBerbeda: Int,
+    val susunanBenar: Int,
+    val indentasiTidakSah: Int,
+    val sintaksSalah: Int = 0,
+)
 
 @Serializable
 private data class JejakDto(
@@ -328,6 +335,7 @@ private fun BlokDto.keDomain() = Blok(
     kunci = kunci,
     rumpang = rumpang?.let { Rumpang(it.pilihan, it.jawaban) },
     miskonsepsi = miskonsepsi,
+    sintaksSalah = sintaksSalah,
 )
 
 private fun JejakLevelDto.keDomain() = JejakLevel(
@@ -352,7 +360,7 @@ private fun JejakLevelDto.keDomain() = JejakLevel(
     },
 )
 
-private fun StatistikDto.keDomain() = StatistikPuzzle(susunan, jejakBerbeda, susunanBenar, indentasiTidakSah)
+private fun StatistikDto.keDomain() = StatistikPuzzle(susunan, jejakBerbeda, susunanBenar, indentasiTidakSah, sintaksSalah)
 
 private fun JejakDto.keDomain(id: String) = Jejak(
     id = id,

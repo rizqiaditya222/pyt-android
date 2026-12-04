@@ -47,7 +47,40 @@ def kunci_blok(b):
     return b.get("kunci", b["id"])
 
 
-def susunan_semua(p):
+def indent_sah_semua(titik_dua, mx):
+    """Semua kombinasi indentasi yang lolos `indentasi_sah`, urut leksikografis seperti itertools.product.
+
+    titik_dua[i]: baris i berakhiran ":". Baris pertama 0, sesudah ":" tepat satu lebih dalam,
+    selain itu tidak lebih dalam dari baris sebelumnya, dan baris terakhir tidak berakhiran ":".
+    """
+    n = len(titik_dua)
+
+    def turun(i, sebelum, jalur):
+        if i == n:
+            if not titik_dua[-1]:
+                yield tuple(jalur)
+            return
+        if i == 0:
+            calon = [0]
+        elif titik_dua[i - 1]:
+            calon = [sebelum + 1] if sebelum + 1 <= mx else []
+        else:
+            calon = range(sebelum + 1)
+        for ind in calon:
+            jalur.append(ind)
+            yield from turun(i + 1, ind, jalur)
+            jalur.pop()
+
+    return turun(0, 0, [])
+
+
+def susunan_semua(p, statistik):
+    """Susunan berindentasi sah: (kunci, kode, blok berurutan).
+
+    Susunan yang ditolak aturan indentasi tidak dibangkitkan satu per satu (L12 punya 165 juta),
+    tetapi dihitung ke statistik["indentasiTidakSah"]. Hasilnya, termasuk urutannya, sama dengan
+    membangkitkan semua kombinasi lalu menyaring dengan `indentasi_sah`.
+    """
     bloks = blok_semua(p)
     n, mx = p["jumlahBaris"], p["indentMaksimal"]
     lihat = set()
@@ -57,17 +90,19 @@ def susunan_semua(p):
             r = b.get("rumpang")
             pilihan_token.append(r["pilihan"] if r and RUMPANG in b["kode"] else [None])
         for tokens in itertools.product(*pilihan_token):
-            for ind in itertools.product(range(mx + 1), repeat=n):
-                bagian = []
-                for b, t, i in zip(urut, tokens, ind):
-                    bagian.append(f"{kunci_blok(b)}:{i}" + (f":{t}" if t is not None else ""))
-                kunci = "|".join(bagian)
-                if kunci in lihat:
-                    continue
-                lihat.add(kunci)
-                baris = [("    " * i) + (b["kode"].replace(RUMPANG, t) if t is not None else b["kode"])
-                         for b, t, i in zip(urut, tokens, ind)]
-                yield kunci, "\n".join(baris) + "\n", urut
+            # Blok berkunci sama menghasilkan kunci susunan yang sama untuk semua indentasi.
+            kelompok = tuple((kunci_blok(b), t) for b, t in zip(urut, tokens))
+            if kelompok in lihat:
+                continue
+            lihat.add(kelompok)
+            kode_baris = [b["kode"].replace(RUMPANG, t) if t is not None else b["kode"] for b, t in zip(urut, tokens)]
+            sah = 0
+            for ind in indent_sah_semua([k.rstrip().endswith(":") for k in kode_baris], mx):
+                sah += 1
+                kunci = "|".join(f"{kb}:{i}" + (f":{t}" if t is not None else "") for (kb, t), i in zip(kelompok, ind))
+                kode = "\n".join(("    " * i) + k for k, i in zip(kode_baris, ind)) + "\n"
+                yield kunci, kode, urut
+            statistik["indentasiTidakSah"] += (mx + 1) ** n - sah
 
 
 def urutan_dari(peristiwa):
@@ -209,11 +244,8 @@ def proses_latihan(s):
     p = {"blok": s["blok"], "pengecoh": s.get("pengecoh", []), "jumlahBaris": s["jumlahBaris"],
          "indentMaksimal": s.get("indentMaksimal", 0), "target": s["target"]}
     susunan, jejak, isi_ke_id = {}, {}, {}
-    indent_tidak_sah = 0
-    for kunci, kode, _ in susunan_semua(p):
-        if indentasi_sah(kode) is not None:
-            indent_tidak_sah += 1
-            continue
+    hitung = {"indentasiTidakSah": 0}
+    for kunci, kode, _ in susunan_semua(p, hitung):
         peristiwa, h = jalankan(kode)
         if h == "GALAT_AWAL" and peristiwa[0]["nilai"] in ("IndentationError", "TabError"):
             raise SystemExit(f"{s['id']}: susunan {kunci} lolos aturan indentasi tetapi ditolak Python: {peristiwa}")
@@ -234,6 +266,7 @@ def proses_latihan(s):
     benar = [k for k, v in susunan.items() if jejak[v]["hasil"] == "BENAR"]
     if not benar:
         raise SystemExit(f"{s['id']}: tidak ada susunan BENAR")
+    indent_tidak_sah = hitung["indentasiTidakSah"]
     print(f"{s['id']}: {len(susunan)} susunan, {len(jejak)} jejak, {len(benar)} benar, {indent_tidak_sah} indentasi tidak sah")
     return {"susunan": susunan, "jejak": jejak,
             "statistik": {"susunan": len(susunan), "jejakBerbeda": len(jejak),
@@ -245,13 +278,11 @@ def proses(spec_path, out_dir):
     hasil_level = {"level": spec["id"], "puzzle": {}}
     for p in spec["puzzle"]:
         susunan, jejak, isi_ke_id = {}, {}, {}
-        indent_tidak_sah = sintaks_salah = 0
+        sintaks_salah = 0
+        hitung = {"indentasiTidakSah": 0}
         awal = p.get("kodeAwal", [])
         prefiks = "".join(b + "\n" for b in awal)
-        for kunci, kode, urut in susunan_semua(p):
-            if indentasi_sah(kode) is not None:
-                indent_tidak_sah += 1
-                continue
+        for kunci, kode, urut in susunan_semua(p, hitung):
             baris_sintaks = baris_sintaks_salah(urut)
             if baris_sintaks is not None:
                 try:
@@ -290,6 +321,7 @@ def proses(spec_path, out_dir):
         benar = [k for k, v in susunan.items() if jejak[v]["hasil"] == "BENAR"]
         if not benar:
             raise SystemExit(f"{p['id']}: tidak ada susunan BENAR")
+        indent_tidak_sah = hitung["indentasiTidakSah"]
         if sintaks_salah and not any(a["cocok"].get("galat") == "SyntaxError" for a in p["umpanBalik"]):
             raise SystemExit(f"{p['id']}: ada blok sintaksSalah tetapi tidak ada aturan umpanBalik galat SyntaxError")
         statistik = {"susunan": len(susunan), "jejakBerbeda": len(jejak),
