@@ -6,6 +6,8 @@
     <string name="kembali">Kembali</string>
     <string name="lanjut">Lanjut</string>
     <string name="cd_pyt">Pyt, naga kecil</string>
+    <string name="meter_tenaga_label">Tenaga</string>
+    <string name="meter_tenaga_cd">Tenaga sayap Pyt: %1$d</string>
 
     <!-- Loading -->
     <string name="loading_teks">Menyiapkan sarang…</string>

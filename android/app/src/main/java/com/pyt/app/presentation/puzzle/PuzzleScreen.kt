@@ -85,6 +85,7 @@ import com.pyt.app.presentation.component.garisPutus
 import com.pyt.app.presentation.component.kodeBerwarna
 import com.pyt.app.presentation.component.teksBerkode
 import com.pyt.app.presentation.gamifikasi.GetarSaatSalah
+import com.pyt.app.presentation.peragaan.MeterTenagaPanggung
 import com.pyt.app.presentation.peragaan.PanggungLevel
 import com.pyt.app.ui.theme.PytBayangan
 import com.pyt.app.ui.theme.PytBentuk
@@ -198,6 +199,10 @@ fun PuzzleIsi(state: PuzzleUiState, aksi: AksiPuzzle) {
             modifier = Modifier.statusBarsPadding().padding(top = 6.dp),
             warnaProgres = if (state.benar) PytWarna.sukses else PytWarna.primer,
         )
+        state.nilaiMeter?.takeUnless { menyusun || state.petunjukTampil }?.let { n ->
+            // Di bawah bilah atas, sisi kanan panggung (Pyt terbang di sisi kiri tebing).
+            MeterTenagaPanggung(n, Modifier.align(Alignment.TopEnd).padding(top = 64.dp + atasStatus, end = 16.dp))
+        }
         if (menyusun) {
             AreaSusun(state, aksi, seret, Modifier.padding(top = 278.dp + atasStatus))
         } else {

@@ -45,6 +45,8 @@ data class KeadaanPeragaan(
     /** Nomor baris -> chip. */
     val chip: Map<Int, Chip> = emptyMap(),
     val balon: String? = null,
+    /** Nilai terakhir setiap variabel (teks tampilan), mis. untuk meter tenaga L11. */
+    val variabel: Map<String, String> = emptyMap(),
     val tidakBerhenti: Boolean = false,
     val selesai: Boolean = false,
 ) {

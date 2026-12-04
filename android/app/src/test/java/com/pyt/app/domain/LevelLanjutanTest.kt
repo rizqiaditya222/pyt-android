@@ -114,7 +114,13 @@ class LevelLanjutanTest {
             assertTrue("$k", akhir!!.selesai)
             assertEquals("$k", k.puzzle.jumlahBaris, akhir!!.statusBaris.size)
             val diharapkan = k.jejak.peristiwa.filter { it.jenis == JenisPeristiwa.PERINTAH }.map { it.nilai }
-            assertEquals("$k", diharapkan, aksi)
+            if (k.jejak.hasil == Hasil.BATAS_LANGKAH) {
+                // Jejak menyimpan 5 putaran, aplikasi memeragakan PUTARAN_TIDAK_BERHENTI (docs/05).
+                assertTrue("$k", akhir!!.tidakBerhenti)
+                assertEquals("$k", diharapkan.take(aksi.size), aksi)
+            } else {
+                assertEquals("$k", diharapkan, aksi)
+            }
         }
     }
 

@@ -29,7 +29,9 @@ class PemutarPeragaan(
                     ubah(k.copy(statusBaris = k.statusBaris.berjalanDi(l.baris)))
                     delay(durasi.sorotMs)
                 }
-                is Langkah.Nilai -> ubah(k.copy(chip = k.chip + (l.baris to Chip.Variabel(l.nama, l.teks))))
+                is Langkah.Nilai -> ubah(
+                    k.copy(chip = k.chip + (l.baris to Chip.Variabel(l.nama, l.teks)), variabel = k.variabel + (l.nama to l.teks)),
+                )
                 is Langkah.Bicara -> {
                     ubah(k.copy(chip = k.chip + (l.baris to Chip.Keluaran(l.teks)), balon = l.teks))
                     panggung.bicara(true)

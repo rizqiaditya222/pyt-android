@@ -1,0 +1,337 @@
+{
+  "id": "L10",
+  "bab": 4,
+  "urutan": 10,
+  "judul": "Belajar Terbang",
+  "konsep": "Perulangan while",
+  "adeganPembuka": [
+    {
+      "pembicara": "Narator",
+      "teks": "Di Tebing Angin ada langkan batu, tiga kepakan di atas tanah. Pyt belum pernah terbang setinggi itu."
+    },
+    {
+      "pembicara": "Pyt",
+      "teks": "Aku akan terus mengepak selama belum cukup tinggi. Bantu aku berlatih dulu, ya!"
+    }
+  ],
+  "adeganPenutup": [
+    {
+      "pembicara": "Pyt",
+      "teks": "Aku bisa terbang!"
+    }
+  ],
+  "puzzle": [
+    {
+      "id": "L10-P1",
+      "misi": {
+        "judul": "Terbang ke Langkan",
+        "teks": "Suruh Pyt mengepak selama tingginya masih di bawah 3. Setiap kepakan menambah tinggi 1. Setelah itu, Pyt hinggap di langkan.",
+        "perintahBaru": [
+          {
+            "kode": "while tinggi < 3:",
+            "arti": "ulangi selama kondisinya True"
+          },
+          {
+            "kode": "pyt.kepak()",
+            "arti": "Pyt mengepak naik satu tingkat"
+          },
+          {
+            "kode": "pyt.hinggap()",
+            "arti": "Pyt hinggap"
+          }
+        ]
+      },
+      "instruksi": "Pilih tanda perbandingan, lalu susun isi perulangan",
+      "jumlahBaris": 5,
+      "indentMaksimal": 1,
+      "blok": [
+        {
+          "id": "b1",
+          "kode": "tinggi = 0",
+          "indent": 0
+        },
+        {
+          "id": "b2",
+          "kode": "while tinggi __ 3:",
+          "indent": 0,
+          "rumpang": {
+            "pilihan": [
+              "<",
+              "<="
+            ],
+            "jawaban": "<"
+          }
+        },
+        {
+          "id": "b3",
+          "kode": "pyt.kepak()",
+          "indent": 1
+        },
+        {
+          "id": "b4",
+          "kode": "tinggi = tinggi + 1",
+          "indent": 1
+        },
+        {
+          "id": "b5",
+          "kode": "pyt.hinggap()",
+          "indent": 0
+        }
+      ],
+      "pengecoh": [
+        {
+          "id": "d1",
+          "kode": "if tinggi < 3:"
+        },
+        {
+          "id": "d2",
+          "kode": "tinggi = tinggi - 1"
+        }
+      ],
+      "target": {
+        "aksi": [
+          "kepak",
+          "kepak",
+          "kepak",
+          "hinggap"
+        ]
+      },
+      "petunjuk": [
+        "`while` mengulang selama kondisinya True. Setiap kepakan, `tinggi` harus bertambah supaya suatu saat kondisinya False dan perulangan berhenti.",
+        "1. Isi `tinggi` dengan 0 paling atas.\n2. Di dalam perulangan, Pyt mengepak lalu `tinggi` bertambah.\n3. Setelah perulangan selesai, Pyt hinggap.",
+        "langkah = 0\nwhile langkah < 2:\n    print(\"maju\")\n    langkah = langkah + 1\nprint(\"sampai\")"
+      ],
+      "umpanBalik": [
+        {
+          "cocok": {
+            "hasil": "BENAR"
+          },
+          "ekspresi": "excited",
+          "ucapan": "Aku sampai di langkan!",
+          "judul": "Berhasil!",
+          "isi": "`tinggi` bertambah 1 di setiap kepakan. Saat `tinggi` bernilai 3, kondisi `3 < 3` False, perulangan berhenti, lalu Pyt hinggap tepat di langkan."
+        },
+        {
+          "cocok": {
+            "hasil": "SALAH",
+            "aksi": [
+              "kepak",
+              "kepak",
+              "kepak",
+              "kepak",
+              "hinggap"
+            ]
+          },
+          "ekspresi": "surprised",
+          "ucapan": "Kelewatan!",
+          "judul": "Pyt mengepak empat kali",
+          "isi": "`<=` masih mengulang saat `tinggi` bernilai 3, jadi Pyt naik sampai tinggi 4, di atas langkan. Pakai `<`.",
+          "kesalahan": "Kondisi berhenti kelewatan"
+        },
+        {
+          "cocok": {
+            "hasil": "SALAH",
+            "aksi": [
+              "kepak",
+              "kepak",
+              "kepak",
+              "kepak"
+            ]
+          },
+          "ekspresi": "surprised",
+          "ucapan": "Kelewatan!",
+          "judul": "Pyt mengepak empat kali",
+          "isi": "`<=` masih mengulang saat `tinggi` bernilai 3, jadi Pyt naik sampai tinggi 4. Pakai `<`, lalu jangan lupa hinggap.",
+          "kesalahan": "Kondisi berhenti kelewatan"
+        },
+        {
+          "cocok": {
+            "hasil": "SALAH",
+            "aksi": [
+              "kepak",
+              "hinggap",
+              "kepak",
+              "hinggap",
+              "kepak",
+              "hinggap"
+            ]
+          },
+          "ekspresi": "surprised",
+          "ucapan": "Aduh, terpental lagi!",
+          "judul": "Pyt mencoba hinggap di setiap putaran",
+          "isi": "`pyt.hinggap()` ikut digeser ke dalam perulangan, jadi Pyt mencoba hinggap sebelum cukup tinggi. Taruh di luar, setelah perulangan.",
+          "kesalahan": "Baris sesudah perulangan ikut diulang"
+        },
+        {
+          "cocok": {
+            "hasil": "SALAH",
+            "aksi": [
+              "kepak",
+              "hinggap"
+            ]
+          },
+          "ekspresi": "surprised",
+          "ucapan": "Kok cuma sekali?",
+          "judul": "Pyt hanya mengepak sekali",
+          "isi": "Yang diulang hanya `tinggi = tinggi + 1`, jadi tinggi sudah 3 tetapi Pyt baru mengepak sekali. Geser `pyt.kepak()` ke dalam perulangan.",
+          "kesalahan": "Aksi tidak ikut diulang"
+        },
+        {
+          "cocok": {
+            "hasil": "SALAH",
+            "aksiMemuat": "hinggap"
+          },
+          "ekspresi": "surprised",
+          "ucapan": "Belum sampai langkan…",
+          "judul": "Pyt hinggap di tempat yang salah",
+          "isi": "Pyt harus mengepak tiga kali dulu, baru hinggap. Taruh `pyt.hinggap()` setelah perulangan selesai.",
+          "kesalahan": "Urutan aksi belum pas"
+        },
+        {
+          "cocok": {
+            "hasil": "GALAT",
+            "galat": "NameError"
+          },
+          "ekspresi": "confused",
+          "ucapan": "tinggi itu apa?",
+          "judul": "Pyt berhenti di baris {baris}",
+          "isi": "`tinggi` dipakai sebelum diisi (`NameError`). Taruh `tinggi = 0` paling atas, sebelum `while`.",
+          "kesalahan": "Variabel dipakai sebelum diisi"
+        },
+        {
+          "cocok": {
+            "hasil": "BATAS_LANGKAH"
+          },
+          "ekspresi": "confused",
+          "ucapan": "Kapan berhentinya?",
+          "judul": "Perulangan tidak berhenti",
+          "isi": "Kondisi `while` tidak pernah menjadi False, jadi Pyt terus mengulang sampai dihentikan. Pastikan `tinggi = tinggi + 1` ada di dalam perulangan.",
+          "kesalahan": "Perulangan tidak berhenti"
+        },
+        {
+          "cocok": {
+            "hasil": "GALAT_AWAL",
+            "galat": "IndentationError"
+          },
+          "ekspresi": "confused",
+          "ucapan": "Barisnya berantakan…",
+          "judul": "Geseran baris {baris} belum pas",
+          "isi": "Baris yang diulang digeser ke kanan satu langkah di bawah `while`. Baris sesudah `if` juga harus digeser.",
+          "kesalahan": "Geseran baris tidak pas"
+        },
+        {
+          "cocok": {
+            "hasil": "SALAH"
+          },
+          "ekspresi": "surprised",
+          "ucapan": "Aku belum sampai…",
+          "judul": "Pyt belum hinggap di langkan",
+          "isi": "Pyt harus mengepak tiga kali, lalu hinggap. Di dalam perulangan, Pyt mengepak dan `tinggi` bertambah 1.",
+          "kesalahan": "Urutan atau geseran belum pas"
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "id": "L10-S1",
+      "jenis": "tebak_output",
+      "konsep": "while",
+      "bingkai": "Aku berlatih mengepak sambil menghitung.",
+      "kode": "tinggi = 0\nwhile tinggi < 2:\n    print(\"kepak\")\n    tinggi = tinggi + 1",
+      "pilihan": [
+        "kepak\nkepak",
+        "kepak",
+        "kepak\nkepak\nkepak"
+      ],
+      "jawaban": 0,
+      "umpanBalik": "Perulangan berhenti saat `tinggi` mencapai 2."
+    },
+    {
+      "id": "L10-S2",
+      "jenis": "benar_salah",
+      "konsep": "while",
+      "bingkai": "Aku akan terus mengepak selama belum cukup tinggi.",
+      "pernyataan": "`while` terus mengulang selama kondisinya bernilai True.",
+      "jawaban": true,
+      "umpanBalik": "Berbeda dengan `for range()`, jumlah putaran `while` ditentukan oleh kondisinya."
+    },
+    {
+      "id": "L10-S3",
+      "jenis": "lacak_variabel",
+      "konsep": "while",
+      "bingkai": "Berapa kali aku naik, ya?",
+      "pertanyaan": "Berapa kali isi perulangan berjalan?",
+      "kode": "tinggi = 0\nwhile tinggi < 3:\n    tinggi = tinggi + 1",
+      "pilihan": [
+        "3",
+        "2",
+        "4"
+      ],
+      "jawaban": 0,
+      "verifikasi": {
+        "hitungBaris": 3
+      },
+      "umpanBalik": "`tinggi` menjadi 1, 2, lalu 3. Saat 3 < 3 bernilai False, perulangan berhenti."
+    },
+    {
+      "id": "L10-S4",
+      "jenis": "tebak_output",
+      "konsep": "while",
+      "bingkai": "Kalau tandanya `<=`, aku naik sampai mana?",
+      "kode": "tinggi = 0\nwhile tinggi <= 2:\n    tinggi = tinggi + 1\nprint(tinggi)",
+      "pilihan": [
+        "3",
+        "2",
+        "0"
+      ],
+      "jawaban": 0,
+      "umpanBalik": "`<=` masih mengizinkan putaran saat `tinggi` bernilai 2, jadi akhirnya 3."
+    },
+    {
+      "id": "L10-S5",
+      "jenis": "cari_bug",
+      "konsep": "while",
+      "bingkai": "Sayapku pegal, aku tidak berhenti mengepak!",
+      "pertanyaan": "Kode ini tidak pernah berhenti.",
+      "kode": "tinggi = 0\nwhile tinggi < 3:\n    pyt.kepak()\ntinggi = tinggi + 1",
+      "barisSalah": 4,
+      "perbaikan": "tinggi = 0\nwhile tinggi < 3:\n    pyt.kepak()\n    tinggi = tinggi + 1",
+      "harapan": {
+        "aksi": [
+          "kepak",
+          "kepak",
+          "kepak"
+        ]
+      },
+      "umpanBalik": "Baris 4 tidak menjorok, jadi `tinggi` tidak pernah bertambah di dalam perulangan dan kondisinya selalu True."
+    },
+    {
+      "id": "L10-S6",
+      "jenis": "isi_rumpang",
+      "konsep": "while",
+      "bingkai": "Aku mau mengepak tepat tiga kali.",
+      "pertanyaan": "Agar Pyt mengepak tepat 3 kali, isi dengan:",
+      "kode": "tinggi = 0\nwhile tinggi __ 3:\n    pyt.kepak()\n    tinggi = tinggi + 1",
+      "pilihan": [
+        "<",
+        "<=",
+        ">"
+      ],
+      "jawaban": 0,
+      "harapan": {
+        "aksi": [
+          "kepak",
+          "kepak",
+          "kepak"
+        ]
+      },
+      "umpanBalik": "`<=` membuat 4 kepakan, dan `>` membuat perulangan tidak berjalan sama sekali."
+    },
+    {
+      "id": "L10-S7",
+      "jenis": "misi",
+      "puzzle": "L10-P1"
+    }
+  ]
+}

@@ -23,6 +23,7 @@ import com.pyt.app.domain.usecase.UmpanBalikTampil
 import com.pyt.app.presentation.component.SumberSeret
 import com.pyt.app.presentation.navigation.Rute
 import com.pyt.app.presentation.peragaan.KendaliScene
+import com.pyt.app.presentation.peragaan.MeterTenaga
 import com.pyt.app.presentation.peragaan.PanggungRive
 import com.pyt.app.presentation.peragaan.RiveKontrak
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -60,6 +61,8 @@ data class PuzzleUiState(
     val inputPanggung: Map<String, Boolean> = emptyMap(),
     val scenePanggung: KendaliScene = KendaliScene(),
     val versiPanggung: Int = 0,
+    /** Variabel yang ditampilkan sebagai meter tenaga di panggung (L11), `null` bila tidak ada. */
+    val variabelMeter: String? = null,
     /** Baris tetap dari lingkungan (mis. `angka = 7`), tampil di atas baris susunan. */
     val kodeAwal: List<String> = emptyList(),
     val umpanBalik: UmpanBalikTampil? = null,
@@ -73,6 +76,9 @@ data class PuzzleUiState(
     val navigasi: NavigasiPuzzle? = null,
 ) {
     val benar: Boolean get() = umpanBalik?.hasil == Hasil.BENAR
+
+    /** Nilai meter tenaga saat ini: tampil sejak variabelnya diisi selama peragaan dan hasil. */
+    val nilaiMeter: Int? get() = variabelMeter?.let { MeterTenaga.nilai(keadaan?.variabel?.get(it)) }
 
     /** Bilah progres: soal selesai / jumlah soal (keputusan K2). */
     val progres: Float get() = (if (benar) nomorSoal else nomorSoal - 1).toFloat() / jumlahSoal
@@ -92,7 +98,11 @@ class PuzzleViewModel @Inject constructor(
     private val soal: Int = simpan[Rute.ARG_SOAL] ?: 0
 
     private val _state = MutableStateFlow(
-        PuzzleUiState(nomorSoal = soal + 1, artboard = RiveKontrak.Artboard.PANGGUNG[levelId] ?: RiveKontrak.Artboard.PANGGUNG_LEVEL1),
+        PuzzleUiState(
+            nomorSoal = soal + 1,
+            artboard = RiveKontrak.Artboard.PANGGUNG[levelId] ?: RiveKontrak.Artboard.PANGGUNG_LEVEL1,
+            variabelMeter = MeterTenaga.variabel(levelId),
+        ),
     )
     val state: StateFlow<PuzzleUiState> = _state.asStateFlow()
 
