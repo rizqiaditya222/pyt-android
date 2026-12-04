@@ -86,7 +86,7 @@ Bila `selesai`, server menandai level SELESAI dan membuka level berikutnya (TERB
 
 Level tanpa baris `progres_level` dianggap terkunci, kecuali L01 yang selalu terbuka. Telur bab dihitung dari jumlah level selesai per bab, tidak disimpan.
 
-Fase 1 menyimpan jejak per level sebagai satu JSONB karena datanya kecil. Kalau nanti satu level punya ratusan ribu susunan, pecah menjadi tabel `jejak` dan `susunan` [tentukan saat level 9 atau 12 dikerjakan].
+Jejak per level disimpan sebagai satu JSONB. **Diputuskan 2026-12-04 (M9, K22):** tetap satu JSONB walau L09–L12 lebih besar (L09 3,7 MB, L12 3 MB setelah blok `sintaksSalah` dinilai lokal). `GET /level/:id/jejak` dikirim gzip bila klien memintanya (dikompres sekali per versi, disimpan di memori), dan assets APK sudah terkompres.
 
 Migrasi memakai berkas SQL berurutan (mis. node-pg-migrate). `npm run seed` membaca `data/spec/*.json` dan `data/generated/*.jejak.json` lalu meng-upsert `bab`, `level`, dan `jejak_level`.
 
