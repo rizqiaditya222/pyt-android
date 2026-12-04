@@ -19,8 +19,8 @@ object DataUji {
     val folderData = File(System.getProperty("pyt.dataDir") ?: error("pyt.dataDir tidak diset"))
     val levelFase1 = listOf("L01", "L02")
 
-    /** Level yang datanya sudah dibuat (L09–L12 menunggu animasi Rive). */
-    val levelTersedia = listOf("L01", "L02", "L03", "L04", "L05", "L06", "L07", "L08")
+    /** Level yang datanya sudah dibuat (L10–L12 menyusul di M9). */
+    val levelTersedia = listOf("L01", "L02", "L03", "L04", "L05", "L06", "L07", "L08", "L09")
 
     /** Statistik precompute per puzzle, dibaca langsung dari JSON. */
     fun statistik(id: String, puzzleId: String): Map<String, Int> =

@@ -18,6 +18,7 @@ import app.rive.runtime.kotlin.RiveAnimationView
 import app.rive.runtime.kotlin.core.Alignment
 import app.rive.runtime.kotlin.core.Fit
 import app.rive.runtime.kotlin.core.Loop
+import app.rive.runtime.kotlin.core.ViewModelInstance
 
 private const val TAG = "RiveArtboard"
 
@@ -39,8 +40,13 @@ fun RiveArtboard(
     fit: Fit = Fit.CONTAIN,
     alignment: Alignment = Alignment.CENTER,
     ekspresi: String? = null,
-    /** Properti enum View Model lain, mis. [RiveKontrak.PYT_DIAM] untuk artboard ber-`Dragon`. */
+    /**
+     * Properti enum View Model lain, mis. [RiveKontrak.PYT_DIAM]. Di artboard `Scene` (level 9–12) nama tanpa
+     * jalur diarahkan ke Pyt bersarang (`activity` → `Pyt/activity`).
+     */
     properti: Map<String, String> = emptyMap(),
+    /** Properti Number View Model, mis. `posisi` di `Scene`. */
+    angka: Map<String, Float> = emptyMap(),
     input: Map<String, Boolean> = emptyMap(),
     /**
      * Trigger View Model: nama → hitungan. Trigger ditembak setiap kali hitungannya naik,
@@ -71,7 +77,8 @@ fun RiveArtboard(
         },
         update = { v ->
             val semua = if (ekspresi != null) properti + (RiveKontrak.ViewModel.PROPERTI_EKSPRESI to ekspresi) else properti
-            terapan.enum(v, semua)
+            terapan.enum(v, if (artboard in RiveKontrak.Scene.ARTBOARD) semua.mapKeys { RiveKontrak.Scene.jalurPyt(it.key) } else semua)
+            terapan.angka(v, angka)
             terapan.input(v, input)
             terapan.pemicu(v, pemicu)
             terapan.jeda(v, jeda)
@@ -86,6 +93,7 @@ private class Terapan {
     private val inputTerakhir = mutableMapOf<String, Boolean>()
     private var jedaTerakhir = false
     private val pemicuTerakhir = mutableMapOf<String, Int>()
+    private val angkaTerakhir = mutableMapOf<String, Float>()
 
     fun enum(v: RiveAnimationView, nilai: Map<String, String>) {
         val berubah = nilai.filter { (nama, n) -> enumTerakhir[nama] != n }
@@ -97,13 +105,28 @@ private class Terapan {
             return
         }
         berubah.forEach { (nama, n) ->
-            runCatching { vmi.getEnumProperty(nama).value = n }
+            runCatching { vmi.bersarang(nama).let { (induk, p) -> induk.getEnumProperty(p).value = n } }
                 .onSuccess { enumTerakhir[nama] = n }
                 .onFailure {
                     // Catat sekali agar tidak dicoba ulang setiap recomposition.
                     enumTerakhir[nama] = n
                     Log.w(TAG, "Properti '$nama'='$n' tidak bisa diterapkan", it)
                 }
+        }
+    }
+
+    fun angka(v: RiveAnimationView, nilai: Map<String, Float>) {
+        val berubah = nilai.filter { (nama, n) -> angkaTerakhir[nama] != n }
+        if (berubah.isEmpty()) return
+        val vmi = v.stateMachines.firstOrNull()?.viewModelInstance
+        if (vmi == null) {
+            v.post { angka(v, nilai) }
+            return
+        }
+        berubah.forEach { (nama, n) ->
+            angkaTerakhir[nama] = n
+            runCatching { vmi.getNumberProperty(nama).value = n }
+                .onFailure { Log.w(TAG, "Properti angka '$nama'=$n tidak bisa diterapkan", it) }
         }
     }
 
@@ -137,4 +160,10 @@ private class Terapan {
         runCatching { if (jeda) v.pause() else v.play(Loop.AUTO, app.rive.runtime.kotlin.core.Direction.AUTO, true) }
             .onFailure { Log.w(TAG, "Gagal mengubah jeda", it) }
     }
+}
+
+/** View Model induk dan nama properti untuk jalur `A/B/nama` (View Model bersarang, mis. `Pyt/expression`). */
+private fun ViewModelInstance.bersarang(jalur: String): Pair<ViewModelInstance, String> {
+    val bagian = jalur.split('/')
+    return bagian.dropLast(1).fold(this) { vm, nama -> vm.getInstanceProperty(nama) } to bagian.last()
 }

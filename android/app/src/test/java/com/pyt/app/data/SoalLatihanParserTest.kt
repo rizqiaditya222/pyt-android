@@ -42,7 +42,7 @@ class SoalLatihanParserTest {
             assertEquals(id, l.puzzle.single().id, (misi as SoalMisi).puzzleId)
             assertTrue(id, l.soal.dropLast(1).all { it is SoalLatihan })
         }
-        assertEquals(48, semuaSoal.count { it is SoalLatihan })
+        assertEquals(6 * level.size, semuaSoal.count { it is SoalLatihan })
     }
 
     /** Sebaran tipe per level sama dengan tabel di docs/Susunan_Soal_12_Level.md. */
@@ -58,6 +58,10 @@ class SoalLatihanParserTest {
             "L06" to listOf(4, 1, 0, 1, 0, 0),
             "L07" to listOf(3, 1, 1, 0, 1, 0),
             "L08" to listOf(2, 1, 1, 1, 0, 1),
+            "L09" to listOf(3, 0, 0, 2, 1, 0),
+            "L10" to listOf(2, 1, 1, 1, 1, 0),
+            "L11" to listOf(3, 0, 0, 1, 1, 1),
+            "L12" to listOf(2, 1, 1, 1, 1, 0),
         )
         level.forEach { (id, l) ->
             val s = l.soal

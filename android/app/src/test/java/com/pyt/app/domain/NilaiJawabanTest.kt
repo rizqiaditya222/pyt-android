@@ -52,7 +52,8 @@ class NilaiJawabanTest {
                 diperiksa++
             }
         }
-        assertEquals(46, diperiksa)
+        // 6 soal per level, dikurangi satu susun blok di L02, L08, dan L11 (Susunan Soal §Sebaran).
+        assertEquals(6 * DataUji.levelTersedia.size - DataUji.levelTersedia.count { it in setOf("L02", "L08", "L11") }, diperiksa)
     }
 
     /** Setiap susunan di tabel jejak latihan dinilai sesuai hasil precompute. */

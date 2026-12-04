@@ -22,6 +22,7 @@ import com.pyt.app.domain.usecase.SusunLangkahPeragaan
 import com.pyt.app.domain.usecase.UmpanBalikTampil
 import com.pyt.app.presentation.component.SumberSeret
 import com.pyt.app.presentation.navigation.Rute
+import com.pyt.app.presentation.peragaan.KendaliScene
 import com.pyt.app.presentation.peragaan.PanggungRive
 import com.pyt.app.presentation.peragaan.RiveKontrak
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -57,6 +58,7 @@ data class PuzzleUiState(
     /** Artboard panggung level dan input Rive yang sedang menyala (docs/04). */
     val artboard: String = RiveKontrak.Artboard.PANGGUNG_LEVEL1,
     val inputPanggung: Map<String, Boolean> = emptyMap(),
+    val scenePanggung: KendaliScene = KendaliScene(),
     val versiPanggung: Int = 0,
     /** Baris tetap dari lingkungan (mis. `angka = 7`), tampil di atas baris susunan. */
     val kodeAwal: List<String> = emptyList(),
@@ -128,6 +130,7 @@ class PuzzleViewModel @Inject constructor(
         }
         viewModelScope.launch { panggung.ekspresi.collect { e -> _state.update { it.copy(ekspresi = e) } } }
         viewModelScope.launch { panggung.input.collect { i -> _state.update { it.copy(inputPanggung = i) } } }
+        viewModelScope.launch { panggung.scene.collect { k -> _state.update { it.copy(scenePanggung = k) } } }
         viewModelScope.launch { panggung.versi.collect { v -> _state.update { it.copy(versiPanggung = v) } } }
     }
 

@@ -170,6 +170,7 @@ fun PuzzleIsi(state: PuzzleUiState, aksi: AksiPuzzle) {
             tinggi = (if (menyusun) 300.dp else 330.dp) + atasStatus,
             artboard = state.artboard,
             input = state.inputPanggung,
+            scene = state.scenePanggung,
             versi = state.versiPanggung,
             tampilkanPyt = !state.petunjukTampil,
         )

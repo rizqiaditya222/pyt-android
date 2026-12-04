@@ -39,7 +39,7 @@ object RiveKontrak {
         /** Panggung level 1 dan 2 (dulu `level1`). */
         const val PANGGUNG_LEVEL1 = "level1&2"
 
-        /** Panggung per level (id level -> artboard). Level 3–12 belum dipakai di fase 1. */
+        /** Panggung per level (id level -> artboard). Level 9–12 memakai View Model `Scene` ([Scene]). */
         val PANGGUNG = mapOf(
             "L01" to PANGGUNG_LEVEL1,
             "L02" to PANGGUNG_LEVEL1,
@@ -133,6 +133,33 @@ object RiveKontrak {
         /** View Model `Efek` milik `anim_fx_confetti` dan `anim_fx_peti`. */
         const val EFEK = "Efek"
         const val TRIGGER_MULAI = "mulai"
+    }
+
+    /**
+     * View Model `Scene` panggung level 9–12 (docs/04 §Kontrak panggung level 9–12). Pyt bersarang di properti
+     * [PYT], jadi ekspresi dan aktivitasnya diatur lewat jalur `Pyt/expression` dan `Pyt/activity`.
+     */
+    object Scene {
+        const val POSISI = "posisi"
+        const val SAPA = "sapa"
+        const val MENTOK = "mentok"
+        const val HINGGAP = "hinggap"
+        const val KEPAK_DI_TEMPAT = "kepakDiTempat"
+        const val PYT = "Pyt"
+
+        /** Artboard yang Pyt-nya bersarang di `Scene.Pyt`. Level 6 juga ber-`Scene`, tetapi belum diuji. */
+        val ARTBOARD = setOf("level 9", "level 10 & 11", "level 12")
+
+        /** Jenis adegan untuk level 9–12, `null` untuk level lain. */
+        fun adegan(levelId: String): AdeganScene.Jenis? = when (levelId) {
+            "L09" -> AdeganScene.Jenis.POHON
+            "L10", "L11" -> AdeganScene.Jenis.LANGKAH
+            "L12" -> AdeganScene.Jenis.TEBING
+            else -> null
+        }
+
+        /** Jalur properti Pyt (`expression` → `Pyt/expression`). Nama yang sudah berjalur dibiarkan. */
+        fun jalurPyt(properti: String) = if ('/' in properti) properti else "$PYT/$properti"
     }
 
     /** Nilai enum `Expression`. Nilai umpan balik di data level memakai nama yang sama. */

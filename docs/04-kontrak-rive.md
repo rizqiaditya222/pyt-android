@@ -210,6 +210,7 @@ Perubahan adegan:
 
 - `level 12`: Rin berdiri di rumput puncak tebing, sisi kanan (`rin_pos` x 348, y 78), menghadap Pyt. Pyt hinggap di sisi kiri puncak (`pyt_aksi` x +105 dari posisi tinggi 3), jadi keduanya berdampingan. Pyt menyapa Rin dari tinggi 2, sebelum sampai di puncak.
 - `level 10 & 11`: View Model diganti dari `Dragon` ke `Scene` (Pyt bersarang terikat ke `Scene.Pyt`), supaya ketiga panggung punya kontrak yang sama. Satu artboard dipakai untuk L10 dan L11. Meter tenaga L11 tetap dari Compose.
+- Di aplikasi (M9): `AdeganScene` menerjemahkan perintah ke `posisi`/trigger sambil mengingat posisi Pyt (sudah di langkan/puncak: `kepak` = `kepakDiTempat`; tinggi 4: `kepak` = `kepakDiTempat`; pohon 3: `jalan` = `mentok`). Aplikasi menunggu durasi di tabel ditambah 200 ms. Ekspresi dan `activity` Pyt diatur lewat jalur `Pyt/expression` dan `Pyt/activity` (`RiveArtboard` menelusuri View Model bersarang). Coba lagi memuat ulang artboard.
 - Diuji dengan simulator state machine di editor (semua jalur L10–L12, termasuk exit time). L09 diperiksa strukturnya karena simulator tertahan mode Animate di editor. Perlu uji dinamis di perangkat dengan `RiveInspectorActivity`.
 
 ## Artboard aset animasi (dibuat 2026-12-03, `Aset_Visual.md` P1)

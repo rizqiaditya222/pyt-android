@@ -1,0 +1,185 @@
+{
+  "id": "L09",
+  "bab": 3,
+  "urutan": 9,
+  "judul": "Menghitung Pohon",
+  "konsep": "Pola akumulator",
+  "adeganPembuka": [
+    {"pembicara": "Narator", "teks": "Di seberang sungai berdiri tiga pohon. Kai, saudara Pyt yang berkacamata, menunggu di pohon ketiga."},
+    {"pembicara": "Pyt", "teks": "Aku mau menghitung pohon sampai ke Kai. Bantu aku berlatih dulu, ya!"}
+  ],
+  "adeganPenutup": [
+    {"pembicara": "Pyt", "teks": "Tiga pohon, dan ini Kai!"}
+  ],
+  "puzzle": [
+    {
+      "id": "L09-P1",
+      "misi": {
+        "judul": "Hitung Sampai Kai",
+        "teks": "Suruh Pyt berjalan melewati tiga pohon sambil menghitung. Setelah sampai, Pyt menyebut jumlah pohonnya, lalu menyapa Kai.",
+        "perintahBaru": [
+          {"kode": "jumlah = jumlah + 1", "arti": "tambah satu ke isi jumlah"},
+          {"kode": "pyt.sapa()", "arti": "Pyt menyapa"}
+        ]
+      },
+      "instruksi": "Pilih jumlah ulangan, lalu susun hitungan di dalam perulangan",
+      "jumlahBaris": 6,
+      "indentMaksimal": 1,
+      "blok": [
+        {"id": "b1", "kode": "jumlah = 0", "indent": 0},
+        {"id": "b2", "kode": "for i in range(__):", "indent": 0, "rumpang": {"pilihan": ["2", "3", "4"], "jawaban": "3"}},
+        {"id": "b3", "kode": "pyt.jalan()", "indent": 1},
+        {"id": "b4", "kode": "jumlah = jumlah + 1", "indent": 1},
+        {"id": "b5", "kode": "print(jumlah)", "indent": 0},
+        {"id": "b6", "kode": "pyt.sapa()", "indent": 0}
+      ],
+      "pengecoh": [
+        {"id": "d1", "kode": "jumlah = 0", "kunci": "b1"}
+      ],
+      "target": {
+        "urutan": ["aksi:jalan", "aksi:jalan", "aksi:jalan", "bicara:3", "aksi:sapa"]
+      },
+      "petunjuk": [
+        "Pyt berjalan ke tiga pohon. Hitungan dimulai dari 0 sekali saja, sebelum Pyt berjalan.",
+        "1. Isi `jumlah` dengan 0 paling atas.\n2. Di dalam perulangan, Pyt berjalan lalu menambah hitungan.\n3. Setelah perulangan, sebut `jumlah`, lalu sapa Kai.",
+        "apel = 0\nfor i in range(2):\n    apel = apel + 1\nprint(apel)"
+      ],
+      "umpanBalik": [
+        {
+          "cocok": {"hasil": "BENAR"},
+          "ekspresi": "excited",
+          "ucapan": "Tiga pohon. Hai, Kai!",
+          "judul": "Berhasil!",
+          "isi": "`jumlah` dimulai dari 0 dan bertambah 1 di setiap putaran, jadi setelah tiga putaran isinya 3. Pyt menyebutnya, lalu menyapa Kai."
+        },
+        {
+          "cocok": {"hasil": "SALAH", "keluaran": ["1"]},
+          "ekspresi": "surprised",
+          "ucapan": "Kok cuma satu?",
+          "judul": "Pyt hanya menyebut 1",
+          "isi": "`jumlah = 0` di dalam perulangan membuat hitungan mulai dari nol lagi di setiap putaran. Taruh sekali saja di atas `for`.",
+          "kesalahan": "Nilai awal ditaruh di dalam perulangan"
+        },
+        {
+          "cocok": {"hasil": "SALAH", "aksi": ["jalan", "jalan", "sapa"]},
+          "ekspresi": "surprised",
+          "ucapan": "Kai mana, ya?",
+          "judul": "Pyt berhenti di pohon 2",
+          "isi": "`range(2)` hanya mengulang dua kali. Pohonnya ada tiga, jadi pakai `range(3)`.",
+          "kesalahan": "Jumlah ulangan kurang"
+        },
+        {
+          "cocok": {"hasil": "SALAH", "aksi": ["jalan", "jalan", "jalan", "jalan", "sapa"]},
+          "ekspresi": "surprised",
+          "ucapan": "Pohonnya sudah habis!",
+          "judul": "Pyt berjalan empat kali",
+          "isi": "`range(4)` membuat Pyt berjalan empat kali, padahal pohonnya hanya tiga. Pakai `range(3)`.",
+          "kesalahan": "Jumlah ulangan berlebih"
+        },
+        {
+          "cocok": {"hasil": "SALAH", "aksi": ["jalan", "jalan", "jalan", "sapa"]},
+          "ekspresi": "surprised",
+          "ucapan": "Jadi, berapa pohonnya?",
+          "judul": "Kai sudah disapa, hitungannya belum pas",
+          "isi": "Pyt menyebut `jumlah` sekali saja, setelah perulangan selesai dan sebelum menyapa Kai.",
+          "kesalahan": "Posisi print belum pas"
+        },
+        {
+          "cocok": {"hasil": "GALAT", "galat": "NameError"},
+          "ekspresi": "confused",
+          "ucapan": "jumlah itu apa?",
+          "judul": "Pyt berhenti di baris {baris}",
+          "isi": "`jumlah` dipakai sebelum diisi (`NameError`). Taruh `jumlah = 0` paling atas, sebelum perulangan.",
+          "kesalahan": "Variabel dipakai sebelum diisi"
+        },
+        {
+          "cocok": {"hasil": "GALAT_AWAL", "galat": "IndentationError"},
+          "ekspresi": "confused",
+          "ucapan": "Barisnya berantakan…",
+          "judul": "Geseran baris {baris} belum pas",
+          "isi": "Baris yang diulang digeser ke kanan satu langkah di bawah `for`.",
+          "kesalahan": "Geseran baris tidak pas"
+        },
+        {
+          "cocok": {"hasil": "SALAH"},
+          "ekspresi": "surprised",
+          "ucapan": "Urutannya aneh…",
+          "judul": "Urutannya belum pas",
+          "isi": "Di dalam perulangan Pyt berjalan dan menambah hitungan. Setelah perulangan selesai, Pyt menyebut `jumlah`, lalu menyapa Kai.",
+          "kesalahan": "Urutan atau geseran belum pas"
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "id": "L09-S1",
+      "jenis": "tebak_output",
+      "konsep": "akumulator",
+      "bingkai": "Aku mulai menghitung dari nol.",
+      "kode": "jumlah = 0\njumlah = jumlah + 1\nprint(jumlah)",
+      "pilihan": ["1", "0", "jumlah + 1"],
+      "jawaban": 0,
+      "umpanBalik": "Sisi kanan dihitung dulu (0 + 1), lalu hasilnya disimpan kembali ke `jumlah`."
+    },
+    {
+      "id": "L09-S2",
+      "jenis": "lacak_variabel",
+      "konsep": "akumulator",
+      "bingkai": "Setiap putaran, hitunganku bertambah.",
+      "kode": "jumlah = 0\nfor i in range(3):\n    jumlah = jumlah + 1",
+      "tabel": {"jenis": "putaran", "kolom": ["Putaran", "jumlah"], "baris": [["1", "1"], ["2", "2"], ["3", null]]},
+      "pilihan": ["3", "2", "4"],
+      "jawaban": 0,
+      "umpanBalik": "Setiap putaran menambah satu ke nilai sebelumnya."
+    },
+    {
+      "id": "L09-S3",
+      "jenis": "tebak_output",
+      "konsep": "akumulator",
+      "bingkai": "Kali ini aku menambah dua setiap putaran.",
+      "kode": "jumlah = 0\nfor i in range(4):\n    jumlah = jumlah + 2\nprint(jumlah)",
+      "pilihan": ["8", "2", "6", "4"],
+      "jawaban": 0,
+      "umpanBalik": "4 putaran, masing-masing menambah 2."
+    },
+    {
+      "id": "L09-S4",
+      "jenis": "tebak_output",
+      "konsep": "akumulator",
+      "bingkai": "Sekarang aku menyebut hitungan di setiap pohon.",
+      "kode": "jumlah = 0\nfor i in range(3):\n    jumlah = jumlah + 1\n    print(jumlah)",
+      "pilihan": ["1\n2\n3", "3", "0\n1\n2"],
+      "jawaban": 0,
+      "umpanBalik": "`print` ada di dalam perulangan, jadi nilai ditampilkan setiap putaran."
+    },
+    {
+      "id": "L09-S5",
+      "jenis": "cari_bug",
+      "konsep": "akumulator",
+      "bingkai": "Pohonnya tiga, tapi hitunganku cuma 1.",
+      "pertanyaan": "Kode ini seharusnya menghitung 3 pohon, tetapi hasilnya 1.",
+      "kode": "for i in range(3):\n    jumlah = 0\n    jumlah = jumlah + 1\nprint(jumlah)",
+      "barisSalah": 2,
+      "perbaikan": "jumlah = 0\nfor i in range(3):\n    jumlah = jumlah + 1\nprint(jumlah)",
+      "harapan": {"keluaran": ["3"]},
+      "umpanBalik": "`jumlah = 0` di dalam perulangan mengulang hitungan dari nol setiap putaran. Pindahkan ke atas, sebelum `for`."
+    },
+    {
+      "id": "L09-S6",
+      "jenis": "lacak_variabel",
+      "konsep": "akumulator",
+      "bingkai": "Kai menambahkan nomor putaran ke total.",
+      "kode": "total = 0\nfor i in range(1, 4):\n    total = total + i",
+      "tabel": {"jenis": "putaran", "kolom": ["Putaran", "i", "total"], "baris": [["1", "1", "1"], ["2", "2", "3"], ["3", "3", null]]},
+      "pilihan": ["6", "5", "3"],
+      "jawaban": 0,
+      "umpanBalik": "Yang ditambahkan adalah nilai `i` di putaran itu: 3 + 3 = 6."
+    },
+    {
+      "id": "L09-S7",
+      "jenis": "misi",
+      "puzzle": "L09-P1"
+    }
+  ]
+}

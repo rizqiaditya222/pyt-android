@@ -52,6 +52,15 @@ import com.pyt.app.domain.peragaan.DurasiPeragaan
  * Panggung tidak dimuat ulang saat mode susun, peragaan, dan hasil berganti. Karena input Rive hanya maju,
  * [versi] naik (artboard dimuat ulang) saat percobaan baru dimulai setelah ada input yang dinyalakan.
  */
+/** Nilai View Model `Scene` panggung level 9–12: properti `posisi`, hitungan trigger, dan `activity` Pyt. */
+data class KendaliScene(
+    val angka: Map<String, Float> = emptyMap(),
+    val pemicu: Map<String, Int> = emptyMap(),
+    val aktivitas: String = RiveKontrak.Aktivitas.DIAM,
+) {
+    val kosong: Boolean get() = angka.isEmpty() && pemicu.isEmpty()
+}
+
 class PanggungRive(
     private val levelId: String,
     private val durasi: DurasiPeragaan = DurasiPeragaan(),
@@ -65,7 +74,13 @@ class PanggungRive(
     private val _versi = MutableStateFlow(0)
     val versi: StateFlow<Int> = _versi.asStateFlow()
 
+    private val _scene = MutableStateFlow(KendaliScene())
+    val scene: StateFlow<KendaliScene> = _scene.asStateFlow()
+
     private val hitungan = mutableMapOf<String, Int>()
+    private var adegan = adeganBaru()
+
+    private fun adeganBaru() = RiveKontrak.Scene.adegan(levelId)?.let(::AdeganScene)
 
     override suspend fun setEkspresi(ekspresi: String) {
         _ekspresi.value = ekspresi
@@ -76,6 +91,18 @@ class PanggungRive(
 
     /** Menyalakan input Rive untuk perintah ini (bila ada), lalu menunggu durasi gerak (berkas tanpa event selesai). */
     override suspend fun aksi(perintah: String) {
+        adegan?.gerak(perintah)?.let { g ->
+            _scene.value = _scene.value.let { k ->
+                k.copy(
+                    angka = g.posisi?.let { k.angka + (RiveKontrak.Scene.POSISI to it.toFloat()) } ?: k.angka,
+                    pemicu = g.pemicu?.let { k.pemicu + (it to (k.pemicu[it] ?: 0) + 1) } ?: k.pemicu,
+                    aktivitas = g.aktivitas,
+                )
+            }
+            delay(g.durasiMs)
+            _scene.value = _scene.value.copy(aktivitas = g.setelah)
+            return
+        }
         val ke = (hitungan[perintah] ?: 0) + 1
         hitungan[perintah] = ke
         RiveKontrak.inputAksi(levelId, perintah, ke)?.let { nama -> _input.value = _input.value + (nama to true) }
@@ -93,8 +120,10 @@ class PanggungRive(
     fun reset() {
         _ekspresi.value = RiveKontrak.Ekspresi.NETRAL
         hitungan.clear()
-        if (_input.value.isNotEmpty()) {
+        adegan = adeganBaru()
+        if (_input.value.isNotEmpty() || !_scene.value.kosong) {
             _input.value = emptyMap()
+            _scene.value = KendaliScene()
             _versi.value += 1
         }
     }
@@ -118,6 +147,7 @@ fun PanggungLevel(
     modifier: Modifier = Modifier,
     artboard: String = RiveKontrak.Artboard.PANGGUNG_LEVEL1,
     input: Map<String, Boolean> = emptyMap(),
+    scene: KendaliScene = KendaliScene(),
     versi: Int = 0,
     tampilkanPyt: Boolean = true,
     lebarBalon: Dp = 220.dp,
@@ -137,13 +167,15 @@ fun PanggungLevel(
             berkas = RiveKontrak.Berkas.PYT,
             artboard = artboard,
             input = input,
+            angka = scene.angka,
+            pemicu = scene.pemicu,
             // Saat petunjuk terbuka Pyt tidak ditampilkan (docs/03), tanpa membuang instance Rive.
             modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(minOf(tinggiArtboard, tinggiAnimasi))
                 .alpha(if (tampilkanPyt) 1f else 0f),
             fit = if (penuh) Fit.COVER else Fit.FIT_WIDTH,
             alignment = if (penuh) app.rive.runtime.kotlin.core.Alignment.BOTTOM_LEFT else app.rive.runtime.kotlin.core.Alignment.BOTTOM_CENTER,
             ekspresi = ekspresi,
-            properti = RiveKontrak.PYT_DIAM,
+            properti = RiveKontrak.PYT_DIAM + (RiveKontrak.ViewModel.PROPERTI_AKTIVITAS to scene.aktivitas),
             deskripsi = stringResource(R.string.cd_pyt),
             cadangan = { PanggungCadangan(ekspresi, tampilkanPyt) },
         ) }
