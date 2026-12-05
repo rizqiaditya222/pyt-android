@@ -617,3 +617,64 @@ Jumlah susunan, NameError, dan Tidak berhenti sama dengan tabel di `docs/Alur 12
 - **Uji di perangkat** (syarat selesai M9): HP tidak terhubung di sesi ini. Perlu RiveInspector untuk `level 9`, `level 10 & 11`, `level 12`, `anim_pyt_idle`, `anim_fx_confetti`, `anim_fx_peti`, lalu L09–L12 dimainkan sampai menyapa Rin. Cek juga posisi meter tenaga dan waktu muat jejak L09/L12 di perangkat.
 - Server produksi belum di-deploy dan di-seed dengan L09–L12, jadi peta di HP masih menandai L09–L12 belum tersedia.
 - Teks L09–L12 menunggu review pemilik proyek.
+
+## Perbaikan tata letak setelah uji perangkat (2026-12-04)
+
+Dari uji L09–L12 di Infinix dan komentar pemilik proyek.
+
+### Keputusan pemilik proyek
+- Animasi soal sering tertutup balon. Pemilik proyek memilih memperpanjang artboard (bukan menurunkan soal). Kesepuluh panggung level kini 390 x 380 (docs/04). Puzzle, Latihan, dan Pembuka memakai artboard utuh dari tepi atas layar (`tinggiPanggungAlami()`, ±383 dp di layar 390 dp).
+- Pita biru (`langitLevel1`) di atas artboard pada soal studi kasus dihapus. Panggung tidak lagi lebih tinggi dari artboard.
+
+### Keputusan teknis (diputuskan Claude, ubah bila perlu)
+- Tempat balon per artboard (`RiveKontrak.Artboard.tempatBalon`): kanan atas di bawah bilah atas (bawaan), kiri atas untuk `level 6` (Mira di kanan atas), dan dinding tebing (x kanan, y 262) untuk `level 10 & 11` dan `level 12`. Pyt terbang di kiri dan tengah, hinggap di langkan kanan, dan Rin di puncak kanan, jadi hanya dinding tebing yang selalu kosong. Rencana jangkar dinamis per `mendarat` tidak diperlukan.
+- Meter tenaga L11 dipindah dari panggung ke atas jendela kode di area peragaan, rata kanan.
+- Latihan: panggung sama tinggi untuk semua jenis soal (mockup 190–250 dp terlalu sempit). Lembar soal tetap bisa digulir.
+- Beranda: Pyt memakai artboard `full` (bertubuh penuh, latar transparan) di kiri kepala, balon di kanan. `anim_pyt_idle` tidak ikut ekspor pyt.riv (artboard `anim_*` tidak ada di daftar artboard runtime), jadi tidak dipakai. Ukuran dihitung dari bagian artboard yang terisi Pyt (x 0,14–0,77, y 0,16–0,67). Tinggi kepala = sisa tinggi layar setelah kartu (262–380 dp), sehingga kartu turun mengisi ruang kosong di bawah.
+- Peta: jarak antar bab dari ±250 (setinggi awan) menjadi 90 unit. Awan berpusat di sambungan, di belakang artboard bab. Peta auto-gulir ke level aktif.
+- Beranda dan Peta membaca ulang katalog setiap status progres berubah, agar level baru dari sinkron pertama setelah cold start ikut terbaca. Sebelumnya Beranda menampilkan "semua level tuntas" sampai aplikasi dibuka ulang.
+- Temuan uji perangkat (cold start setelah L09–L12 diunduh): jejak L09 (3,7 MB) dan L12 (3,0 MB) yang tersimpan apa adanya di `jejak_cache` melebihi CursorWindow SQLite Android (2 MB), sehingga muncul `SQLiteBlobTooBigException` dan layar "Sarang belum bisa disiapkan". Perbaikan: `isi` disimpan dalam bentuk gzip + Base64 (`JejakTerkemas`, awalan `gz64:`, L09 < 1 MB) tanpa mengubah skema. Baris lama yang tidak terbaca dihapus lalu diunduh ulang tanpa ETag. Cache lama tanpa awalan tetap terbaca.
+- Peta (revisi pemilik proyek 2026-12-04): ruang langit polos 130 unit di bawah bab 4 dihapus, sehingga semak bab 4 menyentuh tepi bawah area peta di belakang kartu level. Node L12 dinaikkan ke (325, 290) agar tetap di atas kartu. Kepala Pyt di node L12 diletakkan di atas node, karena di kanan tidak muat dan di kiri menimpa L11.
+- Balon `TEBING` (L10–L12) rata bawah di kaki tebing (y 335) dan tumbuh ke atas. Pembuka dan Latihan memakai `tempatBalonDiam`: kalimatnya panjang dan Pyt diam, jadi balon tebing diganti langit kiri atas (balon pembuka L12 sebelumnya terpotong lembar).
+- Akibat panggung lebih tinggi: di soal Lacak Variabel L12, pilihan jawaban baru terlihat setelah lembar soal digulir. Di layar susun, bank blok juga perlu digulir. Belum diubah, menunggu keputusan pemilik proyek.
+
+## Beranda: Pyt sekeluarga yang bisa diketuk (2026-12-05, usulan pemilik proyek)
+
+- Kepala Beranda memakai artboard `achievement family` (429 x 340, View Model `Achievement`). Angka `collected` = 1 + telur ditemukan (1 = Pyt saja, 4 = sekeluarga). Balon sapaan dihapus, sesuai permintaan pemilik proyek. String `beranda_sapaan*` dan `BerandaUiState.semuaSelesai` dihapus.
+- Perubahan di editor Rive (file Pyt):
+  - Tiap naga dibungkus grup `lompat pyt`, `lompat mira`, `lompat rin`, dan `lompat kai`.
+  - Ada area ketuk transparan di tiap grup. Posisinya di-key di `stage 1`–`stage 4` agar mengikuti naga.
+  - Trigger baru di `Achievement`: `ketukPyt`, `ketukMira`, `ketukRin`, `ketukKai`. Listener `down` di tiap area ketuk menembak trigger itu.
+  - Empat layer baru: diam → lompat (0,7 s, dua lompatan) → diam saat animasi selesai.
+  - Tidak ada balon.
+- Artboard hanya ikut ekspor runtime bila ditandai sebagai component. `achievement family` sekarang ditandai. `anim_pyt_idle`, `anim_pyt_rayakan`, `anim_fx_confetti`, dan `anim_fx_peti` belum ditandai, jadi tidak ada di pyt.riv.
+- Pada kepala ±390 x 340 dp, Fit COVER memotong ±20 dp di kiri dan kanan. Kepala Kai (paling kanan) sebagian tertutup chip telur.
+
+## M12 · Review, Tantangan Harian, Kamus dan M13 · Peringkat, efek, audio (2026-12-05)
+
+### Keputusan pemilik proyek
+- Papan Peringkat selalu tampil, tidak menunggu liga berisi ≥ 5 pengguna (mengganti syarat K23). Satu liga untuk semua pengguna, tanpa naik/turun liga.
+- Berkas audio dari `SKRIPSI/audio` (`click.wav`, `correct.wav`, `wrong.wav`), bersumber dari mixkit.co (docs/LISENSI-ASET.md). Pemilik proyek menerima Mixkit Free License sebagai pengganti syarat CC0 di docs/08. Hanya tiga suara: level selesai tetap memakai suara benar.
+
+### Keputusan teknis (diputuskan Claude, ubah bila perlu)
+- Migrasi `004_review_tantangan.sql`: `kiriman_hasil.jenis` (LEVEL, REVIEW, TANTANGAN) dan `level_id` boleh kosong, `tantangan_harian.id_klien`, tabel `kamus`, dan indeks `xp_log(tanggal)` untuk peringkat.
+- Review (`backend/src/aturan/latihan.js`): soal "menunggu" = pernah salah dan belum dijawab benar di Review/Tantangan sesudahnya. Jawaban benar di dalam level tidak menghapusnya, karena di level soal salah selalu diulang sampai benar (K20). Prioritas: menunggu (salah terbaru dulu), konsep akurasi terendah, soal paling lama tidak muncul. Bisa disaring per bab atau per konsep (tombol Latih dan "Latih konsep ini" di Kamus).
+- Kekuatan per bab: Kuat ≥ 80 %, Sedang ≥ 50 %, selain itu Perlu latihan.
+- Tantangan Harian: level selesai ke-r (urut peta) berbobot r. Acak tetap per pengguna dan tanggal (mulberry32), jadi soal sama sepanjang hari. Terkunci sampai L01 selesai.
+- XP: Review lengkap +5, Tantangan +10 dan +10 lagi tanpa petunjuk (sekali per tanggal). Varian soal dari template tidak dibuat.
+- Nama di Peringkat = bagian lokal email (akun belum punya nama tampilan). Email tidak dikirim ke pengguna lain.
+- Audio: SoundPool, suara dipangkas dan dijadikan mono (`sfx_ketuk`, `sfx_benar`, `sfx_salah`). Level selesai memakai `sfx_benar` sampai ada suara khusus. Bisa dimatikan di Pengaturan.
+- Efek: goyang kartu dan haptic saat salah, blok masuk slot dengan haptic ringan, XP melayang di Sesi Selesai.
+
+### Perbedaan dengan mockup (design/screens/v2)
+- Review (08): ikon navigasi Latihan memakai dumbel, bukan panah putar. "Sering keliru" hanya tampil bila ada soal yang pernah salah (yang paling sering salah).
+- Tantangan (09): keterangan "dari level yang sudah kamu selesaikan", bukan "dari semua bab", sesuai aturan M12. XP mengikuti nilai server (+20 = 10 + 10 bonus tanpa petunjuk).
+- Kartu Kamus (14): tanpa diagram "Apa yang terjadi di dalam komputer", karena format kartu di docs/08 tidak memuatnya. Isi kartu dari `data/kamus`, bukan teks mockup.
+- Peringkat (04): tanpa "5 teratas naik liga" dan "Zona naik liga", karena tidak ada naik/turun liga di fase ini.
+
+### Hasil
+- Android: testDebugUnitTest lulus, lint 0 galat. Backend: 117 test lulus, lint bersih, migrasi 004 sudah dijalankan di db dev.
+
+### Belum
+- Deploy backend (migrasi 004 + seed kamus) dan uji perangkat sesuai "Selesai bila" M12.
+- Aset P2 (ikon tipe soal, lencana sisanya, potret, keadaan kosong).

@@ -94,16 +94,18 @@ View Model `ViewModel1` (instance `Instance`, tanpa properti, tidak terikat). En
 | `hatch` | 390 x 844 | `State Machine 1` | `isOpen` | `Dragon` |
 | `finish` | 390 x 387 | `State Machine 1` | – | `Dragon` |
 | `cloud` | 441 x 283 | `State Machine 1` | – | – |
-| `level1&2` | 390 x 280 | `State Machine 1` | – | `Dragon` |
-| `level3` | 390 x 280 | `State Machine 1` | `isForward`, `isRoar`, `isFinish` | `Dragon` |
-| `level4` | 390 x 280 | `State Machine 1` | `isWalking`, `isDark`, `idMiddle` | `Dragon` |
-| `level 5` | 390 x 280 | `State Machine 1` | `isLeft`, `isHalfLeft`, `isRIght`, `isHalfRight` | `Dragon` |
-| `level 6` | 390 x 280 | `State Machine 1` | `isLeft`, `isRIght`, `isMid`, `isStop`, `isCorrect` | `Scene` |
-| `level 7` | 390 x 280 | `State Machine 1` | `step1`, `step2`, `step3`, `step4`, `isRoar` | `Dragon` |
-| `level 8` | 390 x 280 | `State Machine 1` | `step1`, `step2`, `step3`, `step4`, `isRoar` | `Dragon` |
-| `level 9` | 390 x 280 | `State Machine 1` | Properti `Scene` (lihat "Kontrak panggung level 9–12") | `Scene` |
-| `level 10 & 11` | 390 x 280 | `State Machine 1` | Properti `Scene` (lihat "Kontrak panggung level 9–12") | `Scene` (dulu `Dragon`, diubah 2026-12-03) |
-| `level 12` | 390 x 280 | `State Machine 1` | Properti `Scene` (lihat "Kontrak panggung level 9–12") | `Scene` |
+| `level1&2` | 390 x 380 | `State Machine 1` | – | `Dragon` |
+| `level3` | 390 x 380 | `State Machine 1` | `isForward`, `isRoar`, `isFinish` | `Dragon` |
+| `level4` | 390 x 380 | `State Machine 1` | `isWalking`, `isDark`, `idMiddle` | `Dragon` |
+| `level 5` | 390 x 380 | `State Machine 1` | `isLeft`, `isHalfLeft`, `isRIght`, `isHalfRight` | `Dragon` |
+| `level 6` | 390 x 380 | `State Machine 1` | `isLeft`, `isRIght`, `isMid`, `isStop`, `isCorrect` | `Scene` |
+| `level 7` | 390 x 380 | `State Machine 1` | `step1`, `step2`, `step3`, `step4`, `isRoar` | `Dragon` |
+| `level 8` | 390 x 380 | `State Machine 1` | `step1`, `step2`, `step3`, `step4`, `isRoar` | `Dragon` |
+| `level 9` | 390 x 380 | `State Machine 1` | Properti `Scene` (lihat "Kontrak panggung level 9–12") | `Scene` |
+| `level 10 & 11` | 390 x 380 | `State Machine 1` | Properti `Scene` (lihat "Kontrak panggung level 9–12") | `Scene` (dulu `Dragon`, diubah 2026-12-03) |
+| `level 12` | 390 x 380 | `State Machine 1` | Properti `Scene` (lihat "Kontrak panggung level 9–12") | `Scene` |
+
+Semua panggung level diperpanjang dari 390 x 280 menjadi 390 x 380 (2026-12-04, keputusan pemilik proyek "perpanjang artboard"). Isi adegan dibungkus grup yang digeser 100 ke bawah, dan langit diperpanjang ke atas. Langit 100 unit ini memuat status bar, bilah atas soal, dan balon ucapan, jadi tokoh tidak tertutup. Layar memakai artboard utuh dari tepi atas layar, tanpa pita warna langit tambahan. Cadangan sebelum perubahan: `rive-cadangan/pyt-sebelum-langit-2026-12-04.rev` (di luar repo).
 
 View Model `Dragon` (instance `Pyt`, `Mira`, `Kai`, `Rin`):
 
@@ -293,7 +295,7 @@ Tidak ada event di kedua berkas. Setiap state machine dijalankan 6 detik tanpa i
 | Ganti ekspresi | `Dragon.expression` di artboard `level1` | Ada |
 | Mulut bicara selama balon tampil | mis. `bicara` | Belum ada. Fase 1 jalan tanpa ini: balon tampil, mulut diam |
 | Tahu kapan animasi satu langkah selesai | Rive Event, mis. `selesai` | Belum dibutuhkan untuk L01 dan L02 karena tidak ada gerak pindah tempat. Pakai durasi cadangan |
-| Posisi kepala Pyt untuk balon ucapan | Koordinat relatif tetap untuk artboard `level1` | Diukur di perangkat (M3): kiri atas balon di (232, 18) dalam koordinat artboard 390 x 280, di `PanggungRive.kt` |
+| Posisi kepala Pyt untuk balon ucapan | Koordinat relatif tetap untuk artboard `level1` | Diukur di perangkat (M3): kiri atas balon di (232, 18) dalam koordinat artboard 390 x 280. Diganti 2026-12-04: artboard 390 x 380 dan tempat balon per artboard (`RiveKontrak.Artboard.tempatBalon`) |
 | Aksi gerak (jalan, lompat, kepak, ambil) | Trigger atau properti per aksi | Mulai Level 3 |
 
 ## Pemetaan hasil ke ekspresi
@@ -345,3 +347,11 @@ Semua artboard ber-View Model `Dragon` diberi `char=pyt` dan `activity=idle` sec
 ### Masalah di berkas: intro watermark "RIVE" (selesai di berkas revisi 2026-12-02)
 
 Setiap artboard di kedua berkas diawali intro logo "RIVE" di latar hitam sekitar 0,75 detik, baru kemudian adegan tampil (`docs/rive-inspeksi/watermark_intro.png`). Ini berasal dari berkas (artboard `Watermark`, `NuRiveBrandmark01`, `NuRiveWordmark01`), kemungkinan dari ekspor Rive paket gratis. Aplikasi tidak menyembunyikan atau mengakalinya. Perlu berkas yang diekspor tanpa watermark.
+
+### `achievement family` (Beranda, 2026-12-05)
+
+| Nama | Tipe | Keterangan |
+| --- | --- | --- |
+| `collected` | Number (`Achievement`) | Jumlah naga yang tampil, 1–4 (`stage 1`–`stage 4`) |
+| `ketukPyt`, `ketukMira`, `ketukRin`, `ketukKai` | Trigger (`Achievement`) | Naga melompat dua kali (0,7 s). Ditembak listener ketuk di artboard itu sendiri, aplikasi tidak perlu menembaknya |
+| `Pyt`, `Mira`, `Kai`, `Rin` | View Model `Dragon` | Instans bawaan berkas |
