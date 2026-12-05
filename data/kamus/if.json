@@ -1,0 +1,13 @@
+{
+  "konsep": "if",
+  "level": "L04",
+  "judul": "if",
+  "ringkas": "Jalankan bila kondisi benar",
+  "penjelasan": "if memeriksa satu kondisi. Baris menjorok di bawahnya hanya dijalankan bila kondisinya True.",
+  "contoh": "menyala = True\nif menyala:\n    print(\"Jamur menyala!\")\nprint(\"Selesai\")",
+  "keluaran": [
+    "Jamur menyala!",
+    "Selesai"
+  ],
+  "ingat": "Titik dua (:) wajib ada di akhir baris if."
+}

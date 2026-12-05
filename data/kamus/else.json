@@ -1,0 +1,12 @@
+{
+  "konsep": "else",
+  "level": "L05",
+  "judul": "if / else",
+  "ringkas": "Memilih satu dari dua jalan",
+  "penjelasan": "else dijalankan saat kondisi if bernilai False. Hanya SATU dari dua blok yang dijalankan.",
+  "contoh": "arah = \"kanan\"\nif arah == \"kiri\":\n    print(\"Belok kiri\")\nelse:\n    print(\"Belok kanan\")",
+  "keluaran": [
+    "Belok kanan"
+  ],
+  "ingat": "else tidak punya kondisi, langsung diikuti titik dua."
+}

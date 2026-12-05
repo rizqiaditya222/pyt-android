@@ -1,0 +1,12 @@
+{
+  "konsep": "elif",
+  "level": "L06",
+  "judul": "elif",
+  "ringkas": "Memeriksa kondisi berikutnya",
+  "penjelasan": "elif memeriksa kondisi lain bila kondisi sebelumnya False. Kondisi diperiksa dari atas, dan hanya cabang pertama yang True yang dijalankan.",
+  "contoh": "warna = \"kuning\"\nif warna == \"merah\":\n    print(\"Berhenti\")\nelif warna == \"kuning\":\n    print(\"Pelan-pelan\")\nelse:\n    print(\"Jalan\")",
+  "keluaran": [
+    "Pelan-pelan"
+  ],
+  "ingat": "Setelah satu cabang berjalan, cabang lain dilewati."
+}

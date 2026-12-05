@@ -1,0 +1,12 @@
+{
+  "konsep": "gabung-teks",
+  "level": "L03",
+  "judul": "\"a\" + \"b\"",
+  "ringkas": "Menyambung teks",
+  "penjelasan": "Tanda + menyambung dua teks menjadi satu. Spasi tidak ditambahkan sendiri.",
+  "contoh": "nama = \"Mira\"\nprint(\"Hai, \" + nama + \"!\")",
+  "keluaran": [
+    "Hai, Mira!"
+  ],
+  "ingat": "Spasi harus ditulis di dalam kutip, misalnya \"Hai, \"."
+}

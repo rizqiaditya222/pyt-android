@@ -1,0 +1,13 @@
+{
+  "konsep": "perbandingan",
+  "level": "L05",
+  "judul": "==  !=  <  >",
+  "ringkas": "Operator perbandingan",
+  "penjelasan": "Perbandingan menghasilkan True atau False. == sama dengan, != tidak sama dengan, < kurang dari, > lebih dari.",
+  "contoh": "arah = \"kiri\"\nprint(arah == \"kiri\")\nprint(3 > 5)",
+  "keluaran": [
+    "True",
+    "False"
+  ],
+  "ingat": "Untuk membandingkan pakai ==, bukan =. Satu = artinya menyimpan."
+}

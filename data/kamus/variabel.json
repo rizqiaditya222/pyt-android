@@ -1,0 +1,13 @@
+{
+  "konsep": "variabel",
+  "level": "L01",
+  "judul": "x = 5",
+  "ringkas": "Kotak penyimpan nilai",
+  "penjelasan": "Variabel adalah nama untuk menyimpan nilai. Tanda = berarti simpan nilai di kanan ke nama di kiri, bukan sama dengan.",
+  "contoh": "nama = \"Pyt\"\numur = 1\nprint(nama)\nprint(umur)",
+  "keluaran": [
+    "Pyt",
+    "1"
+  ],
+  "ingat": "Nama variabel ditulis tanpa kutip dan tidak boleh diawali angka."
+}

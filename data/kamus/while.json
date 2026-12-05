@@ -1,0 +1,17 @@
+{
+  "konsep": "while",
+  "level": "L10",
+  "judul": "while",
+  "ringkas": "Mengulang selama kondisi benar",
+  "penjelasan": "while mengulang blok selama kondisinya True. Perulangan berhenti saat kondisinya menjadi False.",
+  "contoh": "tinggi = 0\nwhile tinggi < 3:\n    pyt.kepak()\n    tinggi = tinggi + 1\nprint(tinggi)",
+  "keluaran": [
+    "3"
+  ],
+  "aksi": [
+    "kepak",
+    "kepak",
+    "kepak"
+  ],
+  "ingat": "Pastikan ada nilai yang berubah di dalam blok. Kalau tidak, perulangan tidak pernah berhenti."
+}

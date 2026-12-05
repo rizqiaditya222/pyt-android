@@ -1,0 +1,13 @@
+{
+  "konsep": "huruf-besar-kecil",
+  "level": "L03",
+  "judul": "Pyt ≠ pyt",
+  "ringkas": "Huruf besar dan kecil dibedakan",
+  "penjelasan": "Bagi Python, huruf besar dan huruf kecil berbeda. nama dan Nama adalah dua variabel yang berbeda.",
+  "contoh": "nama = \"Pyt\"\nNama = \"Rin\"\nprint(nama)\nprint(Nama)",
+  "keluaran": [
+    "Pyt",
+    "Rin"
+  ],
+  "ingat": "print ditulis dengan huruf kecil semua. Print() akan galat."
+}

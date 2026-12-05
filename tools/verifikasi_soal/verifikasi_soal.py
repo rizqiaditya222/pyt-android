@@ -14,7 +14,9 @@ Yang diperiksa:
     kunci sama dengan nilai sel kosong, dan pengecoh berbeda;
   - cari_bug: kode asli galat atau tidak memenuhi `harapan`, `perbaikan` memenuhinya, baris yang
     diubah perbaikan adalah `barisSalah`, dan bila kode asli galat, galatnya ada di `barisSalah`;
-  - susun_blok: blok yang disusun sesuai urutan dan indentasinya menghasilkan `target.keluaran`.
+  - susun_blok: blok yang disusun sesuai urutan dan indentasinya menghasilkan `target.keluaran`;
+  - kartu Kamus (data/kamus, di samping folder spec): satu kartu per konsep, contoh kodenya berjalan
+    tanpa galat dan menghasilkan `keluaran` (dan `aksi` bila ada), dan `level` mengenalkan konsep itu.
 Bila ada yang tidak sesuai, skrip keluar dengan kode 1 dan pesan per soal.
 """
 import contextlib, difflib, io, json, os, re, sys
@@ -351,6 +353,46 @@ def periksa_level(spec):
     return pesan
 
 
+KOLOM_KAMUS = ("konsep", "level", "judul", "ringkas", "penjelasan", "contoh", "keluaran", "ingat")
+
+
+def periksa_kamus(folder, konsep_level):
+    """Kartu Kamus (docs/08 M12). `konsep_level`: konsep -> level pertama yang memakainya di soal."""
+    pesan, ada = [], set()
+    for nama in sorted(os.listdir(folder)):
+        if not nama.endswith(".json"):
+            continue
+        k = json.load(open(os.path.join(folder, nama), encoding="utf-8"))
+        konsep = k.get("konsep")
+
+        def salah(m, konsep=konsep):
+            pesan.append(f"kamus {konsep}: {m}")
+
+        kurang = [f for f in KOLOM_KAMUS if not k.get(f) and f != "keluaran"]
+        if kurang:
+            salah(f"field kosong: {', '.join(kurang)}")
+            continue
+        if konsep not in KONSEP:
+            salah("konsep tidak ada di daftar konsep")
+            continue
+        if nama != f"{konsep}.json":
+            salah(f"nama berkas seharusnya {konsep}.json")
+        if konsep in ada:
+            salah("kartu kembar")
+        ada.add(konsep)
+        if konsep in konsep_level and konsep_level[konsep] != k["level"]:
+            salah(f"level {k['level']}, padahal konsep ini pertama dipakai di {konsep_level[konsep]}")
+        r = jalankan(k["contoh"])
+        if r["hasil"] != "SELESAI":
+            salah(f"contoh tidak berjalan: {ringkas(r)}")
+        elif r["keluaran"] != k["keluaran"] or r["aksi"] != k.get("aksi", []):
+            salah(f"contoh menghasilkan {ringkas(r)}, kartu menulis keluaran={k['keluaran']} aksi={k.get('aksi', [])}")
+    for konsep in KONSEP:
+        if konsep not in ada:
+            pesan.append(f"kamus: kartu untuk {konsep} belum ada")
+    return pesan
+
+
 def berkas_dari(argumen):
     for a in argumen:
         if os.path.isdir(a):
@@ -362,13 +404,22 @@ def berkas_dari(argumen):
 
 
 def main(argumen):
-    semua, jumlah = [], 0
+    semua, jumlah, konsep_level = [], 0, {}
     for path in berkas_dari(argumen):
         spec = json.load(open(path, encoding="utf-8"))
+        for s in spec.get("soal", []):
+            if s.get("konsep") and s["konsep"] not in konsep_level:
+                konsep_level[s["konsep"]] = spec["id"]
         pesan = periksa_level(spec)
         n = sum(1 for s in spec.get("soal", []) if s.get("jenis") != "misi")
         jumlah += n
         print(f"{spec['id']}: {n} soal latihan, {'OK' if not pesan else f'{len(pesan)} masalah'}")
+        semua += pesan
+    folder_spec = next((a for a in argumen if os.path.isdir(a)), None)
+    kamus = folder_spec and os.path.join(folder_spec, "..", "kamus")
+    if kamus and os.path.isdir(kamus):
+        pesan = periksa_kamus(kamus, konsep_level)
+        print(f"Kamus: {'OK' if not pesan else f'{len(pesan)} masalah'}")
         semua += pesan
     for p in semua:
         print("  -", p)

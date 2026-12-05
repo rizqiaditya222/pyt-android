@@ -1,0 +1,12 @@
+{
+  "konsep": "akumulator",
+  "level": "L09",
+  "judul": "jumlah = jumlah + 1",
+  "ringkas": "Hitungan yang terus bertambah",
+  "penjelasan": "Untuk menghitung, mulai dari 0 lalu tambahkan 1 di setiap putaran. Nilai baru dihitung dari nilai lama.",
+  "contoh": "jumlah = 0\nfor i in range(4):\n    jumlah = jumlah + 1\nprint(jumlah)",
+  "keluaran": [
+    "4"
+  ],
+  "ingat": "Tulis nilai awal (jumlah = 0) sebelum perulangan, bukan di dalamnya."
+}

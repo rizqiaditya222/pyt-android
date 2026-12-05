@@ -1,0 +1,17 @@
+{
+  "konsep": "for-range",
+  "level": "L07",
+  "judul": "for range()",
+  "ringkas": "Mengulang sebanyak n kali",
+  "penjelasan": "for i in range(n) mengulang baris menjorok di bawahnya sebanyak n kali.",
+  "contoh": "for i in range(3):\n    pyt.lompat()\nprint(\"Sampai!\")",
+  "keluaran": [
+    "Sampai!"
+  ],
+  "aksi": [
+    "lompat",
+    "lompat",
+    "lompat"
+  ],
+  "ingat": "Baris yang tidak menjorok dijalankan sekali, setelah perulangan selesai."
+}
