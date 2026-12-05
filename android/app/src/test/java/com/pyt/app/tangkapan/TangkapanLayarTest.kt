@@ -13,9 +13,10 @@ import com.pyt.app.fixture.DataUji
 import com.pyt.app.presentation.cerita.CeritaIsi
 import com.pyt.app.presentation.loading.LoadingIsi
 import com.pyt.app.presentation.loading.LoadingUiState
-import com.pyt.app.presentation.masuk.MasukEmailIsi
+import com.pyt.app.presentation.masuk.AksiMasuk
+import com.pyt.app.presentation.masuk.MasukIsi
+import com.pyt.app.presentation.masuk.ModeMasuk
 import com.pyt.app.presentation.masuk.MasukUiState
-import com.pyt.app.presentation.masuk.PilihMasukIsi
 import com.pyt.app.presentation.misi.MisiIsi
 import com.pyt.app.presentation.misi.misiContoh
 import com.pyt.app.presentation.peta.PetaIsi
@@ -77,9 +78,12 @@ class TangkapanLayarTest {
 
     @Test fun loading() = tangkap("Loading") { LoadingIsi(LoadingUiState(progres = 0.6f)) }
 
-    @Test fun pilihMasuk() = tangkap("PilihMasuk") { PilihMasukIsi(MasukUiState(), {}, {}) }
+    @Test fun masuk() = tangkap("Masuk") { MasukIsi(MasukUiState(), AksiMasuk()) }
 
-    @Test fun masukEmail() = tangkap("MasukEmail") { MasukEmailIsi(MasukUiState(), {}, {}, {}, {}) }
+    @Test fun daftar() = tangkap("Daftar") { MasukIsi(MasukUiState(mode = ModeMasuk.DAFTAR), AksiMasuk()) }
+    @Test fun lupaSandi() = tangkap("LupaSandi") {
+        MasukIsi(MasukUiState(mode = ModeMasuk.LUPA_KODE, email = "pyt@contoh.id", kodeTerkirim = true), AksiMasuk())
+    }
 
     @Test fun cerita1() = tangkap("Cerita1") { CeritaIsi(0, {}, {}) }
 

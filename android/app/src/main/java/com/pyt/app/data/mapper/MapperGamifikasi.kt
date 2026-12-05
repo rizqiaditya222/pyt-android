@@ -47,4 +47,5 @@ fun ProfilDto.keDomain(diperbarui: LocalDate) = Profil(
     xp7Hari = xp7Hari.map { it.keDomain() },
     penguasaan = penguasaan.map { it.keDomain() },
     diperbarui = diperbarui,
+    nama = nama?.takeIf { it.isNotBlank() },
 )

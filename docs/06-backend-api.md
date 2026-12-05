@@ -6,7 +6,10 @@ Express.js + PostgreSQL. REST, JSON, HTTPS. Endpoint yang butuh autentikasi memb
 
 | Metode | Endpoint | Fungsi | Auth |
 | --- | --- | --- | --- |
-| POST | `/auth/masuk` | Email + sandi. Email belum terdaftar langsung dibuatkan akun | – |
+| POST | `/auth/daftar` | Nama + email + sandi. Membuat akun lalu langsung masuk (201). Sejak 2026-12-05 | – |
+| POST | `/auth/masuk` | Email + sandi untuk akun yang sudah terdaftar. Sebelum 2026-12-05 email baru langsung dibuatkan akun | – |
+| POST | `/auth/lupa-sandi` | Kirim kode 6 digit ke email (202, jawaban sama walau email tidak terdaftar) | – |
+| POST | `/auth/atur-ulang-sandi` | Email + kode + sandi baru. Mencabut semua sesi lama lalu langsung masuk | – |
 | POST | `/auth/google` | Verifikasi ID token Google, buat akun bila belum ada | – |
 | POST | `/auth/refresh` | Tukar token refresh dengan pasangan token baru (rotasi) | token refresh |
 | POST | `/auth/keluar` | Cabut token refresh | ya |
@@ -118,10 +121,15 @@ Respons `POST /level/:id/hasil`:
 
 | Kode galat | Status | Kapan |
 | --- | --- | --- |
-| `EMAIL_TIDAK_VALID`, `SANDI_TIDAK_VALID` | 400 | validasi `/auth/masuk` |
+| `EMAIL_TIDAK_VALID`, `SANDI_TIDAK_VALID` | 400 | validasi `/auth/masuk`, `/auth/daftar`, `/auth/lupa-sandi`, `/auth/atur-ulang-sandi` |
+| `NAMA_TIDAK_VALID` | 400 | nama kosong atau lebih dari 40 karakter |
+| `KODE_SALAH` | 400 | kode bukan 6 angka atau tidak cocok (dihitung, maks. 5 per kode) |
+| `KODE_KEDALUWARSA` | 400 | kode lewat 10 menit, sudah dipakai, diganti kode baru, atau sudah 5 kali salah |
+| `AKUN_TIDAK_ADA` | 401 | `/auth/masuk` dengan email yang belum terdaftar |
+| `EMAIL_TERDAFTAR` | 409 | `/auth/daftar` dengan email yang sudah ada |
 | `PERMINTAAN_TIDAK_VALID` | 400 | bentuk body lain tidak sesuai |
 | `SANDI_SALAH` | 401 | sandi salah |
-| `MASUK_DENGAN_GOOGLE` | 401 | akun dibuat lewat Google (tanpa sandi), lalu masuk dengan email |
+| `MASUK_DENGAN_GOOGLE` | 401 / 409 | akun dibuat lewat Google (tanpa sandi), lalu masuk (401) atau daftar (409) dengan email |
 | `TOKEN_GOOGLE_TIDAK_VALID` | 401 | ID token gagal diverifikasi atau email belum terverifikasi Google |
 | `TOKEN_TIDAK_VALID` | 401 | token akses atau refresh tidak sah, sudah dicabut, atau sudah dirotasi |
 | `TOKEN_KEDALUWARSA` | 401 | token akses habis. Aplikasi memanggil `/auth/refresh` |
@@ -132,8 +140,11 @@ Respons `POST /level/:id/hasil`:
 | `HASIL_TIDAK_SAH` | 422 | puzzle bukan bagian level, percobaan terakhir sebuah puzzle bukan jejak BENAR, jawaban untuk soal yang bukan soal latihan level ini, atau nilai `benar` jawaban latihan berbeda dengan penilaian server |
 | `TERLALU_SERING` | 429 | batas laju `/auth/*` |
 | `GOOGLE_BELUM_SIAP` | 503 | `GOOGLE_CLIENT_ID` belum diisi |
+| `LUPA_SANDI_BELUM_SIAP` | 503 | SMTP (`SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`) belum diisi |
+| `EMAIL_GAGAL` | 503 | email kode gagal dikirim SMTP |
 
 Aturan lain:
+- Daftar dan lupa sandi (2026-12-05): `pengguna.nama` (migrasi 005) diisi saat daftar, atau dari nama profil Google untuk akun Google baru; penautan Google tidak menimpa nama yang sudah ada. `GET /profil` memuat `nama`, dan Peringkat memakai `nama` bila ada, selain itu bagian lokal email. Kode lupa sandi disimpan sebagai hash SHA-256 di `reset_sandi`, berlaku 10 menit, maks. 5 tebakan salah, kode baru menonaktifkan kode lama, dan permintaan kode ulang paling cepat 60 detik (permintaan lebih cepat tetap dijawab 202 tanpa email). Akun Google saja boleh membuat sandi lewat kode. Email dikirim lewat SMTP (`nodemailer`, Gmail dengan App Password).
 - Email dinormalkan (trim, huruf kecil). Masuk dengan Google memakai akun email yang sama bila emailnya terverifikasi Google, lalu menautkan `google_sub`.
 - Rotasi refresh: token lama dicabut. Token yang sudah dicabut lalu dipakai lagi dianggap bocor, jadi semua token refresh pengguna itu dicabut.
 - "Percobaan terakhir" = urut menurut `waktu`, lalu urutan dalam array. Kiriman `selesai: false` hanya menyimpan percobaan. Kunci yang tidak ada di jejak (mis. indentasi yang ditolak lokal) boleh ada di percobaan selain yang terakhir.

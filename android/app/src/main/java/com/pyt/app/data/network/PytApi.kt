@@ -9,6 +9,9 @@ import com.pyt.app.data.network.dto.ReviewDto
 import com.pyt.app.data.network.dto.TantanganDto
 import com.pyt.app.data.network.dto.MasukDto
 import com.pyt.app.data.network.dto.MasukEmailDto
+import com.pyt.app.data.network.dto.AturUlangSandiDto
+import com.pyt.app.data.network.dto.DaftarDto
+import com.pyt.app.data.network.dto.LupaSandiDto
 import com.pyt.app.data.network.dto.MasukGoogleDto
 import com.pyt.app.data.network.dto.TargetDto
 import com.pyt.app.data.network.dto.TokenDto
@@ -29,6 +32,16 @@ import retrofit2.http.Query
 interface PytApi {
     @POST("auth/masuk")
     suspend fun masuk(@Body body: MasukEmailDto): MasukDto
+
+    @POST("auth/daftar")
+    suspend fun daftar(@Body body: DaftarDto): MasukDto
+
+    /** Selalu 202 bila diterima, terdaftar atau tidak (server tidak membocorkan email). */
+    @POST("auth/lupa-sandi")
+    suspend fun lupaSandi(@Body body: LupaSandiDto): Response<Unit>
+
+    @POST("auth/atur-ulang-sandi")
+    suspend fun aturUlangSandi(@Body body: AturUlangSandiDto): MasukDto
 
     @POST("auth/google")
     suspend fun masukGoogle(@Body body: MasukGoogleDto): MasukDto
@@ -84,4 +97,6 @@ interface RefreshApi {
 }
 
 /** Jalur yang tidak memakai token akses. */
-internal val JALUR_TANPA_TOKEN = setOf("/auth/masuk", "/auth/google", "/auth/refresh")
+internal val JALUR_TANPA_TOKEN = setOf(
+    "/auth/masuk", "/auth/daftar", "/auth/lupa-sandi", "/auth/atur-ulang-sandi", "/auth/google", "/auth/refresh",
+)

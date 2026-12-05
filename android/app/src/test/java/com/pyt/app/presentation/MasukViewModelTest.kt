@@ -16,7 +16,10 @@ import com.pyt.app.fixture.DataUji
 import com.pyt.app.fixture.ProgresMemoriRepository
 import com.pyt.app.fixture.SesiPalsu
 import com.pyt.app.presentation.masuk.MasukViewModel
+import com.pyt.app.presentation.masuk.ModeMasuk
+import com.pyt.app.presentation.masuk.ReaksiPyt
 import com.pyt.app.presentation.masuk.TujuanMasuk
+import com.pyt.app.domain.usecase.GalatUlangiSandi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -64,7 +67,7 @@ class MasukViewModelTest {
         val vm = vm()
         vm.ubahEmail("pyt@contoh.id")
         vm.ubahSandi("rahasia123")
-        vm.masukEmail()
+        vm.kirim()
         advanceUntilIdle()
         assertEquals(TujuanMasuk.CERITA, vm.state.value.tujuan)
         assertEquals(listOf("L01"), disinkron)
@@ -87,7 +90,7 @@ class MasukViewModelTest {
         val vm = vm()
         vm.ubahEmail("pyt@contoh.id")
         vm.ubahSandi("rahasia123")
-        vm.masukEmail()
+        vm.kirim()
         advanceUntilIdle()
         assertEquals(GalatMasuk.SANDI_SALAH, vm.state.value.galatMasuk)
         assertNull(vm.state.value.tujuan)
@@ -101,7 +104,7 @@ class MasukViewModelTest {
         val vm = vm()
         vm.ubahEmail("pyt@contoh.id")
         vm.ubahSandi("pendek")
-        vm.masukEmail()
+        vm.kirim()
         advanceUntilIdle()
         assertEquals(GalatSandi.TERLALU_PENDEK, vm.state.value.galatSandi)
         assertNull(vm.state.value.galatMasuk)
@@ -112,5 +115,86 @@ class MasukViewModelTest {
         val vm = vm()
         vm.googleGagal(GalatMasuk.GOOGLE_BELUM_SIAP)
         assertEquals(GalatMasuk.GOOGLE_BELUM_SIAP, vm.state.value.galatMasuk)
+    }
+
+    @Test
+    fun masukBerhasilMembuatPytGembira() = runTest(dispatcher) {
+        val vm = vm()
+        vm.ubahEmail("pyt@contoh.id")
+        vm.ubahSandi("rahasia123")
+        vm.kirim()
+        advanceUntilIdle()
+        assertEquals(ReaksiPyt.SUKSES, vm.state.value.reaksi)
+    }
+
+    @Test
+    fun gagalMembuatPytSedihLaluKembaliNetral() = runTest(dispatcher) {
+        auth.hasilMasuk = HasilMasuk.Gagal(GalatMasuk.AKUN_TIDAK_ADA)
+        val vm = vm()
+        vm.ubahEmail("baru@contoh.id")
+        vm.ubahSandi("rahasia123")
+        vm.kirim()
+        advanceUntilIdle()
+        val s = vm.state.value
+        assertEquals(GalatMasuk.AKUN_TIDAK_ADA, s.galatMasuk)
+        assertEquals(ReaksiPyt.GAGAL, s.reaksi)
+        vm.reaksiSelesai(s.nomorReaksi - 1)
+        assertEquals("nomor lama tidak menghapus reaksi baru", ReaksiPyt.GAGAL, vm.state.value.reaksi)
+        vm.reaksiSelesai(s.nomorReaksi)
+        assertEquals(ReaksiPyt.NETRAL, vm.state.value.reaksi)
+    }
+
+    @Test
+    fun daftarMemeriksaUlangiSandiSebelumKeServer() = runTest(dispatcher) {
+        val vm = vm()
+        vm.pilihMode(ModeMasuk.DAFTAR)
+        vm.ubahNama("Rizqi")
+        vm.ubahEmail("rizqi@contoh.id")
+        vm.ubahSandi("rahasia123")
+        vm.ubahUlangiSandi("rahasia12")
+        vm.kirim()
+        advanceUntilIdle()
+        assertEquals(GalatUlangiSandi.TIDAK_SAMA, vm.state.value.galatUlangiSandi)
+        assertEquals(ReaksiPyt.GAGAL, vm.state.value.reaksi)
+        assertEquals(emptyList<String>(), auth.panggilan)
+
+        vm.ubahUlangiSandi("rahasia123")
+        vm.kirim()
+        advanceUntilIdle()
+        assertEquals(listOf("daftar:Rizqi:rizqi@contoh.id"), auth.panggilan)
+        assertEquals(TujuanMasuk.CERITA, vm.state.value.tujuan)
+    }
+
+    @Test
+    fun lupaSandiDuaLangkah() = runTest(dispatcher) {
+        val vm = vm()
+        vm.ubahEmail("pyt@contoh.id")
+        vm.pilihMode(ModeMasuk.LUPA_EMAIL)
+        assertEquals("email tetap terisi saat pindah kartu", "pyt@contoh.id", vm.state.value.email)
+        vm.kirim()
+        advanceUntilIdle()
+        assertEquals(ModeMasuk.LUPA_KODE, vm.state.value.mode)
+        assertEquals(listOf("lupa:pyt@contoh.id"), auth.panggilan)
+
+        vm.ubahKode("12a34-56789")
+        assertEquals("hanya angka, paling banyak 6", "123456", vm.state.value.kode)
+        vm.ubahSandi("sandibaru1")
+        vm.ubahUlangiSandi("sandibaru1")
+        vm.kirim()
+        advanceUntilIdle()
+        assertEquals("atur:pyt@contoh.id:123456", auth.panggilan.last())
+        assertEquals(TujuanMasuk.CERITA, vm.state.value.tujuan)
+    }
+
+    @Test
+    fun lupaSandiGagalTetapDiLangkahEmail() = runTest(dispatcher) {
+        auth.galatLupaSandi = GalatMasuk.LUPA_SANDI_BELUM_SIAP
+        val vm = vm()
+        vm.pilihMode(ModeMasuk.LUPA_EMAIL)
+        vm.ubahEmail("pyt@contoh.id")
+        vm.kirim()
+        advanceUntilIdle()
+        assertEquals(ModeMasuk.LUPA_EMAIL, vm.state.value.mode)
+        assertEquals(GalatMasuk.LUPA_SANDI_BELUM_SIAP, vm.state.value.galatMasuk)
     }
 }

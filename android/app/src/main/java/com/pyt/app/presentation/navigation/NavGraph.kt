@@ -32,8 +32,7 @@ import com.pyt.app.presentation.latihan.LatihanScreen
 import com.pyt.app.presentation.lencana.LencanaScreen
 import com.pyt.app.presentation.loading.LoadingScreen
 import com.pyt.app.presentation.loading.TujuanLoading
-import com.pyt.app.presentation.masuk.MasukEmailScreen
-import com.pyt.app.presentation.masuk.PilihMasukScreen
+import com.pyt.app.presentation.masuk.MasukScreen
 import com.pyt.app.presentation.masuk.TujuanMasuk
 import com.pyt.app.presentation.misi.MisiScreen
 import com.pyt.app.presentation.onboarding.OnboardingScreen
@@ -89,13 +88,7 @@ fun NavGraph(sesi: SesiViewModel = hiltViewModel(), tampilanVm: TampilanViewMode
                         })
                     }
                     composable<Rute.PilihMasuk> {
-                        PilihMasukScreen(
-                            keEmail = { nav.navigate(Rute.MasukEmail) },
-                            keTujuan = { nav.setelahMasuk(it) },
-                        )
-                    }
-                    composable<Rute.MasukEmail> {
-                        MasukEmailScreen(kembali = { nav.popBackStack() }, keTujuan = { nav.setelahMasuk(it) })
+                        MasukScreen(keTujuan = { nav.setelahMasuk(it) })
                     }
                     composable<Rute.Cerita> {
                         CeritaScreen(keMisiPertama = {

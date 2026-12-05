@@ -50,7 +50,7 @@ class ProfilViewModel @Inject constructor(
                 val hariIni = LocalDate.now(jam)
                 _state.update {
                     it.copy(
-                        nama = (email ?: p?.email)?.let(AturanGamifikasi::namaTampilan).orEmpty(),
+                        nama = p?.nama ?: (email ?: p?.email)?.let(AturanGamifikasi::namaTampilan).orEmpty(),
                         profil = p,
                         hariIni = hariIni,
                         streak = p?.let { pr -> AturanGamifikasi.streakHariIni(pr, hariIni) } ?: 0,

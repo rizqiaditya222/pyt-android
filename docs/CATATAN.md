@@ -678,3 +678,33 @@ Dari uji L09–L12 di Infinix dan komentar pemilik proyek.
 ### Belum
 - Deploy backend (migrasi 004 + seed kamus) dan uji perangkat sesuai "Selesai bila" M12.
 - Aset P2 (ikon tipe soal, lencana sisanya, potret, keadaan kosong).
+
+## Masuk dengan Google (2026-12-05)
+
+- OAuth client di Google Cloud Console (tanpa Firebase): Android `com.pyt.app` + SHA-1 debug laptop, dan Web client. Client ID Web diisi di `android/local.properties` (`pyt.googleWebClientId`) dan `GOOGLE_CLIENT_ID` di `/srv/pyt/app/.env` server.
+- Uji di Infinix X6880 (build debug, API produksi): pemilih akun Google muncul, masuk dengan akun Google baru berhasil, akun dibuat tanpa sandi dengan `google_sub`, lalu cerita pembuka tampil. Keluar sebelumnya mencabut token refresh akun lama.
+- Belum diuji: penautan Google ke akun email yang sudah ada, dan build rilis (butuh client Android kedua dengan SHA-1 keystore rilis).
+
+## Daftar, lupa sandi, dan layar masuk Rive (2026-12-05)
+
+### Keputusan pemilik proyek
+- Layar masuk mendapat mekanisme Daftar dengan isian nama, email, sandi, dan ulangi sandi.
+- Lupa sandi dikerjakan sekarang dengan kode OTP 6 digit lewat Gmail SMTP (App Password).
+- Layar masuk memakai artboard Rive `login screen` layar penuh dengan kartu isian melayang. Mata Pyt mengikuti sentuhan; saat sandi diketik Pyt memejam.
+
+### Keputusan teknis (diputuskan Claude, ubah bila perlu)
+- `/auth/masuk` tidak lagi membuat akun. Email yang belum terdaftar menjawab `AKUN_TIDAK_ADA`, aplikasi mengarahkan ke Daftar. Aplikasi versi lama yang masih mengandalkan buat-otomatis akan menerima galat itu.
+- "Ulangi sandi" hanya diperiksa di aplikasi. Server memeriksa nama 1–40 karakter.
+- Lupa sandi selalu menjawab 202 agar email terdaftar tidak bisa ditebak; galat hanya bila SMTP belum diatur atau email gagal terkirim. Selisih waktu respons masih bisa membocorkan keberadaan akun (diterima untuk skripsi).
+- Satu layar `MasukScreen` menggantikan PilihMasuk dan MasukEmail (rute `MasukEmail` dihapus, `masuk_pyt_menatap.png` dan warna `latarMasuk`/`awanMasuk` dihapus). Kartu: Masuk, Daftar, Lupa sandi (email → kode + sandi baru).
+- Nama tampilan: Beranda dan Profil memakai `nama` dari `GET /profil` bila ada, selain itu tetap dari email.
+
+### Hasil
+- Backend: 133 test lulus (auth 32), lint bersih. Migrasi 005 belum dijalankan di server (ikut deploy).
+- Android: testDebugUnitTest 226 lulus, lint 0 galat.
+
+### Belum
+- Deploy backend dan isi `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` di `/srv/pyt/app/.env`.
+- Uji perangkat: lirikan, pejam, reaksi berhasil/gagal, daftar, dan lupa sandi dengan email asli.
+- Mengubah nama tampilan dari Profil belum ada.
+

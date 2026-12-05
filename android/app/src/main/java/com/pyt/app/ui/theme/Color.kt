@@ -45,13 +45,10 @@ object PytWarna {
     val permukaanBiruMuda = Color(0xFFEAF4FB)
     /** Garis putus-putus slot "baris kosong". */
     val garisSlot = Color(0xFF9DBBD3)
-    /** Latar isian teks di MasukEmail. */
+    /** Latar isian teks di layar masuk. */
     val isianLatar = Color(0xFFF2F8FD)
-    /** Garis isian teks di MasukEmail. */
+    /** Garis isian teks di layar masuk. */
     val isianGaris = Color(0xFF9CC6E3)
-    /** Latar layar masuk (PilihMasuk, MasukEmail) dan awan dekorasinya. */
-    val latarMasuk = Color(0xFFDCEBF4)
-    val awanMasuk = Color(0xFFEEF5FA)
     /** Sorotan kuning: garis baris "berjalan", progres petunjuk, garis tombol buka petunjuk. */
     val kuningSorot = Color(0xFFE0A82E)
     /** Teks pada latar kuning: label "berjalan", label petunjuk 2, teks bab Ringkasan. */

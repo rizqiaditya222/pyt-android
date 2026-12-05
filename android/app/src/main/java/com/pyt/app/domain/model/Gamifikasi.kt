@@ -28,6 +28,8 @@ data class Profil(
     val xp7Hari: List<XpHari>,
     val penguasaan: List<Penguasaan>,
     val diperbarui: LocalDate,
+    /** Nama tampilan dari server, null untuk akun lama tanpa nama. */
+    val nama: String? = null,
 )
 
 data class ProgresLencana(val nilai: Int, val target: Int)

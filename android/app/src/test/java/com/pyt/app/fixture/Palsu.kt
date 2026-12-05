@@ -1,6 +1,7 @@
 package com.pyt.app.fixture
 
 import com.pyt.app.domain.repository.AuthRepository
+import com.pyt.app.domain.repository.GalatMasuk
 import com.pyt.app.domain.repository.HasilKeluar
 import com.pyt.app.domain.repository.HasilMasuk
 import com.pyt.app.domain.repository.SesiRepository
@@ -23,6 +24,20 @@ class AuthPalsu(
     var jumlahKeluar = 0
     override suspend fun masukEmail(email: String, kataSandi: String) = hasilMasuk
     override suspend fun masukGoogle(idToken: String) = hasilMasuk
+    var galatLupaSandi: GalatMasuk? = null
+    val panggilan = mutableListOf<String>()
+    override suspend fun daftar(nama: String, email: String, kataSandi: String): HasilMasuk {
+        panggilan += "daftar:$nama:$email"
+        return hasilMasuk
+    }
+    override suspend fun lupaSandi(email: String): GalatMasuk? {
+        panggilan += "lupa:$email"
+        return galatLupaSandi
+    }
+    override suspend fun aturUlangSandi(email: String, kode: String, kataSandiBaru: String): HasilMasuk {
+        panggilan += "atur:$email:$kode"
+        return hasilMasuk
+    }
     override suspend fun keluar(): HasilKeluar {
         jumlahKeluar++
         return hasilKeluar

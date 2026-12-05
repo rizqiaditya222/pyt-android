@@ -9,6 +9,9 @@ import com.pyt.app.data.local.PetaDao
 import com.pyt.app.data.local.Sesi
 import com.pyt.app.data.local.SesiDataStore
 import com.pyt.app.data.network.PytApi
+import com.pyt.app.data.network.dto.AturUlangSandiDto
+import com.pyt.app.data.network.dto.DaftarDto
+import com.pyt.app.data.network.dto.LupaSandiDto
 import com.pyt.app.data.network.dto.MasukDto
 import com.pyt.app.data.network.dto.MasukEmailDto
 import com.pyt.app.data.network.dto.MasukGoogleDto
@@ -48,6 +51,29 @@ class AuthRepositoryImpl @Inject constructor(
     override suspend fun masukGoogle(idToken: String): HasilMasuk =
         masuk { api.masukGoogle(MasukGoogleDto(idToken, TimeZone.getDefault().id)) }
 
+    override suspend fun daftar(nama: String, email: String, kataSandi: String): HasilMasuk =
+        masuk { api.daftar(DaftarDto(nama.trim(), email.trim(), kataSandi, TimeZone.getDefault().id)) }
+
+    override suspend fun lupaSandi(email: String): GalatMasuk? = try {
+        val r = api.lupaSandi(LupaSandiDto(email.trim()))
+        if (r.isSuccessful) null else galatDari(HttpException(r))
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: IOException) {
+        GalatMasuk.TANPA_KONEKSI
+    } catch (e: HttpException) {
+        galatDari(e)
+    }
+
+    override suspend fun aturUlangSandi(email: String, kode: String, kataSandiBaru: String): HasilMasuk =
+        masuk { api.aturUlangSandi(AturUlangSandiDto(email.trim(), kode, kataSandiBaru, TimeZone.getDefault().id)) }
+
+    private fun galatDari(e: HttpException): GalatMasuk {
+        val kode = e.kodeGalat(json)
+        Log.i(TAG, "Auth ditolak: ${e.code()} $kode")
+        return GalatMasuk.entries.firstOrNull { it.name == kode } ?: GalatMasuk.LAINNYA
+    }
+
     private suspend fun masuk(panggil: suspend () -> MasukDto): HasilMasuk = try {
         val r = panggil()
         if (sesi.sesiSekarang()?.penggunaId != r.pengguna.id) {
@@ -66,9 +92,7 @@ class AuthRepositoryImpl @Inject constructor(
     } catch (e: IOException) {
         HasilMasuk.Gagal(GalatMasuk.TANPA_KONEKSI)
     } catch (e: HttpException) {
-        val kode = e.kodeGalat(json)
-        Log.i(TAG, "Masuk ditolak: ${e.code()} $kode")
-        HasilMasuk.Gagal(GalatMasuk.entries.firstOrNull { it.name == kode } ?: GalatMasuk.LAINNYA)
+        HasilMasuk.Gagal(galatDari(e))
     }
 
     override suspend fun keluar(): HasilKeluar {

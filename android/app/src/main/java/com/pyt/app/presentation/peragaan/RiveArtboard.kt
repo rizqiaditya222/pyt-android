@@ -47,6 +47,8 @@ fun RiveArtboard(
     properti: Map<String, String> = emptyMap(),
     /** Properti Number View Model, mis. `posisi` di `Scene`. */
     angka: Map<String, Float> = emptyMap(),
+    /** Properti Boolean View Model, mis. `pejam` di `Dragon`. */
+    boolean: Map<String, Boolean> = emptyMap(),
     input: Map<String, Boolean> = emptyMap(),
     /**
      * Trigger View Model: nama → hitungan. Trigger ditembak setiap kali hitungannya naik,
@@ -79,6 +81,7 @@ fun RiveArtboard(
             val semua = if (ekspresi != null) properti + (RiveKontrak.ViewModel.PROPERTI_EKSPRESI to ekspresi) else properti
             terapan.enum(v, if (artboard in RiveKontrak.Scene.ARTBOARD) semua.mapKeys { RiveKontrak.Scene.jalurPyt(it.key) } else semua)
             terapan.angka(v, angka)
+            terapan.boolean(v, boolean)
             terapan.input(v, input)
             terapan.pemicu(v, pemicu)
             terapan.jeda(v, jeda)
@@ -94,6 +97,7 @@ private class Terapan {
     private var jedaTerakhir = false
     private val pemicuTerakhir = mutableMapOf<String, Int>()
     private val angkaTerakhir = mutableMapOf<String, Float>()
+    private val booleanTerakhir = mutableMapOf<String, Boolean>()
 
     fun enum(v: RiveAnimationView, nilai: Map<String, String>) {
         val berubah = nilai.filter { (nama, n) -> enumTerakhir[nama] != n }
@@ -127,6 +131,21 @@ private class Terapan {
             angkaTerakhir[nama] = n
             runCatching { vmi.getNumberProperty(nama).value = n }
                 .onFailure { Log.w(TAG, "Properti angka '$nama'=$n tidak bisa diterapkan", it) }
+        }
+    }
+
+    fun boolean(v: RiveAnimationView, nilai: Map<String, Boolean>) {
+        val berubah = nilai.filter { (nama, b) -> booleanTerakhir[nama] != b }
+        if (berubah.isEmpty()) return
+        val vmi = v.stateMachines.firstOrNull()?.viewModelInstance
+        if (vmi == null) {
+            v.post { boolean(v, nilai) }
+            return
+        }
+        berubah.forEach { (nama, b) ->
+            booleanTerakhir[nama] = b
+            runCatching { vmi.getBooleanProperty(nama).value = b }
+                .onFailure { Log.w(TAG, "Properti boolean '$nama'=$b tidak bisa diterapkan", it) }
         }
     }
 

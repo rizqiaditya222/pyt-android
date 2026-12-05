@@ -36,6 +36,11 @@ object RiveKontrak {
         const val FX_PETI = "anim_fx_peti"
         const val AWAN = "cloud"
         /**
+         * Layar masuk, daftar, dan lupa sandi: langit, awan, dan Pyt (`full`) besar. View Model `Dragon`, termasuk
+         * [ViewModel.LIHAT_X], [ViewModel.LIHAT_Y], dan [ViewModel.PEJAM] (2026-12-05).
+         */
+        const val MASUK = "login screen"
+        /**
          * Pyt dan keluarganya (Mira, Kai, Rin) untuk kepala Beranda, View Model `Achievement`
          * ([ViewModel.TERKUMPUL]). Setiap naga melompat bila diketuk (listener di state machine).
          */
@@ -165,6 +170,14 @@ object RiveKontrak {
         const val PROPERTI_EKSPRESI = "expression"
         const val PROPERTI_KARAKTER = "char"
         const val PROPERTI_AKTIVITAS = "activity"
+        /**
+         * Number −1..1 arah lirikan Pyt (kiri/atas negatif). Menggeser grup `lihat kiri` dan `lihat kanan` (bola
+         * mata + kilau) di artboard `head` sejauh ±9 (x) dan ±8 (y) satuan lewat converter formula.
+         */
+        const val LIHAT_X = "lihatX"
+        const val LIHAT_Y = "lihatY"
+        /** Boolean: kelopak menutup (layer `pejam` di state machine `head`), dipakai saat sandi diketik. */
+        const val PEJAM = "pejam"
         /** View Model `Efek` milik `anim_fx_confetti` dan `anim_fx_peti`. */
         const val EFEK = "Efek"
         const val TRIGGER_MULAI = "mulai"
@@ -208,6 +221,7 @@ object RiveKontrak {
         const val KAGET = "surprised"
         const val MERAUNG = "roar"
         const val BINGUNG = "confused"
+        const val SEDIH = "sad"
         val SEMUA = setOf(NETRAL, GEMBIRA, KAGET, MERAUNG, BINGUNG)
     }
 
@@ -256,6 +270,11 @@ object RiveKontrak {
         const val AWAN_TINGGI = 283f
         const val SELESAI_LEBAR = 390f
         const val SELESAI_TINGGI = 387f
+        const val MASUK_LEBAR = 237f
+        const val MASUK_TINGGI = 512f
+        /** Titik tengah antara dua mata Pyt di artboard `login screen`, untuk arah lirikan. */
+        const val MASUK_MATA_X = 115f
+        const val MASUK_MATA_Y = 287f
         const val KEPALA_LEBAR = 500f
         const val KEPALA_TINGGI = 443f
         const val UTUH_LEBAR = 464f

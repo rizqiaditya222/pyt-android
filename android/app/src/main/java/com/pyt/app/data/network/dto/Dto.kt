@@ -8,13 +8,22 @@ import kotlinx.serialization.Serializable
 data class MasukEmailDto(val email: String, val kataSandi: String, val zonaWaktu: String? = null)
 
 @Serializable
+data class DaftarDto(val nama: String, val email: String, val kataSandi: String, val zonaWaktu: String? = null)
+
+@Serializable
+data class LupaSandiDto(val email: String)
+
+@Serializable
+data class AturUlangSandiDto(val email: String, val kode: String, val kataSandiBaru: String, val zonaWaktu: String? = null)
+
+@Serializable
 data class MasukGoogleDto(val idToken: String, val zonaWaktu: String? = null)
 
 @Serializable
 data class TokenRefreshDto(val tokenRefresh: String)
 
 @Serializable
-data class PenggunaDto(val id: String, val email: String, val baru: Boolean = false)
+data class PenggunaDto(val id: String, val email: String, val nama: String? = null, val baru: Boolean = false)
 
 @Serializable
 data class MasukDto(val tokenAkses: String, val tokenRefresh: String, val pengguna: PenggunaDto)
@@ -110,6 +119,8 @@ data class LencanaBaruDto(val kode: String, val nama: String)
 @Serializable
 data class ProfilDto(
     val email: String = "",
+    /** Nama tampilan (migrasi 005). Null untuk akun lama yang belum punya nama. */
+    val nama: String? = null,
     val bergabung: String? = null,
     val totalXp: Int,
     val streak: StreakDto,

@@ -61,7 +61,7 @@ class BerandaViewModel @Inject constructor(
                 val hariIni = LocalDate.now(jam)
                 _state.update { s ->
                     s.copy(
-                        nama = email?.let(AturanGamifikasi::namaTampilan) ?: p?.email?.let(AturanGamifikasi::namaTampilan).orEmpty(),
+                        nama = p?.nama ?: email?.let(AturanGamifikasi::namaTampilan) ?: p?.email?.let(AturanGamifikasi::namaTampilan).orEmpty(),
                         streak = p?.let { AturanGamifikasi.streakHariIni(it, hariIni) } ?: 0,
                         totalXp = p?.totalXp ?: 0,
                         // Target baru yang belum terkirim sudah berlaku di layar (server memakainya setelah terkirim).

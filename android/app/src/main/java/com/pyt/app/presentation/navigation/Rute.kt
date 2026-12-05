@@ -5,8 +5,8 @@ import kotlinx.serialization.Serializable
 /** Rute navigasi (docs/02 §Navigasi). Nama properti = kunci argumen di SavedStateHandle. */
 sealed interface Rute {
     @Serializable data object Loading : Rute
+    /** Masuk, Daftar, dan Lupa sandi dalam satu layar (MasukScreen, 2026-12-05). */
     @Serializable data object PilihMasuk : Rute
-    @Serializable data object MasukEmail : Rute
     @Serializable data object Cerita : Rute
     @Serializable data object Peta : Rute
     // Tab bilah bawah (K15). Tab Latihan = Mode Review (M12), Peringkat = peringkat mingguan (M13).

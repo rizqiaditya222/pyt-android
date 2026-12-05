@@ -61,6 +61,13 @@ fun GalatMasuk.pesan(): Int = when (this) {
     GalatMasuk.EMAIL_TIDAK_VALID -> R.string.masuk_galat_email_tidak_valid
     GalatMasuk.SANDI_TIDAK_VALID -> R.string.masuk_galat_sandi_pendek
     GalatMasuk.SANDI_SALAH -> R.string.masuk_galat_sandi_salah
+    GalatMasuk.AKUN_TIDAK_ADA -> R.string.masuk_galat_akun_tidak_ada
+    GalatMasuk.EMAIL_TERDAFTAR -> R.string.masuk_galat_email_terdaftar
+    GalatMasuk.NAMA_TIDAK_VALID -> R.string.masuk_galat_nama_kosong
+    GalatMasuk.KODE_SALAH -> R.string.masuk_galat_kode_salah
+    GalatMasuk.KODE_KEDALUWARSA -> R.string.masuk_galat_kode_kedaluwarsa
+    GalatMasuk.LUPA_SANDI_BELUM_SIAP -> R.string.masuk_galat_lupa_belum_siap
+    GalatMasuk.EMAIL_GAGAL -> R.string.masuk_galat_email_gagal
     GalatMasuk.MASUK_DENGAN_GOOGLE -> R.string.masuk_galat_pakai_google
     GalatMasuk.AKUN_BENTROK -> R.string.masuk_galat_akun_bentrok
     GalatMasuk.TOKEN_GOOGLE_TIDAK_VALID -> R.string.masuk_galat_google
