@@ -15,6 +15,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,7 +27,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -74,7 +76,6 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -106,11 +107,8 @@ private const val JEDA_SUKSES_MS = 1100L
 /** Lama wajah sedih setelah gagal, lalu kembali netral. */
 private const val JEDA_GAGAL_MS = 1800L
 
-/**
- * Artboard `login screen` digeser ke atas sebesar bagian ini dari tinggi layar, agar wajah Pyt (56% tinggi artboard)
- * tidak tertutup kartu isian di bawah (keputusan pemilik proyek 2026-12-05: Rive layar penuh, form melayang).
- */
-private const val GESER_RIVE = 0.28f
+/** Saat keyboard terbuka, kartu dimulai di bawah bagian layar ini agar wajah Pyt (mata di sekitar 23% tinggi) tetap terlihat. */
+private const val BATAS_WAJAH = 0.30f
 
 /** Jarak sentuhan (bagian dari lebar / tinggi layar) yang membuat mata Pyt melirik penuh ke tepi. */
 private const val JANGKAUAN_LIRIK_X = 0.45f
@@ -185,6 +183,7 @@ fun MasukScreen(keTujuan: (TujuanMasuk) -> Unit, vm: MasukViewModel = hiltViewMo
  * Mata Pyt mengikuti jari di mana pun di layar, melirik ke isian yang sedang diketik, dan terpejam saat sandi
  * diketik tersembunyi. Setelah tombol utama: melompat gembira bila berhasil, sedih bila gagal.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MasukIsi(state: MasukUiState, aksi: AksiMasuk) {
     val fokusManager = LocalFocusManager.current
@@ -213,13 +212,12 @@ fun MasukIsi(state: MasukUiState, aksi: AksiMasuk) {
         val density = LocalDensity.current
         val lebar = with(density) { maxWidth.toPx() }
         val tinggi = with(density) { maxHeight.toPx() }
-        val geser = tinggi * GESER_RIVE
 
-        // Titik mata Pyt di layar: artboard digambar Fit COVER di tengah, lalu digeser ke atas.
+        // Titik mata Pyt di layar: artboard digambar Fit COVER di tengah layar penuh; kartu menutup semak di bawah.
         val skala = max(lebar / RiveKontrak.Ukuran.MASUK_LEBAR, tinggi / RiveKontrak.Ukuran.MASUK_TINGGI)
         val mata = Offset(
             (lebar - RiveKontrak.Ukuran.MASUK_LEBAR * skala) / 2 + RiveKontrak.Ukuran.MASUK_MATA_X * skala,
-            (tinggi - RiveKontrak.Ukuran.MASUK_TINGGI * skala) / 2 + RiveKontrak.Ukuran.MASUK_MATA_Y * skala - geser,
+            (tinggi - RiveKontrak.Ukuran.MASUK_TINGGI * skala) / 2 + RiveKontrak.Ukuran.MASUK_MATA_Y * skala,
         )
         val isiFokus = when (fokus) {
             IsianMasuk.NAMA -> state.nama
@@ -245,7 +243,7 @@ fun MasukIsi(state: MasukUiState, aksi: AksiMasuk) {
 
         RiveArtboard(
             RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.MASUK,
-            Modifier.fillMaxSize().offset { IntOffset(0, -geser.toInt()) },
+            Modifier.fillMaxSize(),
             fit = Fit.COVER,
             ekspresi = when (state.reaksi) {
                 ReaksiPyt.SUKSES -> RiveKontrak.Ekspresi.GEMBIRA
@@ -264,16 +262,20 @@ fun MasukIsi(state: MasukUiState, aksi: AksiMasuk) {
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(PytWarna.langitAtas, PytWarna.langitBawah))))
         }
 
+        // Saat keyboard terbuka, kartu diringkas dan tidak naik melewati wajah Pyt, agar lirikan dan pejam tetap terlihat.
+        val ringkas = WindowInsets.isImeVisible
+        val tinggiLayar = maxHeight
         Column(
             Modifier.fillMaxSize().statusBarsPadding().imePadding().navigationBarsPadding(),
             verticalArrangement = Arrangement.Bottom,
         ) {
+            if (ringkas) Spacer(Modifier.height(tinggiLayar * BATAS_WAJAH))
             Column(
                 Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())
                     .padding(horizontal = 12.dp, vertical = 10.dp),
             ) {
                 KartuMasuk(
-                    state, aksi, tampilSandi,
+                    state, aksi, tampilSandi, ringkas,
                     ubahTampilSandi = { tampilSandi = it },
                     fokusBerubah = { isian, ya -> if (ya) fokus = isian else if (fokus == isian) fokus = null },
                     letak = { isian, r -> letakIsian[isian] = r },
@@ -288,6 +290,7 @@ private fun KartuMasuk(
     state: MasukUiState,
     aksi: AksiMasuk,
     tampilSandi: Boolean,
+    ringkas: Boolean,
     ubahTampilSandi: (Boolean) -> Unit,
     fokusBerubah: (IsianMasuk, Boolean) -> Unit,
     letak: (IsianMasuk, Rect) -> Unit,
@@ -306,47 +309,51 @@ private fun KartuMasuk(
             }
             when (mode) {
                 ModeMasuk.MASUK -> {
-                    Judul(stringResource(R.string.masuk_judul), stringResource(R.string.masuk_sub))
+                    if (!ringkas) Judul(stringResource(R.string.masuk_judul), stringResource(R.string.masuk_sub))
                     isian(IsianMasuk.EMAIL, false)
                     isian(IsianMasuk.SANDI, true)
-                    Tautan(stringResource(R.string.masuk_lupa_sandi), { aksi.pilihMode(ModeMasuk.LUPA_EMAIL) }, Modifier.align(Alignment.End))
+                    if (!ringkas) Tautan(stringResource(R.string.masuk_lupa_sandi), { aksi.pilihMode(ModeMasuk.LUPA_EMAIL) }, Modifier.align(Alignment.End))
                     TombolUtama(stringResource(R.string.masuk_tombol), state, aksi.kirim)
                     PesanMasuk(state)
-                    Atau()
-                    TombolGoogle(aksi.google, !state.sedangMasuk)
-                    GantiMode(stringResource(R.string.masuk_belum_punya_akun), stringResource(R.string.masuk_ke_daftar)) {
-                        aksi.pilihMode(ModeMasuk.DAFTAR)
+                    if (!ringkas) {
+                        Atau()
+                        TombolGoogle(aksi.google, !state.sedangMasuk)
+                        GantiMode(stringResource(R.string.masuk_belum_punya_akun), stringResource(R.string.masuk_ke_daftar)) {
+                            aksi.pilihMode(ModeMasuk.DAFTAR)
+                        }
                     }
                 }
                 ModeMasuk.DAFTAR -> {
-                    Judul(stringResource(R.string.daftar_judul), stringResource(R.string.daftar_sub))
+                    if (!ringkas) Judul(stringResource(R.string.daftar_judul), stringResource(R.string.daftar_sub))
                     isian(IsianMasuk.NAMA, false)
                     isian(IsianMasuk.EMAIL, false)
                     isian(IsianMasuk.SANDI, false)
                     isian(IsianMasuk.ULANGI_SANDI, true)
                     TombolUtama(stringResource(R.string.daftar_tombol), state, aksi.kirim, Modifier.padding(top = 6.dp))
                     PesanMasuk(state)
-                    Atau()
-                    TombolGoogle(aksi.google, !state.sedangMasuk)
-                    GantiMode(stringResource(R.string.masuk_sudah_punya_akun), stringResource(R.string.masuk_ke_masuk)) {
-                        aksi.pilihMode(ModeMasuk.MASUK)
+                    if (!ringkas) {
+                        Atau()
+                        TombolGoogle(aksi.google, !state.sedangMasuk)
+                        GantiMode(stringResource(R.string.masuk_sudah_punya_akun), stringResource(R.string.masuk_ke_masuk)) {
+                            aksi.pilihMode(ModeMasuk.MASUK)
+                        }
                     }
                 }
                 ModeMasuk.LUPA_EMAIL -> {
-                    Judul(stringResource(R.string.lupa_judul), stringResource(R.string.lupa_sub))
+                    if (!ringkas) Judul(stringResource(R.string.lupa_judul), stringResource(R.string.lupa_sub))
                     isian(IsianMasuk.EMAIL, true)
                     TombolUtama(stringResource(R.string.lupa_tombol_kirim), state, aksi.kirim, Modifier.padding(top = 6.dp))
                     PesanMasuk(state)
-                    Tautan(stringResource(R.string.masuk_kembali_masuk), { aksi.pilihMode(ModeMasuk.MASUK) }, Modifier.align(Alignment.CenterHorizontally))
+                    if (!ringkas) Tautan(stringResource(R.string.masuk_kembali_masuk), { aksi.pilihMode(ModeMasuk.MASUK) }, Modifier.align(Alignment.CenterHorizontally))
                 }
                 ModeMasuk.LUPA_KODE -> {
-                    Judul(stringResource(R.string.lupa_kode_judul), stringResource(R.string.lupa_kode_sub, state.email.trim()))
+                    if (!ringkas) Judul(stringResource(R.string.lupa_kode_judul), stringResource(R.string.lupa_kode_sub, state.email.trim()))
                     isian(IsianMasuk.KODE, false)
                     isian(IsianMasuk.SANDI, false)
                     isian(IsianMasuk.ULANGI_SANDI, true)
                     TombolUtama(stringResource(R.string.lupa_tombol_simpan), state, aksi.kirim, Modifier.padding(top = 6.dp))
                     PesanMasuk(state)
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    if (!ringkas) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Tautan(stringResource(R.string.masuk_kembali_masuk), { aksi.pilihMode(ModeMasuk.MASUK) })
                         Tautan(stringResource(R.string.lupa_kirim_ulang), aksi.kirimUlangKode, aktif = !state.sedangMasuk)
                     }

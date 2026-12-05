@@ -270,11 +270,11 @@ object RiveKontrak {
         const val AWAN_TINGGI = 283f
         const val SELESAI_LEBAR = 390f
         const val SELESAI_TINGGI = 387f
-        const val MASUK_LEBAR = 237f
-        const val MASUK_TINGGI = 512f
+        const val MASUK_LEBAR = 390f
+        const val MASUK_TINGGI = 844f
         /** Titik tengah antara dua mata Pyt di artboard `login screen`, untuk arah lirikan. */
-        const val MASUK_MATA_X = 115f
-        const val MASUK_MATA_Y = 287f
+        const val MASUK_MATA_X = 217f
+        const val MASUK_MATA_Y = 195f
         const val KEPALA_LEBAR = 500f
         const val KEPALA_TINGGI = 443f
         const val UTUH_LEBAR = 464f

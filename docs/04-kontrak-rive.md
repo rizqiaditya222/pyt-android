@@ -358,10 +358,11 @@ Setiap artboard di kedua berkas diawali intro logo "RIVE" di latar hitam sekitar
 
 ### `login screen` (layar Masuk/Daftar/Lupa sandi, 2026-12-05)
 
-- Artboard 237 x 512: langit, awan, rumput, dan `full` bersarang. Ditandai component dan include in export. View Model `Dragon` (instance `Pyt`), diteruskan ke `full` dan `head` bersarang. State machine `State Machine 1`.
+- Artboard 390 x 844: langit, awan, rumput, dan `full` bersarang. Ditandai component dan include in export. View Model `Dragon` (instance `Pyt`), diteruskan ke `full` dan `head` bersarang. State machine `State Machine 1`.
 - Properti baru di View Model `Dragon` (berlaku di semua artboard ber-`Dragon`, nilai bawaan 0/false sehingga layar lain tidak berubah):
   - `lihatX`, `lihatY` (Number, −1..1): grup baru `lihat kiri` dan `lihat kanan` di `head` membungkus bola mata dan dua kilau tiap mata. Posisi grup di-bind ke properti lewat converter formula `dasar + clamp(Input) * 9` (x) dan `* 8` (y). Kunci posisi bola mata di animasi ekspresi tetap berjalan di dalam grup.
-  - `pejam` (Boolean): layer baru `pejam` di state machine `head` (state `mata terbuka` kosong, state `pejam` memipihkan putih mata dan kelopak ke 10% dalam 8 frame). Kembali ke `mata terbuka` dengan durasi transisi 200 ms. Animasi `melek` dibuat tetapi belum dipakai (boleh dihapus di editor).
-- Android: `RiveKontrak.Artboard.MASUK`, `ViewModel.LIHAT_X/LIHAT_Y/PEJAM`, `Ukuran.MASUK_*` (titik tengah mata 115, 287). Layar menggambar artboard Fit COVER, digeser ke atas 28% tinggi layar agar wajah tidak tertutup kartu isian.
+  - `pejam` (Boolean): layer baru `pejam` di state machine `head` (state `mata terbuka` kosong, state `pejam` memipihkan mata dalam 8 frame, lalu menyembunyikan bola mata dan menampilkan `left`/`right` (bentuk > < seperti `excited`) di frame 10). Kembali ke `mata terbuka` dengan durasi transisi 200 ms. Animasi `melek` dibuat tetapi belum dipakai (boleh dihapus di editor).
+- Android: `RiveKontrak.Artboard.MASUK`, `ViewModel.LIHAT_X/LIHAT_Y/PEJAM`, `Ukuran.MASUK_*` (titik tengah mata 217, 195). Layar menggambar artboard Fit COVER layar penuh tanpa geser: Pyt di bagian atas, kartu isian menutup semak di bawah (artboard diperbarui pemilik proyek 2026-12-05).
+- Saat keyboard terbuka, kartu diringkas (hanya isian, tombol utama, pesan) dan dimulai di 30% tinggi layar agar wajah Pyt tetap terlihat.
 - Reaksi: jari di layar → mata melirik ke titik sentuh; mengetik → melirik ke isian, makin ke kanan seiring panjang teks; sandi tersembunyi diketik → `pejam`; berhasil → `excited` + `activity = jump` selama 1,1 detik lalu pindah layar; gagal → `sad` selama 1,8 detik lalu `neutral`.
 
