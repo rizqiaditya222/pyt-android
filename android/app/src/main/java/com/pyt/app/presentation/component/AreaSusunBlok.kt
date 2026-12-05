@@ -1,5 +1,6 @@
 package com.pyt.app.presentation.component
 
+import com.pyt.app.presentation.gamifikasi.masukSlot
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -77,11 +78,32 @@ interface AksiSusun {
 @Composable
 fun PapanSusunBlok(
     papan: PapanSusun,
-    aksi: AksiSusun,
+    aksiAsli: AksiSusun,
     seret: KeadaanSeret,
     modifier: Modifier = Modifier,
     kodeAwal: List<String> = emptyList(),
 ) {
+    // Bunyi ketuk saat blok masuk ke baris (M13).
+    val putar = com.pyt.app.presentation.gamifikasi.LocalSuara.current
+    val haptik = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val getar = com.pyt.app.presentation.gamifikasi.LocalTampilan.current.getaran
+    val ketuk = {
+        putar(com.pyt.app.presentation.gamifikasi.Efek.KETUK)
+        if (getar) haptik.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.SegmentTick)
+    }
+    val aksi = androidx.compose.runtime.remember(aksiAsli, putar, getar) {
+        object : AksiSusun by aksiAsli {
+            override fun ketukTersedia(blokId: String) {
+                ketuk()
+                aksiAsli.ketukTersedia(blokId)
+            }
+
+            override fun lepasDiBaris(sumber: SumberSeret, indeks: Int) {
+                ketuk()
+                aksiAsli.lepasDiBaris(sumber, indeks)
+            }
+        }
+    }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(
             Modifier.fillMaxWidth().background(PytWarna.permukaanLembut, PytBentuk.r18)
@@ -205,6 +227,7 @@ private fun BarisSusun(
                 BlokKode(
                     blok.kode,
                     Modifier
+                        .masukSlot(blok.id)
                         .alpha(if (seret.sumber == sumber) 0.3f else 1f)
                         .semantics { contentDescription = cd }
                         .clickable(role = Role.Button) { aksi.ketukBaris(indeks) }

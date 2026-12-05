@@ -39,6 +39,10 @@ object PytIkon {
     val kunci = garis("kunci", 2.8f, "M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z", "M8 11V8a4 4 0 0 1 8 0v3")
     val akun = garis("akun", 2.2f, "M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0", "M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6")
     val centang = garis("centang", 3.2f, "M5 12.5l4.5 4.5L19 7.5")
+    /** Kaca pembesar (Kamus.dc.html). */
+    val cari = garis("cari", 2.6f, "M11 4a7 7 0 1 1 0 14a7 7 0 1 1 0-14z", "M20 20l-4.2-4.2")
+    /** Mahkota juara 1 di podium (Peringkat.dc.html). */
+    val mahkota = isi("mahkota", "M3 19V8l5 4.5L12 5l4 7.5L21 8v11z")
     val seru = garis("seru", 2.6f, "M12 7v6M12 16.5v.5")
     val target = garis("target", 2.6f, "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0", "M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0")
     val mata = garis("mata", 2.2f, "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z", "M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0")

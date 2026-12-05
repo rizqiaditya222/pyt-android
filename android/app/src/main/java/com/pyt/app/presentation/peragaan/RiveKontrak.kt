@@ -35,6 +35,11 @@ object RiveKontrak {
         const val FX_KONFETI = "anim_fx_confetti"
         const val FX_PETI = "anim_fx_peti"
         const val AWAN = "cloud"
+        /**
+         * Pyt dan keluarganya (Mira, Kai, Rin) untuk kepala Beranda, View Model `Achievement`
+         * ([ViewModel.TERKUMPUL]). Setiap naga melompat bila diketuk (listener di state machine).
+         */
+        const val KELUARGA = "achievement family"
 
         /** Panggung level 1 dan 2 (dulu `level1`). */
         const val PANGGUNG_LEVEL1 = "level1&2"
@@ -70,6 +75,36 @@ object RiveKontrak {
          * (diukur dari tangkapan perangkat 2026-12-04).
          */
         val PANGGUNG_GELAP = setOf("level4")
+
+        /**
+         * Tempat balon ucapan agar tidak menutupi tokoh (uji perangkat 2026-12-04). Level 6: Mira di kanan atas.
+         * Level 10–12: Pyt terbang di kiri dan tengah, lalu hinggap di langkan kanan, dan Rin di puncak kanan,
+         * jadi balon diletakkan di dinding tebing yang selalu kosong.
+         */
+        fun tempatBalon(artboard: String): TempatBalon = when (artboard) {
+            "level 6" -> TempatBalon.KIRI_ATAS
+            "level 10 & 11", "level 12" -> TempatBalon.TEBING
+            else -> TempatBalon.KANAN_ATAS
+        }
+
+        /**
+         * Tempat balon saat Pyt diam (Pembuka, Latihan): kalimatnya panjang, jadi balon tebing level 10–12 yang
+         * sempit diganti langit kiri atas (uji perangkat 2026-12-04: balon pembuka L12 terpotong lembar).
+         */
+        fun tempatBalonDiam(artboard: String): TempatBalon =
+            tempatBalon(artboard).let { if (it == TempatBalon.TEBING) TempatBalon.KIRI_ATAS else it }
+    }
+
+    /** Tempat balon ucapan di panggung level. */
+    enum class TempatBalon {
+        /** Di langit kanan, tepat di bawah bilah atas. */
+        KANAN_ATAS,
+
+        /** Di langit kiri, tepat di bawah bilah atas. */
+        KIRI_ATAS,
+
+        /** Rata kanan di dinding tebing, tumbuh ke atas dari [Ukuran.BALON_TEBING_BAWAH]. */
+        TEBING,
     }
 
     /** Input Boolean state machine. Prolog dan hatch hanya maju: kembali ke false tidak membalik adegan. */
@@ -133,6 +168,10 @@ object RiveKontrak {
         /** View Model `Efek` milik `anim_fx_confetti` dan `anim_fx_peti`. */
         const val EFEK = "Efek"
         const val TRIGGER_MULAI = "mulai"
+
+        /** Number di View Model `Achievement`: jumlah naga yang tampil (1 = Pyt saja, 4 = sekeluarga). */
+        const val TERKUMPUL = "collected"
+        const val TERKUMPUL_MAKS = 4
     }
 
     /**
@@ -196,8 +235,21 @@ object RiveKontrak {
 
     /** Ukuran artboard (satuan Rive) untuk menghitung tata letak di Compose. */
     object Ukuran {
+        /** Semua panggung level (`level1&2` s.d. `level 12`) berukuran sama. */
         const val LEVEL1_LEBAR = 390f
-        const val LEVEL1_TINGGI = 280f
+        const val LEVEL1_TINGGI = 380f
+
+        /**
+         * Langit yang ditambahkan di atas adegan panggung (2026-12-04, dulu 390 x 280): tempat bilah atas
+         * dan balon ucapan tanpa menutupi tokoh.
+         */
+        const val LANGIT_ATAS = 100f
+
+        /** Tepi bawah balon [TempatBalon.TEBING], di kaki dinding tebing level 10–12 (satuan artboard). */
+        const val BALON_TEBING_BAWAH = 335f
+
+        /** Lebar dinding tebing yang kosong, batas lebar balon [TempatBalon.TEBING]. */
+        const val BALON_TEBING_LEBAR = 150f
         const val BAB_LEBAR = 390f
         const val BAB_TINGGI = 419f
         const val AWAN_LEBAR = 441f
@@ -212,5 +264,7 @@ object RiveKontrak {
         const val RAYAKAN_TINGGI = 400f
         const val KONFETI_SISI = 390f
         const val PETI_SISI = 256f
+        const val KELUARGA_LEBAR = 429f
+        const val KELUARGA_TINGGI = 340f
     }
 }

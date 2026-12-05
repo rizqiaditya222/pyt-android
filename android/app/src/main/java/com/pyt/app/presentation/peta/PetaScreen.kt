@@ -65,6 +65,9 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pyt.app.R
+import kotlinx.coroutines.flow.first
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.LaunchedEffect
 import com.pyt.app.domain.model.Bab
 import com.pyt.app.domain.model.InfoLevel
 import com.pyt.app.domain.model.LevelPeta
@@ -170,10 +173,18 @@ private const val TINGGI_BAB = RiveKontrak.Ukuran.BAB_TINGGI
 private const val TINGGI_AWAN = RiveKontrak.Ukuran.AWAN_TINGGI * LEBAR_PETA / RiveKontrak.Ukuran.AWAN_LEBAR
 /** Peta mulai di bawah kepala (top 96 di Peta.dc.html). */
 private const val ATAS_DESAIN = 96f
-private const val BAWAH_PETA = 130f
 
-/** Posisi atas artboard bab ke-i (0..3) dari awal peta: bab, awan, bab, awan, ... */
-private fun atasBab(i: Int) = i * (TINGGI_BAB + TINGGI_AWAN)
+/**
+ * Jarak antara bawah satu bab dan atas bab berikutnya. Dulu setinggi awan (~250), terlalu jauh antarbab
+ * (uji perangkat 2026-12-04). Awan kini berpusat di sambungan dan menumpang di belakang tepi kedua bab.
+ */
+private const val JARAK_BAB = 90f
+
+/** Posisi atas artboard bab ke-i (0..3) dari awal peta: bab, sambungan berawan, bab, ... */
+private fun atasBab(i: Int) = i * (TINGGI_BAB + JARAK_BAB)
+
+/** Posisi atas awan di sambungan setelah bab ke-i. */
+private fun atasAwan(i: Int) = atasBab(i) + TINGGI_BAB + (JARAK_BAB - TINGGI_AWAN) / 2
 private val TINGGI_PETA = atasBab(3) + TINGGI_BAB
 
 /**
@@ -188,11 +199,24 @@ private val NODE_PER_BAB = listOf(
     // chapter3: langit kiri, sungai di antara batu, semak kanan bawah
     listOf(Offset(85f, 105f), Offset(165f, 245f), Offset(300f, 330f)),
     // chapter4: langit kiri, puncak tebing kanan bendera, sisi kanan tebing
-    listOf(Offset(80f, 105f), Offset(235f, 240f), Offset(330f, 350f)),
+    listOf(Offset(80f, 105f), Offset(235f, 240f), Offset(325f, 290f)),
 )
 
 /** Posisi label bab di dalam artboard babnya (kiri untuk bab 1–2, kanan untuk 3–4). */
 private const val LABEL_Y = 24f
+
+private const val LEBAR_KEPALA_PYT = 110f
+
+/**
+ * Kiri atas kepala Pyt untuk node di [node]: di kanan atas node, atau tepat di atasnya bila tidak muat di layar
+ * (node L12 di tepi kanan; di kirinya ada node L11).
+ */
+private fun posisiKepalaPyt(node: Offset): Offset =
+    if (node.x + 26f + LEBAR_KEPALA_PYT <= LEBAR_PETA) {
+        Offset(node.x + 26f, node.y - 84f)
+    } else {
+        Offset(minOf(node.x - LEBAR_KEPALA_PYT / 2, LEBAR_PETA - LEBAR_KEPALA_PYT), node.y - 140f)
+    }
 
 private fun posisiNode(nomor: Int): Offset? {
     val bab = (nomor - 1) / 3
@@ -230,13 +254,22 @@ private fun PetaPenuh(
         val tinggiLayar = with(LocalDensity.current) { maxHeight.toPx() }
         val pxPerUnit = with(LocalDensity.current) { s.toPx() }
         val jalur = remember { jalurNode() }
+        // Gulir ke level aktif saat peta dibuka atau level aktif berganti (uji perangkat 2026-12-04).
+        LaunchedEffect(aktif.info.nomor) {
+            val p = posisiNode(aktif.info.nomor) ?: return@LaunchedEffect
+            val maks = snapshotFlow { gulir.maxValue }.first { it in 1 until Int.MAX_VALUE }
+            val tujuan = ((atasPeta + p.y) * pxPerUnit - tinggiLayar * 0.45f).toInt()
+            gulir.scrollTo(tujuan.coerceIn(0, maks))
+        }
         /** Bagian (atas, tinggi dalam unit) terlihat di layar? Bagian tak terlihat dijeda agar hemat (docs/04). */
         fun terlihat(atas: Float, tinggi: Float): Boolean {
             val a = (atasPeta + atas) * pxPerUnit - gulir.value
             return a + tinggi * pxPerUnit > -200 && a < tinggiLayar + 200
         }
         Box(Modifier.fillMaxSize().verticalScroll(gulir)) {
-            Box(Modifier.fillMaxWidth().height(s * (atasPeta + TINGGI_PETA + BAWAH_PETA))) {
+            // Tanpa ruang di bawah bab 4: semaknya menyentuh tepi bawah area peta, di belakang kartu level
+            // (uji perangkat 2026-12-04: dulu 130 unit langit polos). Node L12 dinaikkan agar tetap di atas kartu.
+            Box(Modifier.fillMaxWidth().height(s * (atasPeta + TINGGI_PETA))) {
                 // Lapisan dasar: gradien zona per bab. Artboard bab berlatar transparan (docs/04 §Nama final).
                 Canvas(Modifier.fillMaxWidth().height(s * TINGGI_PETA).offset(y = s * atasPeta)) {
                     val k = size.width / LEBAR_PETA
@@ -247,11 +280,20 @@ private fun PetaPenuh(
                         if (i < 3) {
                             val a2 = atas + TINGGI_BAB * k
                             drawRect(
-                                Brush.verticalGradient(listOf(zona[i].last(), zona[i + 1].first()), startY = a2, endY = a2 + TINGGI_AWAN * k),
-                                Offset(0f, a2), Size(size.width, TINGGI_AWAN * k),
+                                Brush.verticalGradient(listOf(zona[i].last(), zona[i + 1].first()), startY = a2, endY = a2 + JARAK_BAB * k),
+                                Offset(0f, a2), Size(size.width, JARAK_BAB * k),
                             )
                         }
                     }
+                }
+                // Awan digambar dulu agar berada di belakang tepi bab (artboard bab berlatar transparan).
+                repeat(3) { i ->
+                    val a = atasAwan(i)
+                    RiveArtboard(
+                        RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.AWAN,
+                        Modifier.offset(y = s * (atasPeta + a)).fillMaxWidth().height(s * TINGGI_AWAN),
+                        fit = Fit.FIT_WIDTH, jeda = !terlihat(a, TINGGI_AWAN),
+                    )
                 }
                 repeat(4) { i ->
                     val atas = atasBab(i)
@@ -260,14 +302,6 @@ private fun PetaPenuh(
                         Modifier.offset(y = s * (atasPeta + atas)).fillMaxWidth().height(s * TINGGI_BAB),
                         fit = Fit.FIT_WIDTH, jeda = !terlihat(atas, TINGGI_BAB),
                     )
-                    if (i < 3) {
-                        val atasAwan = atas + TINGGI_BAB
-                        RiveArtboard(
-                            RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.AWAN,
-                            Modifier.offset(y = s * (atasPeta + atasAwan)).fillMaxWidth().height(s * TINGGI_AWAN),
-                            fit = Fit.FIT_WIDTH, jeda = !terlihat(atasAwan, TINGGI_AWAN),
-                        )
-                    }
                 }
                 Canvas(Modifier.fillMaxWidth().height(s * TINGGI_PETA).offset(y = s * atasPeta)) {
                     val k = size.width / LEBAR_PETA
@@ -292,7 +326,7 @@ private fun PetaPenuh(
                     // Pyt kecil di node aktif: Rive `pyt/head`, neutral, atau excited setelah level baru selesai (docs/04).
                     RiveArtboard(
                         RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.KEPALA,
-                        Modifier.offset(x = s * (p.x + 26f), y = s * (atasPeta + p.y - 84f)).size(s * 110f, s * 98f),
+                        Modifier.offset(x = s * posisiKepalaPyt(p).x, y = s * (atasPeta + posisiKepalaPyt(p).y)).size(s * LEBAR_KEPALA_PYT, s * 98f),
                         ekspresi = ekspresiPyt,
                         properti = RiveKontrak.PYT_DIAM,
                         deskripsi = stringResource(R.string.cd_pyt),

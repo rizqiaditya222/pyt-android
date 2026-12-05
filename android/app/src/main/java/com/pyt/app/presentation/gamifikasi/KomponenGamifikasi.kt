@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -51,7 +52,7 @@ import com.pyt.app.ui.theme.PytWarna
 import com.pyt.app.ui.theme.bayanganTebal
 
 /** Pengaturan tampilan yang berlaku di seluruh aplikasi (Pengaturan.dc.html). */
-data class Tampilan(val animasiPyt: Boolean = true, val getaran: Boolean = true)
+data class Tampilan(val animasiPyt: Boolean = true, val getaran: Boolean = true, val efekSuara: Boolean = true)
 
 val LocalTampilan = compositionLocalOf { Tampilan() }
 
@@ -93,6 +94,26 @@ fun PytSenangLatar(modifier: Modifier = Modifier) {
         properti = RiveKontrak.PYT_DIAM,
         deskripsi = stringResource(R.string.cd_pyt),
         cadangan = cadangan,
+    )
+}
+
+/**
+ * Pyt dan keluarganya di kepala Beranda (artboard `achievement family`, berlatar langit dan rumput).
+ * [terkumpul] naga tampil (1–4). Setiap naga melompat bila diketuk; tanpa balon (keputusan pemilik proyek 2026-12-05).
+ * Bila animasi dimatikan, tampil gambar Pyt senang.
+ */
+@Composable
+fun KeluargaPyt(terkumpul: Int, modifier: Modifier = Modifier) {
+    if (!LocalTampilan.current.animasiPyt) {
+        PytSenangLatar(modifier)
+        return
+    }
+    RiveArtboard(
+        RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.KELUARGA, modifier,
+        fit = Fit.COVER, alignment = app.rive.runtime.kotlin.core.Alignment.BOTTOM_CENTER,
+        angka = mapOf(RiveKontrak.ViewModel.TERKUMPUL to terkumpul.coerceIn(1, RiveKontrak.ViewModel.TERKUMPUL_MAKS).toFloat()),
+        deskripsi = stringResource(R.string.cd_keluarga_pyt),
+        cadangan = { PytSenangLatar(Modifier.fillMaxSize()) },
     )
 }
 

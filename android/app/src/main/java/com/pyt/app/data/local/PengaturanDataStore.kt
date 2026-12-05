@@ -26,6 +26,7 @@ class PengaturanDataStore(private val store: DataStore<Preferences>) : Pengatura
             jamPengingat = p[JAM_PENGINGAT] ?: bawaan.jamPengingat,
             animasiPyt = p[ANIMASI] ?: bawaan.animasiPyt,
             getaran = p[GETARAN] ?: bawaan.getaran,
+            efekSuara = p[EFEK_SUARA] ?: bawaan.efekSuara,
             onboardingSelesai = p[ONBOARDING] ?: bawaan.onboardingSelesai,
         )
     }
@@ -34,6 +35,7 @@ class PengaturanDataStore(private val store: DataStore<Preferences>) : Pengatura
     override suspend fun aturJamPengingat(menit: Int) = ubah { it[JAM_PENGINGAT] = menit }
     override suspend fun aturAnimasiPyt(aktif: Boolean) = ubah { it[ANIMASI] = aktif }
     override suspend fun aturGetaran(aktif: Boolean) = ubah { it[GETARAN] = aktif }
+    override suspend fun aturEfekSuara(aktif: Boolean) = ubah { it[EFEK_SUARA] = aktif }
     override suspend fun tandaiOnboardingSelesai() = ubah { it[ONBOARDING] = true }
 
     val targetTertundaFlow: Flow<Int?> = store.data.map { it[TARGET_TERTUNDA] }
@@ -49,6 +51,7 @@ class PengaturanDataStore(private val store: DataStore<Preferences>) : Pengatura
         private val JAM_PENGINGAT = intPreferencesKey("jam_pengingat")
         private val ANIMASI = booleanPreferencesKey("animasi_pyt")
         private val GETARAN = booleanPreferencesKey("getaran")
+        private val EFEK_SUARA = booleanPreferencesKey("efek_suara")
         private val ONBOARDING = booleanPreferencesKey("onboarding_selesai")
         private val TARGET_TERTUNDA = intPreferencesKey("target_tertunda")
 

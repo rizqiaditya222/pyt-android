@@ -60,6 +60,8 @@ enum class VarianTombol(val isi: Color, val bayangan: Color, val teks: Color) {
     MERAH(PytWarna.segmenSalah, PytWarna.lembarSalahTombolBayangan, PytWarna.permukaan),
     /** Coba lagi di layar soal ulang (SoalUlang.dc.html). */
     KUNING(PytWarna.tombolKuning, PytWarna.tombolKuningBayangan, PytWarna.chipPerintahBaruTeks),
+    /** Latih di Review (Review.dc.html): biru muda tanpa bayangan. */
+    BIRU_LEMBUT(PytWarna.jenisBiruLatar, Color.Transparent, PytWarna.primer),
 }
 
 /**

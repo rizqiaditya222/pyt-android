@@ -27,7 +27,7 @@ class TampilanViewModel @Inject constructor(
     val pengaturan: StateFlow<Pengaturan?> = pengaturan.pengaturan.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val tampilan: StateFlow<Tampilan> = pengaturan.pengaturan
-        .map { Tampilan(it.animasiPyt, it.getaran) }
+        .map { Tampilan(it.animasiPyt, it.getaran, it.efekSuara) }
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.Eagerly, Tampilan())
 

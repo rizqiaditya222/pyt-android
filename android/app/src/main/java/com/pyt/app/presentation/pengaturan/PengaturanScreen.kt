@@ -72,6 +72,7 @@ fun PengaturanScreen(kembali: () -> Unit, vm: PengaturanViewModel = hiltViewMode
             },
             animasi = vm::aturAnimasi,
             getaran = vm::aturGetaran,
+            efekSuara = vm::aturEfekSuara,
             keluar = vm::keluar,
         ),
     )
@@ -85,6 +86,7 @@ class AksiPengaturan(
     val ubahJam: () -> Unit = {},
     val animasi: (Boolean) -> Unit = {},
     val getaran: (Boolean) -> Unit = {},
+    val efekSuara: (Boolean) -> Unit = {},
     val keluar: () -> Unit = {},
 )
 
@@ -115,6 +117,8 @@ fun PengaturanIsi(state: PengaturanUiState, onKembali: () -> Unit, aksi: AksiPen
             JudulBagian(stringResource(R.string.atur_tampilan))
             Kelompok {
                 BarisSakelar(stringResource(R.string.atur_animasi), a.animasiPyt, aksi.animasi)
+                Garis()
+                BarisSakelar(stringResource(R.string.atur_efek_suara), a.efekSuara, aksi.efekSuara)
                 Garis()
                 BarisSakelar(stringResource(R.string.atur_getaran), a.getaran, aksi.getaran)
             }

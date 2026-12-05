@@ -48,6 +48,7 @@ class PengaturanPalsu(awal: Pengaturan = Pengaturan()) : PengaturanRepository {
     override suspend fun aturJamPengingat(menit: Int) = pengaturan.update { it.copy(jamPengingat = menit) }
     override suspend fun aturAnimasiPyt(aktif: Boolean) = pengaturan.update { it.copy(animasiPyt = aktif) }
     override suspend fun aturGetaran(aktif: Boolean) = pengaturan.update { it.copy(getaran = aktif) }
+    override suspend fun aturEfekSuara(aktif: Boolean) = pengaturan.update { it.copy(efekSuara = aktif) }
     override suspend fun tandaiOnboardingSelesai() = pengaturan.update { it.copy(onboardingSelesai = true) }
 }
 

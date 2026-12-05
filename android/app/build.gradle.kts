@@ -79,6 +79,11 @@ abstract class SalinLevelTask : DefaultTask() {
     @get:PathSensitive(PathSensitivity.NAME_ONLY)
     abstract val sumber: ConfigurableFileCollection
 
+    /** Kartu Kamus (berkas JSON di data/kamus, M12), ke assets/kamus. */
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val kamus: ConfigurableFileCollection
+
     @get:OutputDirectory
     abstract val keluaran: DirectoryProperty
 
@@ -91,16 +96,21 @@ abstract class SalinLevelTask : DefaultTask() {
             from(sumber)
             into(keluaran.dir("levels"))
         }
+        fs.sync {
+            from(kamus)
+            into(keluaran.dir("kamus"))
+        }
     }
 }
 
 val salinLevel = tasks.register<SalinLevelTask>("salinLevel") {
     group = "pyt"
-    description = "Menyalin data/spec dan data/generated level terbundel ke assets/levels."
+    description = "Menyalin data/spec dan data/generated level terbundel ke assets/levels, dan data/kamus ke assets/kamus."
     levelTerbundel.forEach { id ->
         sumber.from(folderData.file("spec/$id.json"))
         sumber.from(folderData.file("generated/$id.jejak.json"))
     }
+    kamus.from(folderData.dir("kamus").asFileTree.matching { include("*.json") })
 }
 
 androidComponents {
@@ -112,6 +122,7 @@ androidComponents {
 tasks.withType<Test>().configureEach {
     dependsOn(salinLevel)
     systemProperty("pyt.levelAssetDir", salinLevel.flatMap { it.keluaran.dir("levels") }.get().asFile.absolutePath)
+    systemProperty("pyt.kamusAssetDir", salinLevel.flatMap { it.keluaran.dir("kamus") }.get().asFile.absolutePath)
     systemProperty("pyt.dataDir", folderData.asFile.absolutePath)
     systemProperty("pyt.levelTerbundel", levelTerbundel.joinToString(","))
     // Tangkapan layar Compose (Roborazzi) untuk dibandingkan dengan design/screens.

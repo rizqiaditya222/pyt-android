@@ -6,7 +6,6 @@ import androidx.lifecycle.viewModelScope
 import com.pyt.app.domain.model.AturanGamifikasi
 import com.pyt.app.domain.model.Bab
 import com.pyt.app.domain.model.LevelPeta
-import com.pyt.app.domain.model.StatusLevel
 import com.pyt.app.domain.model.TargetHarian
 import com.pyt.app.domain.repository.GamifikasiRepository
 import com.pyt.app.domain.repository.KatalogRepository
@@ -36,7 +35,6 @@ data class BerandaUiState(
     val levelAktif: LevelPeta? = null,
     val bab: Bab? = null,
     val levelBab: List<LevelPeta> = emptyList(),
-    val semuaSelesai: Boolean = false,
     val lencanaTerbuka: Int = 0,
     val lencanaTotal: Int = 0,
     /** Pengguna lama yang belum memilih target harian (K24): Onboarding tampil sekali. */
@@ -79,11 +77,10 @@ class BerandaViewModel @Inject constructor(
         }
         viewModelScope.launch {
             runCatching {
-                val bab = katalog.bab()
-                val level = katalog.level()
                 progres.status.collect { status ->
-                    val peta = susunPeta(bab, level, status)
-                    val semuaSelesai = peta.level.filter { it.info.tersedia }.all { it.status == StatusLevel.SELESAI }
+                    // Katalog dibaca ulang setiap status berubah: sinkron pertama setelah cold start bisa membawa
+                    // level baru (uji perangkat 2026-12-04: "semua level tuntas" tampil sebelum L09–L12 dimuat).
+                    val peta = susunPeta(katalog.bab(), katalog.level(), status)
                     _state.update { s ->
                         s.copy(
                             telurDitemukan = peta.telurDitemukan,
@@ -91,7 +88,6 @@ class BerandaViewModel @Inject constructor(
                             levelAktif = peta.levelAktif,
                             bab = peta.bab.firstOrNull { it.urutan == peta.levelAktif.info.bab },
                             levelBab = peta.level.filter { it.info.bab == peta.levelAktif.info.bab },
-                            semuaSelesai = semuaSelesai,
                         )
                     }
                 }

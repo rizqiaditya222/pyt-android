@@ -1,5 +1,7 @@
 package com.pyt.app.data
 
+import com.pyt.app.data.local.JejakCache
+import com.pyt.app.data.local.JejakTerkemas
 import android.app.Application
 import com.pyt.app.data.JaringanUji.Companion.PENGGUNA
 import com.pyt.app.data.JaringanUji.Companion.peta
@@ -249,7 +251,7 @@ class LapisanDataTest {
         u.server.takeRequest()
         assertNull(u.server.takeRequest().headers["If-None-Match"])
         assertEquals("\"abc123\"", u.db.levelDao().versiJejak("L02"))
-        assertEquals(DataUji.teksJejak("L02"), u.db.levelDao().jejak("L02")!!.isi)
+        assertEquals(DataUji.teksJejak("L02"), JejakTerkemas.buka(u.db.levelDao().jejak("L02")!!.isi))
 
         // Kedua kali: jejak tidak berubah (304), cache tetap.
         u.jawab(200, DataUji.teksSpec("L02"))
@@ -258,6 +260,25 @@ class LapisanDataTest {
         u.server.takeRequest()
         assertEquals("\"abc123\"", u.server.takeRequest().headers["If-None-Match"])
         assertEquals(DataUji.level("L02"), u.level.level("L02"))
+        assertEquals(DataUji.jejak("L02"), u.level.jejak("L02"))
+    }
+
+    /** Jejak terbesar (L09, 3,7 MB) harus muat di CursorWindow SQLite Android (2 MB) setelah dikemas. */
+    @Test
+    fun jejakTerbesarDikemasDiBawahBatasCursorWindow() = runBlocking {
+        val teks = DataUji.teksJejak("L09")
+        val kemasan = JejakTerkemas.kemas(teks)
+        assertTrue("kemasan ${kemasan.length} karakter", kemasan.length < 1_000_000)
+        assertEquals(teks, JejakTerkemas.buka(kemasan))
+
+        u.db.levelDao().simpanJejak(JejakCache("L09", kemasan, "\"v1\""))
+        assertEquals(DataUji.jejak("L09"), u.level.jejak("L09"))
+    }
+
+    /** Cache lama tanpa kemasan tetap terbaca. */
+    @Test
+    fun jejakCacheLamaTanpaKemasanTetapTerbaca() = runBlocking {
+        u.db.levelDao().simpanJejak(JejakCache("L02", DataUji.teksJejak("L02"), "\"lama\""))
         assertEquals(DataUji.jejak("L02"), u.level.jejak("L02"))
     }
 

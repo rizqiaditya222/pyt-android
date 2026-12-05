@@ -58,6 +58,9 @@ import com.pyt.app.presentation.component.PytIkon
 import com.pyt.app.presentation.component.TombolTebal
 import com.pyt.app.presentation.component.apakahPenugasan
 import com.pyt.app.presentation.component.teksBerkode
+import com.pyt.app.presentation.gamifikasi.Efek
+import com.pyt.app.presentation.gamifikasi.SuaraSaat
+import com.pyt.app.presentation.gamifikasi.XpMelayang
 import com.pyt.app.presentation.peragaan.RiveArtboard
 import com.pyt.app.presentation.peragaan.RiveKontrak
 import com.pyt.app.presentation.peta.IkonTelur
@@ -72,6 +75,7 @@ import com.pyt.app.ui.theme.bayanganTebal
 @Composable
 fun RingkasanScreen(kePeta: () -> Unit, vm: RingkasanViewModel = hiltViewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
+    SuaraSaat(state.ringkasan != null, Efek.SELESAI)
     RingkasanIsi(state, kePeta)
 }
 
@@ -88,8 +92,11 @@ fun RingkasanIsi(state: RingkasanUiState, onKembali: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(18.dp),
             ) {
                 if (r.sesi != null) {
-                    // Sesi Selesai versi akhir (M11): Pyt merayakan + confetti.
-                    KepalaSesiSelesai()
+                    // Sesi Selesai versi akhir (M11): Pyt merayakan + confetti, XP resmi melayang (M13).
+                    Box(contentAlignment = Alignment.Center) {
+                        KepalaSesiSelesai()
+                        state.hasilXp?.xpDidapat?.takeIf { it > 0 }?.let { XpMelayang(it, Modifier.align(Alignment.BottomCenter)) }
+                    }
                 } else {
                     // Ilustrasi atas: Rive `pyt/finish` selebar layar (rasio artboard 390 x 387), berjalan berulang.
                     RiveArtboard(

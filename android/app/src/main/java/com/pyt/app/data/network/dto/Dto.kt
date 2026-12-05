@@ -150,3 +150,84 @@ data class GalatDto(val galat: IsiGalatDto)
 
 @Serializable
 data class IsiGalatDto(val kode: String, val pesan: String = "")
+
+// Review, Tantangan Harian (M12), Peringkat (M13).
+
+@Serializable
+data class RefSoalDto(val levelId: String, val soalId: String)
+
+@Serializable
+data class KekuatanBabDto(val bab: Int, val akurasi: Int, val kekuatan: String, val segmen: Int)
+
+@Serializable
+data class SeringKeliruDto(val levelId: String, val soalId: String, val salah: Int)
+
+@Serializable
+data class ReviewDto(
+    val soal: List<RefSoalDto>,
+    val menunggu: Int,
+    val dikerjakan: Int,
+    val perBab: List<KekuatanBabDto> = emptyList(),
+    val seringKeliru: SeringKeliruDto? = null,
+    val xp: Int = 0,
+)
+
+@Serializable
+data class HariTantanganDto(val tanggal: String, val selesai: Boolean)
+
+@Serializable
+data class XpTantanganDto(val selesai: Int, val tanpaPetunjuk: Int)
+
+@Serializable
+data class TantanganDto(
+    val terkunci: Boolean,
+    val tanggal: String,
+    val soal: List<RefSoalDto>,
+    val selesai: Boolean,
+    val pekan: List<HariTantanganDto> = emptyList(),
+    val xp: XpTantanganDto,
+)
+
+@Serializable
+data class KirimReviewDto(val idKlien: String, val zonaWaktu: String, val jawabanSoal: List<JawabanSoalDto>)
+
+@Serializable
+data class KirimTantanganDto(
+    val idKlien: String,
+    val zonaWaktu: String,
+    val tanggal: String,
+    val jawabanSoal: List<JawabanSoalDto>,
+    val petunjukDipakai: Int,
+)
+
+/** Jawaban `POST /review/hasil` dan `POST /tantangan/hasil`. */
+@Serializable
+data class HasilSesiDto(
+    val duplikat: Boolean = false,
+    val selesai: Boolean = false,
+    val xpDidapat: Int? = null,
+    val rincianXp: List<RincianXpDto> = emptyList(),
+    val streak: StreakDto? = null,
+    val targetHarian: TargetHarianDto? = null,
+    val targetTercapai: Boolean = false,
+    val lencanaBaru: List<LencanaBaruDto> = emptyList(),
+)
+
+@Serializable
+data class PesertaPeringkatDto(val peringkat: Int, val nama: String, val xp: Int, val kamu: Boolean = false)
+
+@Serializable
+data class PeringkatDto(val mulai: String, val akhir: String, val sisaHari: Int, val peserta: List<PesertaPeringkatDto>)
+
+/** Berkas assets/kamus/<konsep>.json (data/kamus). */
+@Serializable
+data class KartuKamusDto(
+    val konsep: String,
+    val level: String,
+    val judul: String,
+    val ringkas: String,
+    val penjelasan: String,
+    val contoh: String,
+    val keluaran: List<String> = emptyList(),
+    val ingat: String,
+)

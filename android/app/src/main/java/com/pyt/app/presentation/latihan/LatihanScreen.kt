@@ -41,7 +41,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -57,7 +56,6 @@ import com.pyt.app.domain.model.SoalPilihan
 import com.pyt.app.domain.model.SoalSusunBlok
 import com.pyt.app.domain.model.SoalTebakOutput
 import com.pyt.app.presentation.component.AksiSusun
-import com.pyt.app.presentation.component.BalonUcapan
 import com.pyt.app.presentation.component.BayanganSeret
 import com.pyt.app.presentation.component.BilahAtasSoal
 import com.pyt.app.presentation.component.IkonGaris
@@ -81,8 +79,13 @@ import com.pyt.app.presentation.component.TabelLacakSoal
 import com.pyt.app.presentation.component.TombolTebal
 import com.pyt.app.presentation.component.VarianTombol
 import com.pyt.app.presentation.component.teksBerkode
+import com.pyt.app.presentation.gamifikasi.Efek
 import com.pyt.app.presentation.gamifikasi.GetarSaatSalah
+import com.pyt.app.presentation.gamifikasi.GetarRinganSaat
+import com.pyt.app.presentation.gamifikasi.SuaraSaat
+import com.pyt.app.presentation.gamifikasi.goyangSaat
 import com.pyt.app.presentation.peragaan.PanggungLevel
+import com.pyt.app.presentation.peragaan.tinggiPanggungAlami
 import com.pyt.app.presentation.peragaan.RiveKontrak
 import com.pyt.app.ui.theme.PytBayangan
 import com.pyt.app.ui.theme.PytBentuk
@@ -134,14 +137,6 @@ fun LatihanScreen(keMisi: (String) -> Unit, tutup: () -> Unit, vm: LatihanViewMo
     LatihanIsi(state, aksi, tutup)
 }
 
-/** Tinggi panggung per jenis soal, mengikuti mockup v2 (10–18). */
-private fun tinggiPanggung(soal: SoalLatihan?): Dp = when (soal) {
-    is SoalSusunBlok -> 190.dp
-    is SoalLacakVariabel, is SoalCariBug -> 220.dp
-    is SoalTebakOutput -> 250.dp
-    else -> 300.dp
-}
-
 @Composable
 fun LatihanIsi(state: LatihanUiState, aksi: AksiLatihan, onTutup: () -> Unit) {
     val ulang = state.ulang
@@ -150,23 +145,25 @@ fun LatihanIsi(state: LatihanUiState, aksi: AksiLatihan, onTutup: () -> Unit) {
         return
     }
     IkonStatusBarTerang(state.artboard in RiveKontrak.Artboard.PANGGUNG_GELAP)
+    SuaraSaat(state.hasil?.benar == true, Efek.BENAR)
+    GetarRinganSaat(state.hasil?.benar == true)
+    SuaraSaat(state.hasil?.benar == false, Efek.SALAH)
     val soal = state.soal
     val seret = remember { KeadaanSeret() }
     val deskripsi = stringResource(R.string.latihan_cd_progres, state.nomor, state.jumlahSoal, state.soalSelesai)
     Box(Modifier.fillMaxSize().background(PytWarna.permukaan).onGloballyPositioned { seret.akar = it }) {
-        val tinggi = tinggiPanggung(soal)
-        PanggungLevel(ekspresi = state.ekspresi, balon = null, tinggi = tinggi + 26.dp, artboard = state.artboard, penuh = true)
-        // Balon di kanan atas panggung, di bawah bilah atas (BenarSalah.dc.html: right 16, top 76).
-        state.balon?.let {
-            BalonUcapan(
-                it, Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 66.dp, end = 16.dp),
-                lebarMaksimal = 200.dp,
-            )
-        }
-        Column(Modifier.fillMaxSize().padding(top = tinggi)) {
+        // Panggung utuh untuk semua jenis soal (uji perangkat 2026-12-04: panggung mockup 190–250 dp terlalu
+        // sempit, balon menutupi tokoh). Lembar soal menumpuk 26 dp di bawah panggung, isinya bisa digulir.
+        val tinggiPanggung = tinggiPanggungAlami()
+        PanggungLevel(
+            ekspresi = state.ekspresi, balon = state.balon, tinggi = tinggiPanggung, artboard = state.artboard, penuh = true,
+            tempatBalon = RiveKontrak.Artboard.tempatBalonDiam(state.artboard),
+        )
+        Column(Modifier.fillMaxSize().padding(top = tinggiPanggung - 26.dp)) {
             if (soal != null) {
                 Column(
                     Modifier.weight(1f).fillMaxWidth()
+                        .goyangSaat(state.hasil?.benar == false)
                         .background(PytWarna.permukaan, PytBentuk.lembarBawah)
                         .navigationBarsPadding()
                         .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 22.dp),
@@ -197,6 +194,7 @@ fun LatihanIsi(state: LatihanUiState, aksi: AksiLatihan, onTutup: () -> Unit) {
             onTutup = onTutup,
             onPetunjuk = if ((soal as? SoalSusunBlok)?.petunjuk?.isNotEmpty() == true && state.hasil == null) aksi::bukaPetunjuk else null,
             modifier = Modifier.statusBarsPadding().padding(top = 8.dp),
+            bintang = state.adaMisi,
         )
         AnimatedVisibility(
             visible = state.hasil != null && soal != null,

@@ -50,4 +50,20 @@ class SalinLevelTest {
             assertTrue((jejak["puzzle"] as JsonObject).isNotEmpty())
         }
     }
+
+    @Test
+    fun kamus_dibundel_utuh_dan_terbaca_aplikasi() {
+        val folderKamus = File(System.getProperty("pyt.kamusAssetDir")!!)
+        val sumber = File(folderData, "kamus").listFiles { f -> f.name.endsWith(".json") }.orEmpty().sortedBy { it.name }
+        assertEquals(20, sumber.size)
+        assertEquals(sumber.map { it.name }, folderKamus.listFiles().orEmpty().map { it.name }.sorted())
+        val json = Json { ignoreUnknownKeys = true }
+        sumber.forEach { f ->
+            val salinan = File(folderKamus, f.name)
+            assertTrue("${f.name} tidak sama dengan sumbernya", f.readBytes().contentEquals(salinan.readBytes()))
+            val k = json.decodeFromString(com.pyt.app.data.network.dto.KartuKamusDto.serializer(), salinan.readText())
+            assertEquals(f.nameWithoutExtension, k.konsep)
+            assertTrue(k.level in levelTerbundel)
+        }
+    }
 }

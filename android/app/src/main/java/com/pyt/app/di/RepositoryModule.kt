@@ -5,12 +5,14 @@ import com.pyt.app.data.kirim.PenjadwalKirimWorkManager
 import com.pyt.app.data.pengingat.PenjadwalPengingatWorkManager
 import com.pyt.app.data.repository.AuthRepositoryImpl
 import com.pyt.app.data.repository.GamifikasiRepositoryImpl
+import com.pyt.app.data.repository.LatihanRepositoryImpl
 import com.pyt.app.data.repository.KatalogRepositoryImpl
 import com.pyt.app.data.repository.LevelRepositoryImpl
 import com.pyt.app.data.repository.ProgresRepositoryImpl
 import com.pyt.app.data.repository.SesiRepositoryImpl
 import com.pyt.app.domain.repository.AuthRepository
 import com.pyt.app.domain.repository.GamifikasiRepository
+import com.pyt.app.domain.repository.LatihanRepository
 import com.pyt.app.domain.repository.KatalogRepository
 import com.pyt.app.domain.repository.LevelRepository
 import com.pyt.app.domain.repository.PenjadwalPengingat
@@ -41,6 +43,9 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun gamifikasiRepository(impl: GamifikasiRepositoryImpl): GamifikasiRepository
+
+    @Binds
+    abstract fun latihanRepository(impl: LatihanRepositoryImpl): LatihanRepository
 
     @Binds
     abstract fun penjadwalPengingat(impl: PenjadwalPengingatWorkManager): PenjadwalPengingat

@@ -2,7 +2,10 @@ package com.pyt.app.data.repository
 
 import com.pyt.app.data.asset.LevelAssetSource
 import com.pyt.app.data.asset.LevelJsonParser
+import android.database.sqlite.SQLiteException
+import android.util.Log
 import com.pyt.app.data.local.JejakCache
+import com.pyt.app.data.local.JejakTerkemas
 import com.pyt.app.data.local.LevelCache
 import com.pyt.app.data.local.LevelDao
 import com.pyt.app.data.network.PytApi
@@ -38,9 +41,25 @@ class LevelRepositoryImpl @Inject constructor(
     }
 
     override suspend fun jejak(id: String): JejakLevel = kunci.withLock {
-        jejakMemori.getOrPut(id) {
-            dao.jejak(id)?.let { runCatching { parser.jejakLevel(it.isi) }.getOrNull() } ?: asset.jejak(id)
-        }
+        jejakMemori.getOrPut(id) { jejakTersimpan(id) ?: asset.jejak(id) }
+    }
+
+    /**
+     * Jejak dari cache Room, `null` bila tidak ada atau tidak terbaca. Baris yang tidak terbaca (mis. jejak besar
+     * yang tersimpan tanpa kemasan sebelum 2026-12-04, SQLiteBlobTooBigException) dihapus agar
+     * [sinkronkan] berikutnya mengunduhnya ulang, bukan mendapat 304 untuk baris yang rusak.
+     */
+    private suspend fun jejakTersimpan(id: String): JejakLevel? {
+        val cache = barisJejak(id) ?: return null
+        return runCatching { parser.jejakLevel(JejakTerkemas.buka(cache.isi)) }.getOrNull()
+    }
+
+    private suspend fun barisJejak(id: String): JejakCache? = try {
+        dao.jejak(id)
+    } catch (e: SQLiteException) {
+        Log.w(TAG, "Jejak $id di cache tidak terbaca, dihapus", e)
+        dao.hapusJejak(id)
+        null
     }
 
     /**
@@ -51,12 +70,14 @@ class LevelRepositoryImpl @Inject constructor(
         val spesifikasi = api.level(id).string()
         val level = parser.level(spesifikasi)
 
-        val respons = api.jejak(id, dao.versiJejak(id))
+        // ETag hanya dikirim bila baris cache terbaca: baris rusak harus diunduh ulang.
+        val versi = barisJejak(id)?.versi
+        val respons = api.jejak(id, versi)
         val jejakBaru: Pair<JejakCache, JejakLevel>? = when {
             respons.code() == HTTP_NOT_MODIFIED -> null
             respons.isSuccessful -> {
                 val isi = checkNotNull(respons.body()).string()
-                JejakCache(id, isi, respons.headers()["ETag"]) to parser.jejakLevel(isi)
+                JejakCache(id, JejakTerkemas.kemas(isi), respons.headers()["ETag"]) to parser.jejakLevel(isi)
             }
             else -> throw HttpException(respons)
         }
@@ -72,6 +93,7 @@ class LevelRepositoryImpl @Inject constructor(
     }
 
     private companion object {
+        const val TAG = "LevelRepository"
         const val HTTP_NOT_MODIFIED = 304
     }
 }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,19 +17,23 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -37,6 +42,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -55,7 +61,7 @@ import com.pyt.app.domain.model.TargetHarian
 import com.pyt.app.presentation.component.TombolTebal
 import com.pyt.app.presentation.component.VarianTombol
 import com.pyt.app.presentation.gamifikasi.AvatarInisial
-import com.pyt.app.presentation.gamifikasi.PytSenangLatar
+import com.pyt.app.presentation.gamifikasi.KeluargaPyt
 import com.pyt.app.presentation.gamifikasi.barisKetuk
 import com.pyt.app.presentation.gamifikasi.bayanganDalam
 import com.pyt.app.presentation.gamifikasi.kartuPutih
@@ -73,27 +79,51 @@ fun BerandaScreen(
     keProfil: () -> Unit,
     keLencana: () -> Unit,
     keOnboarding: () -> Unit,
+    keReview: () -> Unit,
+    keTantangan: () -> Unit,
+    keKamus: () -> Unit,
     vm: BerandaViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.segarkan() }
     LaunchedEffect(state.perluOnboarding) { if (state.perluOnboarding) keOnboarding() }
-    BerandaIsi(state, keLevel, keProfil, keLencana)
+    BerandaIsi(state, keLevel, keProfil, keLencana) { f ->
+        when (f) {
+            FiturBeranda.REVIEW -> keReview()
+            FiturBeranda.TANTANGAN -> keTantangan()
+            FiturBeranda.KAMUS -> keKamus()
+        }
+    }
 }
 
+/** Kartu fitur M12 di Beranda (Main.dc.html). */
+enum class FiturBeranda { REVIEW, TANTANGAN, KAMUS }
+
 @Composable
-fun BerandaIsi(state: BerandaUiState, onMain: (String) -> Unit, onProfil: () -> Unit, onLencana: () -> Unit) {
-    Box(Modifier.fillMaxSize().background(latarLangitM11)) {
+fun BerandaIsi(
+    state: BerandaUiState,
+    onMain: (String) -> Unit,
+    onProfil: () -> Unit,
+    onLencana: () -> Unit,
+    onFitur: (FiturBeranda) -> Unit = {},
+) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(latarLangitM11)) {
+        // Kepala mengisi sisa tinggi layar agar kartu tidak menggantung di atas ruang kosong
+        // (uji perangkat 2026-12-04). Minimal setinggi mockup, maksimal 380 dp agar kartu tetap terlihat.
+        var tinggiIsi by remember { mutableStateOf(0.dp) }
+        val kepadatan = LocalDensity.current
+        val tinggiKepala = (maxHeight - tinggiIsi).coerceIn(TINGGI_KEPALA_MIN, TINGGI_KEPALA_MAKS)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-            Kepala(state, onProfil)
+            Kepala(state, onProfil, tinggiKepala)
             Column(
-                Modifier.offsetAtas(34.dp).padding(horizontal = 16.dp),
+                Modifier.offsetAtas(34.dp).onSizeChanged { tinggiIsi = with(kepadatan) { it.height.toDp() } }
+                    .padding(horizontal = 16.dp),
                 // Mockup: gap 14 diukur dari tepi kartu; bayangan padat 6 dp di sini ikut memakan ruang.
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 KartuMisiHarian(state.target ?: TargetHarian(PilihanTarget.BAWAAN.xp, 0, false))
                 state.levelAktif?.let { KartuLevel(it, state, onMain) }
-                GridFitur(state, onLencana)
+                GridFitur(state, onLencana, onFitur)
                 Spacer(Modifier.height(12.dp))
             }
         }
@@ -107,10 +137,15 @@ private fun Modifier.offsetAtas(y: androidx.compose.ui.unit.Dp): Modifier = this
     layout(p.width, (p.height - geser).coerceAtLeast(0)) { p.place(0, -geser) }
 }
 
+private val TINGGI_KEPALA_MIN = 262.dp
+private val TINGGI_KEPALA_MAKS = 380.dp
+
 @Composable
-private fun Kepala(state: BerandaUiState, onProfil: () -> Unit) {
-    Box(Modifier.fillMaxWidth().height(262.dp).clip(androidx.compose.ui.graphics.RectangleShape)) {
-        PytSenangLatar(Modifier.fillMaxSize())
+private fun Kepala(state: BerandaUiState, onProfil: () -> Unit, tinggi: Dp) {
+    Box(Modifier.fillMaxWidth().height(tinggi).clip(androidx.compose.ui.graphics.RectangleShape)) {
+        // Pyt sekeluarga (Rive `achievement family`): satu naga per telur yang ditemukan. Ketuk naga untuk
+        // membuatnya melompat. Tanpa balon sapaan (keputusan pemilik proyek 2026-12-05).
+        KeluargaPyt(1 + state.telurDitemukan, Modifier.fillMaxSize())
         Row(
             Modifier.fillMaxWidth().statusBarsPadding().padding(start = 14.dp, end = 14.dp, top = 14.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -140,21 +175,6 @@ private fun Kepala(state: BerandaUiState, onProfil: () -> Unit) {
                     stringResource(R.string.beranda_cd_telur, state.telurDitemukan, state.telurTotal),
                 )
             }
-        }
-        val sapaan = when {
-            state.semuaSelesai -> stringResource(R.string.beranda_sapaan_selesai)
-            state.bab != null -> stringResource(R.string.beranda_sapaan, state.bab.judul)
-            else -> null
-        }
-        if (sapaan != null) {
-            Text(
-                sapaan,
-                Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 72.dp, end = 16.dp).widthIn(max = 150.dp)
-                    .bayanganTebal(PytWarna.balonBayangan, PytBayangan.y5, PytBentuk.balonKanan)
-                    .background(PytWarna.permukaan, PytBentuk.balonKanan)
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
-                style = teks(14.sp).copy(lineHeight = 1.3.em), color = PytWarna.teks,
-            )
         }
     }
 }
@@ -260,25 +280,25 @@ private fun KartuLevel(level: LevelPeta, state: BerandaUiState, onMain: (String)
 }
 
 @Composable
-private fun GridFitur(state: BerandaUiState, onLencana: () -> Unit) {
+private fun GridFitur(state: BerandaUiState, onLencana: () -> Unit, onFitur: (FiturBeranda) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             KartuFitur(
                 R.drawable.ic_fitur_review, stringResource(R.string.beranda_review), stringResource(R.string.beranda_review_isi),
                 PytWarna.fiturReviewLatar, PytWarna.fiturReviewBayangan, PytWarna.fiturReviewTeks,
-                PytWarna.fiturReviewLencana, PytWarna.streakTeks, stringResource(R.string.segera_chip), null, Modifier.weight(1f),
+                null, null, null, { onFitur(FiturBeranda.REVIEW) }, Modifier.weight(1f),
             )
             KartuFitur(
                 R.drawable.ic_fitur_tantangan, stringResource(R.string.beranda_tantangan), stringResource(R.string.beranda_tantangan_isi),
                 PytWarna.fiturTantanganLatar, PytWarna.fiturTantanganBayangan, PytWarna.fiturTantanganTeks,
-                PytWarna.fiturTantanganLencana, PytWarna.jenisUnguTeks, stringResource(R.string.segera_chip), null, Modifier.weight(1f),
+                null, null, null, { onFitur(FiturBeranda.TANTANGAN) }, Modifier.weight(1f),
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             KartuFitur(
                 R.drawable.ic_fitur_kamus, stringResource(R.string.beranda_kamus), stringResource(R.string.beranda_kamus_isi),
                 PytWarna.fiturKamusLatar, PytWarna.fiturKamusBayangan, PytWarna.fiturKamusTeks,
-                PytWarna.primer, PytWarna.primerBayangan, stringResource(R.string.segera_chip), null, Modifier.weight(1f),
+                null, null, null, { onFitur(FiturBeranda.KAMUS) }, Modifier.weight(1f),
             )
             KartuFitur(
                 R.drawable.ic_fitur_lencana, stringResource(R.string.beranda_lencana),

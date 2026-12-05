@@ -44,16 +44,17 @@ class PetaViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            val bab = katalog.bab()
-            val level = katalog.level()
-            val jumlahSoal = level.filter { it.tersedia }.mapNotNull { info ->
-                runCatching { info.id to levelRepo.level(info.id).jumlahSoal }
-                    .onFailure { Log.e(TAG, "Gagal memuat ${info.id}", it) }
-                    .getOrNull()
-            }.toMap()
+            val jumlahSoal = mutableMapOf<String, Int>()
             var statusLama: Map<String, StatusLevel>? = null
             combine(progres.status, progres.levelBaruSelesai, ::Pair).collect { (status, baruSelesai) ->
-                val peta = susunPeta(bab, level, status, jumlahSoal)
+                // Katalog dibaca ulang setiap status berubah: sinkron setelah cold start bisa membawa level baru.
+                val bab = katalog.bab()
+                val level = katalog.level()
+                level.filter { it.tersedia && it.id !in jumlahSoal }.forEach { info ->
+                    runCatching { jumlahSoal[info.id] = levelRepo.level(info.id).jumlahSoal }
+                        .onFailure { Log.e(TAG, "Gagal memuat ${info.id}", it) }
+                }
+                val peta = susunPeta(bab, level, status, jumlahSoal.toMap())
                 // Node yang diketuk pemain hanya bertahan sampai progres berubah. Setelah level selesai,
                 // kartu kembali ke level aktif (uji perangkat 2026-12-02: kartu tertahan di L02 "Ulangi").
                 if (status != statusLama) pilihanPemain = null

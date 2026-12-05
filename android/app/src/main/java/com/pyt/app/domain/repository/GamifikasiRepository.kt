@@ -37,6 +37,7 @@ interface PengaturanRepository {
     suspend fun aturJamPengingat(menit: Int)
     suspend fun aturAnimasiPyt(aktif: Boolean)
     suspend fun aturGetaran(aktif: Boolean)
+    suspend fun aturEfekSuara(aktif: Boolean)
     suspend fun tandaiOnboardingSelesai()
 }
 

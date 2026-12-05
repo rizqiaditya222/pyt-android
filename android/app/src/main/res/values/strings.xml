@@ -216,18 +216,12 @@
     <string name="nav_latihan">Latihan</string>
     <string name="nav_peringkat">Peringkat</string>
     <string name="nav_profil">Profil</string>
-    <string name="segera_judul">Segera hadir</string>
-    <string name="segera_latihan">Latihan ulang soal yang keliru sedang disiapkan Pyt.</string>
-    <string name="segera_peringkat">Papan peringkat mingguan sedang disiapkan Pyt.</string>
-    <string name="segera_chip">Segera</string>
 
     <!-- Beranda (Main.dc.html) -->
     <string name="beranda_cd_streak">Streak %1$d hari</string>
     <string name="beranda_cd_xp">Total %1$d XP</string>
     <string name="beranda_cd_telur">Telur ditemukan %1$d dari %2$d</string>
     <string name="beranda_telur">%1$d/%2$d</string>
-    <string name="beranda_sapaan">Hai! Petualangan berlanjut di %1$s.</string>
-    <string name="beranda_sapaan_selesai">Hai! Semua level sudah kamu tuntaskan.</string>
     <string name="beranda_misi_harian">Misi harian</string>
     <string name="beranda_misi_xp">%1$d/%2$d XP</string>
     <string name="beranda_misi_peti">Buka peti untuk +%1$d XP bonus</string>
@@ -297,6 +291,7 @@
     <string name="atur_tampilan">TAMPILAN</string>
     <string name="atur_animasi">Animasi Pyt</string>
     <string name="atur_getaran">Getaran</string>
+    <string name="atur_efek_suara">Efek suara</string>
     <string name="atur_akun">AKUN</string>
     <string name="atur_email">Email</string>
     <string name="atur_keluar">Keluar</string>
@@ -334,4 +329,74 @@
     <string name="pengingat_kanal_isi">Pengingat harian bila target belum tercapai</string>
     <string name="pengingat_judul">Pyt menunggumu!</string>
     <string name="pengingat_isi">Target harianmu belum tercapai. Yuk main satu level.</string>
+    <string name="cd_keluarga_pyt">Pyt dan keluarganya. Ketuk salah satu naga untuk membuatnya melompat.</string>
+    <!-- Umum -->
+    <string name="umum_coba_lagi">Coba lagi</string>
+    <string name="umum_kembali">Kembali</string>
+
+    <!-- Sesi Review / Tantangan (M12) -->
+    <string name="sesi_soal_gagal_muat">Soal belum bisa dimuat. Periksa internetmu, lalu coba lagi.</string>
+    <string name="sesi_soal_gagal_kirim">Hasilmu belum terkirim. Periksa internetmu, lalu coba lagi.</string>
+    <string name="sesi_soal_jumlah">%1$d soal selesai</string>
+    <string name="sesi_soal_xp">+%1$d XP</string>
+    <string name="sesi_soal_tanpa_xp">XP sesi ini sudah kamu dapat sebelumnya.</string>
+
+    <!-- Mode Review (Review.dc.html) -->
+    <string name="review_label">Mode Review</string>
+    <string name="review_judul">Latihan</string>
+    <string name="review_menunggu">%1$d soal menunggu diulang</string>
+    <string name="review_siap">%1$d soal siap diulang</string>
+    <string name="review_keterangan">Soal yang pernah salah muncul lebih sering.</string>
+    <string name="review_mulai">Mulai %1$d soal</string>
+    <string name="review_per_konsep">Latih per konsep</string>
+    <string name="review_sering_keliru">Sering keliru</string>
+    <string name="review_bab">Bab %1$d</string>
+    <string name="review_kuat">Kuat</string>
+    <string name="review_sedang">Sedang</string>
+    <string name="review_perlu_latihan">Perlu latihan</string>
+    <string name="review_latih">Latih</string>
+    <string name="review_salah_kali">Salah %1$d×</string>
+    <string name="review_kosong">Belum ada soal untuk diulang. Kerjakan latihan di level dulu, nanti soalnya muncul di sini.</string>
+    <string name="review_gagal">Review belum bisa dimuat. Periksa internetmu.</string>
+    <string name="review_selesai">Review selesai!</string>
+
+    <!-- Tantangan Harian (Tantangan.dc.html) -->
+    <string name="tantangan_judul">Tantangan Harian</string>
+    <string name="tantangan_berakhir">BERAKHIR DALAM</string>
+    <string name="tantangan_xp">+%1$d XP</string>
+    <string name="tantangan_keterangan">%1$d soal campuran dari level yang sudah kamu selesaikan. Selesaikan tanpa petunjuk untuk bonus ganda.</string>
+    <string name="tantangan_berikutnya">BERIKUTNYA</string>
+    <string name="tantangan_pekan">Minggu ini</string>
+    <string name="tantangan_cd_pekan">Minggu ini: %1$d tantangan selesai</string>
+    <string name="tantangan_mulai">Mulai Tantangan</string>
+    <string name="tantangan_sudah_selesai">Selesai! Datang lagi besok</string>
+    <string name="tantangan_terkunci">Selesaikan Level 1 dulu untuk membuka Tantangan Harian.</string>
+    <string name="tantangan_gagal">Tantangan belum bisa dimuat. Periksa internetmu.</string>
+    <string name="tantangan_selesai">Tantangan selesai!</string>
+
+    <!-- Kamus (Kamus.dc.html, KartuKamus.dc.html) -->
+    <string name="kamus_judul">Kamus Pyt</string>
+    <string name="kamus_terkumpul">%1$d dari %2$d kartu terkumpul</string>
+    <string name="kamus_cari">Cari konsep, mis. range()</string>
+    <string name="kamus_tidak_ketemu">Konsep itu belum ada di Kamus.</string>
+    <string name="kamus_bab">BAB %1$d · %2$s</string>
+    <string name="kamus_buka_di">Buka di Level %1$d</string>
+    <string name="kamus_baru">Baru! %1$s</string>
+    <string name="kamus_label_kartu">KAMUS · BAB %1$d</string>
+    <string name="kamus_contoh">Contoh</string>
+    <string name="kamus_output">OUTPUT</string>
+    <string name="kamus_ingat">Ingat: %1$s</string>
+    <string name="kamus_latih">Latih konsep ini</string>
+    <string name="cd_terkunci">Terkunci</string>
+
+    <!-- Peringkat (Peringkat.dc.html, M13) -->
+    <string name="peringkat_liga">Liga Telur Biru</string>
+    <string name="peringkat_judul">Peringkat Minggu Ini</string>
+    <string name="peringkat_berakhir">Berakhir dalam %1$d hari</string>
+    <string name="peringkat_berakhir_hari_ini">Berakhir hari ini</string>
+    <string name="peringkat_xp">%1$d XP</string>
+    <string name="peringkat_kamu">%1$s (Kamu)</string>
+    <string name="peringkat_cd_baris">Peringkat %1$d, %2$s, %3$d XP</string>
+    <string name="peringkat_sedikit">Ajak teman belajar bersama Pyt supaya papan ini makin ramai.</string>
+    <string name="peringkat_gagal">Peringkat belum bisa dimuat. Periksa internetmu.</string>
 </resources>

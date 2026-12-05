@@ -31,7 +31,17 @@ import com.pyt.app.presentation.profil.ProfilIsi
 import com.pyt.app.presentation.profil.profilContoh
 import com.pyt.app.presentation.ringkasan.RingkasanIsi
 import com.pyt.app.presentation.ringkasan.ringkasanContoh
-import com.pyt.app.presentation.segera.SegeraScreen
+import com.pyt.app.presentation.kamus.KamusPreview
+import com.pyt.app.presentation.kamus.KartuKamusPreview
+import com.pyt.app.presentation.peringkat.PeringkatPreview
+import com.pyt.app.presentation.review.ReviewPreview
+import com.pyt.app.presentation.sesisoal.SesiSoalSelesaiPreview
+import com.pyt.app.domain.model.HariTantangan
+import com.pyt.app.domain.model.RefSoal
+import com.pyt.app.domain.model.Tantangan
+import com.pyt.app.presentation.tantangan.BarisTantangan
+import com.pyt.app.presentation.tantangan.TantanganIsi
+import com.pyt.app.presentation.tantangan.TantanganUiState
 import com.pyt.app.ui.theme.PytTheme
 import org.junit.Rule
 import org.junit.Test
@@ -77,7 +87,31 @@ class TangkapanGamifikasiTest {
 
     @Test fun onboarding() = tangkap("Onboarding") { OnboardingIsi(OnboardingUiState(), {}, {}, {}) }
 
-    @Test fun segera() = tangkap("Segera") { DenganNav(Tab.PERINGKAT) { SegeraScreen("Papan peringkat mingguan sedang disiapkan Pyt.") } }
+    // M12–M13: dibandingkan dengan Latihan/Tantangan/Kamus/Kartu Kamus/Peringkat di design/screens/v2.
+    @Test fun review() = tangkap("Review") { DenganNav(Tab.LATIHAN) { ReviewPreview() } }
+    @Test fun tantangan() = tangkap("Tantangan") {
+        val hari = LocalDate.now()
+        val soal = listOf("L01" to "Variabel", "L04" to "Percabangan", "L08" to "Perulangan for", "L05" to "Percabangan", "L07" to "Perulangan for")
+            .map { (id, bab) -> BarisTantangan(DataUji.level(id).soal.filterIsInstance<SoalLatihan>()[1], bab) }
+        TantanganIsi(
+            TantanganUiState(
+                memuat = false,
+                tantangan = Tantangan(
+                    terkunci = false, tanggal = hari,
+                    soal = soal.zip(listOf("L01", "L04", "L08", "L05", "L07")).map { (b, id) -> RefSoal(id, b.soal.id) },
+                    selesai = false,
+                    pekan = (0..6).map { HariTantangan(hari.minusDays(3).plusDays(it.toLong()), it in listOf(0, 1, 3)) },
+                    xpSelesai = 10, xpTanpaPetunjuk = 10,
+                ),
+                baris = soal,
+            ),
+            {}, {}, {},
+        )
+    }
+    @Test fun kamus() = tangkap("Kamus") { KamusPreview() }
+    @Test fun kartuKamus() = tangkap("KartuKamus") { KartuKamusPreview() }
+    @Test fun peringkat() = tangkap("Peringkat") { DenganNav(Tab.PERINGKAT) { PeringkatPreview() } }
+    @Test fun sesiSoalSelesai() = tangkap("SesiSoalSelesai") { SesiSoalSelesaiPreview() }
 
     @Test fun sesiSelesaiAkhir() = tangkap("SesiSelesaiAkhir") {
         val r = ringkasanContoh.ringkasan!!

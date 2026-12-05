@@ -245,4 +245,31 @@ object PytWarna {
     val pengingatTeks = Color(0xFF7A4A12)
     val streakHariIni = Color(0xFFE8740C)
     val lencanaBaruTeks = Color(0xFF2E6B1F)
+
+    // M12/M13 (Review.dc.html, Tantangan.dc.html, Kamus.dc.html, KartuKamus.dc.html, Peringkat.dc.html).
+    val kekuatanKuat = Color(0xFF7FC26B)
+    val kekuatanSedang = Color(0xFF2E6AB8)
+    val kekuatanLemah = Color(0xFFF0A21C)
+    val trekKekuatan = Color(0xFFE3EBF3)
+    val tantangan = Color(0xFF5B3FD6)
+    val tantanganBayangan = Color(0xFF3B2699)
+    val tantanganTrek = Color(0xFF7B63E4)
+    val tantanganTeksLembut = Color(0xFFDCD4FF)
+    val tantanganBarisAktif = Color(0xFFF4F1FF)
+    val tantanganHariKosong = Color(0xFFE7E2FF)
+    val kartuTerkunci = Color(0xFFE9EFF5)
+    val kartuKamusTeks = Color(0xFF6B3304)
+    val kartuKamusJudul = Color(0xFF5A2503)
+    val cabangSalahLatar = Color(0xFFFDE4E1)
+    val zonaNaik = Color(0xFF0F7A3B)
+    val peringkatKamuLatar = Color(0xFFDCEBFA)
+    /** Lingkaran avatar peserta peringkat, bergiliran (latar, huruf). */
+    val avatarPeringkat = listOf(
+        Color(0xFFC9BDFB) to Color(0xFF2C1A80),
+        Color(0xFFFFC9A8) to Color(0xFF7A2A07),
+        Color(0xFFB6E3A1) to Color(0xFF1E4D14),
+        Color(0xFFDCEBFA) to Color(0xFF1F4F8F),
+        Color(0xFFFFF2D6) to Color(0xFF8A3A05),
+        Color(0xFFE8E3FF) to Color(0xFF2C1A80),
+    )
 }

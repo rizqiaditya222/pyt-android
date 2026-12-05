@@ -76,6 +76,8 @@ data class Pengaturan(
     val jamPengingat: Int = 19 * 60,
     val animasiPyt: Boolean = true,
     val getaran: Boolean = true,
+    /** Efek suara benar, salah, ketuk blok, dan level selesai (M13). */
+    val efekSuara: Boolean = true,
     /** Onboarding target harian sudah dilewati (K24). */
     val onboardingSelesai: Boolean = false,
 )

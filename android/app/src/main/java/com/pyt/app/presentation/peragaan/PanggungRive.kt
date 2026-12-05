@@ -9,7 +9,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
@@ -29,6 +32,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -129,15 +133,18 @@ class PanggungRive(
     }
 }
 
-/**
- * Titik kiri atas balon ucapan dalam koordinat artboard `level1` (390 x 280), di kanan atas kepala Pyt.
- * Diukur dari tangkapan layar perangkat (docs/04 §Kontrak yang dibutuhkan layar Puzzle).
- */
-private val JANGKAR_BALON = Offset(232f, 18f)
+/** Jarak dari bawah status bar ke bawah bilah atas soal (tombol tutup 56 dp + padding atas 6–8 dp). */
+private val BAWAH_BILAH_ATAS = 66.dp
+
+/** Tinggi panggung level bila artboard selebar layar tampil utuh (390 x 380, langit di atas adegan). */
+@Composable
+fun tinggiPanggungAlami(): Dp =
+    LocalConfiguration.current.screenWidthDp.dp * (RiveKontrak.Ukuran.LEVEL1_TINGGI / RiveKontrak.Ukuran.LEVEL1_LEBAR)
 
 /**
- * Panggung level: artboard Rive `level1` memenuhi lebar dan menempel di bawah.
- * Ruang di atasnya (tinggi 300 dp saat menyusun, 330 dp saat peragaan) diisi warna langit artboard.
+ * Panggung level: artboard Rive selebar layar, menempel di bawah. Bila panggung lebih pendek dari
+ * artboard, langit bagian atas terpotong. Balon ucapan ditempatkan per artboard
+ * ([RiveKontrak.Artboard.tempatBalon]) agar tidak menutupi tokoh.
  */
 @Composable
 fun PanggungLevel(
@@ -150,8 +157,9 @@ fun PanggungLevel(
     scene: KendaliScene = KendaliScene(),
     versi: Int = 0,
     tampilkanPyt: Boolean = true,
-    lebarBalon: Dp = 220.dp,
     penuh: Boolean = false,
+    /** Tempat balon. Layar tanpa peragaan (Pembuka, Latihan) memakai [RiveKontrak.Artboard.tempatBalonDiam]. */
+    tempatBalon: RiveKontrak.TempatBalon = RiveKontrak.Artboard.tempatBalon(artboard),
 ) {
     val tinggiAnimasi by animateDpAsState(tinggi, label = "tinggiPanggung")
     BoxWithConstraints(modifier.fillMaxWidth().height(tinggiAnimasi).clipToBounds().background(PytWarna.langitLevel1)) {
@@ -180,13 +188,29 @@ fun PanggungLevel(
             cadangan = { PanggungCadangan(ekspresi, tampilkanPyt) },
         ) }
         if (balon != null) {
-            val x = skala * JANGKAR_BALON.x
-            Box(Modifier.offset(x = x, y = atasArtboard + skala * JANGKAR_BALON.y).widthIn(max = maxWidth - x - 12.dp)) {
-                BalonUcapan(balon, lebarMaksimal = lebarBalon)
+            val bawahBilah = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + BAWAH_BILAH_ATAS
+            val lebarAtas = maxWidth - skala * BALON_X_MIN - 16.dp
+            when (tempatBalon) {
+                RiveKontrak.TempatBalon.KANAN_ATAS -> BalonUcapan(
+                    balon, Modifier.align(Alignment.TopEnd).padding(top = bawahBilah, end = 16.dp), lebarMaksimal = lebarAtas,
+                )
+                RiveKontrak.TempatBalon.KIRI_ATAS -> BalonUcapan(
+                    balon, Modifier.align(Alignment.TopStart).padding(top = bawahBilah, start = 16.dp), lebarMaksimal = lebarAtas,
+                )
+                RiveKontrak.TempatBalon.TEBING -> BalonUcapan(
+                    balon,
+                    // Rata bawah di kaki tebing dan tumbuh ke atas, agar kalimat panjang tidak masuk ke bawah lembar.
+                    Modifier.align(Alignment.BottomEnd)
+                        .padding(end = 12.dp, bottom = maxHeight - atasArtboard - skala * RiveKontrak.Ukuran.BALON_TEBING_BAWAH),
+                    lebarMaksimal = skala * RiveKontrak.Ukuran.BALON_TEBING_LEBAR - 12.dp,
+                )
             }
         }
     }
 }
+
+/** Balon di langit atas paling jauh mulai dari x ini (satuan artboard), agar tidak menutupi tokoh di sisi lain. */
+private const val BALON_X_MIN = 180f
 
 /** Gambar Pyt PNG per ekspresi untuk cadangan, posisi dalam koordinat adegan 390 x 300 (design/html). */
 private data class GambarPyt(@param:DrawableRes val res: Int, val x: Float, val y: Float, val lebar: Float)
@@ -253,8 +277,8 @@ private fun DrawScope.awan(x: Float, y: Float, s: Float) {
     }
 }
 
-@Preview(widthDp = 390, heightDp = 330)
+@Preview(widthDp = 390, heightDp = 383)
 @Composable
 private fun PanggungLevelPreview() {
-    PytTheme { PanggungLevel(RiveKontrak.Ekspresi.GEMBIRA, "Namaku Pyt!", 330.dp) }
+    PytTheme { PanggungLevel(RiveKontrak.Ekspresi.GEMBIRA, "Namaku Pyt!", 383.dp) }
 }

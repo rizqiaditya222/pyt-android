@@ -37,7 +37,10 @@ abstract class PytDatabase : RoomDatabase() {
 @Entity(tableName = "level_cache")
 data class LevelCache(@PrimaryKey val id: String, val spesifikasi: String)
 
-/** Isi `GET /level/:id/jejak`. [versi] = ETag server. */
+/**
+ * Isi `GET /level/:id/jejak`. [versi] = ETag server. [isi] dikemas gzip + Base64 (`JejakTerkemas`), karena jejak
+ * L09 (3,7 MB) dan L12 (3,0 MB) melebihi CursorWindow SQLite Android (2 MB) bila disimpan apa adanya.
+ */
 @Entity(tableName = "jejak_cache")
 data class JejakCache(@PrimaryKey val levelId: String, val isi: String, val versi: String?)
 
@@ -72,6 +75,9 @@ interface LevelDao {
 
     @Upsert
     suspend fun simpanJejak(jejak: JejakCache)
+
+    @Query("DELETE FROM jejak_cache WHERE levelId = :id")
+    suspend fun hapusJejak(id: String)
 }
 
 @Dao

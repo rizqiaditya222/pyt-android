@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -25,7 +23,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -84,9 +81,13 @@ import com.pyt.app.presentation.component.TombolTebal
 import com.pyt.app.presentation.component.garisPutus
 import com.pyt.app.presentation.component.kodeBerwarna
 import com.pyt.app.presentation.component.teksBerkode
+import com.pyt.app.presentation.gamifikasi.Efek
 import com.pyt.app.presentation.gamifikasi.GetarSaatSalah
+import com.pyt.app.presentation.gamifikasi.GetarRinganSaat
+import com.pyt.app.presentation.gamifikasi.SuaraSaat
 import com.pyt.app.presentation.peragaan.MeterTenagaPanggung
 import com.pyt.app.presentation.peragaan.PanggungLevel
+import com.pyt.app.presentation.peragaan.tinggiPanggungAlami
 import com.pyt.app.ui.theme.PytBayangan
 import com.pyt.app.ui.theme.PytBentuk
 import com.pyt.app.ui.theme.PytTeks
@@ -150,6 +151,9 @@ fun PuzzleScreen(keNavigasi: (NavigasiPuzzle) -> Unit, vm: PuzzleViewModel = hil
     }
     BackHandler(enabled = state.petunjukTampil) { vm.tutupPetunjuk() }
     GetarSaatSalah(state.umpanBalik != null && !state.benar)
+    SuaraSaat(state.umpanBalik != null && state.benar, Efek.BENAR)
+    GetarRinganSaat(state.umpanBalik != null && state.benar)
+    SuaraSaat(state.umpanBalik != null && !state.benar, Efek.SALAH)
     val aksi = remember(vm) { vm.sebagaiAksi() }
     PuzzleIsi(state, aksi)
 }
@@ -162,13 +166,13 @@ fun PuzzleIsi(state: PuzzleUiState, aksi: AksiPuzzle) {
         Modifier.fillMaxSize().background(PytWarna.latarLangit).onGloballyPositioned { seret.akar = it },
     ) {
         val menyusun = state.mode == ModePuzzle.MENYUSUN || state.mode == ModePuzzle.MEMUAT
-        // Ukuran desain (390 x 844) sudah memuat status bar 44 dp. Di perangkat, status bar ditambahkan
-        // agar Pyt di artboard `level1` tidak tertutup bilah atas.
-        val atasStatus = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+        // Artboard panggung utuh dari tepi atas layar (tanpa pita langit polos, uji perangkat 2026-12-04):
+        // langit di atas adegan memuat status bar, bilah atas, dan balon.
+        val tinggiPanggung = tinggiPanggungAlami()
         PanggungLevel(
             ekspresi = state.ekspresi,
             balon = state.keadaan?.balon.takeUnless { state.petunjukTampil },
-            tinggi = (if (menyusun) 300.dp else 330.dp) + atasStatus,
+            tinggi = tinggiPanggung,
             artboard = state.artboard,
             input = state.inputPanggung,
             scene = state.scenePanggung,
@@ -199,14 +203,10 @@ fun PuzzleIsi(state: PuzzleUiState, aksi: AksiPuzzle) {
             modifier = Modifier.statusBarsPadding().padding(top = 6.dp),
             warnaProgres = if (state.benar) PytWarna.sukses else PytWarna.primer,
         )
-        state.nilaiMeter?.takeUnless { menyusun || state.petunjukTampil }?.let { n ->
-            // Di bawah bilah atas, sisi kanan panggung (Pyt terbang di sisi kiri tebing).
-            MeterTenagaPanggung(n, Modifier.align(Alignment.TopEnd).padding(top = 64.dp + atasStatus, end = 16.dp))
-        }
         if (menyusun) {
-            AreaSusun(state, aksi, seret, Modifier.padding(top = 278.dp + atasStatus))
+            AreaSusun(state, aksi, seret, Modifier.padding(top = tinggiPanggung - 22.dp))
         } else {
-            AreaPeragaan(state, Modifier.padding(top = 344.dp + atasStatus))
+            AreaPeragaan(state, Modifier.padding(top = tinggiPanggung + 12.dp))
         }
         AnimatedVisibility(
             state.mode == ModePuzzle.HASIL && !state.petunjukTampil,
@@ -246,6 +246,10 @@ private fun AreaPeragaan(state: PuzzleUiState, modifier: Modifier) {
     val papan = state.papan ?: return
     val keadaan = state.keadaan
     Column(modifier.padding(horizontal = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // Meter tenaga L11 di atas jendela kode, bukan di panggung, agar tidak menutupi balon dan Pyt.
+        state.nilaiMeter?.takeUnless { state.petunjukTampil }?.let { n ->
+            MeterTenagaPanggung(n, Modifier.align(Alignment.End))
+        }
         JendelaKode(
             // Baris tetap (kodeAwal) tanpa nomor, chip-nya di baris 0 jejak. Lalu baris susunan 1..n.
             state.kodeAwal.map { BarisJendela(kode = it, chip = keadaan?.chip?.get(0), nomor = "") } +

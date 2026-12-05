@@ -90,6 +90,10 @@ class PengaturanViewModel @Inject constructor(
         viewModelScope.launch { atur.aturAnimasiPyt(aktif) }
     }
 
+    fun aturEfekSuara(aktif: Boolean) {
+        viewModelScope.launch { atur.aturEfekSuara(aktif) }
+    }
+
     fun aturGetaran(aktif: Boolean) {
         viewModelScope.launch { atur.aturGetaran(aktif) }
     }

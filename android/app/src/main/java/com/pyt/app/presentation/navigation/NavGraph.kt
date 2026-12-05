@@ -27,6 +27,7 @@ import com.pyt.app.R
 import com.pyt.app.presentation.beranda.BerandaScreen
 import com.pyt.app.presentation.cerita.CeritaScreen
 import com.pyt.app.presentation.gamifikasi.LocalTampilan
+import com.pyt.app.presentation.gamifikasi.PenyediaSuara
 import com.pyt.app.presentation.latihan.LatihanScreen
 import com.pyt.app.presentation.lencana.LencanaScreen
 import com.pyt.app.presentation.loading.LoadingScreen
@@ -44,7 +45,13 @@ import com.pyt.app.presentation.profil.ProfilScreen
 import com.pyt.app.presentation.puzzle.NavigasiPuzzle
 import com.pyt.app.presentation.puzzle.PuzzleScreen
 import com.pyt.app.presentation.ringkasan.RingkasanScreen
-import com.pyt.app.presentation.segera.SegeraScreen
+import com.pyt.app.presentation.kamus.KamusScreen
+import com.pyt.app.presentation.kamus.KartuKamusScreen
+import com.pyt.app.presentation.peringkat.PeringkatScreen
+import com.pyt.app.presentation.review.ReviewScreen
+import com.pyt.app.presentation.sesisoal.JenisSesi
+import com.pyt.app.presentation.sesisoal.SesiSoalScreen
+import com.pyt.app.presentation.tantangan.TantanganScreen
 
 /** Alur docs/02 §Navigasi, ditambah tab bilah bawah (M11, K15). */
 @Composable
@@ -70,7 +77,7 @@ fun NavGraph(sesi: SesiViewModel = hiltViewModel(), tampilanVm: TampilanViewMode
     val entri by nav.currentBackStackEntryAsState()
     val tab = Tab.dari(entri?.destination)
 
-    CompositionLocalProvider(LocalTampilan provides tampilan) {
+    CompositionLocalProvider(LocalTampilan provides tampilan) { PenyediaSuara(tampilan.efekSuara) {
         Column(Modifier.fillMaxSize()) {
             // Saat bilah bawah tampil, bilah itu yang memakai inset navigasi; layar di atasnya tidak.
             Box(Modifier.weight(1f).then(if (tab != null) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)) {
@@ -111,18 +118,41 @@ fun NavGraph(sesi: SesiViewModel = hiltViewModel(), tampilanVm: TampilanViewMode
                             keProfil = { nav.keTab(Tab.PROFIL) },
                             keLencana = { nav.navigate(Rute.Lencana) },
                             keOnboarding = { nav.navigate(Rute.Onboarding()) { launchSingleTop = true } },
+                            keReview = { nav.keTab(Tab.LATIHAN) },
+                            keTantangan = { nav.navigate(Rute.Tantangan) },
+                            keKamus = { nav.navigate(Rute.Kamus) },
                         )
                     }
                     composable<Rute.Peta> {
                         PetaScreen(keMisi = { nav.navigate(Rute.Pembuka(it)) }, keProfil = { nav.keTab(Tab.PROFIL) })
                     }
-                    composable<Rute.LatihanTab> { SegeraScreen(stringResource(R.string.segera_latihan)) }
-                    composable<Rute.Peringkat> { SegeraScreen(stringResource(R.string.segera_peringkat)) }
+                    composable<Rute.LatihanTab> {
+                        ReviewScreen(mulai = { bab -> nav.navigate(Rute.SesiSoal(JenisSesi.REVIEW.name, bab = bab)) })
+                    }
+                    composable<Rute.Peringkat> { PeringkatScreen() }
                     composable<Rute.Profil> {
                         ProfilScreen(kePengaturan = { nav.navigate(Rute.Pengaturan) })
                     }
                     composable<Rute.Lencana> { LencanaScreen(kembali = { nav.popBackStack() }) }
                     composable<Rute.Pengaturan> { PengaturanScreen(kembali = { nav.popBackStack() }) }
+
+                    // M12: Tantangan Harian, Kamus, dan sesi soal Review/Tantangan.
+                    composable<Rute.Tantangan> {
+                        TantanganScreen(
+                            kembali = { nav.popBackStack() },
+                            mulai = { nav.navigate(Rute.SesiSoal(JenisSesi.TANTANGAN.name)) },
+                        )
+                    }
+                    composable<Rute.Kamus> {
+                        KamusScreen(kembali = { nav.popBackStack() }, buka = { nav.navigate(Rute.KartuKamus(it)) })
+                    }
+                    composable<Rute.KartuKamus> {
+                        KartuKamusScreen(
+                            kembali = { nav.popBackStack() },
+                            latih = { nav.navigate(Rute.SesiSoal(JenisSesi.REVIEW.name, konsep = it)) },
+                        )
+                    }
+                    composable<Rute.SesiSoal> { SesiSoalScreen(tutup = { nav.popBackStack() }) }
 
                     // Satu level: Pembuka → Latihan → Misi → Puzzle → Sesi Selesai
                     composable<Rute.Pembuka> {
@@ -169,7 +199,7 @@ fun NavGraph(sesi: SesiViewModel = hiltViewModel(), tampilanVm: TampilanViewMode
             }
             if (tab != null) BilahNav(tab) { nav.keTab(it) }
         }
-    }
+    } }
 }
 
 /** Pindah tab: tumpukan tiap tab disimpan, Beranda selalu di dasar (pola bottom nav Compose). */

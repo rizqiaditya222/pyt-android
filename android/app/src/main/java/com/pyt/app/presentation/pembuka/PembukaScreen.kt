@@ -36,12 +36,12 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pyt.app.R
 import com.pyt.app.presentation.component.IkonStatusBarTerang
-import com.pyt.app.presentation.component.BalonUcapan
 import com.pyt.app.presentation.component.IkonGaris
 import com.pyt.app.presentation.component.PytIkon
 import com.pyt.app.presentation.component.TombolBulat
 import com.pyt.app.presentation.component.TombolTebal
 import com.pyt.app.presentation.peragaan.PanggungLevel
+import com.pyt.app.presentation.peragaan.tinggiPanggungAlami
 import com.pyt.app.presentation.peragaan.RiveKontrak
 import com.pyt.app.ui.theme.JetBrainsMono
 import com.pyt.app.ui.theme.PytBayangan
@@ -69,14 +69,12 @@ fun PembukaScreen(keTujuan: (String, TujuanPembuka) -> Unit, tutup: () -> Unit, 
 fun PembukaIsi(state: PembukaUiState, onMulai: () -> Unit, onTutup: () -> Unit) {
     IkonStatusBarTerang(state.artboard in RiveKontrak.Artboard.PANGGUNG_GELAP)
     Box(Modifier.fillMaxSize().background(PytWarna.permukaan)) {
-        PanggungLevel(ekspresi = RiveKontrak.Ekspresi.NETRAL, balon = null, tinggi = 380.dp, artboard = state.artboard, penuh = true)
-        state.balon?.let {
-            BalonUcapan(
-                it, Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 70.dp, end = 16.dp),
-                lebarMaksimal = 200.dp,
-            )
-        }
-        Column(Modifier.fillMaxSize().padding(top = 352.dp)) {
+        val tinggiPanggung = tinggiPanggungAlami()
+        PanggungLevel(
+            ekspresi = RiveKontrak.Ekspresi.NETRAL, balon = state.balon, tinggi = tinggiPanggung, artboard = state.artboard, penuh = true,
+            tempatBalon = RiveKontrak.Artboard.tempatBalonDiam(state.artboard),
+        )
+        Column(Modifier.fillMaxSize().padding(top = tinggiPanggung - 28.dp)) {
             Column(
                 Modifier.weight(1f).fillMaxWidth()
                     .background(PytWarna.permukaan, PytBentuk.lembarBawah)

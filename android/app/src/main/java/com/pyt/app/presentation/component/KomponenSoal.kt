@@ -56,7 +56,7 @@ enum class KeadaanPilihan { BIASA, DIPILIH, BENAR, SALAH }
 
 /** Bilah level: satu segmen per soal latihan, lalu bintang misi (K27). */
 @Composable
-fun BilahSegmen(segmen: List<StatusSegmen>, misiAktif: Boolean, deskripsi: String, modifier: Modifier = Modifier) {
+fun BilahSegmen(segmen: List<StatusSegmen>, misiAktif: Boolean, deskripsi: String, modifier: Modifier = Modifier, bintang: Boolean = true) {
     Row(
         modifier.semantics(mergeDescendants = true) { contentDescription = deskripsi },
         verticalAlignment = Alignment.CenterVertically,
@@ -75,10 +75,12 @@ fun BilahSegmen(segmen: List<StatusSegmen>, misiAktif: Boolean, deskripsi: Strin
                     .background(warna, PytBentuk.pill),
             )
         }
-        Box(
-            Modifier.size(24.dp).background(if (misiAktif) PytWarna.segmenAktif else PytWarna.segmenKosong, PytBentuk.bulat),
-            contentAlignment = Alignment.Center,
-        ) { IkonGaris(PytIkon.bintang, null, PytWarna.bintangMisi, ukuran = 13.dp) }
+        if (bintang) {
+            Box(
+                Modifier.size(24.dp).background(if (misiAktif) PytWarna.segmenAktif else PytWarna.segmenKosong, PytBentuk.bulat),
+                contentAlignment = Alignment.Center,
+            ) { IkonGaris(PytIkon.bintang, null, PytWarna.bintangMisi, ukuran = 13.dp) }
+        }
     }
 }
 
@@ -91,12 +93,13 @@ fun BilahAtasSoal(
     onTutup: () -> Unit,
     onPetunjuk: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    bintang: Boolean = true,
 ) {
     Row(modifier.fillMaxWidth().padding(start = 6.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         TombolBulat(stringResource(R.string.puzzle_cd_keluar), onTutup, latar = PytWarna.permukaan) {
             IkonGaris(PytIkon.tutup, stringResource(R.string.puzzle_cd_keluar), PytWarna.teks)
         }
-        BilahSegmen(segmen, misiAktif, deskripsi, Modifier.weight(1f).padding(horizontal = 6.dp))
+        BilahSegmen(segmen, misiAktif, deskripsi, Modifier.weight(1f).padding(horizontal = 6.dp), bintang)
         if (onPetunjuk != null) {
             TombolBulat(
                 stringResource(R.string.puzzle_cd_petunjuk), onPetunjuk,

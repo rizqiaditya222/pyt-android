@@ -1,6 +1,12 @@
 package com.pyt.app.data.network
 
 import com.pyt.app.data.network.dto.HasilDiterimaDto
+import com.pyt.app.data.network.dto.HasilSesiDto
+import com.pyt.app.data.network.dto.KirimReviewDto
+import com.pyt.app.data.network.dto.KirimTantanganDto
+import com.pyt.app.data.network.dto.PeringkatDto
+import com.pyt.app.data.network.dto.ReviewDto
+import com.pyt.app.data.network.dto.TantanganDto
 import com.pyt.app.data.network.dto.MasukDto
 import com.pyt.app.data.network.dto.MasukEmailDto
 import com.pyt.app.data.network.dto.MasukGoogleDto
@@ -17,6 +23,7 @@ import retrofit2.http.Header
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 /** Endpoint docs/06. Token akses dipasang [AuthInterceptor], diperbarui [TokenAuthenticator]. */
 interface PytApi {
@@ -53,6 +60,21 @@ interface PytApi {
 
     @PUT("profil/target")
     suspend fun aturTarget(@Body body: TargetDto): TargetDto
+
+    @GET("review")
+    suspend fun review(@Query("bab") bab: Int?, @Query("konsep") konsep: String?): ReviewDto
+
+    @POST("review/hasil")
+    suspend fun kirimReview(@Body body: KirimReviewDto): HasilSesiDto
+
+    @GET("tantangan")
+    suspend fun tantangan(): TantanganDto
+
+    @POST("tantangan/hasil")
+    suspend fun kirimTantangan(@Body body: KirimTantanganDto): HasilSesiDto
+
+    @GET("peringkat")
+    suspend fun peringkat(): PeringkatDto
 }
 
 /** Dipakai [TokenAuthenticator] secara sinkron, lewat klien tanpa authenticator. */
