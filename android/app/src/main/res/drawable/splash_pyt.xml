@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon splash Android 12+: sistem hanya menampilkan 2/3 tengah ikon, jadi gambar Pyt di-inset 1/6 tiap sisi
+     agar seluruh gambar (termasuk jambul) muat di dalam bingkai. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@mipmap/ic_launcher_foreground"
+    android:inset="16.67%" />

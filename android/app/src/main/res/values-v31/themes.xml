@@ -1,0 +1,15 @@
+<resources>
+    <!--
+        Splash Android 12+ (uji perangkat 2026-12-06): tanpa atribut ini sistem memakai ikon launcher dan
+        Infinix (XOS) membungkusnya dengan pelat putih membulat, gambar Pyt tampak kecil di tengah.
+        Ikon splash memakai gambar latar depan ikon launcher; sistem memotongnya menjadi lingkaran di tengah
+        (2/3 lebar); splash_pyt meng-inset gambar agar seluruhnya muat.
+    -->
+    <style name="Theme.Pyt" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/latar_langit</item>
+        <item name="android:colorAccent">@color/primer</item>
+        <item name="android:windowSplashScreenBackground">@color/latar_langit</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_pyt</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/latar_langit</item>
+    </style>
+</resources>
