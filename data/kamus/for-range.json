@@ -1,6 +1,6 @@
 {
   "konsep": "for-range",
-  "level": "L07",
+  "level": "L11",
   "judul": "for range()",
   "ringkas": "Mengulang sebanyak n kali",
   "penjelasan": "for i in range(n) mengulang baris menjorok di bawahnya sebanyak n kali.",

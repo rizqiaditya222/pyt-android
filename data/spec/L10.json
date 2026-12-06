@@ -1,233 +1,104 @@
 {
   "id": "L10",
-  "bab": 4,
+  "bab": 2,
   "urutan": 10,
-  "judul": "Belajar Terbang",
-  "konsep": "Perulangan while",
+  "judul": "Tiga Jalan",
+  "konsep": "Percabangan if, elif, else",
   "adeganPembuka": [
-    {
-      "pembicara": "Narator",
-      "teks": "Di Tebing Angin ada langkan batu, tiga kepakan di atas tanah. Pyt belum pernah terbang setinggi itu."
-    },
-    {
-      "pembicara": "Pyt",
-      "teks": "Aku akan terus mengepak selama belum cukup tinggi. Bantu aku berlatih dulu, ya!"
-    }
+    {"pembicara": "Narator", "teks": "Ada tiga jalan di tebing dan angka 7 di papan. Hanya satu jalan yang menuju Mira."},
+    {"pembicara": "Pyt", "teks": "Tiga jalan, satu papan. Bantu aku berlatih dulu, ya!"}
   ],
   "adeganPenutup": [
-    {
-      "pembicara": "Pyt",
-      "teks": "Aku bisa terbang!"
-    }
+    {"pembicara": "Pyt", "teks": "Mira! Akhirnya ketemu!"}
   ],
   "puzzle": [
     {
       "id": "L10-P1",
       "misi": {
-        "judul": "Terbang ke Langkan",
-        "teks": "Suruh Pyt mengepak selama tingginya masih di bawah 3. Setiap kepakan menambah tinggi 1. Setelah itu, Pyt hinggap di langkan.",
+        "judul": "Jalan ke Mira",
+        "teks": "Angka di papan adalah 7. Kalau angkanya kurang dari 5, Pyt belok kiri. Kalau lebih dari 5, Pyt jalan lurus ke Mira. Selain itu, Pyt belok kanan.",
         "perintahBaru": [
-          {
-            "kode": "while tinggi < 3:",
-            "arti": "ulangi selama kondisinya True"
-          },
-          {
-            "kode": "pyt.kepak()",
-            "arti": "Pyt mengepak naik satu tingkat"
-          },
-          {
-            "kode": "pyt.hinggap()",
-            "arti": "Pyt hinggap"
-          }
+          {"kode": "elif kondisi:", "arti": "kondisi berikutnya, diperiksa kalau kondisi sebelumnya tidak benar"},
+          {"kode": "< >", "arti": "kurang dari, lebih dari"}
         ]
       },
-      "instruksi": "Pilih tanda perbandingan, lalu susun isi perulangan",
-      "jumlahBaris": 5,
+      "instruksi": "Baris angka = 7 sudah ada. Susun if, elif, dan else di bawahnya",
+      "kodeAwal": ["angka = 7"],
+      "jumlahBaris": 6,
       "indentMaksimal": 1,
       "blok": [
-        {
-          "id": "b1",
-          "kode": "tinggi = 0",
-          "indent": 0
-        },
-        {
-          "id": "b2",
-          "kode": "while tinggi __ 3:",
-          "indent": 0,
-          "rumpang": {
-            "pilihan": [
-              "<",
-              "<="
-            ],
-            "jawaban": "<"
-          }
-        },
-        {
-          "id": "b3",
-          "kode": "pyt.kepak()",
-          "indent": 1
-        },
-        {
-          "id": "b4",
-          "kode": "tinggi = tinggi + 1",
-          "indent": 1
-        },
-        {
-          "id": "b5",
-          "kode": "pyt.hinggap()",
-          "indent": 0
-        }
+        {"id": "b1", "kode": "if angka < 5:", "indent": 0},
+        {"id": "b2", "kode": "pyt.ke_kiri()", "indent": 1},
+        {"id": "b3", "kode": "elif angka __ 5:", "indent": 0, "rumpang": {"pilihan": [">", "<"], "jawaban": ">"}},
+        {"id": "b4", "kode": "pyt.jalan()", "indent": 1},
+        {"id": "b5", "kode": "else:", "indent": 0},
+        {"id": "b6", "kode": "pyt.ke_kanan()", "indent": 1},
+        {"id": "b7", "kode": "pyt.ke_kiri()", "indent": 1, "kunci": "b2"}
       ],
       "pengecoh": [
-        {
-          "id": "d1",
-          "kode": "if tinggi < 3:"
-        },
-        {
-          "id": "d2",
-          "kode": "tinggi = tinggi - 1"
-        }
+        {"id": "d1", "kode": "if angka = 5:", "miskonsepsi": "M-04"}
       ],
-      "target": {
-        "aksi": [
-          "kepak",
-          "kepak",
-          "kepak",
-          "hinggap"
-        ]
-      },
+      "target": {"urutan": ["aksi:jalan"]},
       "petunjuk": [
-        "`while` mengulang selama kondisinya True. Setiap kepakan, `tinggi` harus bertambah supaya suatu saat kondisinya False dan perulangan berhenti.",
-        "1. Isi `tinggi` dengan 0 paling atas.\n2. Di dalam perulangan, Pyt mengepak lalu `tinggi` bertambah.\n3. Setelah perulangan selesai, Pyt hinggap.",
-        "langkah = 0\nwhile langkah < 2:\n    print(\"maju\")\n    langkah = langkah + 1\nprint(\"sampai\")"
+        "Angkanya 7. Python memeriksa kondisi dari atas dan hanya menjalankan yang pertama benar.",
+        "1. Urutkan `if`, lalu `elif`, lalu `else`.\n2. Setiap kondisi punya satu perintah yang digeser ke kanan.\n3. Untuk `elif`, pilih tanda yang benar untuk angka 7.",
+        "nilai = 80\nif nilai < 60:\n    print(\"Belajar lagi\")\nelif nilai > 60:\n    print(\"Lulus\")\nelse:\n    print(\"Pas sekali\")"
       ],
       "umpanBalik": [
         {
-          "cocok": {
-            "hasil": "BENAR"
-          },
+          "cocok": {"hasil": "BENAR"},
           "ekspresi": "excited",
-          "ucapan": "Aku sampai di langkan!",
+          "ucapan": "Halo, Mira!",
           "judul": "Berhasil!",
-          "isi": "`tinggi` bertambah 1 di setiap kepakan. Saat `tinggi` bernilai 3, kondisi `3 < 3` False, perulangan berhenti, lalu Pyt hinggap tepat di langkan."
+          "isi": "`angka < 5` tidak benar, jadi Python memeriksa `elif angka > 5`. Itu benar untuk 7, jadi Pyt jalan lurus ke Mira dan bagian `else` dilewati."
         },
         {
-          "cocok": {
-            "hasil": "SALAH",
-            "aksi": [
-              "kepak",
-              "kepak",
-              "kepak",
-              "kepak",
-              "hinggap"
-            ]
-          },
+          "cocok": {"hasil": "SALAH", "aksi": ["ke_kiri"]},
           "ekspresi": "surprised",
-          "ucapan": "Kelewatan!",
-          "judul": "Pyt mengepak empat kali",
-          "isi": "`<=` masih mengulang saat `tinggi` bernilai 3, jadi Pyt naik sampai tinggi 4, di atas langkan. Pakai `<`.",
-          "kesalahan": "Kondisi berhenti kelewatan"
+          "ucapan": "Mira tidak di sini…",
+          "judul": "Pyt belok kiri",
+          "isi": "Untuk angka 7, kondisi yang benar adalah \"lebih dari 5\". Periksa tanda di `elif` dan perintah mana yang ada di bawah setiap kondisi.",
+          "kesalahan": "Tertukar antara `<` dan `>`"
         },
         {
-          "cocok": {
-            "hasil": "SALAH",
-            "aksi": [
-              "kepak",
-              "kepak",
-              "kepak",
-              "kepak"
-            ]
-          },
+          "cocok": {"hasil": "SALAH", "aksi": ["ke_kanan"]},
           "ekspresi": "surprised",
-          "ucapan": "Kelewatan!",
-          "judul": "Pyt mengepak empat kali",
-          "isi": "`<=` masih mengulang saat `tinggi` bernilai 3, jadi Pyt naik sampai tinggi 4. Pakai `<`, lalu jangan lupa hinggap.",
-          "kesalahan": "Kondisi berhenti kelewatan"
+          "ucapan": "Bukan jalan ini…",
+          "judul": "Pyt belok kanan",
+          "isi": "`else` hanya dijalankan kalau semua kondisi di atasnya tidak benar. Untuk angka 7, `elif angka > 5` sudah benar.",
+          "kesalahan": "Salah memilih kondisi yang benar"
         },
         {
-          "cocok": {
-            "hasil": "SALAH",
-            "aksi": [
-              "kepak",
-              "hinggap",
-              "kepak",
-              "hinggap",
-              "kepak",
-              "hinggap"
-            ]
-          },
+          "cocok": {"hasil": "SALAH", "aksi": []},
           "ekspresi": "surprised",
-          "ucapan": "Aduh, terpental lagi!",
-          "judul": "Pyt mencoba hinggap di setiap putaran",
-          "isi": "`pyt.hinggap()` ikut digeser ke dalam perulangan, jadi Pyt mencoba hinggap sebelum cukup tinggi. Taruh di luar, setelah perulangan.",
-          "kesalahan": "Baris sesudah perulangan ikut diulang"
+          "ucapan": "Aku harus ke mana?",
+          "judul": "Pyt tidak bergerak",
+          "isi": "Tidak ada perintah gerak yang dijalankan. Pastikan setiap kondisi punya satu perintah yang digeser ke kanan di bawahnya.",
+          "kesalahan": "Perintah tidak masuk ke dalam kondisi"
         },
         {
-          "cocok": {
-            "hasil": "SALAH",
-            "aksi": [
-              "kepak",
-              "hinggap"
-            ]
-          },
-          "ekspresi": "surprised",
-          "ucapan": "Kok cuma sekali?",
-          "judul": "Pyt hanya mengepak sekali",
-          "isi": "Yang diulang hanya `tinggi = tinggi + 1`, jadi tinggi sudah 3 tetapi Pyt baru mengepak sekali. Geser `pyt.kepak()` ke dalam perulangan.",
-          "kesalahan": "Aksi tidak ikut diulang"
-        },
-        {
-          "cocok": {
-            "hasil": "SALAH",
-            "aksiMemuat": "hinggap"
-          },
-          "ekspresi": "surprised",
-          "ucapan": "Belum sampai langkan…",
-          "judul": "Pyt hinggap di tempat yang salah",
-          "isi": "Pyt harus mengepak tiga kali dulu, baru hinggap. Taruh `pyt.hinggap()` setelah perulangan selesai.",
-          "kesalahan": "Urutan aksi belum pas"
-        },
-        {
-          "cocok": {
-            "hasil": "GALAT",
-            "galat": "NameError"
-          },
+          "cocok": {"hasil": "GALAT_AWAL", "galat": "SyntaxError"},
           "ekspresi": "confused",
-          "ucapan": "tinggi itu apa?",
-          "judul": "Pyt berhenti di baris {baris}",
-          "isi": "`tinggi` dipakai sebelum diisi (`NameError`). Taruh `tinggi = 0` paling atas, sebelum `while`.",
-          "kesalahan": "Variabel dipakai sebelum diisi"
+          "ucapan": "Kodenya tidak bisa dibaca…",
+          "judul": "Kode ditolak di baris {baris}",
+          "isi": "`elif` dan `else` hanya boleh muncul tepat setelah bagian `if`. Untuk memeriksa nilai pakai `<`, `>`, atau `==`, bukan `=`.",
+          "kesalahan": "Susunan if, elif, else tidak sesuai aturan"
         },
         {
-          "cocok": {
-            "hasil": "BATAS_LANGKAH"
-          },
-          "ekspresi": "confused",
-          "ucapan": "Kapan berhentinya?",
-          "judul": "Perulangan tidak berhenti",
-          "isi": "Kondisi `while` tidak pernah menjadi False, jadi Pyt terus mengulang sampai dihentikan. Pastikan `tinggi = tinggi + 1` ada di dalam perulangan.",
-          "kesalahan": "Perulangan tidak berhenti"
-        },
-        {
-          "cocok": {
-            "hasil": "GALAT_AWAL",
-            "galat": "IndentationError"
-          },
+          "cocok": {"hasil": "GALAT_AWAL", "galat": "IndentationError"},
           "ekspresi": "confused",
           "ucapan": "Barisnya berantakan…",
           "judul": "Geseran baris {baris} belum pas",
-          "isi": "Baris yang diulang digeser ke kanan satu langkah di bawah `while`. Baris sesudah `if` juga harus digeser.",
+          "isi": "Perintah di bawah `if`, `elif`, dan `else` digeser ke kanan satu langkah. Kondisinya sendiri tetap rata kiri.",
           "kesalahan": "Geseran baris tidak pas"
         },
         {
-          "cocok": {
-            "hasil": "SALAH"
-          },
+          "cocok": {"hasil": "SALAH"},
           "ekspresi": "surprised",
-          "ucapan": "Aku belum sampai…",
-          "judul": "Pyt belum hinggap di langkan",
-          "isi": "Pyt harus mengepak tiga kali, lalu hinggap. Di dalam perulangan, Pyt mengepak dan `tinggi` bertambah 1.",
-          "kesalahan": "Urutan atau geseran belum pas"
+          "ucapan": "Aku jadi bingung arah…",
+          "judul": "Pyt bergerak lebih dari sekali",
+          "isi": "Pyt cukup menjalankan satu perintah gerak, yaitu yang ada di bawah kondisi yang benar.",
+          "kesalahan": "Perintah gerak ada di luar kondisi"
         }
       ]
     }
@@ -236,97 +107,62 @@
     {
       "id": "L10-S1",
       "jenis": "tebak_output",
-      "konsep": "while",
-      "bingkai": "Aku berlatih mengepak sambil menghitung.",
-      "kode": "tinggi = 0\nwhile tinggi < 2:\n    print(\"kepak\")\n    tinggi = tinggi + 1",
-      "pilihan": [
-        "kepak\nkepak",
-        "kepak",
-        "kepak\nkepak\nkepak"
-      ],
+      "konsep": "perbandingan",
+      "bingkai": "Di tebing ada angka di papan. Aku bandingkan dulu.",
+      "kode": "print(7 > 5)",
+      "pilihan": ["True", "False", "7"],
       "jawaban": 0,
-      "umpanBalik": "Perulangan berhenti saat `tinggi` mencapai 2."
+      "umpanBalik": "7 memang lebih besar dari 5."
     },
     {
       "id": "L10-S2",
       "jenis": "benar_salah",
-      "konsep": "while",
-      "bingkai": "Aku akan terus mengepak selama belum cukup tinggi.",
-      "pernyataan": "`while` terus mengulang selama kondisinya bernilai True.",
-      "jawaban": true,
-      "umpanBalik": "Berbeda dengan `for range()`, jumlah putaran `while` ditentukan oleh kondisinya."
+      "konsep": "elif",
+      "bingkai": "Ada tiga jalan. Bisakah aku lewat lebih dari satu?",
+      "pernyataan": "Pada `if`–`elif`–`else`, Python bisa menjalankan lebih dari satu cabang.",
+      "jawaban": false,
+      "umpanBalik": "Python memeriksa dari atas dan hanya menjalankan cabang pertama yang kondisinya `True`."
     },
     {
       "id": "L10-S3",
-      "jenis": "lacak_variabel",
-      "konsep": "while",
-      "bingkai": "Berapa kali aku naik, ya?",
-      "pertanyaan": "Berapa kali isi perulangan berjalan?",
-      "kode": "tinggi = 0\nwhile tinggi < 3:\n    tinggi = tinggi + 1",
-      "pilihan": [
-        "3",
-        "2",
-        "4"
-      ],
+      "jenis": "tebak_output",
+      "konsep": "elif",
+      "bingkai": "Papannya bertuliskan 3. Jalan mana yang kupilih?",
+      "kode": "angka = 3\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
+      "pilihan": ["kiri", "kanan", "lurus"],
       "jawaban": 0,
-      "verifikasi": {
-        "hitungBaris": 3
-      },
-      "umpanBalik": "`tinggi` menjadi 1, 2, lalu 3. Saat 3 < 3 bernilai False, perulangan berhenti."
+      "umpanBalik": "`3 < 5` bernilai `True`, jadi cabang pertama yang berjalan."
     },
     {
       "id": "L10-S4",
       "jenis": "tebak_output",
-      "konsep": "while",
-      "bingkai": "Kalau tandanya `<=`, aku naik sampai mana?",
-      "kode": "tinggi = 0\nwhile tinggi <= 2:\n    tinggi = tinggi + 1\nprint(tinggi)",
-      "pilihan": [
-        "3",
-        "2",
-        "0"
-      ],
+      "konsep": "elif",
+      "bingkai": "Sekarang papannya 5. Jalan mana yang kupilih?",
+      "kode": "angka = 5\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
+      "pilihan": ["lurus", "kiri", "kanan"],
       "jawaban": 0,
-      "umpanBalik": "`<=` masih mengizinkan putaran saat `tinggi` bernilai 2, jadi akhirnya 3."
+      "umpanBalik": "5 tidak lebih kecil dan tidak lebih besar dari 5, jadi yang berjalan `else`."
     },
     {
       "id": "L10-S5",
-      "jenis": "cari_bug",
-      "konsep": "while",
-      "bingkai": "Sayapku pegal, aku tidak berhenti mengepak!",
-      "pertanyaan": "Kode ini tidak pernah berhenti.",
-      "kode": "tinggi = 0\nwhile tinggi < 3:\n    pyt.kepak()\ntinggi = tinggi + 1",
-      "barisSalah": 4,
-      "perbaikan": "tinggi = 0\nwhile tinggi < 3:\n    pyt.kepak()\n    tinggi = tinggi + 1",
-      "harapan": {
-        "aksi": [
-          "kepak",
-          "kepak",
-          "kepak"
-        ]
-      },
-      "umpanBalik": "Baris 4 tidak menjorok, jadi `tinggi` tidak pernah bertambah di dalam perulangan dan kondisinya selalu True."
+      "jenis": "lacak_variabel",
+      "konsep": "perbandingan",
+      "bingkai": "Papannya 7. Ayo periksa satu per satu.",
+      "kode": "angka = 7\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
+      "tabel": {"jenis": "kondisi", "kolom": ["Kondisi", "Hasil"], "baris": [["angka < 5", "False"], ["angka > 5", null]]},
+      "pilihan": ["True", "False"],
+      "jawaban": 0,
+      "umpanBalik": "Cabang `elif` berjalan, jadi Pyt belok kanan."
     },
     {
       "id": "L10-S6",
-      "jenis": "isi_rumpang",
-      "konsep": "while",
-      "bingkai": "Aku mau mengepak tepat tiga kali.",
-      "pertanyaan": "Agar Pyt mengepak tepat 3 kali, isi dengan:",
-      "kode": "tinggi = 0\nwhile tinggi __ 3:\n    pyt.kepak()\n    tinggi = tinggi + 1",
-      "pilihan": [
-        "<",
-        "<=",
-        ">"
-      ],
+      "jenis": "tebak_output",
+      "konsep": "elif",
+      "bingkai": "Angka 9 cocok untuk dua jalan. Mana yang kupilih?",
+      "kode": "angka = 9\nif angka > 5:\n    print(\"besar\")\nelif angka > 8:\n    print(\"sangat besar\")",
+      "pilihan": ["besar", "sangat besar", "besar\nsangat besar"],
       "jawaban": 0,
-      "harapan": {
-        "aksi": [
-          "kepak",
-          "kepak",
-          "kepak"
-        ]
-      },
-      "umpanBalik": "`<=` membuat 4 kepakan, dan `>` membuat perulangan tidak berjalan sama sekali."
+      "umpanBalik": "Kedua kondisi `True`, tetapi setelah cabang pertama berjalan, sisanya dilewati."
     },
     {
       "id": "L10-S7",

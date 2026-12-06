@@ -1,0 +1,289 @@
+{
+  "id": "L13",
+  "bab": 3,
+  "urutan": 13,
+  "judul": "Hitung Mundur",
+  "konsep": "Mengubah nilai di dalam for",
+  "adeganPembuka": [
+    {
+      "pembicara": "Narator",
+      "teks": "Masih ada tiga lompatan lagi ke seberang sungai. Pyt ingin menyebut sisa lompatannya sebelum melompat."
+    },
+    {
+      "pembicara": "Pyt",
+      "teks": "Tiga, dua, satu… Bantu aku berlatih dulu, ya!"
+    }
+  ],
+  "adeganPenutup": [
+    {
+      "pembicara": "Pyt",
+      "teks": "Tiga, dua, satu, sampai!"
+    }
+  ],
+  "puzzle": [
+    {
+      "id": "L13-P1",
+      "misi": {
+        "judul": "Sisa Lompatan",
+        "teks": "Di setiap putaran, Pyt menyebut sisa lompatannya, melompat, lalu sisanya berkurang satu.",
+        "perintahBaru": [
+          {
+            "kode": "sisa = sisa - 1",
+            "arti": "isi sisa berkurang 1"
+          }
+        ]
+      },
+      "instruksi": "Susun isi perulangan dan geser ke kanan",
+      "jumlahBaris": 5,
+      "indentMaksimal": 1,
+      "blok": [
+        {
+          "id": "b1",
+          "kode": "sisa = 3",
+          "indent": 0
+        },
+        {
+          "id": "b2",
+          "kode": "for i in range(3):",
+          "indent": 0
+        },
+        {
+          "id": "b3",
+          "kode": "print(sisa)",
+          "indent": 1
+        },
+        {
+          "id": "b4",
+          "kode": "pyt.lompat()",
+          "indent": 1
+        },
+        {
+          "id": "b5",
+          "kode": "sisa = sisa - 1",
+          "indent": 1
+        }
+      ],
+      "pengecoh": [
+        {
+          "id": "d1",
+          "kode": "sisa = sisa + 1"
+        }
+      ],
+      "target": {
+        "urutan": [
+          "bicara:3",
+          "aksi:lompat",
+          "bicara:2",
+          "aksi:lompat",
+          "bicara:1",
+          "aksi:lompat"
+        ]
+      },
+      "petunjuk": [
+        "Pyt menyebut 3, 2, 1. Isi `sisa` harus berkurang di setiap putaran.",
+        "1. Isi `sisa` sebelum perulangan.\n2. Di dalam perulangan: sebut sisa, lompat, lalu kurangi sisanya.\n3. Ketiga baris itu digeser ke kanan.",
+        "kue = 4\nfor i in range(2):\n    print(kue)\n    kue = kue - 2"
+      ],
+      "umpanBalik": [
+        {
+          "cocok": {
+            "hasil": "BENAR"
+          },
+          "ekspresi": "excited",
+          "ucapan": "Sampai!",
+          "judul": "Berhasil!",
+          "isi": "`sisa` mulai dari 3. Di setiap putaran Pyt menyebutnya, melompat, lalu `sisa = sisa - 1` menguranginya."
+        },
+        {
+          "cocok": {
+            "hasil": "SALAH",
+            "keluaranMemuat": "4"
+          },
+          "ekspresi": "surprised",
+          "ucapan": "Kok makin banyak?",
+          "judul": "Hitungan Pyt naik",
+          "isi": "`sisa = sisa + 1` menambah, bukan mengurangi. Untuk hitung mundur, pakai `sisa = sisa - 1`.",
+          "kesalahan": "Menambah padahal seharusnya mengurangi"
+        },
+        {
+          "cocok": {
+            "hasil": "SALAH",
+            "keluaran": [
+              "3",
+              "3",
+              "3"
+            ]
+          },
+          "ekspresi": "surprised",
+          "ucapan": "Tiga terus?",
+          "judul": "Sisa lompatan tidak berkurang",
+          "isi": "`sisa` tidak berubah di dalam perulangan. Geser `sisa = sisa - 1` ke dalam perulangan.",
+          "kesalahan": "Pengurangan tidak ikut diulang"
+        },
+        {
+          "cocok": {
+            "hasil": "SALAH",
+            "keluaran": [
+              "2",
+              "1",
+              "0"
+            ]
+          },
+          "ekspresi": "surprised",
+          "ucapan": "Kurang satu!",
+          "judul": "Pyt menyebut 2, 1, 0",
+          "isi": "`sisa` dikurangi sebelum disebut. Sebut dulu, baru kurangi.",
+          "kesalahan": "Urutan isi perulangan tertukar"
+        },
+        {
+          "cocok": {
+            "hasil": "GALAT",
+            "galat": "NameError"
+          },
+          "ekspresi": "confused",
+          "ucapan": "sisa itu apa?",
+          "judul": "Pyt berhenti di baris {baris}",
+          "isi": "`sisa` dipakai sebelum diisi (`NameError`). Taruh `sisa = 3` paling atas, sebelum `for`.",
+          "kesalahan": "Variabel dipakai sebelum diisi"
+        },
+        {
+          "cocok": {
+            "hasil": "GALAT_AWAL",
+            "galat": "IndentationError"
+          },
+          "ekspresi": "confused",
+          "ucapan": "Barisnya berantakan…",
+          "judul": "Geseran baris {baris} belum pas",
+          "isi": "Baris yang diulang digeser ke kanan satu langkah di bawah `for`.",
+          "kesalahan": "Geseran baris tidak pas"
+        },
+        {
+          "cocok": {
+            "hasil": "SALAH"
+          },
+          "ekspresi": "surprised",
+          "ucapan": "Hmm…",
+          "judul": "Urutannya belum pas",
+          "isi": "Di setiap putaran: sebut sisa, lompat, lalu kurangi sisanya.",
+          "kesalahan": "Urutan atau geseran belum pas"
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "id": "L13-S1",
+      "jenis": "tebak_output",
+      "konsep": "for-range",
+      "bingkai": "Aku menghitung mundur.",
+      "kode": "n = 3\nfor i in range(3):\n    print(n)\n    n = n - 1",
+      "pilihan": [
+        "3\n2\n1",
+        "3\n3\n3",
+        "2\n1\n0"
+      ],
+      "jawaban": 0,
+      "umpanBalik": "`n` disebut dulu, baru dikurangi, jadi 3, 2, 1."
+    },
+    {
+      "id": "L13-S2",
+      "jenis": "lacak_variabel",
+      "konsep": "akumulator",
+      "bingkai": "Ikuti sisa kerikilku.",
+      "kode": "sisa = 5\nfor i in range(3):\n    sisa = sisa - 1",
+      "tabel": {
+        "jenis": "putaran",
+        "kolom": [
+          "Putaran",
+          "sisa"
+        ],
+        "baris": [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "2",
+            "3"
+          ],
+          [
+            "3",
+            null
+          ]
+        ]
+      },
+      "pilihan": [
+        "2",
+        "3",
+        "1"
+      ],
+      "jawaban": 0,
+      "umpanBalik": "Setiap putaran `sisa` berkurang 1: 4, 3, lalu 2."
+    },
+    {
+      "id": "L13-S3",
+      "jenis": "benar_salah",
+      "konsep": "akumulator",
+      "bingkai": "Bisa berkurang juga, ya?",
+      "pernyataan": "`sisa = sisa - 1` mengurangi isi `sisa` sebanyak 1.",
+      "jawaban": true,
+      "umpanBalik": "Isi lama dikurangi 1, lalu hasilnya disimpan lagi ke `sisa`."
+    },
+    {
+      "id": "L13-S4",
+      "jenis": "isi_rumpang",
+      "konsep": "akumulator",
+      "bingkai": "Lompatanku harus habis.",
+      "pertanyaan": "Agar yang tampil 0, isi dengan:",
+      "kode": "sisa = 3\nfor i in range(3):\n    sisa = sisa __ 1\nprint(sisa)",
+      "pilihan": [
+        "-",
+        "+",
+        "*"
+      ],
+      "jawaban": 0,
+      "harapan": {
+        "keluaran": [
+          "0"
+        ]
+      },
+      "umpanBalik": "Tiga kali dikurangi 1: 3, 2, 1, 0."
+    },
+    {
+      "id": "L13-S5",
+      "jenis": "cari_bug",
+      "konsep": "indentasi",
+      "bingkai": "Aku menyebut tiga terus!",
+      "kode": "sisa = 3\nfor i in range(3):\n    print(sisa)\nsisa = sisa - 1",
+      "barisSalah": 4,
+      "perbaikan": "sisa = 3\nfor i in range(3):\n    print(sisa)\n    sisa = sisa - 1",
+      "harapan": {
+        "keluaran": [
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "umpanBalik": "Baris 4 tidak menjorok, jadi baru berjalan setelah perulangan selesai."
+    },
+    {
+      "id": "L13-S6",
+      "jenis": "tebak_output",
+      "konsep": "for-range",
+      "bingkai": "Berapa sisanya di akhir?",
+      "kode": "sisa = 2\nfor i in range(2):\n    sisa = sisa - 1\nprint(sisa)",
+      "pilihan": [
+        "0",
+        "1",
+        "2"
+      ],
+      "jawaban": 0,
+      "umpanBalik": "Dua putaran, masing-masing mengurangi 1: 2, 1, 0."
+    },
+    {
+      "id": "L13-S7",
+      "jenis": "misi",
+      "puzzle": "L13-P1"
+    }
+  ]
+}

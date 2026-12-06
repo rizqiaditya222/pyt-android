@@ -1,6 +1,6 @@
 {
   "konsep": "if-dalam-perulangan",
-  "level": "L12",
+  "level": "L19",
   "judul": "for + if",
   "ringkas": "Memeriksa di setiap putaran",
   "penjelasan": "if di dalam perulangan memeriksa kondisi di setiap putaran, jadi tiap putaran bisa menjalankan hal yang berbeda.",

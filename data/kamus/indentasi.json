@@ -1,6 +1,6 @@
 {
   "konsep": "indentasi",
-  "level": "L04",
+  "level": "L06",
   "judul": "    menjorok",
   "ringkas": "Isi blok ditulis menjorok",
   "penjelasan": "Baris yang menjorok 4 spasi adalah isi blok di atasnya. Baris yang tidak menjorok berada di luar blok dan selalu dijalankan.",

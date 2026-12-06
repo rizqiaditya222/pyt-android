@@ -1,6 +1,6 @@
 {
   "konsep": "akumulator",
-  "level": "L09",
+  "level": "L13",
   "judul": "jumlah = jumlah + 1",
   "ringkas": "Hitungan yang terus bertambah",
   "penjelasan": "Untuk menghitung, mulai dari 0 lalu tambahkan 1 di setiap putaran. Nilai baru dihitung dari nilai lama.",

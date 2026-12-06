@@ -1,6 +1,6 @@
 {
   "konsep": "huruf-besar-kecil",
-  "level": "L03",
+  "level": "L05",
   "judul": "Pyt ≠ pyt",
   "ringkas": "Huruf besar dan kecil dibedakan",
   "penjelasan": "Bagi Python, huruf besar dan huruf kecil berbeda. nama dan Nama adalah dua variabel yang berbeda.",

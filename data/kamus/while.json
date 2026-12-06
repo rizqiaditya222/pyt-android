@@ -1,6 +1,6 @@
 {
   "konsep": "while",
-  "level": "L10",
+  "level": "L16",
   "judul": "while",
   "ringkas": "Mengulang selama kondisi benar",
   "penjelasan": "while mengulang blok selama kondisinya True. Perulangan berhenti saat kondisinya menjadi False.",

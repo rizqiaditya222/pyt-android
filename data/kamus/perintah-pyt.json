@@ -1,6 +1,6 @@
 {
   "konsep": "perintah-pyt",
-  "level": "L03",
+  "level": "L05",
   "judul": "pyt.jalan()",
   "ringkas": "Memberi perintah ke Pyt",
   "penjelasan": "Perintah pyt. membuat Pyt bergerak. Tanda kurung () menjalankan perintahnya.",

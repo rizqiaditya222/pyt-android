@@ -1,6 +1,6 @@
 {
   "konsep": "variabel-perulangan",
-  "level": "L08",
+  "level": "L12",
   "judul": "i",
   "ringkas": "Nomor putaran",
   "penjelasan": "Variabel i berisi nomor putaran. range(3) memberi i nilai 0, 1, lalu 2. Hitungannya dimulai dari 0.",

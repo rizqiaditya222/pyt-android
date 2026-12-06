@@ -1,6 +1,6 @@
 {
   "konsep": "elif",
-  "level": "L06",
+  "level": "L10",
   "judul": "elif",
   "ringkas": "Memeriksa kondisi berikutnya",
   "penjelasan": "elif memeriksa kondisi lain bila kondisi sebelumnya False. Kondisi diperiksa dari atas, dan hanya cabang pertama yang True yang dijalankan.",

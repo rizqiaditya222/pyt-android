@@ -1,6 +1,6 @@
 {
   "konsep": "if",
-  "level": "L04",
+  "level": "L06",
   "judul": "if",
   "ringkas": "Jalankan bila kondisi benar",
   "penjelasan": "if memeriksa satu kondisi. Baris menjorok di bawahnya hanya dijalankan bila kondisinya True.",

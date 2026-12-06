@@ -2,103 +2,82 @@
   "id": "L06",
   "bab": 2,
   "urutan": 6,
-  "judul": "Tiga Jalan",
-  "konsep": "Percabangan if, elif, else",
+  "judul": "Jamur yang Menyala",
+  "konsep": "Percabangan if",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Ada tiga jalan di tebing dan angka 7 di papan. Hanya satu jalan yang menuju Mira."},
-    {"pembicara": "Pyt", "teks": "Tiga jalan, satu papan. Bantu aku berlatih dulu, ya!"}
+    {"pembicara": "Narator", "teks": "Jalan di Hutan Jamur gelap. Pyt hanya berani melangkah kalau jamurnya menyala."},
+    {"pembicara": "Pyt", "teks": "Hutannya gelap sekali. Bantu aku berlatih dulu, ya!"}
   ],
   "adeganPenutup": [
-    {"pembicara": "Pyt", "teks": "Mira! Akhirnya ketemu!"}
+    {"pembicara": "Pyt", "teks": "Jamurnya menyala, aku bisa lewat!"}
   ],
   "puzzle": [
     {
       "id": "L06-P1",
       "misi": {
-        "judul": "Jalan ke Mira",
-        "teks": "Angka di papan adalah 7. Kalau angkanya kurang dari 5, Pyt belok kiri. Kalau lebih dari 5, Pyt jalan lurus ke Mira. Selain itu, Pyt belok kanan.",
+        "judul": "Jamur yang Menyala",
+        "teks": "Jamur di depan Pyt menyala. Suruh Pyt berjalan hanya kalau jamurnya menyala.",
         "perintahBaru": [
-          {"kode": "elif kondisi:", "arti": "kondisi berikutnya, diperiksa kalau kondisi sebelumnya tidak benar"},
-          {"kode": "< >", "arti": "kurang dari, lebih dari"}
+          {"kode": "if kondisi:", "arti": "jalankan baris di bawahnya kalau kondisinya benar"},
+          {"kode": "True", "arti": "benar"}
         ]
       },
-      "instruksi": "Baris angka = 7 sudah ada. Susun if, elif, dan else di bawahnya",
-      "kodeAwal": ["angka = 7"],
-      "jumlahBaris": 6,
+      "instruksi": "Geser baris ke kanan agar masuk ke dalam if",
+      "jumlahBaris": 3,
       "indentMaksimal": 1,
       "blok": [
-        {"id": "b1", "kode": "if angka < 5:", "indent": 0},
-        {"id": "b2", "kode": "pyt.ke_kiri()", "indent": 1},
-        {"id": "b3", "kode": "elif angka __ 5:", "indent": 0, "rumpang": {"pilihan": [">", "<"], "jawaban": ">"}},
-        {"id": "b4", "kode": "pyt.jalan()", "indent": 1},
-        {"id": "b5", "kode": "else:", "indent": 0},
-        {"id": "b6", "kode": "pyt.ke_kanan()", "indent": 1},
-        {"id": "b7", "kode": "pyt.ke_kiri()", "indent": 1, "kunci": "b2"}
+        {"id": "b1", "kode": "jamur_menyala = True", "indent": 0},
+        {"id": "b2", "kode": "if jamur_menyala:", "indent": 0},
+        {"id": "b3", "kode": "pyt.jalan()", "indent": 1}
       ],
       "pengecoh": [
-        {"id": "d1", "kode": "if angka = 5:", "miskonsepsi": "M-04"}
+        {"id": "d1", "kode": "if jamur_menyala = True:", "miskonsepsi": "M-04"}
       ],
       "target": {"urutan": ["aksi:jalan"]},
       "petunjuk": [
-        "Angkanya 7. Python memeriksa kondisi dari atas dan hanya menjalankan yang pertama benar.",
-        "1. Urutkan `if`, lalu `elif`, lalu `else`.\n2. Setiap kondisi punya satu perintah yang digeser ke kanan.\n3. Untuk `elif`, pilih tanda yang benar untuk angka 7.",
-        "nilai = 80\nif nilai < 60:\n    print(\"Belajar lagi\")\nelif nilai > 60:\n    print(\"Lulus\")\nelse:\n    print(\"Pas sekali\")"
+        "Pyt hanya boleh berjalan kalau jamurnya menyala.",
+        "1. Isi `jamur_menyala` lebih dulu.\n2. Periksa dengan `if`.\n3. Geser perintah yang mau dijalankan ke kanan agar masuk ke dalam `if`.",
+        "lapar = True\nif lapar:\n    print(\"Makan!\")"
       ],
       "umpanBalik": [
         {
           "cocok": {"hasil": "BENAR"},
           "ekspresi": "excited",
-          "ucapan": "Halo, Mira!",
+          "ucapan": "Terang! Aku lewat!",
           "judul": "Berhasil!",
-          "isi": "`angka < 5` tidak benar, jadi Python memeriksa `elif angka > 5`. Itu benar untuk 7, jadi Pyt jalan lurus ke Mira dan bagian `else` dilewati."
-        },
-        {
-          "cocok": {"hasil": "SALAH", "aksi": ["ke_kiri"]},
-          "ekspresi": "surprised",
-          "ucapan": "Mira tidak di sini…",
-          "judul": "Pyt belok kiri",
-          "isi": "Untuk angka 7, kondisi yang benar adalah \"lebih dari 5\". Periksa tanda di `elif` dan perintah mana yang ada di bawah setiap kondisi.",
-          "kesalahan": "Tertukar antara `<` dan `>`"
-        },
-        {
-          "cocok": {"hasil": "SALAH", "aksi": ["ke_kanan"]},
-          "ekspresi": "surprised",
-          "ucapan": "Bukan jalan ini…",
-          "judul": "Pyt belok kanan",
-          "isi": "`else` hanya dijalankan kalau semua kondisi di atasnya tidak benar. Untuk angka 7, `elif angka > 5` sudah benar.",
-          "kesalahan": "Salah memilih kondisi yang benar"
-        },
-        {
-          "cocok": {"hasil": "SALAH", "aksi": []},
-          "ekspresi": "surprised",
-          "ucapan": "Aku harus ke mana?",
-          "judul": "Pyt tidak bergerak",
-          "isi": "Tidak ada perintah gerak yang dijalankan. Pastikan setiap kondisi punya satu perintah yang digeser ke kanan di bawahnya.",
-          "kesalahan": "Perintah tidak masuk ke dalam kondisi"
+          "isi": "`jamur_menyala` berisi `True`, jadi baris di dalam `if` dijalankan dan Pyt berjalan melewati jamur."
         },
         {
           "cocok": {"hasil": "GALAT_AWAL", "galat": "SyntaxError"},
           "ekspresi": "confused",
           "ucapan": "Kodenya tidak bisa dibaca…",
           "judul": "Kode ditolak di baris {baris}",
-          "isi": "`elif` dan `else` hanya boleh muncul tepat setelah bagian `if`. Untuk memeriksa nilai pakai `<`, `>`, atau `==`, bukan `=`.",
-          "kesalahan": "Susunan if, elif, else tidak sesuai aturan"
+          "isi": "Tanda `=` dipakai untuk mengisi nilai, bukan untuk memeriksa. Di dalam `if` cukup tulis `if jamur_menyala:`.",
+          "kesalahan": "Memakai `=` untuk memeriksa nilai"
         },
         {
           "cocok": {"hasil": "GALAT_AWAL", "galat": "IndentationError"},
           "ekspresi": "confused",
           "ucapan": "Barisnya berantakan…",
           "judul": "Geseran baris {baris} belum pas",
-          "isi": "Perintah di bawah `if`, `elif`, dan `else` digeser ke kanan satu langkah. Kondisinya sendiri tetap rata kiri.",
+          "isi": "Baris yang mau dijalankan di dalam `if` harus digeser ke kanan satu langkah. Baris lain tetap rata kiri.",
           "kesalahan": "Geseran baris tidak pas"
+        },
+        {
+          "cocok": {"hasil": "GALAT", "galat": "NameError"},
+          "ekspresi": "confused",
+          "ucapan": "Jamurnya yang mana?",
+          "judul": "Pyt berhenti di baris {baris}",
+          "isi": "`jamur_menyala` dipakai sebelum diisi, jadi Python tidak mengenalnya (`NameError`). Isi dulu, baru periksa.",
+          "kesalahan": "Memeriksa variabel sebelum diisi"
         },
         {
           "cocok": {"hasil": "SALAH"},
           "ekspresi": "surprised",
-          "ucapan": "Aku jadi bingung arah…",
-          "judul": "Pyt bergerak lebih dari sekali",
-          "isi": "Pyt cukup menjalankan satu perintah gerak, yaitu yang ada di bawah kondisi yang benar.",
-          "kesalahan": "Perintah gerak ada di luar kondisi"
+          "ucapan": "Kok aku diam saja?",
+          "judul": "Pyt tidak melewati jamur",
+          "isi": "Pyt harus berjalan tepat satu kali, setelah jamurnya diperiksa menyala.",
+          "kesalahan": "Pyt tidak berjalan sesuai misi"
         }
       ]
     }
@@ -106,63 +85,66 @@
   "soal": [
     {
       "id": "L06-S1",
-      "jenis": "tebak_output",
-      "konsep": "perbandingan",
-      "bingkai": "Di tebing ada angka di papan. Aku bandingkan dulu.",
-      "kode": "print(7 > 5)",
-      "pilihan": ["True", "False", "7"],
-      "jawaban": 0,
-      "umpanBalik": "7 memang lebih besar dari 5."
+      "jenis": "benar_salah",
+      "konsep": "boolean",
+      "bingkai": "Hutannya gelap. Aku perlu tahu jamurnya menyala atau tidak.",
+      "pernyataan": "`True` dan `False` ditulis tanpa tanda kutip dan diawali huruf besar.",
+      "jawaban": true,
+      "umpanBalik": "`true` (huruf kecil) dianggap nama variabel dan menghasilkan `NameError`."
     },
     {
       "id": "L06-S2",
-      "jenis": "benar_salah",
-      "konsep": "elif",
-      "bingkai": "Ada tiga jalan. Bisakah aku lewat lebih dari satu?",
-      "pernyataan": "Pada `if`–`elif`–`else`, Python bisa menjalankan lebih dari satu cabang.",
-      "jawaban": false,
-      "umpanBalik": "Python memeriksa dari atas dan hanya menjalankan cabang pertama yang kondisinya `True`."
+      "jenis": "tebak_output",
+      "konsep": "if",
+      "bingkai": "Jamurnya menyala! Apa yang kukatakan?",
+      "kode": "menyala = True\nif menyala:\n    print(\"Jalan!\")",
+      "pilihan": ["Jalan!", "(tidak ada output)", "True"],
+      "jawaban": 0,
+      "umpanBalik": "Kondisinya `True`, jadi baris yang menjorok di bawah `if` dijalankan."
     },
     {
       "id": "L06-S3",
       "jenis": "tebak_output",
-      "konsep": "elif",
-      "bingkai": "Papannya bertuliskan 3. Jalan mana yang kupilih?",
-      "kode": "angka = 3\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
-      "pilihan": ["kiri", "kanan", "lurus"],
+      "konsep": "indentasi",
+      "bingkai": "Jamurnya padam. Apa yang terjadi?",
+      "kode": "menyala = False\nif menyala:\n    print(\"Jalan!\")\nprint(\"Selesai\")",
+      "pilihan": ["Selesai", "Jalan!\nSelesai", "Jalan!", "(tidak ada output)"],
       "jawaban": 0,
-      "umpanBalik": "`3 < 5` bernilai `True`, jadi cabang pertama yang berjalan."
+      "umpanBalik": "Baris yang menjorok dilewati karena kondisinya `False`. Baris yang tidak menjorok tetap berjalan."
     },
     {
       "id": "L06-S4",
-      "jenis": "tebak_output",
-      "konsep": "elif",
-      "bingkai": "Sekarang papannya 5. Jalan mana yang kupilih?",
-      "kode": "angka = 5\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
-      "pilihan": ["lurus", "kiri", "kanan"],
+      "jenis": "isi_rumpang",
+      "konsep": "if",
+      "bingkai": "Aku hanya berani jalan kalau jamurnya menyala.",
+      "pertanyaan": "Agar Pyt berjalan, isi dengan:",
+      "kode": "jamur_menyala = __\nif jamur_menyala:\n    pyt.jalan()",
+      "pilihan": ["True", "False", "true"],
       "jawaban": 0,
-      "umpanBalik": "5 tidak lebih kecil dan tidak lebih besar dari 5, jadi yang berjalan `else`."
+      "harapan": {"aksi": ["jalan"]},
+      "umpanBalik": "`if` hanya menjalankan isinya bila kondisinya `True`."
     },
     {
       "id": "L06-S5",
-      "jenis": "lacak_variabel",
-      "konsep": "perbandingan",
-      "bingkai": "Papannya 7. Ayo periksa satu per satu.",
-      "kode": "angka = 7\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
-      "tabel": {"jenis": "kondisi", "kolom": ["Kondisi", "Hasil"], "baris": [["angka < 5", "False"], ["angka > 5", null]]},
-      "pilihan": ["True", "False"],
-      "jawaban": 0,
-      "umpanBalik": "Cabang `elif` berjalan, jadi Pyt belok kanan."
+      "jenis": "cari_bug",
+      "konsep": "indentasi",
+      "bingkai": "Aku tidak jalan sama sekali. Ada yang salah?",
+      "kode": "menyala = True\nif menyala:\nprint(\"Jalan!\")",
+      "barisSalah": 3,
+      "perbaikan": "menyala = True\nif menyala:\n    print(\"Jalan!\")",
+      "harapan": {"keluaran": ["Jalan!"]},
+      "umpanBalik": "Isi `if` harus menjorok 4 spasi. Tanpa itu muncul `IndentationError`."
     },
     {
       "id": "L06-S6",
-      "jenis": "tebak_output",
-      "konsep": "elif",
-      "bingkai": "Angka 9 cocok untuk dua jalan. Mana yang kupilih?",
-      "kode": "angka = 9\nif angka > 5:\n    print(\"besar\")\nelif angka > 8:\n    print(\"sangat besar\")",
-      "pilihan": ["besar", "sangat besar", "besar\nsangat besar"],
-      "jawaban": 0,
-      "umpanBalik": "Kedua kondisi `True`, tetapi setelah cabang pertama berjalan, sisanya dilewati."
+      "jenis": "cari_bug",
+      "konsep": "if",
+      "bingkai": "Jamurnya menyala, tapi aku diam saja. Kenapa?",
+      "kode": "menyala = True\nif menyala = True:\n    pyt.jalan()",
+      "barisSalah": 2,
+      "perbaikan": "menyala = True\nif menyala:\n    pyt.jalan()",
+      "harapan": {"aksi": ["jalan"]},
+      "umpanBalik": "`=` hanya untuk memberi nilai, bukan di dalam `if`. Cukup tulis `if menyala:`."
     },
     {
       "id": "L06-S7",

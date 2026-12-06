@@ -1,229 +1,91 @@
 {
   "id": "L11",
-  "bab": 4,
+  "bab": 3,
   "urutan": 11,
-  "judul": "Tenaga Sayap",
-  "konsep": "Perulangan while dengan nilai berkurang",
+  "judul": "Menyeberangi Batu",
+  "konsep": "Perulangan for",
   "adeganPembuka": [
-    {
-      "pembicara": "Narator",
-      "teks": "Di atas langkan masih ada langkan lain. Setiap kepakan menghabiskan tenaga sayap Pyt."
-    },
-    {
-      "pembicara": "Pyt",
-      "teks": "Tenagaku harus pas, jangan kurang dan jangan lebih. Kita berlatih dulu, ya!"
-    }
+    {"pembicara": "Narator", "teks": "Ada tiga batu di sungai. Pyt harus melompat empat kali untuk sampai di seberang."},
+    {"pembicara": "Pyt", "teks": "Sungainya deras! Ada tiga batu dan tepi seberang. Bantu aku berlatih dulu, ya!"}
   ],
   "adeganPenutup": [
-    {
-      "pembicara": "Pyt",
-      "teks": "Tenagaku pas sampai langkan atas!"
-    }
+    {"pembicara": "Pyt", "teks": "Sampai!"}
   ],
   "puzzle": [
     {
       "id": "L11-P1",
       "misi": {
-        "judul": "Tenaga yang Pas",
-        "teks": "Langkan atas berjarak tiga kepakan. Setiap kepakan memakai satu tenaga. Isi tenaga awal yang pas, suruh Pyt mengepak selama tenaganya masih ada, lalu hinggap.",
+        "judul": "Lompat ke Seberang",
+        "teks": "Suruh Pyt melompat empat kali, melewati tiga batu sampai ke seberang. Setelah sampai, Pyt berseru \"Sampai!\".",
         "perintahBaru": [
-          {
-            "kode": "tenaga = tenaga - 1",
-            "arti": "kurangi satu dari isi tenaga"
-          },
-          {
-            "kode": "while tenaga > 0:",
-            "arti": "ulangi selama tenaga masih lebih dari 0"
-          }
+          {"kode": "for i in range(n):", "arti": "ulangi baris di bawahnya sebanyak n kali"},
+          {"kode": "pyt.lompat()", "arti": "Pyt melompat satu kali"}
         ]
       },
-      "instruksi": "Pilih tenaga awal, lalu susun isi perulangan",
-      "jumlahBaris": 5,
+      "instruksi": "Pilih jumlah ulangan, lalu geser baris yang diulang",
+      "jumlahBaris": 3,
       "indentMaksimal": 1,
       "blok": [
-        {
-          "id": "b1",
-          "kode": "tenaga = __",
-          "indent": 0,
-          "rumpang": {
-            "pilihan": [
-              "2",
-              "3",
-              "4"
-            ],
-            "jawaban": "3"
-          }
-        },
-        {
-          "id": "b2",
-          "kode": "while tenaga > 0:",
-          "indent": 0
-        },
-        {
-          "id": "b3",
-          "kode": "pyt.kepak()",
-          "indent": 1
-        },
-        {
-          "id": "b4",
-          "kode": "tenaga = tenaga - 1",
-          "indent": 1
-        },
-        {
-          "id": "b5",
-          "kode": "pyt.hinggap()",
-          "indent": 0
-        }
+        {"id": "b1", "kode": "for i in range(__):", "indent": 0, "rumpang": {"pilihan": ["2", "3", "4"], "jawaban": "4"}},
+        {"id": "b2", "kode": "pyt.lompat()", "indent": 1},
+        {"id": "b3", "kode": "print(\"Sampai!\")", "indent": 0}
       ],
       "pengecoh": [
-        {
-          "id": "d1",
-          "kode": "tenaga = tenaga + 1"
-        }
+        {"id": "d1", "kode": "pyt.lompat(3)", "miskonsepsi": "M-07"}
       ],
-      "target": {
-        "aksi": [
-          "kepak",
-          "kepak",
-          "kepak",
-          "hinggap"
-        ]
-      },
+      "target": {"urutan": ["aksi:lompat", "aksi:lompat", "aksi:lompat", "aksi:lompat", "bicara:Sampai!"]},
       "petunjuk": [
-        "Setiap putaran, Pyt mengepak dan tenaganya berkurang satu. Saat tenaga habis, perulangan berhenti.",
-        "1. Isi `tenaga` sebanyak kepakan yang dibutuhkan untuk sampai ke langkan.\n2. Di dalam perulangan, Pyt mengepak lalu tenaga berkurang.\n3. Setelah perulangan selesai, Pyt hinggap.",
-        "air = 2\nwhile air > 0:\n    print(\"siram\")\n    air = air - 1\nprint(\"selesai\")"
+        "Pyt melompat ke batu 1, batu 2, batu 3, lalu ke seberang. Hitung lompatannya.",
+        "1. Isi `range` dengan jumlah lompatan.\n2. Geser `pyt.lompat()` ke kanan agar diulang.\n3. Baris yang cukup dijalankan sekali tidak digeser.",
+        "for i in range(2):\n    print(\"Hop!\")\nprint(\"Selesai\")"
       ],
       "umpanBalik": [
         {
-          "cocok": {
-            "hasil": "BENAR"
-          },
+          "cocok": {"hasil": "BENAR"},
           "ekspresi": "excited",
-          "ucapan": "Tenaganya pas!",
+          "ucapan": "Sampai!",
           "judul": "Berhasil!",
-          "isi": "`tenaga` dimulai dari 3 dan berkurang 1 di setiap kepakan. Setelah tiga kepakan, `0 > 0` False, perulangan berhenti, lalu Pyt hinggap di langkan atas."
+          "isi": "`range(4)` mengulang `pyt.lompat()` empat kali. `print(\"Sampai!\")` tidak digeser, jadi diucapkan sekali setelah perulangan selesai."
         },
         {
-          "cocok": {
-            "hasil": "SALAH",
-            "aksi": [
-              "kepak",
-              "kepak",
-              "hinggap"
-            ]
-          },
+          "cocok": {"hasil": "SALAH", "urutan": ["aksi:lompat", "bicara:Sampai!", "aksi:lompat", "bicara:Sampai!", "aksi:lompat", "bicara:Sampai!", "aksi:lompat", "bicara:Sampai!"]},
           "ekspresi": "surprised",
-          "ucapan": "Tenagaku habis duluan!",
-          "judul": "Pyt hanya mengepak dua kali",
-          "isi": "Tenaga 2 hanya cukup untuk dua kepakan, jadi Pyt belum sampai langkan atas. Langkan berjarak tiga kepakan.",
-          "kesalahan": "Nilai awal kurang"
+          "ucapan": "Sampai… sampai… sampai…",
+          "judul": "Pyt berseru di setiap lompatan",
+          "isi": "`print(\"Sampai!\")` ikut digeser, jadi ikut diulang. Ratakan ke kiri agar diucapkan sekali setelah perulangan.",
+          "kesalahan": "Menggeser baris yang tidak perlu diulang"
         },
         {
-          "cocok": {
-            "hasil": "SALAH",
-            "aksi": [
-              "kepak",
-              "kepak",
-              "kepak",
-              "kepak",
-              "hinggap"
-            ]
-          },
+          "cocok": {"hasil": "SALAH", "keluaran": ["Sampai!"]},
           "ekspresi": "surprised",
-          "ucapan": "Kelewatan!",
-          "judul": "Pyt mengepak empat kali",
-          "isi": "Tenaga 4 membuat Pyt mengepak empat kali, melewati langkan. Langkan berjarak tiga kepakan.",
-          "kesalahan": "Nilai awal berlebih"
+          "ucapan": "Belum sampai…",
+          "judul": "Jumlah lompatannya belum pas",
+          "isi": "Pyt perlu empat lompatan: batu 1, batu 2, batu 3, lalu seberang. Periksa angka di dalam `range` dan urutan barisnya.",
+          "kesalahan": "Salah menghitung jumlah ulangan"
         },
         {
-          "cocok": {
-            "hasil": "SALAH",
-            "aksi": [
-              "kepak",
-              "hinggap",
-              "kepak",
-              "hinggap",
-              "kepak",
-              "hinggap"
-            ]
-          },
-          "ekspresi": "surprised",
-          "ucapan": "Aduh, terpental lagi!",
-          "judul": "Pyt mencoba hinggap di setiap putaran",
-          "isi": "`pyt.hinggap()` ikut digeser ke dalam perulangan, jadi Pyt mencoba hinggap sebelum sampai. Taruh di luar, setelah perulangan.",
-          "kesalahan": "Baris sesudah perulangan ikut diulang"
-        },
-        {
-          "cocok": {
-            "hasil": "SALAH",
-            "aksi": [
-              "kepak",
-              "kepak",
-              "kepak"
-            ]
-          },
-          "ekspresi": "surprised",
-          "ucapan": "Lalu aku hinggap di mana?",
-          "judul": "Pyt tidak hinggap",
-          "isi": "Pyt sudah sampai di depan langkan, tetapi `pyt.hinggap()` tidak ada setelah perulangan.",
-          "kesalahan": "Aksi terakhir terlewat"
-        },
-        {
-          "cocok": {
-            "hasil": "SALAH",
-            "aksi": [
-              "kepak",
-              "hinggap"
-            ]
-          },
-          "ekspresi": "surprised",
-          "ucapan": "Kok cuma sekali?",
-          "judul": "Pyt hanya mengepak sekali",
-          "isi": "Yang diulang hanya pengurangan tenaga, jadi tenaga habis tetapi Pyt baru mengepak sekali. Geser `pyt.kepak()` ke dalam perulangan.",
-          "kesalahan": "Aksi tidak ikut diulang"
-        },
-        {
-          "cocok": {
-            "hasil": "GALAT",
-            "galat": "NameError"
-          },
+          "cocok": {"hasil": "GALAT", "galat": "TypeError"},
           "ekspresi": "confused",
-          "ucapan": "tenaga itu apa?",
+          "ucapan": "Lompat tiga kali sekaligus?",
           "judul": "Pyt berhenti di baris {baris}",
-          "isi": "`tenaga` dipakai sebelum diisi (`NameError`). Taruh `tenaga = 3` paling atas, sebelum `while`.",
-          "kesalahan": "Variabel dipakai sebelum diisi"
+          "isi": "`pyt.lompat()` tidak menerima angka di dalam kurung (`TypeError`). Untuk melompat beberapa kali, ulangi dengan `for`.",
+          "kesalahan": "Memberi angka ke perintah yang tidak menerimanya"
         },
         {
-          "cocok": {
-            "hasil": "BATAS_LANGKAH"
-          },
-          "ekspresi": "confused",
-          "ucapan": "Tenagaku tidak habis-habis!",
-          "judul": "Perulangan tidak berhenti",
-          "isi": "`tenaga` tidak pernah turun sampai 0 di dalam perulangan, jadi `tenaga > 0` selalu True. Kurangi tenaga di dalam perulangan dengan `tenaga = tenaga - 1`.",
-          "kesalahan": "Perulangan tidak berhenti"
-        },
-        {
-          "cocok": {
-            "hasil": "GALAT_AWAL",
-            "galat": "IndentationError"
-          },
+          "cocok": {"hasil": "GALAT_AWAL", "galat": "IndentationError"},
           "ekspresi": "confused",
           "ucapan": "Barisnya berantakan…",
           "judul": "Geseran baris {baris} belum pas",
-          "isi": "Baris yang diulang digeser ke kanan satu langkah di bawah `while`.",
+          "isi": "Baris yang diulang digeser ke kanan satu langkah di bawah `for`. Baris lain rata kiri.",
           "kesalahan": "Geseran baris tidak pas"
         },
         {
-          "cocok": {
-            "hasil": "SALAH"
-          },
+          "cocok": {"hasil": "SALAH"},
           "ekspresi": "surprised",
-          "ucapan": "Aku belum sampai…",
-          "judul": "Pyt belum hinggap di langkan atas",
-          "isi": "Pyt harus mengepak tiga kali, lalu hinggap. Di dalam perulangan, Pyt mengepak dan tenaganya berkurang 1.",
-          "kesalahan": "Urutan atau geseran belum pas"
+          "ucapan": "Hmm, ada yang kurang pas…",
+          "judul": "Lompatan dan seruannya belum pas",
+          "isi": "Pyt harus melompat empat kali dulu, baru berseru \"Sampai!\" sekali.",
+          "kesalahan": "Urutan lompat dan seruan belum pas"
         }
       ]
     }
@@ -232,155 +94,65 @@
     {
       "id": "L11-S1",
       "jenis": "tebak_output",
-      "konsep": "while",
-      "bingkai": "Satu kepakan memakai satu tenaga.",
-      "kode": "tenaga = 3\ntenaga = tenaga - 1\nprint(tenaga)",
-      "pilihan": [
-        "2",
-        "3",
-        "tenaga - 1"
-      ],
+      "konsep": "for-range",
+      "bingkai": "Aku pemanasan dulu sebelum menyeberang.",
+      "kode": "for i in range(3):\n    print(\"lompat\")",
+      "pilihan": ["lompat\nlompat\nlompat", "lompat", "lompat\nlompat"],
       "jawaban": 0,
-      "umpanBalik": "3 dikurangi 1, lalu hasilnya disimpan kembali ke `tenaga`."
+      "umpanBalik": "`range(3)` membuat isi perulangan berjalan 3 kali."
     },
     {
       "id": "L11-S2",
-      "jenis": "lacak_variabel",
-      "konsep": "while",
-      "bingkai": "Tenagaku berkurang di setiap putaran.",
-      "kode": "tenaga = 3\nwhile tenaga > 0:\n    tenaga = tenaga - 1",
-      "tabel": {
-        "jenis": "putaran",
-        "kolom": [
-          "Putaran",
-          "tenaga"
-        ],
-        "baris": [
-          [
-            "1",
-            "2"
-          ],
-          [
-            "2",
-            "1"
-          ],
-          [
-            "3",
-            null
-          ]
-        ]
-      },
-      "pilihan": [
-        "0",
-        "1",
-        "-1"
-      ],
-      "jawaban": 0,
-      "umpanBalik": "Saat `tenaga` 0, kondisi `0 > 0` bernilai False dan perulangan berhenti."
+      "jenis": "benar_salah",
+      "konsep": "for-range",
+      "bingkai": "Berapa kali aku melompat dengan angka ini?",
+      "pernyataan": "`range(4)` membuat perulangan berjalan 4 kali.",
+      "jawaban": true,
+      "umpanBalik": "Angka di `range()` adalah jumlah putaran."
     },
     {
       "id": "L11-S3",
       "jenis": "tebak_output",
-      "konsep": "while",
-      "bingkai": "Setelah tenaga habis, aku hinggap.",
-      "kode": "tenaga = 2\nwhile tenaga > 0:\n    print(\"kepak\")\n    tenaga = tenaga - 1\nprint(\"hinggap\")",
-      "pilihan": [
-        "kepak\nkepak\nhinggap",
-        "kepak\nhinggap\nkepak\nhinggap",
-        "kepak\nkepak"
-      ],
+      "konsep": "indentasi",
+      "bingkai": "Setelah melompat, aku berseru sekali saja.",
+      "kode": "for i in range(2):\n    print(\"lompat\")\nprint(\"Sampai!\")",
+      "pilihan": ["lompat\nlompat\nSampai!", "lompat\nSampai!\nlompat\nSampai!", "lompat\nlompat"],
       "jawaban": 0,
-      "umpanBalik": "`print(\"hinggap\")` di luar perulangan, jadi berjalan sekali di akhir."
+      "umpanBalik": "`print(\"Sampai!\")` tidak menjorok, jadi hanya berjalan sekali setelah perulangan selesai."
     },
     {
       "id": "L11-S4",
       "jenis": "tebak_output",
-      "konsep": "while",
-      "bingkai": "Aku berhenti sebelum tenagaku benar-benar habis.",
-      "pertanyaan": "Berapa kali Pyt mengepak?",
-      "kode": "tenaga = 4\nwhile tenaga > 1:\n    pyt.kepak()\n    tenaga = tenaga - 1",
-      "pilihan": [
-        "3",
-        "4",
-        "1",
-        "Tidak berhenti"
-      ],
+      "konsep": "indentasi",
+      "bingkai": "Eh, seruanku ikut menjorok. Apa yang terjadi?",
+      "kode": "for i in range(2):\n    print(\"lompat\")\n    print(\"Sampai!\")",
+      "pilihan": ["lompat\nSampai!\nlompat\nSampai!", "lompat\nlompat\nSampai!", "lompat\nSampai!"],
       "jawaban": 0,
-      "verifikasi": {
-        "jumlahAksi": 3
-      },
-      "umpanBalik": "`tenaga` bernilai 4, 3, 2 saat diperiksa. Saat 1, kondisi `1 > 1` False."
+      "umpanBalik": "Kedua baris menjorok, jadi keduanya ikut diulang."
     },
     {
       "id": "L11-S5",
-      "jenis": "cari_bug",
-      "konsep": "while",
-      "bingkai": "Aneh, tenagaku malah bertambah!",
-      "pertanyaan": "Kode ini tidak pernah berhenti.",
-      "kode": "tenaga = 3\nwhile tenaga > 0:\n    pyt.kepak()\n    tenaga = tenaga + 1",
-      "barisSalah": 4,
-      "perbaikan": "tenaga = 3\nwhile tenaga > 0:\n    pyt.kepak()\n    tenaga = tenaga - 1",
-      "harapan": {
-        "aksi": [
-          "kepak",
-          "kepak",
-          "kepak"
-        ]
-      },
-      "umpanBalik": "`tenaga` justru bertambah, jadi selalu lebih dari 0. Seharusnya `tenaga = tenaga - 1`."
+      "jenis": "isi_rumpang",
+      "konsep": "for-range",
+      "bingkai": "Tiga batu ditambah tepi seberang. Berapa kali aku harus melompat?",
+      "pertanyaan": "Agar `lompat` tampil 4 kali, isi dengan:",
+      "kode": "for i in range(__):\n    print(\"lompat\")",
+      "pilihan": ["4", "3", "5"],
+      "jawaban": 0,
+      "harapan": {"keluaran": ["lompat", "lompat", "lompat", "lompat"]},
+      "umpanBalik": "`range(4)` berarti 4 putaran."
     },
     {
       "id": "L11-S6",
-      "jenis": "susun_blok",
-      "konsep": "while",
-      "bingkai": "Aku mau menyebut sisa tenagaku sampai habis.",
-      "jumlahBaris": 5,
-      "indentMaksimal": 1,
-      "blok": [
-        {
-          "id": "b1",
-          "kode": "tenaga = 3",
-          "indent": 0
-        },
-        {
-          "id": "b2",
-          "kode": "while tenaga > 0:",
-          "indent": 0
-        },
-        {
-          "id": "b3",
-          "kode": "print(tenaga)",
-          "indent": 1
-        },
-        {
-          "id": "b4",
-          "kode": "tenaga = tenaga - 1",
-          "indent": 1
-        },
-        {
-          "id": "b5",
-          "kode": "print(\"Habis\")",
-          "indent": 0
-        }
-      ],
-      "pengecoh": [
-        {
-          "id": "d1",
-          "kode": "tenaga = tenaga + 1"
-        }
-      ],
-      "target": {
-        "keluaran": [
-          "3",
-          "2",
-          "1",
-          "Habis"
-        ]
-      },
-      "petunjuk": [
-        "Di setiap putaran, tampilkan tenaga dulu, baru kurangi. `print(\"Habis\")` berjalan sekali, setelah perulangan."
-      ],
-      "umpanBalik": "Tampilkan nilai dulu, baru kurangi. Kalau dibalik, outputnya menjadi 2 / 1 / 0."
+      "jenis": "cari_bug",
+      "konsep": "indentasi",
+      "bingkai": "Aku cuma melompat sekali. Ada yang salah?",
+      "pertanyaan": "Kode ini seharusnya membuat Pyt lompat 3 kali, tetapi Pyt hanya lompat sekali.",
+      "kode": "for i in range(3):\n    print(\"siap\")\npyt.lompat()",
+      "barisSalah": 3,
+      "perbaikan": "for i in range(3):\n    print(\"siap\")\n    pyt.lompat()",
+      "harapan": {"aksi": ["lompat", "lompat", "lompat"]},
+      "umpanBalik": "`pyt.lompat()` harus menjorok supaya masuk ke dalam perulangan."
     },
     {
       "id": "L11-S7",

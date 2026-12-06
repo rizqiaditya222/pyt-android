@@ -1,6 +1,6 @@
 {
   "konsep": "range-awal-akhir",
-  "level": "L08",
+  "level": "L12",
   "judul": "range(1, 4)",
   "ringkas": "Mulai dan berhenti",
   "penjelasan": "range(awal, akhir) mulai dari angka awal dan berhenti sebelum angka akhir.",

@@ -2,91 +2,128 @@
   "id": "L03",
   "bab": 1,
   "urutan": 3,
-  "judul": "Salam",
-  "konsep": "Menyambung teks",
+  "judul": "Hari Kedua",
+  "konsep": "Mengubah nilai angka",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Pyt ingin naik ke puncak bukit, lalu menyapa sambil memperkenalkan diri."},
-    {"pembicara": "Pyt", "teks": "Puncak bukitnya tinggi! Bantu aku berlatih dulu, ya!"}
+    {
+      "pembicara": "Narator",
+      "teks": "Matahari terbit lagi di Bukit Sarang. Hari ini hari kedua sejak Pyt menetas."
+    },
+    {
+      "pembicara": "Pyt",
+      "teks": "Aku mau menghitung hariku sendiri. Bantu aku berlatih dulu, ya!"
+    }
   ],
   "adeganPenutup": [
-    {"pembicara": "Pyt", "teks": "Halo, aku Pyt!"}
+    {
+      "pembicara": "Pyt",
+      "teks": "Hari kedua! Aku makin besar!"
+    }
   ],
   "puzzle": [
     {
       "id": "L03-P1",
       "misi": {
-        "judul": "Halo, aku Pyt",
-        "teks": "Bantu Pyt berjalan ke puncak bukit, lalu menyapa \"Halo, aku Pyt\".",
+        "judul": "Hitung Hari",
+        "teks": "Kemarin hari pertama Pyt. Tambah harinya satu, lalu suruh Pyt menyebut hari ini hari ke berapa.",
         "perintahBaru": [
-          {"kode": "\"teks\" + nama", "arti": "menyambung teks"},
-          {"kode": "pyt.jalan()", "arti": "Pyt berjalan"}
+          {
+            "kode": "hari = hari + 1",
+            "arti": "isi hari bertambah 1"
+          }
         ]
       },
-      "instruksi": "Suruh Pyt berjalan, lalu susun salamnya",
-      "jumlahBaris": 4,
+      "instruksi": "Susun dari atas ke bawah",
+      "jumlahBaris": 3,
       "indentMaksimal": 0,
       "blok": [
-        {"id": "b1", "kode": "nama = \"Pyt\"", "indent": 0},
-        {"id": "b2", "kode": "pyt.jalan()", "indent": 0},
-        {"id": "b3", "kode": "salam = \"Halo, aku \" + nama", "indent": 0},
-        {"id": "b4", "kode": "print(salam)", "indent": 0}
+        {
+          "id": "b1",
+          "kode": "hari = 1",
+          "indent": 0
+        },
+        {
+          "id": "b2",
+          "kode": "hari = hari + 1",
+          "indent": 0
+        },
+        {
+          "id": "b3",
+          "kode": "print(hari)",
+          "indent": 0
+        }
       ],
       "pengecoh": [
-        {"id": "d1", "kode": "salam = \"Halo, aku \" + \"nama\"", "miskonsepsi": "M-01"}
+        {
+          "id": "d1",
+          "kode": "print(\"hari\")",
+          "miskonsepsi": "M-01"
+        }
       ],
-      "target": {"urutan": ["aksi:jalan", "bicara:Halo, aku Pyt"]},
+      "target": {
+        "keluaran": [
+          "2"
+        ]
+      },
       "petunjuk": [
-        "Pyt berjalan ke puncak dulu, baru menyapa dengan kalimat yang memuat namanya.",
-        "1. Isi `nama` sebelum dipakai.\n2. Sambung teks salam dengan isi `nama`. Variabel ditulis tanpa tanda kutip.\n3. Suruh Pyt berjalan sebelum salamnya disebut.",
-        "warna = \"biru\"\npesan = \"Sisikku \" + warna\nprint(pesan)"
+        "Pyt harus menyebut angka 2, yaitu isi `hari` setelah ditambah.",
+        "1. Isi `hari` dengan 1 lebih dulu.\n2. Tambah isinya satu.\n3. Baru sebut isi `hari`.",
+        "kue = 5\nkue = kue + 1\nprint(kue)"
       ],
       "umpanBalik": [
         {
-          "cocok": {"hasil": "BENAR"},
+          "cocok": {
+            "hasil": "BENAR"
+          },
           "ekspresi": "excited",
-          "ucapan": "Halo, aku Pyt!",
+          "ucapan": "Hari kedua!",
           "judul": "Berhasil!",
-          "isi": "Pyt berjalan ke puncak bukit dulu, lalu menyapa. `salam` dibentuk dari \"Halo, aku \" ditambah isi `nama`."
+          "isi": "`hari` mula-mula 1. Baris `hari = hari + 1` mengambil isi lama, menambah 1, lalu menyimpannya lagi. Isinya sekarang 2."
         },
         {
-          "cocok": {"hasil": "SALAH", "keluaranMemuat": "Halo, aku nama"},
+          "cocok": {
+            "hasil": "SALAH",
+            "keluaranMemuat": "hari"
+          },
           "ekspresi": "surprised",
-          "ucapan": "Halo, aku… nama?",
-          "judul": "Pyt berkata \"Halo, aku nama\"",
-          "isi": "Teks di dalam tanda kutip dibaca apa adanya. Sambung dengan `nama` tanpa tanda kutip agar isinya yang ikut disebut.",
-          "kesalahan": "Menyambung `\"nama\"` dengan tanda kutip"
+          "ucapan": "Kok kata hari?",
+          "judul": "Pyt menyebut kata \"hari\"",
+          "isi": "`print(\"hari\")` menampilkan teks *hari* apa adanya. Untuk menyebut isinya, tulis nama variabel tanpa tanda kutip.",
+          "kesalahan": "Memakai tanda kutip pada nama variabel"
         },
         {
-          "cocok": {"hasil": "SALAH", "keluaran": []},
+          "cocok": {
+            "hasil": "SALAH",
+            "keluaran": [
+              "1"
+            ]
+          },
           "ekspresi": "surprised",
-          "ucapan": "Eh, aku belum menyapa.",
-          "judul": "Pyt tidak menyapa",
-          "isi": "Salam baru terdengar kalau disebut dengan `print(salam)`.",
-          "kesalahan": "Lupa menyebut salam"
+          "ucapan": "Masih hari pertama?",
+          "judul": "Pyt menyebut 1",
+          "isi": "Pyt menyebut `hari` sebelum ditambah. Taruh `print(hari)` setelah `hari = hari + 1`.",
+          "kesalahan": "Menampilkan sebelum nilainya diubah"
         },
         {
-          "cocok": {"hasil": "SALAH", "aksi": []},
-          "ekspresi": "surprised",
-          "ucapan": "Lalu aku ke mana?",
-          "judul": "Pyt tidak berjalan",
-          "isi": "Pyt perlu `pyt.jalan()` untuk naik ke puncak bukit sebelum menyapa.",
-          "kesalahan": "Lupa menyuruh Pyt berjalan"
-        },
-        {
-          "cocok": {"hasil": "SALAH"},
-          "ekspresi": "surprised",
-          "ucapan": "Kok aku menyapa di bawah?",
-          "judul": "Urutannya tertukar",
-          "isi": "Kode dijalankan dari atas ke bawah. Taruh `pyt.jalan()` sebelum `print(salam)` agar Pyt sampai di puncak dulu.",
-          "kesalahan": "Menganggap urutan baris tidak berpengaruh"
-        },
-        {
-          "cocok": {"hasil": "GALAT", "galat": "NameError"},
+          "cocok": {
+            "hasil": "GALAT",
+            "galat": "NameError"
+          },
           "ekspresi": "confused",
-          "ucapan": "Hmm… itu apa?",
+          "ucapan": "hari itu apa?",
           "judul": "Pyt berhenti di baris {baris}",
-          "isi": "Ada variabel yang dipakai sebelum diisi, jadi Python tidak mengenalnya (`NameError`). Isi `nama` dulu, lalu `salam`, baru sebutkan.",
-          "kesalahan": "Menyebut variabel sebelum diisi"
+          "isi": "`hari` dipakai sebelum diisi (`NameError`). Taruh `hari = 1` paling atas.",
+          "kesalahan": "Variabel dipakai sebelum diisi"
+        },
+        {
+          "cocok": {
+            "hasil": "SALAH"
+          },
+          "ekspresi": "surprised",
+          "ucapan": "Hmm…",
+          "judul": "Pyt belum menyebut 2",
+          "isi": "Isi `hari`, tambah satu, lalu sebut isinya.",
+          "kesalahan": "Urutan baris belum pas"
         }
       ]
     }
@@ -95,69 +132,109 @@
     {
       "id": "L03-S1",
       "jenis": "tebak_output",
-      "konsep": "gabung-teks",
-      "bingkai": "Aku berlatih menyapa sebelum naik bukit.",
-      "kode": "print(\"Halo, \" + \"Pyt\")",
-      "pilihan": ["Halo, Pyt", "Halo,Pyt", "\"Halo, \" + \"Pyt\"", "Galat"],
+      "konsep": "ganti-nilai",
+      "bingkai": "Aku menghitung telur di sarang.",
+      "kode": "telur = 3\ntelur = telur + 1\nprint(telur)",
+      "pilihan": [
+        "4",
+        "3",
+        "telur + 1"
+      ],
       "jawaban": 0,
-      "umpanBalik": "`+` menyambung dua teks persis apa adanya, termasuk spasi di dalam tanda kutip."
+      "umpanBalik": "`telur + 1` dihitung dulu (3 + 1), lalu hasilnya disimpan lagi ke `telur`."
     },
     {
       "id": "L03-S2",
-      "jenis": "tebak_output",
-      "konsep": "gabung-teks",
-      "bingkai": "Kali ini aku menyapa sambil menyebut namaku.",
-      "kode": "nama = \"Pyt\"\nprint(\"Halo, aku \" + nama)",
-      "pilihan": ["Halo, aku Pyt", "Halo, aku nama", "Halo, akuPyt"],
-      "jawaban": 0,
-      "umpanBalik": "`nama` tanpa tanda kutip diganti dengan isinya, yaitu Pyt."
+      "jenis": "benar_salah",
+      "konsep": "teks",
+      "bingkai": "Angka juga bisa kusebut, lho.",
+      "pernyataan": "`5` tanpa tanda kutip adalah angka, sedangkan `\"5\"` adalah teks.",
+      "jawaban": true,
+      "umpanBalik": "Angka ditulis tanpa tanda kutip, jadi bisa dijumlahkan. `\"5\"` hanya teks."
     },
     {
       "id": "L03-S3",
-      "jenis": "isi_rumpang",
-      "konsep": "gabung-teks",
-      "bingkai": "Salamku harus tersambung. Tanda apa yang dipakai?",
-      "pertanyaan": "Agar `salam` berisi `Halo, Pyt`, isi dengan:",
-      "kode": "nama = \"Pyt\"\nsalam = \"Halo, \" __ nama",
-      "pilihan": ["+", "-", "*"],
+      "jenis": "lacak_variabel",
+      "konsep": "ganti-nilai",
+      "bingkai": "Ayo ikuti isi `hari` baris demi baris.",
+      "kode": "hari = 1\nhari = hari + 1\nhari = hari + 1",
+      "tabel": {
+        "jenis": "setelahBaris",
+        "kolom": [
+          "Setelah baris",
+          "hari"
+        ],
+        "baris": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "2"
+          ],
+          [
+            "3",
+            null
+          ]
+        ]
+      },
+      "pilihan": [
+        "3",
+        "2",
+        "4"
+      ],
       "jawaban": 0,
-      "harapan": {"variabel": {"salam": "Halo, Pyt"}},
-      "umpanBalik": "Teks hanya bisa disambung dengan `+`. Tanda `-` dan `*` di antara dua teks menghasilkan `TypeError`."
+      "umpanBalik": "Setiap `hari = hari + 1` menambah isi `hari` satu."
     },
     {
       "id": "L03-S4",
-      "jenis": "lacak_variabel",
-      "konsep": "variabel",
-      "bingkai": "Isi nama berganti setelah salamku dibuat. Salamku ikut berubah?",
-      "pertanyaan": "Nilai `salam` di akhir:",
-      "kode": "nama = \"Pyt\"\nsalam = \"Hai \" + nama\nnama = \"Mira\"",
-      "pilihan": ["Hai Pyt", "Hai Mira", "Hai nama"],
+      "jenis": "isi_rumpang",
+      "konsep": "ganti-nilai",
+      "bingkai": "Aku ingin langsung melompat ke hari ketiga.",
+      "pertanyaan": "Agar yang tampil 3, isi dengan:",
+      "kode": "hari = 1\nhari = hari + __\nprint(hari)",
+      "pilihan": [
+        "2",
+        "1",
+        "3"
+      ],
       "jawaban": 0,
-      "verifikasi": {"ekspresi": "salam"},
-      "umpanBalik": "`salam` dibuat saat baris 2 berjalan. Mengganti `nama` sesudahnya tidak mengubah `salam`."
+      "harapan": {
+        "keluaran": [
+          "3"
+        ]
+      },
+      "umpanBalik": "1 + 2 = 3, jadi `hari` berisi 3."
     },
     {
       "id": "L03-S5",
-      "jenis": "tebak_output",
-      "konsep": "perintah-pyt",
-      "bingkai": "Aku jalan dulu atau menyapa dulu?",
-      "pertanyaan": "Apa yang terjadi?",
-      "kode": "pyt.jalan()\nprint(\"Halo\")",
-      "pilihan": ["Pyt berjalan, lalu berkata Halo", "Pyt berkata Halo, lalu berjalan", "Keduanya bersamaan"],
-      "jawaban": 0,
-      "verifikasi": {"urutan": ["aksi:jalan", "bicara:Halo"]},
-      "umpanBalik": "Perintah dijalankan satu per satu dari atas ke bawah."
+      "jenis": "cari_bug",
+      "konsep": "urutan",
+      "bingkai": "Aku bilang 1, padahal sudah hari kedua!",
+      "kode": "hari = 1\nprint(hari)\nhari = hari + 1",
+      "barisSalah": 2,
+      "perbaikan": "hari = 1\nhari = hari + 1\nprint(hari)",
+      "harapan": {
+        "keluaran": [
+          "2"
+        ]
+      },
+      "umpanBalik": "`print(hari)` berjalan sebelum `hari` ditambah. Tukar baris 2 dan 3."
     },
     {
       "id": "L03-S6",
-      "jenis": "cari_bug",
-      "konsep": "huruf-besar-kecil",
-      "bingkai": "Kenapa salamku tidak keluar?",
-      "kode": "nama = \"Pyt\"\nsalam = \"Halo, aku \" + nama\nprint(Salam)",
-      "barisSalah": 3,
-      "perbaikan": "nama = \"Pyt\"\nsalam = \"Halo, aku \" + nama\nprint(salam)",
-      "harapan": {"keluaran": ["Halo, aku Pyt"]},
-      "umpanBalik": "`Salam` tidak sama dengan `salam`. Huruf besar dan kecil dibedakan, jadi muncul `NameError`."
+      "jenis": "tebak_output",
+      "konsep": "teks",
+      "bingkai": "Coba tebak apa yang kuucapkan.",
+      "kode": "umur = 2\numur = umur + 1\nprint(\"umur\")",
+      "pilihan": [
+        "umur",
+        "3",
+        "2"
+      ],
+      "jawaban": 0,
+      "umpanBalik": "`\"umur\"` bertanda kutip, jadi yang tampil teksnya, bukan isi variabelnya."
     },
     {
       "id": "L03-S7",

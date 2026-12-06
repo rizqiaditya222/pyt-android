@@ -1,83 +1,122 @@
 {
   "id": "L04",
-  "bab": 2,
+  "bab": 1,
   "urutan": 4,
-  "judul": "Jamur yang Menyala",
-  "konsep": "Percabangan if",
+  "judul": "Nama Lengkap",
+  "konsep": "Menggabung teks",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Jalan di Hutan Jamur gelap. Pyt hanya berani melangkah kalau jamurnya menyala."},
-    {"pembicara": "Pyt", "teks": "Hutannya gelap sekali. Bantu aku berlatih dulu, ya!"}
+    {
+      "pembicara": "Narator",
+      "teks": "Pyt menetas di Kepulauan Awan. Ia ingin punya nama lengkap seperti naga-naga dewasa."
+    },
+    {
+      "pembicara": "Pyt",
+      "teks": "Namaku Pyt, dan aku dari Awan! Bantu aku berlatih dulu, ya!"
+    }
   ],
   "adeganPenutup": [
-    {"pembicara": "Pyt", "teks": "Jamurnya menyala, aku bisa lewat!"}
+    {
+      "pembicara": "Pyt",
+      "teks": "Namaku Pyt Awan!"
+    }
   ],
   "puzzle": [
     {
       "id": "L04-P1",
       "misi": {
-        "judul": "Jamur yang Menyala",
-        "teks": "Jamur di depan Pyt menyala. Suruh Pyt berjalan hanya kalau jamurnya menyala.",
+        "judul": "Pyt Awan",
+        "teks": "Gabungkan nama depan dan nama belakang dengan satu spasi di tengahnya, lalu suruh Pyt menyebut nama lengkapnya.",
         "perintahBaru": [
-          {"kode": "if kondisi:", "arti": "jalankan baris di bawahnya kalau kondisinya benar"},
-          {"kode": "True", "arti": "benar"}
+          {
+            "kode": "depan + \" \" + belakang",
+            "arti": "menyambung teks, dengan spasi di tengah"
+          }
         ]
       },
-      "instruksi": "Geser baris ke kanan agar masuk ke dalam if",
-      "jumlahBaris": 3,
-      "indentMaksimal": 1,
+      "instruksi": "Susun dari atas ke bawah",
+      "jumlahBaris": 4,
+      "indentMaksimal": 0,
       "blok": [
-        {"id": "b1", "kode": "jamur_menyala = True", "indent": 0},
-        {"id": "b2", "kode": "if jamur_menyala:", "indent": 0},
-        {"id": "b3", "kode": "pyt.jalan()", "indent": 1}
+        {
+          "id": "b1",
+          "kode": "depan = \"Pyt\"",
+          "indent": 0
+        },
+        {
+          "id": "b2",
+          "kode": "belakang = \"Awan\"",
+          "indent": 0
+        },
+        {
+          "id": "b3",
+          "kode": "nama = depan + \" \" + belakang",
+          "indent": 0
+        },
+        {
+          "id": "b4",
+          "kode": "print(nama)",
+          "indent": 0
+        }
       ],
       "pengecoh": [
-        {"id": "d1", "kode": "if jamur_menyala = True:", "miskonsepsi": "M-04"}
+        {
+          "id": "d1",
+          "kode": "nama = depan + belakang"
+        }
       ],
-      "target": {"urutan": ["aksi:jalan"]},
+      "target": {
+        "keluaran": [
+          "Pyt Awan"
+        ]
+      },
       "petunjuk": [
-        "Pyt hanya boleh berjalan kalau jamurnya menyala.",
-        "1. Isi `jamur_menyala` lebih dulu.\n2. Periksa dengan `if`.\n3. Geser perintah yang mau dijalankan ke kanan agar masuk ke dalam `if`.",
-        "lapar = True\nif lapar:\n    print(\"Makan!\")"
+        "Pyt harus menyebut \"Pyt Awan\", dengan spasi di antara dua nama.",
+        "1. Isi nama depan dan nama belakang lebih dulu.\n2. Sambung keduanya dengan `+`, jangan lupa spasinya.\n3. Sebut hasil sambungannya.",
+        "kota = \"Batu\"\nnegeri = \"Awan\"\nalamat = kota + \" \" + negeri\nprint(alamat)"
       ],
       "umpanBalik": [
         {
-          "cocok": {"hasil": "BENAR"},
+          "cocok": {
+            "hasil": "BENAR"
+          },
           "ekspresi": "excited",
-          "ucapan": "Terang! Aku lewat!",
+          "ucapan": "Pyt Awan!",
           "judul": "Berhasil!",
-          "isi": "`jamur_menyala` berisi `True`, jadi baris di dalam `if` dijalankan dan Pyt berjalan melewati jamur."
+          "isi": "`+` menyambung tiga teks: `\"Pyt\"`, spasi `\" \"`, dan `\"Awan\"`. Hasilnya \"Pyt Awan\"."
         },
         {
-          "cocok": {"hasil": "GALAT_AWAL", "galat": "SyntaxError"},
-          "ekspresi": "confused",
-          "ucapan": "Kodenya tidak bisa dibaca…",
-          "judul": "Kode ditolak di baris {baris}",
-          "isi": "Tanda `=` dipakai untuk mengisi nilai, bukan untuk memeriksa. Di dalam `if` cukup tulis `if jamur_menyala:`.",
-          "kesalahan": "Memakai `=` untuk memeriksa nilai"
-        },
-        {
-          "cocok": {"hasil": "GALAT_AWAL", "galat": "IndentationError"},
-          "ekspresi": "confused",
-          "ucapan": "Barisnya berantakan…",
-          "judul": "Geseran baris {baris} belum pas",
-          "isi": "Baris yang mau dijalankan di dalam `if` harus digeser ke kanan satu langkah. Baris lain tetap rata kiri.",
-          "kesalahan": "Geseran baris tidak pas"
-        },
-        {
-          "cocok": {"hasil": "GALAT", "galat": "NameError"},
-          "ekspresi": "confused",
-          "ucapan": "Jamurnya yang mana?",
-          "judul": "Pyt berhenti di baris {baris}",
-          "isi": "`jamur_menyala` dipakai sebelum diisi, jadi Python tidak mengenalnya (`NameError`). Isi dulu, baru periksa.",
-          "kesalahan": "Memeriksa variabel sebelum diisi"
-        },
-        {
-          "cocok": {"hasil": "SALAH"},
+          "cocok": {
+            "hasil": "SALAH",
+            "keluaran": [
+              "PytAwan"
+            ]
+          },
           "ekspresi": "surprised",
-          "ucapan": "Kok aku diam saja?",
-          "judul": "Pyt tidak melewati jamur",
-          "isi": "Pyt harus berjalan tepat satu kali, setelah jamurnya diperiksa menyala.",
-          "kesalahan": "Pyt tidak berjalan sesuai misi"
+          "ucapan": "PytAwan? Dempet!",
+          "judul": "Namanya menempel",
+          "isi": "`+` menyambung teks persis apa adanya, tanpa spasi. Spasinya harus ditambahkan sendiri: `depan + \" \" + belakang`.",
+          "kesalahan": "Lupa menambahkan spasi"
+        },
+        {
+          "cocok": {
+            "hasil": "GALAT",
+            "galat": "NameError"
+          },
+          "ekspresi": "confused",
+          "ucapan": "Itu siapa?",
+          "judul": "Pyt berhenti di baris {baris}",
+          "isi": "Variabel dipakai sebelum diisi (`NameError`). Isi `depan` dan `belakang` dulu, baru sambung dan sebut.",
+          "kesalahan": "Variabel dipakai sebelum diisi"
+        },
+        {
+          "cocok": {
+            "hasil": "SALAH"
+          },
+          "ekspresi": "surprised",
+          "ucapan": "Hmm…",
+          "judul": "Pyt belum menyebut nama lengkapnya",
+          "isi": "Isi kedua nama, sambung dengan spasi, lalu sebut `nama`.",
+          "kesalahan": "Urutan baris belum pas"
         }
       ]
     }
@@ -85,66 +124,93 @@
   "soal": [
     {
       "id": "L04-S1",
-      "jenis": "benar_salah",
-      "konsep": "boolean",
-      "bingkai": "Hutannya gelap. Aku perlu tahu jamurnya menyala atau tidak.",
-      "pernyataan": "`True` dan `False` ditulis tanpa tanda kutip dan diawali huruf besar.",
-      "jawaban": true,
-      "umpanBalik": "`true` (huruf kecil) dianggap nama variabel dan menghasilkan `NameError`."
+      "jenis": "tebak_output",
+      "konsep": "gabung-teks",
+      "bingkai": "Aku menyambung dua kata.",
+      "kode": "a = \"Halo\"\nb = \"Pyt\"\nprint(a + b)",
+      "pilihan": [
+        "HaloPyt",
+        "Halo Pyt",
+        "a + b"
+      ],
+      "jawaban": 0,
+      "umpanBalik": "`+` tidak menambah spasi. Teksnya langsung menempel."
     },
     {
       "id": "L04-S2",
-      "jenis": "tebak_output",
-      "konsep": "if",
-      "bingkai": "Jamurnya menyala! Apa yang kukatakan?",
-      "kode": "menyala = True\nif menyala:\n    print(\"Jalan!\")",
-      "pilihan": ["Jalan!", "(tidak ada output)", "True"],
-      "jawaban": 0,
-      "umpanBalik": "Kondisinya `True`, jadi baris yang menjorok di bawah `if` dijalankan."
+      "jenis": "benar_salah",
+      "konsep": "gabung-teks",
+      "bingkai": "Teks bisa disambung, ya?",
+      "pernyataan": "Tanda `+` di antara dua teks menyambungnya menjadi satu teks.",
+      "jawaban": true,
+      "umpanBalik": "`\"Pyt\" + \"Awan\"` menjadi `\"PytAwan\"`."
     },
     {
       "id": "L04-S3",
-      "jenis": "tebak_output",
-      "konsep": "indentasi",
-      "bingkai": "Jamurnya padam. Apa yang terjadi?",
-      "kode": "menyala = False\nif menyala:\n    print(\"Jalan!\")\nprint(\"Selesai\")",
-      "pilihan": ["Selesai", "Jalan!\nSelesai", "Jalan!", "(tidak ada output)"],
+      "jenis": "isi_rumpang",
+      "konsep": "gabung-teks",
+      "bingkai": "Aku mau memperkenalkan diri.",
+      "pertanyaan": "Agar yang tampil `Aku Pyt`, isi dengan:",
+      "kode": "nama = \"Pyt\"\nprint(\"Aku \" + __)",
+      "pilihan": [
+        "nama",
+        "\"nama\"",
+        "Nama"
+      ],
       "jawaban": 0,
-      "umpanBalik": "Baris yang menjorok dilewati karena kondisinya `False`. Baris yang tidak menjorok tetap berjalan."
+      "harapan": {
+        "keluaran": [
+          "Aku Pyt"
+        ]
+      },
+      "umpanBalik": "Tanpa tanda kutip, `nama` diganti isinya. `Nama` dengan huruf besar adalah variabel lain."
     },
     {
       "id": "L04-S4",
-      "jenis": "isi_rumpang",
-      "konsep": "if",
-      "bingkai": "Aku hanya berani jalan kalau jamurnya menyala.",
-      "pertanyaan": "Agar Pyt berjalan, isi dengan:",
-      "kode": "jamur_menyala = __\nif jamur_menyala:\n    pyt.jalan()",
-      "pilihan": ["True", "False", "true"],
+      "jenis": "lacak_variabel",
+      "konsep": "gabung-teks",
+      "bingkai": "Kataku makin panjang!",
+      "pertanyaan": "Apa isi `kata` di akhir?",
+      "kode": "kata = \"Ha\"\nkata = kata + \"lo\"",
+      "pilihan": [
+        "Halo",
+        "Ha",
+        "lo"
+      ],
       "jawaban": 0,
-      "harapan": {"aksi": ["jalan"]},
-      "umpanBalik": "`if` hanya menjalankan isinya bila kondisinya `True`."
+      "verifikasi": {
+        "ekspresi": "kata"
+      },
+      "umpanBalik": "Isi lama `\"Ha\"` disambung dengan `\"lo\"`, lalu disimpan lagi ke `kata`."
     },
     {
       "id": "L04-S5",
       "jenis": "cari_bug",
-      "konsep": "indentasi",
-      "bingkai": "Aku tidak jalan sama sekali. Ada yang salah?",
-      "kode": "menyala = True\nif menyala:\nprint(\"Jalan!\")",
+      "konsep": "gabung-teks",
+      "bingkai": "Namaku keluar menempel!",
+      "kode": "depan = \"Pyt\"\nbelakang = \"Awan\"\nprint(depan + belakang)",
       "barisSalah": 3,
-      "perbaikan": "menyala = True\nif menyala:\n    print(\"Jalan!\")",
-      "harapan": {"keluaran": ["Jalan!"]},
-      "umpanBalik": "Isi `if` harus menjorok 4 spasi. Tanpa itu muncul `IndentationError`."
+      "perbaikan": "depan = \"Pyt\"\nbelakang = \"Awan\"\nprint(depan + \" \" + belakang)",
+      "harapan": {
+        "keluaran": [
+          "Pyt Awan"
+        ]
+      },
+      "umpanBalik": "Tambahkan `\" \"` di antara kedua nama agar ada spasinya."
     },
     {
       "id": "L04-S6",
-      "jenis": "cari_bug",
-      "konsep": "if",
-      "bingkai": "Jamurnya menyala, tapi aku diam saja. Kenapa?",
-      "kode": "menyala = True\nif menyala = True:\n    pyt.jalan()",
-      "barisSalah": 2,
-      "perbaikan": "menyala = True\nif menyala:\n    pyt.jalan()",
-      "harapan": {"aksi": ["jalan"]},
-      "umpanBalik": "`=` hanya untuk memberi nilai, bukan di dalam `if`. Cukup tulis `if menyala:`."
+      "jenis": "tebak_output",
+      "konsep": "urutan",
+      "bingkai": "Aku menyiapkan sapaan, lalu namanya berubah.",
+      "kode": "nama = \"Pyt\"\nsapa = \"Hai \" + nama\nnama = \"Mira\"\nprint(sapa)",
+      "pilihan": [
+        "Hai Pyt",
+        "Hai Mira",
+        "Hai nama"
+      ],
+      "jawaban": 0,
+      "umpanBalik": "`sapa` dibuat saat `nama` masih \"Pyt\". Mengganti `nama` sesudahnya tidak mengubah `sapa`."
     },
     {
       "id": "L04-S7",

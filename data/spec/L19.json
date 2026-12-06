@@ -1,0 +1,261 @@
+{
+  "id": "L19",
+  "bab": 4,
+  "urutan": 19,
+  "judul": "Seru di Langkan",
+  "konsep": "if di dalam while",
+  "adeganPembuka": [
+    {
+      "pembicara": "Narator",
+      "teks": "Langkan Tebing ada di tinggi 3. Pyt ingin berseru tepat saat sampai di sana, bukan sebelumnya."
+    },
+    {
+      "pembicara": "Pyt",
+      "teks": "Aku hanya berseru di tinggi 3. Bantu aku berlatih dulu, ya!"
+    }
+  ],
+  "adeganPenutup": [
+    {
+      "pembicara": "Pyt",
+      "teks": "Sampai! Aku di langkan!"
+    }
+  ],
+  "puzzle": [
+    {
+      "id": "L19-P1",
+      "misi": {
+        "judul": "Seru di Puncak",
+        "teks": "Pyt mengepak selama tingginya di bawah 3. Di setiap putaran, kalau tingginya sudah 3, Pyt berseru \"Sampai!\". Setelah itu, Pyt hinggap.",
+        "perintahBaru": [
+          {
+            "kode": "if tinggi == 3:",
+            "arti": "diperiksa ulang di setiap putaran"
+          }
+        ]
+      },
+      "instruksi": "Pilih tanda perbandingan, lalu susun dan geser isinya",
+      "jumlahBaris": 6,
+      "indentMaksimal": 2,
+      "kodeAwal": [
+        "tinggi = 0"
+      ],
+      "blok": [
+        {
+          "id": "b1",
+          "kode": "while tinggi < 3:",
+          "indent": 0
+        },
+        {
+          "id": "b2",
+          "kode": "pyt.kepak()",
+          "indent": 1
+        },
+        {
+          "id": "b3",
+          "kode": "tinggi = tinggi + 1",
+          "indent": 1
+        },
+        {
+          "id": "b4",
+          "kode": "if tinggi __ 3:",
+          "indent": 1,
+          "rumpang": {
+            "pilihan": [
+              "==",
+              "<"
+            ],
+            "jawaban": "=="
+          }
+        },
+        {
+          "id": "b5",
+          "kode": "print(\"Sampai!\")",
+          "indent": 2
+        },
+        {
+          "id": "b6",
+          "kode": "pyt.hinggap()",
+          "indent": 0
+        }
+      ],
+      "target": {
+        "urutan": [
+          "aksi:kepak",
+          "aksi:kepak",
+          "aksi:kepak",
+          "bicara:Sampai!",
+          "aksi:hinggap"
+        ]
+      },
+      "petunjuk": [
+        "Pyt berseru sekali saja, tepat saat tingginya 3.",
+        "1. Di dalam perulangan: kepak, lalu tambah tinggi.\n2. Masih di dalam perulangan, periksa tingginya dan berseru di dalam `if`.\n3. Hinggap setelah perulangan.",
+        "n = 0\nwhile n < 4:\n    n = n + 1\n    if n == 2:\n        print(\"Dua!\")"
+      ],
+      "umpanBalik": [
+        {
+          "cocok": {
+            "hasil": "BENAR"
+          },
+          "ekspresi": "excited",
+          "ucapan": "Sampai!",
+          "judul": "Berhasil!",
+          "isi": "`if` diperiksa di setiap putaran. Baru di putaran ketiga `tinggi == 3` bernilai True, jadi Pyt berseru sekali, lalu hinggap."
+        },
+        {
+          "cocok": {
+            "hasil": "SALAH",
+            "keluaran": [
+              "Sampai!",
+              "Sampai!"
+            ]
+          },
+          "ekspresi": "surprised",
+          "ucapan": "Kecepetan!",
+          "judul": "Pyt berseru terlalu awal",
+          "isi": "`tinggi < 3` bernilai True saat tinggi 1 dan 2, jadi Pyt berseru dua kali sebelum sampai. Pakai `==`.",
+          "kesalahan": "Tanda perbandingan belum pas"
+        },
+        {
+          "cocok": {
+            "hasil": "SALAH",
+            "keluaran": []
+          },
+          "ekspresi": "surprised",
+          "ucapan": "Lupa berseru!",
+          "judul": "Pyt tidak berseru",
+          "isi": "Isi `if` tidak pernah berjalan. Periksa tingginya setelah ditambah, dan pastikan `if` ada di dalam perulangan.",
+          "kesalahan": "Pemeriksaan tidak pernah bernilai True"
+        },
+        {
+          "cocok": {
+            "hasil": "BATAS_LANGKAH"
+          },
+          "ekspresi": "confused",
+          "ucapan": "Kapan berhentinya?",
+          "judul": "Perulangan tidak berhenti",
+          "isi": "Kondisi `while` tidak pernah menjadi False. Pastikan `tinggi = tinggi + 1` ada di dalam perulangan.",
+          "kesalahan": "Perulangan tidak berhenti"
+        },
+        {
+          "cocok": {
+            "hasil": "GALAT_AWAL",
+            "galat": "IndentationError"
+          },
+          "ekspresi": "confused",
+          "ucapan": "Barisnya berantakan…",
+          "judul": "Geseran baris {baris} belum pas",
+          "isi": "Isi `while` digeser satu langkah. Isi `if` di dalam perulangan digeser dua langkah.",
+          "kesalahan": "Geseran baris tidak pas"
+        },
+        {
+          "cocok": {
+            "hasil": "SALAH"
+          },
+          "ekspresi": "surprised",
+          "ucapan": "Hmm…",
+          "judul": "Pyt belum berseru di langkan",
+          "isi": "Kepak tiga kali, berseru sekali saat tinggi 3, lalu hinggap.",
+          "kesalahan": "Urutan atau geseran belum pas"
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "id": "L19-S1",
+      "jenis": "tebak_output",
+      "konsep": "if-dalam-perulangan",
+      "bingkai": "Aku hanya bersorak di angka dua.",
+      "kode": "n = 0\nwhile n < 3:\n    n = n + 1\n    if n == 2:\n        print(\"Dua!\")",
+      "pilihan": [
+        "Dua!",
+        "Dua!\nDua!",
+        "(tidak ada output)"
+      ],
+      "jawaban": 0,
+      "umpanBalik": "`if` diperiksa tiga kali, tetapi hanya saat `n` bernilai 2 kondisinya True."
+    },
+    {
+      "id": "L19-S2",
+      "jenis": "benar_salah",
+      "konsep": "if-dalam-perulangan",
+      "bingkai": "Apa `if`-nya diperiksa sekali saja?",
+      "pernyataan": "`if` di dalam perulangan diperiksa ulang di setiap putaran.",
+      "jawaban": true,
+      "umpanBalik": "Semua baris di dalam perulangan, termasuk `if`, berjalan lagi di setiap putaran."
+    },
+    {
+      "id": "L19-S3",
+      "jenis": "tebak_output",
+      "konsep": "if-dalam-perulangan",
+      "bingkai": "Aku hanya menyebut angka kecil.",
+      "kode": "for i in range(4):\n    if i < 2:\n        print(i)",
+      "pilihan": [
+        "0\n1",
+        "0\n1\n2",
+        "1"
+      ],
+      "jawaban": 0,
+      "umpanBalik": "`i` bernilai 0 sampai 3, dan hanya 0 dan 1 yang kurang dari 2."
+    },
+    {
+      "id": "L19-S4",
+      "jenis": "isi_rumpang",
+      "konsep": "if-dalam-perulangan",
+      "bingkai": "Aku bersorak sekali di puncak.",
+      "pertanyaan": "Agar `Puncak!` tampil sekali, isi dengan:",
+      "kode": "n = 0\nwhile n < 3:\n    n = n + 1\n    if n __ 3:\n        print(\"Puncak!\")",
+      "pilihan": [
+        "==",
+        "<",
+        "!="
+      ],
+      "jawaban": 0,
+      "harapan": {
+        "keluaran": [
+          "Puncak!"
+        ]
+      },
+      "umpanBalik": "`<` dan `!=` bernilai True saat `n` 1 dan 2, jadi sorakannya muncul dua kali."
+    },
+    {
+      "id": "L19-S5",
+      "jenis": "cari_bug",
+      "konsep": "indentasi",
+      "bingkai": "Kodenya ditolak!",
+      "kode": "n = 0\nwhile n < 3:\n    n = n + 1\n    if n == 3:\n    print(\"Puncak!\")",
+      "barisSalah": 5,
+      "perbaikan": "n = 0\nwhile n < 3:\n    n = n + 1\n    if n == 3:\n        print(\"Puncak!\")",
+      "harapan": {
+        "keluaran": [
+          "Puncak!"
+        ]
+      },
+      "umpanBalik": "Isi `if` di dalam perulangan digeser dua langkah, jadi 8 spasi."
+    },
+    {
+      "id": "L19-S6",
+      "jenis": "lacak_variabel",
+      "konsep": "if-dalam-perulangan",
+      "bingkai": "Berapa kali aku berseru?",
+      "pertanyaan": "Berapa kali `Tinggi!` tampil?",
+      "kode": "n = 0\nwhile n < 4:\n    n = n + 1\n    if n > 2:\n        print(\"Tinggi!\")",
+      "pilihan": [
+        "2",
+        "1",
+        "4"
+      ],
+      "jawaban": 0,
+      "verifikasi": {
+        "hitungBaris": 5
+      },
+      "umpanBalik": "`n > 2` True saat `n` 3 dan 4, jadi dua kali."
+    },
+    {
+      "id": "L19-S7",
+      "jenis": "misi",
+      "puzzle": "L19-P1"
+    }
+  ]
+}

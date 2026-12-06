@@ -1,91 +1,94 @@
 {
   "id": "L07",
-  "bab": 3,
+  "bab": 2,
   "urutan": 7,
-  "judul": "Menyeberangi Batu",
-  "konsep": "Perulangan for",
+  "judul": "Kiri atau Kanan",
+  "konsep": "Percabangan if dan else",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Ada tiga batu di sungai. Pyt harus melompat empat kali untuk sampai di seberang."},
-    {"pembicara": "Pyt", "teks": "Sungainya deras! Ada tiga batu dan tepi seberang. Bantu aku berlatih dulu, ya!"}
+    {"pembicara": "Narator", "teks": "Di persimpangan ada papan penunjuk. Pyt harus berbelok sesuai papan."},
+    {"pembicara": "Pyt", "teks": "Kiri atau kanan, ya? Bantu aku berlatih dulu!"}
   ],
   "adeganPenutup": [
-    {"pembicara": "Pyt", "teks": "Sampai!"}
+    {"pembicara": "Pyt", "teks": "Papannya benar, aku tidak tersesat!"}
   ],
   "puzzle": [
     {
       "id": "L07-P1",
       "misi": {
-        "judul": "Lompat ke Seberang",
-        "teks": "Suruh Pyt melompat empat kali, melewati tiga batu sampai ke seberang. Setelah sampai, Pyt berseru \"Sampai!\".",
+        "judul": "Ikuti Papan",
+        "teks": "Papan menunjuk ke kiri. Kalau papannya \"kiri\", Pyt belok kiri. Kalau bukan, Pyt belok kanan.",
         "perintahBaru": [
-          {"kode": "for i in range(n):", "arti": "ulangi baris di bawahnya sebanyak n kali"},
-          {"kode": "pyt.lompat()", "arti": "Pyt melompat satu kali"}
+          {"kode": "else:", "arti": "jalankan baris di bawahnya kalau kondisi if tidak benar"},
+          {"kode": "==", "arti": "sama dengan"},
+          {"kode": "pyt.ke_kiri()", "arti": "Pyt belok kiri"}
         ]
       },
-      "instruksi": "Pilih jumlah ulangan, lalu geser baris yang diulang",
-      "jumlahBaris": 3,
+      "instruksi": "Pilih tanda yang tepat, lalu susun if dan else",
+      "jumlahBaris": 5,
       "indentMaksimal": 1,
       "blok": [
-        {"id": "b1", "kode": "for i in range(__):", "indent": 0, "rumpang": {"pilihan": ["2", "3", "4"], "jawaban": "4"}},
-        {"id": "b2", "kode": "pyt.lompat()", "indent": 1},
-        {"id": "b3", "kode": "print(\"Sampai!\")", "indent": 0}
+        {"id": "b1", "kode": "papan = \"kiri\"", "indent": 0},
+        {"id": "b2", "kode": "if papan __ \"kiri\":", "indent": 0, "rumpang": {"pilihan": ["==", "!="], "jawaban": "=="}},
+        {"id": "b3", "kode": "pyt.ke_kiri()", "indent": 1},
+        {"id": "b4", "kode": "else:", "indent": 0},
+        {"id": "b5", "kode": "pyt.ke_kanan()", "indent": 1}
       ],
       "pengecoh": [
-        {"id": "d1", "kode": "pyt.lompat(3)", "miskonsepsi": "M-07"}
+        {"id": "d1", "kode": "if papan = \"kiri\":", "miskonsepsi": "M-04"}
       ],
-      "target": {"urutan": ["aksi:lompat", "aksi:lompat", "aksi:lompat", "aksi:lompat", "bicara:Sampai!"]},
+      "target": {"urutan": ["aksi:ke_kiri"]},
       "petunjuk": [
-        "Pyt melompat ke batu 1, batu 2, batu 3, lalu ke seberang. Hitung lompatannya.",
-        "1. Isi `range` dengan jumlah lompatan.\n2. Geser `pyt.lompat()` ke kanan agar diulang.\n3. Baris yang cukup dijalankan sekali tidak digeser.",
-        "for i in range(2):\n    print(\"Hop!\")\nprint(\"Selesai\")"
+        "Pyt belok kiri hanya kalau papan bertuliskan \"kiri\". Selain itu, Pyt belok kanan.",
+        "1. Isi `papan` dulu.\n2. Pilih tanda yang berarti \"sama dengan\".\n3. Geser perintah di bawah `if` dan di bawah `else` ke kanan.",
+        "cuaca = \"hujan\"\nif cuaca == \"hujan\":\n    print(\"Bawa payung\")\nelse:\n    print(\"Main di luar\")"
       ],
       "umpanBalik": [
         {
           "cocok": {"hasil": "BENAR"},
           "ekspresi": "excited",
-          "ucapan": "Sampai!",
+          "ucapan": "Ke kiri, sesuai papan!",
           "judul": "Berhasil!",
-          "isi": "`range(4)` mengulang `pyt.lompat()` empat kali. `print(\"Sampai!\")` tidak digeser, jadi diucapkan sekali setelah perulangan selesai."
+          "isi": "`papan == \"kiri\"` benar, jadi Pyt menjalankan baris di bawah `if` dan belok kiri. Baris di bawah `else` dilewati."
         },
         {
-          "cocok": {"hasil": "SALAH", "urutan": ["aksi:lompat", "bicara:Sampai!", "aksi:lompat", "bicara:Sampai!", "aksi:lompat", "bicara:Sampai!", "aksi:lompat", "bicara:Sampai!"]},
+          "cocok": {"hasil": "SALAH", "aksi": ["ke_kanan"]},
           "ekspresi": "surprised",
-          "ucapan": "Sampai… sampai… sampai…",
-          "judul": "Pyt berseru di setiap lompatan",
-          "isi": "`print(\"Sampai!\")` ikut digeser, jadi ikut diulang. Ratakan ke kiri agar diucapkan sekali setelah perulangan.",
-          "kesalahan": "Menggeser baris yang tidak perlu diulang"
+          "ucapan": "Aduh, semak berduri!",
+          "judul": "Pyt belok kanan ke semak",
+          "isi": "`!=` berarti tidak sama. Karena papan berisi \"kiri\", kondisinya tidak benar, jadi yang dijalankan bagian `else`. Pakai `==` untuk \"sama dengan\".",
+          "kesalahan": "Tertukar antara `==` dan `!=`"
         },
         {
-          "cocok": {"hasil": "SALAH", "keluaran": ["Sampai!"]},
-          "ekspresi": "surprised",
-          "ucapan": "Belum sampai…",
-          "judul": "Jumlah lompatannya belum pas",
-          "isi": "Pyt perlu empat lompatan: batu 1, batu 2, batu 3, lalu seberang. Periksa angka di dalam `range` dan urutan barisnya.",
-          "kesalahan": "Salah menghitung jumlah ulangan"
-        },
-        {
-          "cocok": {"hasil": "GALAT", "galat": "TypeError"},
+          "cocok": {"hasil": "GALAT_AWAL", "galat": "SyntaxError"},
           "ekspresi": "confused",
-          "ucapan": "Lompat tiga kali sekaligus?",
-          "judul": "Pyt berhenti di baris {baris}",
-          "isi": "`pyt.lompat()` tidak menerima angka di dalam kurung (`TypeError`). Untuk melompat beberapa kali, ulangi dengan `for`.",
-          "kesalahan": "Memberi angka ke perintah yang tidak menerimanya"
+          "ucapan": "Kodenya tidak bisa dibaca…",
+          "judul": "Kode ditolak di baris {baris}",
+          "isi": "Tanda `=` dipakai untuk mengisi nilai. Untuk memeriksa apakah sama, pakai `==`. Lalu, `else:` harus tepat di bawah bagian `if`.",
+          "kesalahan": "Memakai `=` untuk memeriksa nilai"
         },
         {
           "cocok": {"hasil": "GALAT_AWAL", "galat": "IndentationError"},
           "ekspresi": "confused",
           "ucapan": "Barisnya berantakan…",
           "judul": "Geseran baris {baris} belum pas",
-          "isi": "Baris yang diulang digeser ke kanan satu langkah di bawah `for`. Baris lain rata kiri.",
+          "isi": "Baris di dalam `if` dan `else` digeser ke kanan satu langkah. `if` dan `else` sendiri tetap rata kiri.",
           "kesalahan": "Geseran baris tidak pas"
+        },
+        {
+          "cocok": {"hasil": "GALAT", "galat": "NameError"},
+          "ekspresi": "confused",
+          "ucapan": "Papannya bilang apa?",
+          "judul": "Pyt berhenti di baris {baris}",
+          "isi": "`papan` dipakai sebelum diisi (`NameError`). Isi `papan` dulu di baris paling atas.",
+          "kesalahan": "Memeriksa variabel sebelum diisi"
         },
         {
           "cocok": {"hasil": "SALAH"},
           "ekspresi": "surprised",
-          "ucapan": "Hmm, ada yang kurang pas…",
-          "judul": "Lompatan dan seruannya belum pas",
-          "isi": "Pyt harus melompat empat kali dulu, baru berseru \"Sampai!\" sekali.",
-          "kesalahan": "Urutan lompat dan seruan belum pas"
+          "ucapan": "Aku harus ke mana?",
+          "judul": "Pyt tidak belok kiri",
+          "isi": "Pyt harus belok kiri tepat satu kali, sesuai isi papan.",
+          "kesalahan": "Pyt tidak bergerak sesuai misi"
         }
       ]
     }
@@ -94,65 +97,64 @@
     {
       "id": "L07-S1",
       "jenis": "tebak_output",
-      "konsep": "for-range",
-      "bingkai": "Aku pemanasan dulu sebelum menyeberang.",
-      "kode": "for i in range(3):\n    print(\"lompat\")",
-      "pilihan": ["lompat\nlompat\nlompat", "lompat", "lompat\nlompat"],
+      "konsep": "perbandingan",
+      "bingkai": "Ada papan di persimpangan. Aku cocokkan dulu tulisannya.",
+      "kode": "print(\"kiri\" == \"kiri\")",
+      "pilihan": ["True", "False", "kiri", "Galat"],
       "jawaban": 0,
-      "umpanBalik": "`range(3)` membuat isi perulangan berjalan 3 kali."
+      "umpanBalik": "`==` membandingkan dua nilai dan menghasilkan `True` atau `False`."
     },
     {
       "id": "L07-S2",
-      "jenis": "benar_salah",
-      "konsep": "for-range",
-      "bingkai": "Berapa kali aku melompat dengan angka ini?",
-      "pernyataan": "`range(4)` membuat perulangan berjalan 4 kali.",
-      "jawaban": true,
-      "umpanBalik": "Angka di `range()` adalah jumlah putaran."
+      "jenis": "tebak_output",
+      "konsep": "huruf-besar-kecil",
+      "bingkai": "Tulisan di papan ini berhuruf besar. Sama tidak, ya?",
+      "kode": "print(\"Kiri\" == \"kiri\")",
+      "pilihan": ["False", "True", "Galat"],
+      "jawaban": 0,
+      "umpanBalik": "Huruf besar dan kecil dibedakan, jadi kedua teks tidak sama."
     },
     {
       "id": "L07-S3",
-      "jenis": "tebak_output",
-      "konsep": "indentasi",
-      "bingkai": "Setelah melompat, aku berseru sekali saja.",
-      "kode": "for i in range(2):\n    print(\"lompat\")\nprint(\"Sampai!\")",
-      "pilihan": ["lompat\nlompat\nSampai!", "lompat\nSampai!\nlompat\nSampai!", "lompat\nlompat"],
-      "jawaban": 0,
-      "umpanBalik": "`print(\"Sampai!\")` tidak menjorok, jadi hanya berjalan sekali setelah perulangan selesai."
+      "jenis": "benar_salah",
+      "konsep": "perbandingan",
+      "bingkai": "Aku sering tertukar dua tanda ini. Apa ini betul?",
+      "pernyataan": "`=` dipakai untuk memberi nilai, sedangkan `==` dipakai untuk membandingkan.",
+      "jawaban": true,
+      "umpanBalik": "Tertukar antara keduanya adalah salah satu kesalahan paling umum."
     },
     {
       "id": "L07-S4",
       "jenis": "tebak_output",
-      "konsep": "indentasi",
-      "bingkai": "Eh, seruanku ikut menjorok. Apa yang terjadi?",
-      "kode": "for i in range(2):\n    print(\"lompat\")\n    print(\"Sampai!\")",
-      "pilihan": ["lompat\nSampai!\nlompat\nSampai!", "lompat\nlompat\nSampai!", "lompat\nSampai!"],
+      "konsep": "else",
+      "bingkai": "Papannya menunjuk ke kanan. Ke mana aku belok?",
+      "kode": "papan = \"kanan\"\nif papan == \"kiri\":\n    print(\"belok kiri\")\nelse:\n    print(\"belok kanan\")",
+      "pilihan": ["belok kanan", "belok kiri", "belok kiri\nbelok kanan"],
       "jawaban": 0,
-      "umpanBalik": "Kedua baris menjorok, jadi keduanya ikut diulang."
+      "umpanBalik": "Kondisi `if` bernilai `False`, jadi yang berjalan bagian `else`."
     },
     {
       "id": "L07-S5",
       "jenis": "isi_rumpang",
-      "konsep": "for-range",
-      "bingkai": "Tiga batu ditambah tepi seberang. Berapa kali aku harus melompat?",
-      "pertanyaan": "Agar `lompat` tampil 4 kali, isi dengan:",
-      "kode": "for i in range(__):\n    print(\"lompat\")",
-      "pilihan": ["4", "3", "5"],
+      "konsep": "perbandingan",
+      "bingkai": "Papannya bukan kiri. Bagaimana aku tahu jalannya aman?",
+      "pertanyaan": "Agar tampil `aman`, isi dengan:",
+      "kode": "papan = \"kanan\"\nif papan __ \"kiri\":\n    print(\"aman\")",
+      "pilihan": ["!=", "==", "="],
       "jawaban": 0,
-      "harapan": {"keluaran": ["lompat", "lompat", "lompat", "lompat"]},
-      "umpanBalik": "`range(4)` berarti 4 putaran."
+      "harapan": {"keluaran": ["aman"]},
+      "umpanBalik": "`!=` artinya \"tidak sama dengan\". `kanan` memang tidak sama dengan `kiri`."
     },
     {
       "id": "L07-S6",
       "jenis": "cari_bug",
-      "konsep": "indentasi",
-      "bingkai": "Aku cuma melompat sekali. Ada yang salah?",
-      "pertanyaan": "Kode ini seharusnya membuat Pyt lompat 3 kali, tetapi Pyt hanya lompat sekali.",
-      "kode": "for i in range(3):\n    print(\"siap\")\npyt.lompat()",
-      "barisSalah": 3,
-      "perbaikan": "for i in range(3):\n    print(\"siap\")\n    pyt.lompat()",
-      "harapan": {"aksi": ["lompat", "lompat", "lompat"]},
-      "umpanBalik": "`pyt.lompat()` harus menjorok supaya masuk ke dalam perulangan."
+      "konsep": "else",
+      "bingkai": "Aku tersandung di persimpangan. Baris mana yang salah?",
+      "kode": "papan = \"kiri\"\nif papan == \"kiri\":\n    pyt.ke_kiri()\nelse\n    pyt.ke_kanan()",
+      "barisSalah": 4,
+      "perbaikan": "papan = \"kiri\"\nif papan == \"kiri\":\n    pyt.ke_kiri()\nelse:\n    pyt.ke_kanan()",
+      "harapan": {"aksi": ["ke_kiri"]},
+      "umpanBalik": "`else` juga harus diakhiri titik dua: `else:`."
     },
     {
       "id": "L07-S7",

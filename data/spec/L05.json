@@ -1,94 +1,92 @@
 {
   "id": "L05",
-  "bab": 2,
+  "bab": 1,
   "urutan": 5,
-  "judul": "Kiri atau Kanan",
-  "konsep": "Percabangan if dan else",
+  "judul": "Salam",
+  "konsep": "Menyambung teks",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Di persimpangan ada papan penunjuk. Pyt harus berbelok sesuai papan."},
-    {"pembicara": "Pyt", "teks": "Kiri atau kanan, ya? Bantu aku berlatih dulu!"}
+    {"pembicara": "Narator", "teks": "Pyt ingin naik ke puncak bukit, lalu menyapa sambil memperkenalkan diri."},
+    {"pembicara": "Pyt", "teks": "Puncak bukitnya tinggi! Bantu aku berlatih dulu, ya!"}
   ],
   "adeganPenutup": [
-    {"pembicara": "Pyt", "teks": "Papannya benar, aku tidak tersesat!"}
+    {"pembicara": "Pyt", "teks": "Halo, aku Pyt!"}
   ],
   "puzzle": [
     {
       "id": "L05-P1",
       "misi": {
-        "judul": "Ikuti Papan",
-        "teks": "Papan menunjuk ke kiri. Kalau papannya \"kiri\", Pyt belok kiri. Kalau bukan, Pyt belok kanan.",
+        "judul": "Halo, aku Pyt",
+        "teks": "Bantu Pyt berjalan ke puncak bukit, lalu menyapa \"Halo, aku Pyt\".",
         "perintahBaru": [
-          {"kode": "else:", "arti": "jalankan baris di bawahnya kalau kondisi if tidak benar"},
-          {"kode": "==", "arti": "sama dengan"},
-          {"kode": "pyt.ke_kiri()", "arti": "Pyt belok kiri"}
+          {"kode": "\"teks\" + nama", "arti": "menyambung teks"},
+          {"kode": "pyt.jalan()", "arti": "Pyt berjalan"}
         ]
       },
-      "instruksi": "Pilih tanda yang tepat, lalu susun if dan else",
-      "jumlahBaris": 5,
-      "indentMaksimal": 1,
+      "instruksi": "Suruh Pyt berjalan, lalu susun salamnya",
+      "jumlahBaris": 4,
+      "indentMaksimal": 0,
       "blok": [
-        {"id": "b1", "kode": "papan = \"kiri\"", "indent": 0},
-        {"id": "b2", "kode": "if papan __ \"kiri\":", "indent": 0, "rumpang": {"pilihan": ["==", "!="], "jawaban": "=="}},
-        {"id": "b3", "kode": "pyt.ke_kiri()", "indent": 1},
-        {"id": "b4", "kode": "else:", "indent": 0},
-        {"id": "b5", "kode": "pyt.ke_kanan()", "indent": 1}
+        {"id": "b1", "kode": "nama = \"Pyt\"", "indent": 0},
+        {"id": "b2", "kode": "pyt.jalan()", "indent": 0},
+        {"id": "b3", "kode": "salam = \"Halo, aku \" + nama", "indent": 0},
+        {"id": "b4", "kode": "print(salam)", "indent": 0}
       ],
       "pengecoh": [
-        {"id": "d1", "kode": "if papan = \"kiri\":", "miskonsepsi": "M-04"}
+        {"id": "d1", "kode": "salam = \"Halo, aku \" + \"nama\"", "miskonsepsi": "M-01"}
       ],
-      "target": {"urutan": ["aksi:ke_kiri"]},
+      "target": {"urutan": ["aksi:jalan", "bicara:Halo, aku Pyt"]},
       "petunjuk": [
-        "Pyt belok kiri hanya kalau papan bertuliskan \"kiri\". Selain itu, Pyt belok kanan.",
-        "1. Isi `papan` dulu.\n2. Pilih tanda yang berarti \"sama dengan\".\n3. Geser perintah di bawah `if` dan di bawah `else` ke kanan.",
-        "cuaca = \"hujan\"\nif cuaca == \"hujan\":\n    print(\"Bawa payung\")\nelse:\n    print(\"Main di luar\")"
+        "Pyt berjalan ke puncak dulu, baru menyapa dengan kalimat yang memuat namanya.",
+        "1. Isi `nama` sebelum dipakai.\n2. Sambung teks salam dengan isi `nama`. Variabel ditulis tanpa tanda kutip.\n3. Suruh Pyt berjalan sebelum salamnya disebut.",
+        "warna = \"biru\"\npesan = \"Sisikku \" + warna\nprint(pesan)"
       ],
       "umpanBalik": [
         {
           "cocok": {"hasil": "BENAR"},
           "ekspresi": "excited",
-          "ucapan": "Ke kiri, sesuai papan!",
+          "ucapan": "Halo, aku Pyt!",
           "judul": "Berhasil!",
-          "isi": "`papan == \"kiri\"` benar, jadi Pyt menjalankan baris di bawah `if` dan belok kiri. Baris di bawah `else` dilewati."
+          "isi": "Pyt berjalan ke puncak bukit dulu, lalu menyapa. `salam` dibentuk dari \"Halo, aku \" ditambah isi `nama`."
         },
         {
-          "cocok": {"hasil": "SALAH", "aksi": ["ke_kanan"]},
+          "cocok": {"hasil": "SALAH", "keluaranMemuat": "Halo, aku nama"},
           "ekspresi": "surprised",
-          "ucapan": "Aduh, semak berduri!",
-          "judul": "Pyt belok kanan ke semak",
-          "isi": "`!=` berarti tidak sama. Karena papan berisi \"kiri\", kondisinya tidak benar, jadi yang dijalankan bagian `else`. Pakai `==` untuk \"sama dengan\".",
-          "kesalahan": "Tertukar antara `==` dan `!=`"
+          "ucapan": "Halo, aku… nama?",
+          "judul": "Pyt berkata \"Halo, aku nama\"",
+          "isi": "Teks di dalam tanda kutip dibaca apa adanya. Sambung dengan `nama` tanpa tanda kutip agar isinya yang ikut disebut.",
+          "kesalahan": "Menyambung `\"nama\"` dengan tanda kutip"
         },
         {
-          "cocok": {"hasil": "GALAT_AWAL", "galat": "SyntaxError"},
-          "ekspresi": "confused",
-          "ucapan": "Kodenya tidak bisa dibaca…",
-          "judul": "Kode ditolak di baris {baris}",
-          "isi": "Tanda `=` dipakai untuk mengisi nilai. Untuk memeriksa apakah sama, pakai `==`. Lalu, `else:` harus tepat di bawah bagian `if`.",
-          "kesalahan": "Memakai `=` untuk memeriksa nilai"
+          "cocok": {"hasil": "SALAH", "keluaran": []},
+          "ekspresi": "surprised",
+          "ucapan": "Eh, aku belum menyapa.",
+          "judul": "Pyt tidak menyapa",
+          "isi": "Salam baru terdengar kalau disebut dengan `print(salam)`.",
+          "kesalahan": "Lupa menyebut salam"
         },
         {
-          "cocok": {"hasil": "GALAT_AWAL", "galat": "IndentationError"},
-          "ekspresi": "confused",
-          "ucapan": "Barisnya berantakan…",
-          "judul": "Geseran baris {baris} belum pas",
-          "isi": "Baris di dalam `if` dan `else` digeser ke kanan satu langkah. `if` dan `else` sendiri tetap rata kiri.",
-          "kesalahan": "Geseran baris tidak pas"
-        },
-        {
-          "cocok": {"hasil": "GALAT", "galat": "NameError"},
-          "ekspresi": "confused",
-          "ucapan": "Papannya bilang apa?",
-          "judul": "Pyt berhenti di baris {baris}",
-          "isi": "`papan` dipakai sebelum diisi (`NameError`). Isi `papan` dulu di baris paling atas.",
-          "kesalahan": "Memeriksa variabel sebelum diisi"
+          "cocok": {"hasil": "SALAH", "aksi": []},
+          "ekspresi": "surprised",
+          "ucapan": "Lalu aku ke mana?",
+          "judul": "Pyt tidak berjalan",
+          "isi": "Pyt perlu `pyt.jalan()` untuk naik ke puncak bukit sebelum menyapa.",
+          "kesalahan": "Lupa menyuruh Pyt berjalan"
         },
         {
           "cocok": {"hasil": "SALAH"},
           "ekspresi": "surprised",
-          "ucapan": "Aku harus ke mana?",
-          "judul": "Pyt tidak belok kiri",
-          "isi": "Pyt harus belok kiri tepat satu kali, sesuai isi papan.",
-          "kesalahan": "Pyt tidak bergerak sesuai misi"
+          "ucapan": "Kok aku menyapa di bawah?",
+          "judul": "Urutannya tertukar",
+          "isi": "Kode dijalankan dari atas ke bawah. Taruh `pyt.jalan()` sebelum `print(salam)` agar Pyt sampai di puncak dulu.",
+          "kesalahan": "Menganggap urutan baris tidak berpengaruh"
+        },
+        {
+          "cocok": {"hasil": "GALAT", "galat": "NameError"},
+          "ekspresi": "confused",
+          "ucapan": "Hmm… itu apa?",
+          "judul": "Pyt berhenti di baris {baris}",
+          "isi": "Ada variabel yang dipakai sebelum diisi, jadi Python tidak mengenalnya (`NameError`). Isi `nama` dulu, lalu `salam`, baru sebutkan.",
+          "kesalahan": "Menyebut variabel sebelum diisi"
         }
       ]
     }
@@ -97,64 +95,69 @@
     {
       "id": "L05-S1",
       "jenis": "tebak_output",
-      "konsep": "perbandingan",
-      "bingkai": "Ada papan di persimpangan. Aku cocokkan dulu tulisannya.",
-      "kode": "print(\"kiri\" == \"kiri\")",
-      "pilihan": ["True", "False", "kiri", "Galat"],
+      "konsep": "gabung-teks",
+      "bingkai": "Aku berlatih menyapa sebelum naik bukit.",
+      "kode": "print(\"Halo, \" + \"Pyt\")",
+      "pilihan": ["Halo, Pyt", "Halo,Pyt", "\"Halo, \" + \"Pyt\"", "Galat"],
       "jawaban": 0,
-      "umpanBalik": "`==` membandingkan dua nilai dan menghasilkan `True` atau `False`."
+      "umpanBalik": "`+` menyambung dua teks persis apa adanya, termasuk spasi di dalam tanda kutip."
     },
     {
       "id": "L05-S2",
       "jenis": "tebak_output",
-      "konsep": "huruf-besar-kecil",
-      "bingkai": "Tulisan di papan ini berhuruf besar. Sama tidak, ya?",
-      "kode": "print(\"Kiri\" == \"kiri\")",
-      "pilihan": ["False", "True", "Galat"],
+      "konsep": "gabung-teks",
+      "bingkai": "Kali ini aku menyapa sambil menyebut namaku.",
+      "kode": "nama = \"Pyt\"\nprint(\"Halo, aku \" + nama)",
+      "pilihan": ["Halo, aku Pyt", "Halo, aku nama", "Halo, akuPyt"],
       "jawaban": 0,
-      "umpanBalik": "Huruf besar dan kecil dibedakan, jadi kedua teks tidak sama."
+      "umpanBalik": "`nama` tanpa tanda kutip diganti dengan isinya, yaitu Pyt."
     },
     {
       "id": "L05-S3",
-      "jenis": "benar_salah",
-      "konsep": "perbandingan",
-      "bingkai": "Aku sering tertukar dua tanda ini. Apa ini betul?",
-      "pernyataan": "`=` dipakai untuk memberi nilai, sedangkan `==` dipakai untuk membandingkan.",
-      "jawaban": true,
-      "umpanBalik": "Tertukar antara keduanya adalah salah satu kesalahan paling umum."
+      "jenis": "isi_rumpang",
+      "konsep": "gabung-teks",
+      "bingkai": "Salamku harus tersambung. Tanda apa yang dipakai?",
+      "pertanyaan": "Agar `salam` berisi `Halo, Pyt`, isi dengan:",
+      "kode": "nama = \"Pyt\"\nsalam = \"Halo, \" __ nama",
+      "pilihan": ["+", "-", "*"],
+      "jawaban": 0,
+      "harapan": {"variabel": {"salam": "Halo, Pyt"}},
+      "umpanBalik": "Teks hanya bisa disambung dengan `+`. Tanda `-` dan `*` di antara dua teks menghasilkan `TypeError`."
     },
     {
       "id": "L05-S4",
-      "jenis": "tebak_output",
-      "konsep": "else",
-      "bingkai": "Papannya menunjuk ke kanan. Ke mana aku belok?",
-      "kode": "papan = \"kanan\"\nif papan == \"kiri\":\n    print(\"belok kiri\")\nelse:\n    print(\"belok kanan\")",
-      "pilihan": ["belok kanan", "belok kiri", "belok kiri\nbelok kanan"],
+      "jenis": "lacak_variabel",
+      "konsep": "variabel",
+      "bingkai": "Isi nama berganti setelah salamku dibuat. Salamku ikut berubah?",
+      "pertanyaan": "Nilai `salam` di akhir:",
+      "kode": "nama = \"Pyt\"\nsalam = \"Hai \" + nama\nnama = \"Mira\"",
+      "pilihan": ["Hai Pyt", "Hai Mira", "Hai nama"],
       "jawaban": 0,
-      "umpanBalik": "Kondisi `if` bernilai `False`, jadi yang berjalan bagian `else`."
+      "verifikasi": {"ekspresi": "salam"},
+      "umpanBalik": "`salam` dibuat saat baris 2 berjalan. Mengganti `nama` sesudahnya tidak mengubah `salam`."
     },
     {
       "id": "L05-S5",
-      "jenis": "isi_rumpang",
-      "konsep": "perbandingan",
-      "bingkai": "Papannya bukan kiri. Bagaimana aku tahu jalannya aman?",
-      "pertanyaan": "Agar tampil `aman`, isi dengan:",
-      "kode": "papan = \"kanan\"\nif papan __ \"kiri\":\n    print(\"aman\")",
-      "pilihan": ["!=", "==", "="],
+      "jenis": "tebak_output",
+      "konsep": "perintah-pyt",
+      "bingkai": "Aku jalan dulu atau menyapa dulu?",
+      "pertanyaan": "Apa yang terjadi?",
+      "kode": "pyt.jalan()\nprint(\"Halo\")",
+      "pilihan": ["Pyt berjalan, lalu berkata Halo", "Pyt berkata Halo, lalu berjalan", "Keduanya bersamaan"],
       "jawaban": 0,
-      "harapan": {"keluaran": ["aman"]},
-      "umpanBalik": "`!=` artinya \"tidak sama dengan\". `kanan` memang tidak sama dengan `kiri`."
+      "verifikasi": {"urutan": ["aksi:jalan", "bicara:Halo"]},
+      "umpanBalik": "Perintah dijalankan satu per satu dari atas ke bawah."
     },
     {
       "id": "L05-S6",
       "jenis": "cari_bug",
-      "konsep": "else",
-      "bingkai": "Aku tersandung di persimpangan. Baris mana yang salah?",
-      "kode": "papan = \"kiri\"\nif papan == \"kiri\":\n    pyt.ke_kiri()\nelse\n    pyt.ke_kanan()",
-      "barisSalah": 4,
-      "perbaikan": "papan = \"kiri\"\nif papan == \"kiri\":\n    pyt.ke_kiri()\nelse:\n    pyt.ke_kanan()",
-      "harapan": {"aksi": ["ke_kiri"]},
-      "umpanBalik": "`else` juga harus diakhiri titik dua: `else:`."
+      "konsep": "huruf-besar-kecil",
+      "bingkai": "Kenapa salamku tidak keluar?",
+      "kode": "nama = \"Pyt\"\nsalam = \"Halo, aku \" + nama\nprint(Salam)",
+      "barisSalah": 3,
+      "perbaikan": "nama = \"Pyt\"\nsalam = \"Halo, aku \" + nama\nprint(salam)",
+      "harapan": {"keluaran": ["Halo, aku Pyt"]},
+      "umpanBalik": "`Salam` tidak sama dengan `salam`. Huruf besar dan kecil dibedakan, jadi muncul `NameError`."
     },
     {
       "id": "L05-S7",

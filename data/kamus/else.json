@@ -1,6 +1,6 @@
 {
   "konsep": "else",
-  "level": "L05",
+  "level": "L07",
   "judul": "if / else",
   "ringkas": "Memilih satu dari dua jalan",
   "penjelasan": "else dijalankan saat kondisi if bernilai False. Hanya SATU dari dua blok yang dijalankan.",
