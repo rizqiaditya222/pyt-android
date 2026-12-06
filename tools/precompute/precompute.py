@@ -23,9 +23,11 @@ Aturan:
   - kodeAwal (opsional): baris tetap dari lingkungan yang dijalankan sebelum susunan.
     Nomor baris di jejak dihitung dari baris susunan pertama (baris kodeAwal = 0).
   - Soal latihan `susun_blok` (spec["soal"]) diproses dengan kunci susunan dan aturan indentasi
-    yang sama, lalu ditulis ke "latihan" tanpa peristiwa dan aturan umpan balik: soal latihan
-    tidak diperagakan dan umpan baliknya satu kalimat di spec. Kunci "latihan" hanya ditulis bila
-    level punya soal susun_blok, jadi berkas jejak level lain tidak berubah.
+    yang sama, lalu ditulis ke "latihan" dengan peristiwa tetapi tanpa aturan umpan balik (umpan
+    baliknya satu kalimat di spec). Kunci "latihan" hanya ditulis bila level punya soal susun_blok.
+  - Soal latihan berkode lainnya (tebak_output, lacak_variabel, isi_rumpang, cari_bug) mendapat
+    jejak peragaan di "peragaanSoal": id soal -> daftar entri per varian (0 = soal asli, sisanya
+    dari <level>.varian.json bila ada). Lihat `peragaan_soal`.
   - Perulangan tanpa akhir (BATAS_LANGKAH): peristiwa disimpan sampai PUTARAN_DISIMPAN putaran
     (baris melompat mundur), lalu PE-11. Aplikasi hanya memeragakan 3 putaran.
   - Blok `sintaksSalah: true` (K22, mis. `if tinggi = 2:` di L12): susunan berindentasi sah yang
@@ -258,6 +260,8 @@ def proses_latihan(s):
             "barisGalat": next((e["baris"] for e in peristiwa if e["jenis"] in ("PE-09", "PE-10")), None),
         }
         j["barisPenyebab"] = baris_penyebab(p, peristiwa, j)
+        # Untuk tombol "Lihat Pyt menjalankannya". Keluaran di atas tetap dari jejak lengkap.
+        j["peristiwa"] = ringkas(potong_putaran(peristiwa) if h == "BATAS_LANGKAH" else peristiwa)
         isi = json.dumps(j, sort_keys=True, ensure_ascii=False)
         if isi not in isi_ke_id:
             isi_ke_id[isi] = f"j{len(isi_ke_id) + 1}"
@@ -271,6 +275,68 @@ def proses_latihan(s):
     return {"susunan": susunan, "jejak": jejak,
             "statistik": {"susunan": len(susunan), "jejakBerbeda": len(jejak),
                           "susunanBenar": len(benar), "indentasiTidakSah": indent_tidak_sah}}
+
+
+def jejak_peragaan(kode):
+    """Jejak ringkas satu program soal latihan untuk diperagakan (peragaanSoal).
+
+    hasil: SELESAI, GALAT, GALAT_AWAL, atau BATAS_LANGKAH. Soal latihan tidak punya target,
+    jadi tidak ada BENAR/SALAH di sini: benar-salahnya ditentukan jawaban pemain.
+    """
+    peristiwa, h = jalankan(kode if kode.endswith("\n") else kode + "\n")
+    if h == "BATAS_LANGKAH":
+        peristiwa = potong_putaran(peristiwa)
+    galat = next((e for e in peristiwa if e["jenis"] in ("PE-09", "PE-10")), None)
+    return {
+        "hasil": h,
+        "peristiwa": ringkas(peristiwa),
+        "keluaran": [e["nilai"] for e in peristiwa if e["jenis"] == "PE-04"],
+        "galat": galat["nilai"] if galat else None,
+        "barisGalat": galat["baris"] if galat else None,
+    }
+
+
+def peragaan_soal(s):
+    """Entri peragaanSoal untuk satu soal (satu varian), atau None bila soal tanpa kode.
+
+    tebak_output, lacak_variabel: "utama" = kode soal.
+    isi_rumpang: "utama" = kode dengan jawaban benar, "perPilihan" = satu jejak per pilihan.
+    cari_bug: "utama" = kode berbug, "perbaikan" = kode yang sudah diperbaiki.
+    susun_blok dan benar_salah tidak di sini (susun_blok memakai jejak "latihan").
+    """
+    jenis = s["jenis"]
+    if jenis in ("tebak_output", "lacak_variabel"):
+        return {"utama": jejak_peragaan(s["kode"])}
+    if jenis == "isi_rumpang":
+        per = [jejak_peragaan(s["kode"].replace(RUMPANG, p)) for p in s["pilihan"]]
+        return {"utama": per[s["jawaban"]], "perPilihan": per}
+    if jenis == "cari_bug":
+        return {"utama": jejak_peragaan(s["kode"]),
+                "perbaikan": jejak_peragaan(s["perbaikan"])}
+    return None
+
+
+def proses_peragaan_soal(spec, varian):
+    """peragaanSoal: id soal -> daftar entri per varian (indeks 0 = soal asli di spec).
+
+    varian: id soal -> daftar soal varian (isi Lxx.varian.json), boleh kosong.
+    """
+    hasil = {}
+    for s in spec.get("soal", []):
+        entri = peragaan_soal(s)
+        if entri is None:
+            continue
+        daftar = [entri] + [peragaan_soal(v) for v in varian.get(s["id"], [])]
+        hasil[s["id"]] = daftar
+    return hasil
+
+
+def baca_varian(out_dir, level_id):
+    """Isi <out>/<level>.varian.json (keluaran tools/varian_soal), atau {} bila belum ada."""
+    path = os.path.join(out_dir, f"{level_id}.varian.json")
+    if not os.path.exists(path):
+        return {}
+    return json.load(open(path, encoding="utf-8")).get("soal", {})
 
 
 def proses(spec_path, out_dir):
@@ -334,6 +400,10 @@ def proses(spec_path, out_dir):
     latihan = {s["id"]: proses_latihan(s) for s in spec.get("soal", []) if s["jenis"] == "susun_blok"}
     if latihan:
         hasil_level["latihan"] = latihan
+    peragaan = proses_peragaan_soal(spec, baca_varian(out_dir, spec["id"]))
+    if peragaan:
+        hasil_level["peragaanSoal"] = peragaan
+        print(f"{spec['id']}: peragaan {len(peragaan)} soal latihan")
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, f"{spec['id']}.jejak.json")
     with open(out, "w", encoding="utf-8", newline="\n") as f:  # LF di semua OS

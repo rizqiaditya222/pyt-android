@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pyt.app.R
 import com.pyt.app.domain.model.Chip
+import com.pyt.app.domain.model.KeadaanPeragaan
 import com.pyt.app.domain.model.StatusBaris
 import com.pyt.app.ui.theme.PytBayangan
 import com.pyt.app.ui.theme.PytBentuk
@@ -203,6 +204,28 @@ private fun BarisKodeJendela(nomor: String, b: BarisJendela) {
 }
 
 private data class GayaBaris(val latar: Color, val garis: Color?, val label: Int?, val warnaLabel: Color)
+
+/**
+ * Jendela kode peragaan soal latihan: baris kode bernomor dengan status dan chip dari [keadaan],
+ * ditambah keterangan bila perulangan tidak berhenti. Puzzle memakai versinya sendiri (ada kodeAwal dan meter).
+ */
+@Composable
+fun JendelaPeragaanSoal(kode: List<String>, keadaan: KeadaanPeragaan?, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        JendelaKode(
+            kode.mapIndexed { i, k ->
+                BarisJendela(
+                    kode = k,
+                    status = keadaan?.statusBaris?.getOrNull(i) ?: StatusBaris.BIASA,
+                    chip = keadaan?.chip?.get(i + 1),
+                )
+            },
+        )
+        if (keadaan?.tidakBerhenti == true) {
+            Text(stringResource(R.string.puzzle_tidak_berhenti), style = PytTeks.label, color = PytWarna.galatTeks)
+        }
+    }
+}
 
 /** Chip nilai: variabel `nama = Pyt`, keluaran `"Pyt"` (keputusan K4). */
 @Composable

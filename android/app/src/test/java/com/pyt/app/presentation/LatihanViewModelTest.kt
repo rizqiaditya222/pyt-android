@@ -7,8 +7,11 @@ import com.pyt.app.domain.model.JejakLevel
 import com.pyt.app.domain.model.Level
 import com.pyt.app.domain.model.SoalBenarSalah
 import com.pyt.app.domain.model.SoalCariBug
+import com.pyt.app.domain.model.SoalIsiRumpang
 import com.pyt.app.domain.model.SoalPilihan
 import com.pyt.app.domain.model.SoalSusunBlok
+import com.pyt.app.domain.model.SoalTebakOutput
+import com.pyt.app.domain.model.StatusBaris
 import com.pyt.app.domain.repository.KatalogRepository
 import com.pyt.app.domain.repository.LevelRepository
 import com.pyt.app.domain.usecase.NilaiJawaban
@@ -17,6 +20,7 @@ import com.pyt.app.fixture.ProgresMemoriRepository
 import com.pyt.app.presentation.component.StatusSegmen
 import com.pyt.app.presentation.latihan.LatihanViewModel
 import com.pyt.app.presentation.navigation.Rute
+import com.pyt.app.presentation.peragaan.RiveKontrak
 import com.pyt.app.presentation.pembuka.PembukaUiState
 import com.pyt.app.presentation.pembuka.PembukaViewModel
 import com.pyt.app.presentation.pembuka.TujuanPembuka
@@ -24,6 +28,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -199,6 +204,124 @@ class LatihanViewModelTest {
         val sebelum = vm.state.value
         vm.pilih(0)
         assertEquals(sebelum, vm.state.value)
+    }
+
+    /** Jawab benar dan lanjut sampai soal [id] tampil. */
+    private fun TestScope.majuKe(vm: LatihanViewModel, id: String) {
+        while (vm.state.value.soal!!.id != id) {
+            jawab(vm, benar = true)
+            vm.lanjut()
+            runCurrent()
+        }
+    }
+
+    @Test
+    fun soal_berkode_bisa_diperagakan_dan_peragaan_selesai() = runTest(dispatcher) {
+        val vm = buat("L01") // L01-S1: tebak output
+        val soal = vm.state.value.soal as SoalTebakOutput
+        jawab(vm, benar = false)
+        assertTrue(vm.state.value.bisaDiperagakan)
+        assertFalse(vm.state.value.adaPerbaikan)
+
+        vm.lihatPeragaan()
+        runCurrent()
+        with(vm.state.value) {
+            assertTrue(memeragakan)
+            assertEquals(soal.kode.trimEnd('\n').lines(), kodePeragaan)
+            assertNotNull(peragaan)
+        }
+        advanceUntilIdle()
+        with(vm.state.value) {
+            assertFalse(memeragakan)
+            assertTrue(peragaan!!.selesai)
+            // Jawaban salah: Pyt kaget melihat hasil sebenarnya. Hasil soal tetap ada untuk Lanjut.
+            assertEquals(RiveKontrak.Ekspresi.KAGET, ekspresi)
+            assertNotNull(hasil)
+        }
+    }
+
+    @Test
+    fun benar_salah_tidak_bisa_diperagakan() = runTest(dispatcher) {
+        val vm = buat("L01")
+        majuKe(vm, "L01-S2")
+        jawab(vm, benar = true)
+        assertFalse(vm.state.value.bisaDiperagakan)
+        vm.lihatPeragaan()
+        runCurrent()
+        assertNull(vm.state.value.peragaan)
+    }
+
+    @Test
+    fun lanjut_menghentikan_peragaan_dan_membersihkan_panggung() = runTest(dispatcher) {
+        val vm = buat("L01")
+        jawab(vm, benar = true)
+        vm.lihatPeragaan()
+        runCurrent()
+        assertTrue(vm.state.value.memeragakan)
+        vm.lanjut()
+        advanceUntilIdle()
+        with(vm.state.value) {
+            assertEquals("L01-S2", soal!!.id)
+            assertFalse(memeragakan)
+            assertNull(peragaan)
+            assertNull(ekspresiPeragaan)
+            assertEquals(RiveKontrak.Ekspresi.NETRAL, ekspresi)
+        }
+    }
+
+    @Test
+    fun cari_bug_memperagakan_kode_awal_dan_perbaikan() = runTest(dispatcher) {
+        val vm = buat("L07")
+        majuKe(vm, "L07-S6")
+        val soal = vm.state.value.soal as SoalCariBug
+        jawab(vm, benar = true)
+        assertTrue(vm.state.value.bisaDiperagakan)
+        assertTrue(vm.state.value.adaPerbaikan)
+
+        vm.lihatPeragaan()
+        advanceUntilIdle()
+        // Kode awal ditolak Python sebelum berjalan: baris galat ditandai, Pyt bingung.
+        with(vm.state.value) {
+            assertEquals(soal.kode.trimEnd('\n').lines(), kodePeragaan)
+            assertEquals(StatusBaris.BERHENTI, peragaan!!.statusBaris[soal.barisSalah - 1])
+            assertEquals(RiveKontrak.Ekspresi.BINGUNG, ekspresi)
+        }
+
+        vm.lihatPerbaikan()
+        advanceUntilIdle()
+        with(vm.state.value) {
+            assertEquals(soal.perbaikan.trimEnd('\n').lines(), kodePeragaan)
+            assertTrue(peragaan!!.statusBaris.none { it == StatusBaris.BERHENTI })
+            assertEquals(RiveKontrak.Ekspresi.GEMBIRA, ekspresi)
+        }
+    }
+
+    @Test
+    fun isi_rumpang_memperagakan_pilihan_pemain() = runTest(dispatcher) {
+        val vm = buat("L07")
+        majuKe(vm, "L07-S5")
+        val soal = vm.state.value.soal as SoalIsiRumpang
+        val salah = (soal.jawaban + 1) % soal.pilihan.size
+        vm.pilih(salah)
+        vm.periksa()
+        vm.lihatPeragaan()
+        advanceUntilIdle()
+        assertEquals(soal.kode.replace("__", soal.pilihan[salah]).trimEnd('\n').lines(), vm.state.value.kodePeragaan)
+    }
+
+    @Test
+    fun susun_blok_memperagakan_susunan_pemain() = runTest(dispatcher) {
+        val vm = buat("L12")
+        majuKe(vm, "L12-S6")
+        // Susunan yang ditolak aturan indentasi tidak punya jejak, jadi tidak diperagakan; susunan sah diperagakan.
+        jawab(vm, benar = true)
+        assertTrue(vm.state.value.bisaDiperagakan)
+        vm.lihatPeragaan()
+        advanceUntilIdle()
+        with(vm.state.value) {
+            assertEquals(papan!!.baris.indices.map(papan::kodeTampil), kodePeragaan)
+            assertTrue(peragaan!!.selesai)
+        }
     }
 
     @Test

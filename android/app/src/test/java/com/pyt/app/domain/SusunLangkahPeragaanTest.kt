@@ -108,6 +108,28 @@ class SusunLangkahPeragaanTest {
         )
     }
 
+    @Test
+    fun peragaan_soal_latihan_dari_data_asli() {
+        fun utama(soalId: String) = DataUji.jejak(soalId.take(3)).peragaanSoal.getValue(soalId)[0].utama
+        // L05-S5: pyt.jalan() lalu print("Halo"). Tanpa ucapan akhir, ekspresi dari pemanggil.
+        assertEquals("S1, P1 jalan, S2, B2 Halo, A excited|null|-", tulis(susun.untukSoal(utama("L05-S5"), "excited")))
+        // L07-S6: kode berbug ditolak Python sebelum berjalan; baris galat ditandai.
+        assertEquals("T4 SyntaxError, A surprised|null|4 BERHENTI", tulis(susun.untukSoal(utama("L07-S6"), "surprised")))
+        // L17-S5: while tanpa akhir, hanya putaran awal yang diperagakan.
+        val tidakBerhenti = tulis(susun.untukSoal(utama("L17-S5"), "surprised"))
+        assertEquals(
+            "S1, N1 tenaga=3, " + listOf(4, 5, 6).joinToString(", ") { "S2, S3, P3 kepak, S4, N4 tenaga=$it" } +
+                ", TidakBerhenti, A surprised|null|-",
+            tidakBerhenti,
+        )
+    }
+
+    @Test
+    fun peragaan_soal_cari_bug_punya_versi_perbaikan() {
+        val p = DataUji.jejak("L07").peragaanSoal.getValue("L07-S6")[0]
+        assertEquals("S1, N1 papan=kiri, S2, S3, P3 ke_kiri, A excited|null|-", tulis(susun.untukSoal(p.perbaikan!!, "excited")))
+    }
+
     private fun jejakSintetis(hasil: Hasil, peristiwa: List<Peristiwa>, barisPenyebab: Int? = null) = Jejak(
         id = "x",
         hasil = hasil,

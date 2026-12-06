@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -404,6 +405,10 @@ fun LembarUmpanBalikSoal(
     modifier: Modifier = Modifier,
     perbaikan: String? = null,
     tambahan: String? = null,
+    /** "Lihat Pyt menjalankannya" (null = soal tanpa peragaan). Cari bug: kode awal. */
+    onLihatPyt: (() -> Unit)? = null,
+    /** Cari bug: jalankan kode yang sudah diperbaiki. */
+    onLihatPerbaikan: (() -> Unit)? = null,
 ) {
     Column(
         modifier.fillMaxWidth()
@@ -441,10 +446,38 @@ fun LembarUmpanBalikSoal(
                 Text(stringResource(R.string.latihan_muncul_lagi), style = PytTeks.labelKecil, color = PytWarna.lembarSalahTeks)
             }
         }
+        TombolPeragaan(onLihatPyt, onLihatPerbaikan)
         TombolTebal(
             stringResource(R.string.lanjut), onLanjut, Modifier.fillMaxWidth(),
             varian = if (benar) VarianTombol.HIJAU else VarianTombol.MERAH, tinggi = 54.dp, bentuk = PytBentuk.r18,
             gayaTeks = PytTeks.tombol.copy(fontSize = 18.sp),
+        )
+    }
+}
+
+/** Tombol peragaan di lembar umpan balik: satu tombol, atau dua untuk cari bug (kode awal dan perbaikan). */
+@Composable
+private fun TombolPeragaan(onLihatPyt: (() -> Unit)?, onLihatPerbaikan: (() -> Unit)?) {
+    if (onLihatPyt == null && onLihatPerbaikan == null) return
+    val gaya = PytTeks.tombol.copy(fontSize = 15.sp)
+    val padding = PaddingValues(horizontal = 10.dp)
+    if (onLihatPerbaikan == null) {
+        TombolTebal(
+            stringResource(R.string.latihan_lihat_pyt), onLihatPyt!!, Modifier.fillMaxWidth(),
+            varian = VarianTombol.LEMBUT, tinggi = 48.dp, bentuk = PytBentuk.r18, gayaTeks = gaya, padding = padding,
+        )
+        return
+    }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        onLihatPyt?.let {
+            TombolTebal(
+                stringResource(R.string.latihan_lihat_kode_awal), it, Modifier.weight(1f),
+                varian = VarianTombol.LEMBUT, tinggi = 48.dp, bentuk = PytBentuk.r18, gayaTeks = gaya, padding = padding,
+            )
+        }
+        TombolTebal(
+            stringResource(R.string.latihan_lihat_perbaikan), onLihatPerbaikan, Modifier.weight(1f),
+            varian = VarianTombol.LEMBUT, tinggi = 48.dp, bentuk = PytBentuk.r18, gayaTeks = gaya, padding = padding,
         )
     }
 }

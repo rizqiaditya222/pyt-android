@@ -5,6 +5,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.pyt.app.domain.model.HasilSesi
 import com.pyt.app.domain.model.JejakLatihan
+import com.pyt.app.domain.model.PeragaanSoal
 import com.pyt.app.domain.model.PercobaanSoal
 import com.pyt.app.domain.model.SaringReview
 import com.pyt.app.domain.model.SoalLatihan
@@ -100,9 +101,12 @@ class SesiSoalViewModel @Inject constructor(
                 }
                 val soal = mutableListOf<SoalLatihan>()
                 val jejak = mutableMapOf<String, JejakLatihan>()
+                val peragaan = mutableMapOf<String, PeragaanSoal>()
                 for (r in ref) {
                     val s = levelRepo.level(r.levelId).soal.filterIsInstance<SoalLatihan>().firstOrNull { it.id == r.soalId } ?: continue
-                    if (s is SoalSusunBlok) levelRepo.jejak(r.levelId).latihan[s.id]?.let { jejak[s.id] = it }
+                    val jl = levelRepo.jejak(r.levelId)
+                    if (s is SoalSusunBlok) jl.latihan[s.id]?.let { jejak[s.id] = it }
+                    jl.peragaanSoal[s.id]?.firstOrNull()?.let { peragaan[s.id] = it }
                     levelSoal[s.id] = r.levelId
                     soal += s
                 }
@@ -112,7 +116,7 @@ class SesiSoalViewModel @Inject constructor(
                 }
                 _state.update { it.copy(jumlahSoal = soal.size) }
                 _sesi.update { it.copy(tahap = TahapSesi.MAIN, jumlahSoal = soal.size) }
-                mulai(soal, jejak)
+                mulai(soal, jejak, peragaan)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -124,6 +128,8 @@ class SesiSoalViewModel @Inject constructor(
 
     override fun artboard(soal: SoalLatihan): String =
         levelSoal[soal.id]?.let { RiveKontrak.Artboard.PANGGUNG[it] } ?: RiveKontrak.Artboard.PANGGUNG_LEVEL1
+
+    override fun levelAsal(soal: SoalLatihan): String = levelSoal[soal.id].orEmpty()
 
     override val layarUlang: Boolean = false
 

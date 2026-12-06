@@ -68,6 +68,7 @@ import com.pyt.app.presentation.component.KeadaanPilihan
 import com.pyt.app.presentation.component.KeadaanSeret
 import com.pyt.app.presentation.component.KepalaSoal
 import com.pyt.app.presentation.component.KodeBisaDiketuk
+import com.pyt.app.presentation.component.JendelaPeragaanSoal
 import com.pyt.app.presentation.component.KotakKodeSoal
 import com.pyt.app.presentation.component.KotakPernyataan
 import com.pyt.app.presentation.component.KotakTarget
@@ -108,6 +109,8 @@ interface AksiLatihan : AksiSusun {
     fun periksa()
     fun lanjut()
     fun cobaLagi()
+    fun lihatPeragaan()
+    fun lihatPerbaikan()
 }
 
 @Composable
@@ -131,6 +134,8 @@ fun LatihanScreen(keMisi: (String) -> Unit, tutup: () -> Unit, vm: LatihanViewMo
             override fun periksa() = vm.periksa()
             override fun lanjut() = vm.lanjut()
             override fun cobaLagi() = vm.cobaLagi()
+            override fun lihatPeragaan() = vm.lihatPeragaan()
+            override fun lihatPerbaikan() = vm.lihatPerbaikan()
             override fun ketukTersedia(blokId: String) = vm.ketukTersedia(blokId)
             override fun ketukBaris(indeks: Int) = vm.ketukBaris(indeks)
             override fun geser(indeks: Int, arah: Int) = vm.geser(indeks, arah)
@@ -160,9 +165,16 @@ fun LatihanIsi(state: LatihanUiState, aksi: AksiLatihan, onTutup: () -> Unit) {
         // Panggung utuh untuk semua jenis soal (uji perangkat 2026-12-04: panggung mockup 190–250 dp terlalu
         // sempit, balon menutupi tokoh). Lembar soal menumpuk 26 dp di bawah panggung, isinya bisa digulir.
         val tinggiPanggung = tinggiPanggungAlami()
+        val diperagakan = state.peragaan != null
         PanggungLevel(
-            ekspresi = state.ekspresi, balon = state.balon, tinggi = tinggiPanggung, artboard = state.artboard, penuh = true,
-            tempatBalon = RiveKontrak.Artboard.tempatBalonDiam(state.artboard),
+            ekspresi = state.ekspresi, balon = state.balon, tinggi = tinggiPanggung, artboard = state.artboard,
+            input = state.inputPanggung, scene = state.scenePanggung, versi = state.versiPanggung, penuh = true,
+            // Saat diperagakan Pyt bergerak, jadi balon mengikuti tempat peragaan seperti di misi.
+            tempatBalon = if (diperagakan) {
+                RiveKontrak.Artboard.tempatBalon(state.artboard)
+            } else {
+                RiveKontrak.Artboard.tempatBalonDiam(state.artboard)
+            },
         )
         Column(Modifier.fillMaxSize().padding(top = tinggiPanggung - 26.dp)) {
             if (soal != null) {
@@ -175,11 +187,15 @@ fun LatihanIsi(state: LatihanUiState, aksi: AksiLatihan, onTutup: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        IsiSoal(state, soal, aksi, seret)
+                        if (diperagakan) {
+                            JendelaPeragaanSoal(state.kodePeragaan, state.peragaan)
+                        } else {
+                            IsiSoal(state, soal, aksi, seret)
+                        }
                         Spacer(Modifier.height(4.dp))
                     }
                     val susun = soal is SoalSusunBlok
-                    TombolTebal(
+                    if (!diperagakan) TombolTebal(
                         stringResource(if (susun) R.string.puzzle_jalankan else R.string.latihan_periksa),
                         aksi::periksa,
                         Modifier.fillMaxWidth(),
@@ -202,20 +218,20 @@ fun LatihanIsi(state: LatihanUiState, aksi: AksiLatihan, onTutup: () -> Unit) {
             bintang = state.adaMisi,
         )
         AnimatedVisibility(
-            visible = state.hasil != null && soal != null,
+            visible = state.hasil != null && soal != null && !state.memeragakan,
             modifier = Modifier.align(Alignment.BottomCenter),
             enter = slideInVertically { it },
             exit = slideOutVertically { it },
         ) {
             val h = state.hasil
-            if (h != null && soal != null) LembarHasilSoal(soal, h, aksi::lanjut)
+            if (h != null && soal != null) LembarHasilSoal(soal, h, state, aksi)
         }
         BayanganSeret(seret)
     }
 }
 
 @Composable
-private fun LembarHasilSoal(soal: SoalLatihan, h: HasilSoal, onLanjut: () -> Unit) {
+private fun LembarHasilSoal(soal: SoalLatihan, h: HasilSoal, state: LatihanUiState, aksi: AksiLatihan) {
     val perbaikan = (soal as? SoalCariBug)?.takeIf { h.benar }?.let { bug ->
         val awal = bug.kode.lines()
         val baru = bug.perbaikan.lines()
@@ -232,7 +248,11 @@ private fun LembarHasilSoal(soal: SoalLatihan, h: HasilSoal, onLanjut: () -> Uni
             else -> null
         }
     } else null
-    LembarUmpanBalikSoal(h.benar, soal.umpanBalik, onLanjut, perbaikan = perbaikan, tambahan = tambahan)
+    LembarUmpanBalikSoal(
+        h.benar, soal.umpanBalik, aksi::lanjut, perbaikan = perbaikan, tambahan = tambahan,
+        onLihatPyt = if (state.bisaDiperagakan) aksi::lihatPeragaan else null,
+        onLihatPerbaikan = if (state.adaPerbaikan) aksi::lihatPerbaikan else null,
+    )
 }
 
 private data class GayaJenis(val label: Int, val nama: Int, val latar: Color, val teks: Color)
@@ -429,6 +449,8 @@ private object AksiKosong : AksiLatihan {
     override fun periksa() = Unit
     override fun lanjut() = Unit
     override fun cobaLagi() = Unit
+    override fun lihatPeragaan() = Unit
+    override fun lihatPerbaikan() = Unit
     override fun ketukTersedia(blokId: String) = Unit
     override fun ketukBaris(indeks: Int) = Unit
     override fun geser(indeks: Int, arah: Int) = Unit

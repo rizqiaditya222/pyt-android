@@ -1,8 +1,13 @@
 package com.pyt.app.presentation.latihan
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.pyt.app.domain.model.HasilJalan
 import com.pyt.app.domain.model.JejakLatihan
+import com.pyt.app.domain.model.JejakSoal
+import com.pyt.app.domain.model.KeadaanPeragaan
 import com.pyt.app.domain.model.PapanSusun
+import com.pyt.app.domain.model.PeragaanSoal
 import com.pyt.app.domain.model.PercobaanSoal
 import com.pyt.app.domain.model.SesiLatihan
 import com.pyt.app.domain.model.SoalBenarSalah
@@ -12,18 +17,26 @@ import com.pyt.app.domain.model.SoalLacakVariabel
 import com.pyt.app.domain.model.SoalLatihan
 import com.pyt.app.domain.model.SoalPilihan
 import com.pyt.app.domain.model.SoalSusunBlok
+import com.pyt.app.domain.model.SoalTebakOutput
 import com.pyt.app.domain.model.StatusSoal
+import com.pyt.app.domain.peragaan.DurasiPeragaan
+import com.pyt.app.domain.peragaan.PemutarPeragaan
 import com.pyt.app.domain.usecase.AcakPilihan
 import com.pyt.app.domain.usecase.Jawaban
 import com.pyt.app.domain.usecase.NilaiJawaban
+import com.pyt.app.domain.usecase.SusunLangkahPeragaan
 import com.pyt.app.presentation.component.AksiSusun
 import com.pyt.app.presentation.component.StatusSegmen
 import com.pyt.app.presentation.component.SumberSeret
+import com.pyt.app.presentation.peragaan.KendaliScene
+import com.pyt.app.presentation.peragaan.PanggungRive
 import com.pyt.app.presentation.peragaan.RiveKontrak
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlin.random.Random
 
 /** Hasil pemeriksaan soal yang sedang tampil. */
@@ -61,6 +74,20 @@ data class LatihanUiState(
     val gagal: Boolean = false,
     /** Bilah progres diakhiri bintang misi (soal level). Review dan Tantangan tanpa misi. */
     val adaMisi: Boolean = true,
+    /** Soal yang baru diperiksa punya jejak peragaan (tombol "Lihat Pyt menjalankannya"). */
+    val bisaDiperagakan: Boolean = false,
+    /** Cari bug: ada jejak kode yang sudah diperbaiki (tombol kedua). */
+    val adaPerbaikan: Boolean = false,
+    /** Peragaan sedang berjalan: lembar hasil disembunyikan. */
+    val memeragakan: Boolean = false,
+    /** Baris kode yang diperagakan dan keadaannya; null bila belum diperagakan. */
+    val kodePeragaan: List<String> = emptyList(),
+    val peragaan: KeadaanPeragaan? = null,
+    val ekspresiPeragaan: String? = null,
+    val inputPanggung: Map<String, Boolean> = emptyMap(),
+    val scenePanggung: KendaliScene = KendaliScene(),
+    /** Naik setiap panggung perlu dimuat ulang (input Rive hanya maju). */
+    val versiPanggung: Int = 0,
 ) {
     val bisaPeriksa: Boolean
         get() = hasil == null && when (soal) {
@@ -70,16 +97,16 @@ data class LatihanUiState(
             null -> false
         }
 
-    /** Pyt hanya berganti ekspresi, tanpa input aksi (docs/08 M8). */
+    /** Ekspresi dari peragaan bila sudah diperagakan, selain itu dari benar-salahnya jawaban (docs/08 M8). */
     val ekspresi: String
-        get() = when (hasil?.benar) {
+        get() = ekspresiPeragaan ?: when (hasil?.benar) {
             true -> RiveKontrak.Ekspresi.GEMBIRA
             false -> RiveKontrak.Ekspresi.KAGET
             null -> RiveKontrak.Ekspresi.NETRAL
         }
 
     val balon: String?
-        get() = (soal as? SoalSusunBlok)?.petunjuk?.firstOrNull()?.takeIf { petunjukTerbuka } ?: soal?.bingkai
+        get() = if (peragaan != null) peragaan.balon else (soal as? SoalSusunBlok)?.petunjuk?.firstOrNull()?.takeIf { petunjukTerbuka } ?: soal?.bingkai
 }
 
 /**
@@ -95,18 +122,31 @@ abstract class PemutarSoalViewModel(
     internal var acak: Random = Random.Default
     internal var jam: () -> Long = System::currentTimeMillis
 
+    internal var durasiPeragaan: DurasiPeragaan = DurasiPeragaan()
+
     protected var sesi: SesiLatihan? = null
         private set
     private var jejak: Map<String, JejakLatihan> = emptyMap()
+    private var peragaanSoal: Map<String, PeragaanSoal> = emptyMap()
+    private val susunLangkah = SusunLangkahPeragaan()
+    private var jobPeragaan: Job? = null
     private var mulaiSoalMs = 0L
     private var ulangSudahTampil = false
 
     protected val _state = MutableStateFlow(awal)
     val state: StateFlow<LatihanUiState> = _state.asStateFlow()
 
-    /** Mulai antrean dengan [soal]; [jejak] = jejak susun blok latihan per id soal. */
-    protected fun mulai(soal: List<SoalLatihan>, jejak: Map<String, JejakLatihan>) {
+    /**
+     * Mulai antrean dengan [soal]; [jejak] = jejak susun blok latihan per id soal,
+     * [peragaan] = jejak peragaan soal berkode per id soal.
+     */
+    protected fun mulai(
+        soal: List<SoalLatihan>,
+        jejak: Map<String, JejakLatihan>,
+        peragaan: Map<String, PeragaanSoal> = emptyMap(),
+    ) {
         this.jejak = jejak
+        this.peragaanSoal = peragaan
         sesi = SesiLatihan(soal)
         tampilkanSoal()
     }
@@ -129,6 +169,7 @@ abstract class PemutarSoalViewModel(
             return
         }
         mulaiSoalMs = jam()
+        hentikanPeragaan()
         _state.update {
             it.copy(
                 artboard = artboard(soal),
@@ -197,11 +238,15 @@ abstract class PemutarSoalViewModel(
         val s = sesi!!.jawab(p.benar)
         sesi = s
         _state.update {
-            it.copy(
+            val baru = it.copy(
                 hasil = HasilSoal(p.benar, p.keluaran, galat = p.galat != null),
                 segmen = segmen(s, aktif = null),
                 soalSelesai = selesaiDari(s),
                 petunjukTerbuka = false,
+            )
+            baru.copy(
+                bisaDiperagakan = programPeragaan(baru, perbaikan = false) != null,
+                adaPerbaikan = programPeragaan(baru, perbaikan = true) != null,
             )
         }
         catat(soal, PercobaanSoal(soal.id, p.teksJawaban, p.benar, sekarang, sekarang - mulaiSoalMs))
@@ -211,6 +256,7 @@ abstract class PemutarSoalViewModel(
     fun lanjut() {
         val s = sesi ?: return
         if (_state.value.hasil == null) return
+        hentikanPeragaan()
         if (layarUlang && !s.selesai && s.mengulang && !ulangSudahTampil) {
             ulangSudahTampil = true
             _state.update {
@@ -227,6 +273,111 @@ abstract class PemutarSoalViewModel(
 
     /** "Coba lagi" di layar soal ulang. */
     fun cobaLagi() = tampilkanSoal()
+
+    /** "Lihat Pyt menjalankannya": peragakan kode soal (isi rumpang: dengan pilihan pemain). */
+    fun lihatPeragaan() = putarPeragaan(perbaikan = false)
+
+    /** Cari bug: peragakan kode yang sudah diperbaiki. */
+    fun lihatPerbaikan() = putarPeragaan(perbaikan = true)
+
+    private fun putarPeragaan(perbaikan: Boolean) {
+        val st = _state.value
+        val soal = st.soal ?: return
+        val hasil = st.hasil ?: return
+        if (st.memeragakan) return
+        val (jejakSoal, kode) = programPeragaan(st, perbaikan) ?: return
+        val ekspresi = when {
+            jejakSoal.hasil != HasilJalan.SELESAI -> RiveKontrak.Ekspresi.BINGUNG
+            perbaikan -> RiveKontrak.Ekspresi.GEMBIRA
+            soal is SoalCariBug -> RiveKontrak.Ekspresi.KAGET // kode berbug tidak berjalan seperti yang diharapkan
+            hasil.benar -> RiveKontrak.Ekspresi.GEMBIRA
+            else -> RiveKontrak.Ekspresi.KAGET
+        }
+        val langkah = susunLangkah.untukSoal(jejakSoal, ekspresi)
+        val panggung = PanggungRive(levelAsal(soal), durasiPeragaan)
+        val pemutar = PemutarPeragaan(panggung, durasiPeragaan)
+        jobPeragaan = viewModelScope.launch {
+            _state.update {
+                it.copy(
+                    memeragakan = true,
+                    kodePeragaan = kode,
+                    peragaan = KeadaanPeragaan.awal(kode.size),
+                    ekspresiPeragaan = RiveKontrak.Ekspresi.NETRAL,
+                    inputPanggung = emptyMap(),
+                    scenePanggung = KendaliScene(),
+                    versiPanggung = it.versiPanggungBaru(),
+                )
+            }
+            val pengamat = listOf(
+                launch { panggung.ekspresi.collect { e -> _state.update { it.copy(ekspresiPeragaan = e) } } },
+                launch { panggung.input.collect { i -> _state.update { it.copy(inputPanggung = i) } } },
+                launch { panggung.scene.collect { k -> _state.update { it.copy(scenePanggung = k) } } },
+            )
+            try {
+                pemutar.putar(langkah, kode.size) { k -> _state.update { it.copy(peragaan = k) } }
+            } finally {
+                pengamat.forEach { it.cancel() }
+            }
+            _state.update { it.copy(memeragakan = false) }
+        }
+    }
+
+    /**
+     * Jejak dan baris kode yang diperagakan untuk soal yang baru diperiksa, atau null bila soal tidak bisa
+     * diperagakan (benar-salah, data lama tanpa peragaanSoal, susunan yang ditolak indentasinya).
+     */
+    private fun programPeragaan(st: LatihanUiState, perbaikan: Boolean): Pair<JejakSoal, List<String>>? {
+        val soal = st.soal ?: return null
+        if (soal is SoalSusunBlok) {
+            if (perbaikan) return null
+            val papan = st.papan ?: return null
+            val kunci = papan.susunan()?.kunci() ?: return null
+            val jl = jejak[soal.id] ?: return null
+            val j = jl.susunan[kunci]?.let(jl.jejak::get)?.takeIf { it.peristiwa.isNotEmpty() } ?: return null
+            return j.keJejakSoal() to papan.baris.indices.map(papan::kodeTampil)
+        }
+        val p = peragaanSoal[soal.id] ?: return null
+        return when (soal) {
+            is SoalCariBug ->
+                if (perbaikan) p.perbaikan?.let { it to baris(soal.perbaikan) } else p.utama to baris(soal.kode)
+            is SoalIsiRumpang -> {
+                if (perbaikan) return null
+                val i = st.dipilih ?: soal.jawaban
+                p.perPilihan.getOrNull(i)?.let { it to baris(soal.kode.replace(PapanSusun.RUMPANG, soal.pilihan[i])) }
+            }
+            is SoalTebakOutput -> if (perbaikan) null else p.utama to baris(soal.kode)
+            is SoalLacakVariabel -> if (perbaikan) null else p.utama to baris(soal.kode)
+            is SoalBenarSalah -> null
+        }
+    }
+
+    private fun baris(kode: String) = kode.trimEnd('\n').lines()
+
+    /** Batalkan peragaan yang berjalan dan kembalikan panggung ke soal (Lanjut, soal berikutnya). */
+    private fun hentikanPeragaan() {
+        jobPeragaan?.cancel()
+        jobPeragaan = null
+        _state.update {
+            it.copy(
+                memeragakan = false,
+                kodePeragaan = emptyList(),
+                peragaan = null,
+                ekspresiPeragaan = null,
+                inputPanggung = emptyMap(),
+                scenePanggung = KendaliScene(),
+                versiPanggung = it.versiPanggungBaru(),
+                bisaDiperagakan = false,
+                adaPerbaikan = false,
+            )
+        }
+    }
+
+    /** Artboard dimuat ulang hanya bila ada input Rive yang sudah menyala. */
+    private fun LatihanUiState.versiPanggungBaru() =
+        if (inputPanggung.isNotEmpty() || !scenePanggung.kosong) versiPanggung + 1 else versiPanggung
+
+    /** Level asal soal, untuk gerak panggung. Review dan Tantangan memakai level asal masing-masing soal. */
+    protected open fun levelAsal(soal: SoalLatihan): String = _state.value.levelId
 
 
     /** Jawaban yang baru diperiksa, untuk dicatat (antrean level atau kiriman sesi). */

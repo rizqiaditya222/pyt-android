@@ -207,19 +207,45 @@ Field khusus alat verifikasi, diabaikan aplikasi:
 
 ### Jejak susun blok latihan
 
-`precompute.py` memproses `susun_blok` dengan kunci susunan dan aturan indentasi yang sama, lalu menulisnya ke kunci `latihan` di berkas jejak. Kunci itu hanya ada bila level punya soal susun blok (L02, L08), jadi berkas jejak level lain tidak berubah. Isinya tanpa peristiwa dan aturan umpan balik, karena soal latihan tidak diperagakan:
+`precompute.py` memproses `susun_blok` dengan kunci susunan dan aturan indentasi yang sama, lalu menulisnya ke kunci `latihan` di berkas jejak. Kunci itu hanya ada bila level punya soal susun blok (L02, L12, L17). Isinya tanpa aturan umpan balik. Sejak 2026-12-06 setiap jejak juga membawa `peristiwa` (bentuk ringkas, perulangan tanpa akhir dipotong seperti puzzle) untuk peragaan soal latihan. `keluaran` tetap dari jejak lengkap:
 
 ```jsonc
 "latihan": {
   "L02-S5": {
     "susunan": {"b1:0|b2:0|b3:0|b2:0": "j1"},
-    "jejak": {"j1": {"hasil": "BENAR", "keluaran": ["raung", "cicit"], "galat": null, "barisGalat": null, "barisPenyebab": null}},
+    "jejak": {"j1": {"hasil": "BENAR", "peristiwa": [1, ["PE-02", 1, "suara='raung'"], 2, ["PE-04", 2, "raung"]],
+                     "keluaran": ["raung", "cicit"], "galat": null, "barisGalat": null, "barisPenyebab": null}},
     "statistik": {"susunan": 12, "jejakBerbeda": 7, "susunanBenar": 1, "indentasiTidakSah": 0}
   }
 }
 ```
 
 Susun blok latihan tidak boleh memakai perintah `pyt.*` (precompute berhenti dengan galat).
+
+### Peragaan soal latihan
+
+Setelah soal diperiksa, lembar Benar/Salah menampilkan tombol "Lihat Pyt menjalankannya" (keputusan 2026-12-06: tombol saja, tidak otomatis). Jendela kode menggantikan lembar soal, Pyt memperagakan kode di panggung level asal soal, lalu lembar hasil muncul lagi. Lanjut menghentikan peragaan.
+
+`precompute.py` menulis kunci `peragaanSoal`: id soal → daftar entri per varian (indeks 0 = soal asli di spec, berikutnya dari `<level>.varian.json` bila ada). Soal latihan tidak punya target, jadi `hasil` di sini `SELESAI`, `GALAT`, `GALAT_AWAL`, atau `BATAS_LANGKAH`:
+
+```jsonc
+"peragaanSoal": {
+  "L07-S6": [{
+    "utama":     {"hasil": "GALAT_AWAL", "peristiwa": [["PE-10", 4, "SyntaxError"]], "keluaran": [], "galat": "SyntaxError", "barisGalat": 4},
+    "perbaikan": {"hasil": "SELESAI", "peristiwa": [1, ["PE-02", 1, "papan='kiri'"], 2, 3, ["PE-01", 3, "ke_kiri"]], "keluaran": [], "galat": null, "barisGalat": null}
+  }]
+}
+```
+
+| Jenis | Yang diperagakan |
+| --- | --- |
+| `tebak_output`, `lacak_variabel` | `utama` = `kode` |
+| `isi_rumpang` | `perPilihan[i]` = `kode` dengan pilihan ke-i (pilihan pemain yang diperagakan); `utama` = pilihan benar |
+| `cari_bug` | `utama` = kode berbug (tombol "Jalankan kode awal"), `perbaikan` = kode yang diperbaiki (tombol "Jalankan perbaikan") |
+| `susun_blok` | jejak susunan pemain dari `latihan`; susunan yang ditolak aturan indentasi tidak diperagakan |
+| `benar_salah` | tidak ada (tanpa kode) |
+
+Ekspresi akhir Pyt: `confused` bila kode galat atau tidak berhenti, `excited` bila jawaban benar atau kode perbaikan, selain itu `surprised` (termasuk kode berbug cari bug). Tidak ada ucapan akhir; balon terakhir (keluaran) dibiarkan. Aksi `pyt.*` memakai input panggung level asal (`RiveKontrak.inputAksi` / adegan `Scene`); perintah tanpa animasi tetap diperagakan dengan durasi cadangan.
 
 ### Backend
 

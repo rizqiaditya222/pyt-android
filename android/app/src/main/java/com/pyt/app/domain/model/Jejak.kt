@@ -6,9 +6,35 @@ data class JejakLevel(
     val puzzle: Map<String, JejakPuzzle>,
     /** Jejak soal latihan susun_blok, per id soal. */
     val latihan: Map<String, JejakLatihan> = emptyMap(),
+    /** Jejak peragaan soal latihan berkode, per id soal lalu per varian (indeks 0 = soal asli). */
+    val peragaanSoal: Map<String, List<PeragaanSoal>> = emptyMap(),
 )
 
-/** Jejak soal latihan susun_blok: tanpa peristiwa dan aturan umpan balik (docs/05 §Soal latihan). */
+/**
+ * Jejak peragaan satu soal latihan (docs/05 §Peragaan soal latihan).
+ *
+ * [utama]: kode soal (isi_rumpang: kode dengan jawaban benar; cari_bug: kode berbug).
+ * [perPilihan]: isi_rumpang saja, satu jejak per pilihan dalam urutan data.
+ * [perbaikan]: cari_bug saja, kode yang sudah diperbaiki.
+ */
+data class PeragaanSoal(
+    val utama: JejakSoal,
+    val perPilihan: List<JejakSoal> = emptyList(),
+    val perbaikan: JejakSoal? = null,
+)
+
+/** Jejak satu program soal latihan. Tanpa target, jadi tanpa BENAR/SALAH. */
+data class JejakSoal(
+    val hasil: HasilJalan,
+    val peristiwa: List<Peristiwa>,
+    val keluaran: List<String>,
+    val galat: String?,
+    val barisGalat: Int?,
+)
+
+enum class HasilJalan { SELESAI, GALAT, GALAT_AWAL, BATAS_LANGKAH }
+
+/** Jejak soal latihan susun_blok: tanpa aturan umpan balik (docs/05 §Soal latihan). */
 data class JejakLatihan(
     val soalId: String,
     /** Kunci susunan -> id jejak. */
@@ -24,7 +50,23 @@ data class JejakSusunLatihan(
     val galat: String?,
     val barisGalat: Int?,
     val barisPenyebab: Int?,
-)
+    /** Untuk peragaan; kosong pada jejak lama sebelum peragaan soal latihan. */
+    val peristiwa: List<Peristiwa> = emptyList(),
+) {
+    /** Bentuk peragaan susunan ini. */
+    fun keJejakSoal() = JejakSoal(
+        hasil = when (hasil) {
+            Hasil.BENAR, Hasil.SALAH -> HasilJalan.SELESAI
+            Hasil.GALAT -> HasilJalan.GALAT
+            Hasil.GALAT_AWAL -> HasilJalan.GALAT_AWAL
+            Hasil.BATAS_LANGKAH -> HasilJalan.BATAS_LANGKAH
+        },
+        peristiwa = peristiwa,
+        keluaran = keluaran,
+        galat = galat,
+        barisGalat = barisGalat,
+    )
+}
 
 data class JejakPuzzle(
     val puzzleId: String,

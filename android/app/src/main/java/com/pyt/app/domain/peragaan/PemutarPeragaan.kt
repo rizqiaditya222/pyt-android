@@ -50,7 +50,7 @@ class PemutarPeragaan(
                     var status = k.statusBaris.map { if (it == StatusBaris.BERJALAN) StatusBaris.BIASA else it }
                     l.tanda?.let { status = status.ganti(it.baris, it.status) }
                     panggung.setEkspresi(l.ekspresi)
-                    ubah(k.copy(statusBaris = status, balon = l.ucapan))
+                    ubah(k.copy(statusBaris = status, balon = l.ucapan ?: k.balon))
                     delay(durasi.jedaHasilMs)
                     ubah(k.copy(selesai = true))
                 }

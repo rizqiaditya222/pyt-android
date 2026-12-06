@@ -39,11 +39,15 @@ class LatihanViewModel @Inject constructor(
         viewModelScope.launch {
             runCatching {
                 val level = levelRepo.level(levelId)
-                level to levelRepo.jejak(levelId).latihan
+                level to levelRepo.jejak(levelId)
             }.onSuccess { (level, jejak) ->
                 val latihan = level.soal.filterIsInstance<SoalLatihan>()
                 _state.update { it.copy(jumlahSoal = level.soal.size) }
-                if (latihan.isEmpty()) _state.update { it.copy(keMisi = true) } else mulai(latihan, jejak)
+                if (latihan.isEmpty()) {
+                    _state.update { it.copy(keMisi = true) }
+                } else {
+                    mulai(latihan, jejak.latihan, jejak.peragaanSoal.mapNotNull { (id, v) -> v.firstOrNull()?.let { id to it } }.toMap())
+                }
             }.onFailure { e ->
                 Log.e(TAG, "Gagal memuat $levelId", e)
                 _state.update { it.copy(gagal = true) }

@@ -67,6 +67,8 @@ fun SesiSoalScreen(tutup: () -> Unit, vm: SesiSoalViewModel = hiltViewModel()) {
             override fun periksa() = vm.periksa()
             override fun lanjut() = vm.lanjut()
             override fun cobaLagi() = vm.cobaLagi()
+            override fun lihatPeragaan() = vm.lihatPeragaan()
+            override fun lihatPerbaikan() = vm.lihatPerbaikan()
             override fun ketukTersedia(blokId: String) = vm.ketukTersedia(blokId)
             override fun ketukBaris(indeks: Int) = vm.ketukBaris(indeks)
             override fun geser(indeks: Int, arah: Int) = vm.geser(indeks, arah)
@@ -197,6 +199,8 @@ private object PratinjauAksi : AksiLatihan {
     override fun periksa() = Unit
     override fun lanjut() = Unit
     override fun cobaLagi() = Unit
+    override fun lihatPeragaan() = Unit
+    override fun lihatPerbaikan() = Unit
     override fun ketukTersedia(blokId: String) = Unit
     override fun ketukBaris(indeks: Int) = Unit
     override fun geser(indeks: Int, arah: Int) = Unit

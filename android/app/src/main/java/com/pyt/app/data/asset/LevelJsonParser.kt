@@ -3,14 +3,17 @@ package com.pyt.app.data.asset
 import com.pyt.app.domain.model.Adegan
 import com.pyt.app.domain.model.Blok
 import com.pyt.app.domain.model.Hasil
+import com.pyt.app.domain.model.HasilJalan
 import com.pyt.app.domain.model.Jejak
 import com.pyt.app.domain.model.JejakLatihan
-import com.pyt.app.domain.model.JejakSusunLatihan
 import com.pyt.app.domain.model.JejakLevel
 import com.pyt.app.domain.model.JejakPuzzle
+import com.pyt.app.domain.model.JejakSoal
+import com.pyt.app.domain.model.JejakSusunLatihan
 import com.pyt.app.domain.model.JenisPeristiwa
 import com.pyt.app.domain.model.Level
 import com.pyt.app.domain.model.Misi
+import com.pyt.app.domain.model.PeragaanSoal
 import com.pyt.app.domain.model.PerintahBaru
 import com.pyt.app.domain.model.Peristiwa
 import com.pyt.app.domain.model.Puzzle
@@ -23,10 +26,11 @@ import com.pyt.app.domain.model.SoalLacakVariabel
 import com.pyt.app.domain.model.SoalMisi
 import com.pyt.app.domain.model.SoalSusunBlok
 import com.pyt.app.domain.model.SoalTebakOutput
-import com.pyt.app.domain.model.TabelLacak
 import com.pyt.app.domain.model.StatistikPuzzle
+import com.pyt.app.domain.model.TabelLacak
 import com.pyt.app.domain.model.Target
 import com.pyt.app.domain.model.UmpanBalik
+import javax.inject.Inject
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -36,7 +40,6 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.intOrNull
-import javax.inject.Inject
 
 /**
  * Membaca data/spec/<id>.json dan data/generated/<id>.jejak.json menjadi model domain.
@@ -221,6 +224,23 @@ private data class JejakLevelDto(
     val level: String,
     val puzzle: Map<String, JejakPuzzleDto>,
     val latihan: Map<String, JejakLatihanDto> = emptyMap(),
+    val peragaanSoal: Map<String, List<PeragaanSoalDto>> = emptyMap(),
+)
+
+@Serializable
+private data class PeragaanSoalDto(
+    val utama: JejakSoalDto,
+    val perPilihan: List<JejakSoalDto> = emptyList(),
+    val perbaikan: JejakSoalDto? = null,
+)
+
+@Serializable
+private data class JejakSoalDto(
+    val hasil: String,
+    val peristiwa: List<JsonElement> = emptyList(),
+    val keluaran: List<String> = emptyList(),
+    val galat: String? = null,
+    val barisGalat: Int? = null,
 )
 
 @Serializable
@@ -237,6 +257,7 @@ private data class JejakSusunLatihanDto(
     val galat: String? = null,
     val barisGalat: Int? = null,
     val barisPenyebab: Int? = null,
+    val peristiwa: List<JsonElement> = emptyList(),
 )
 
 @Serializable
@@ -353,11 +374,25 @@ private fun JejakLevelDto.keDomain() = JejakLevel(
             soalId = soalId,
             susunan = l.susunan,
             jejak = l.jejak.mapValues { (id, j) ->
-                JejakSusunLatihan(id, Hasil.valueOf(j.hasil), j.keluaran, j.galat, j.barisGalat, j.barisPenyebab)
+                JejakSusunLatihan(
+                    id, Hasil.valueOf(j.hasil), j.keluaran, j.galat, j.barisGalat, j.barisPenyebab,
+                    j.peristiwa.map(::peristiwaRingkas),
+                )
             },
             statistik = l.statistik.keDomain(),
         )
     },
+    peragaanSoal = peragaanSoal.mapValues { (_, daftar) ->
+        daftar.map { PeragaanSoal(it.utama.keDomain(), it.perPilihan.map { j -> j.keDomain() }, it.perbaikan?.keDomain()) }
+    },
+)
+
+private fun JejakSoalDto.keDomain() = JejakSoal(
+    hasil = HasilJalan.valueOf(hasil),
+    peristiwa = peristiwa.map(::peristiwaRingkas),
+    keluaran = keluaran,
+    galat = galat,
+    barisGalat = barisGalat,
 )
 
 private fun StatistikDto.keDomain() = StatistikPuzzle(susunan, jejakBerbeda, susunanBenar, indentasiTidakSah, sintaksSalah)

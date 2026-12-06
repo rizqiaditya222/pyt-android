@@ -1,10 +1,18 @@
 package com.pyt.app.data
 
 import com.pyt.app.domain.model.Hasil
+import com.pyt.app.domain.model.HasilJalan
 import com.pyt.app.domain.model.JenisPeristiwa
+import com.pyt.app.domain.model.SoalBenarSalah
+import com.pyt.app.domain.model.SoalCariBug
+import com.pyt.app.domain.model.SoalIsiRumpang
+import com.pyt.app.domain.model.SoalLatihan
+import com.pyt.app.domain.model.SoalSusunBlok
 import com.pyt.app.fixture.DataUji
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LevelJsonParserTest {
@@ -56,5 +64,32 @@ class LevelJsonParserTest {
         assertEquals("NameError", j.galat)
         assertEquals(1, j.barisGalat)
         assertEquals(2, j.umpanBalik)
+    }
+
+    @Test
+    fun peragaan_soal_latihan_ada_untuk_semua_soal_berkode() {
+        (1..20).map { "L%02d".format(it) }.forEach { id ->
+            val level = DataUji.level(id)
+            val jejak = DataUji.jejak(id)
+            level.soal.filterIsInstance<SoalLatihan>().forEach { s ->
+                val p = jejak.peragaanSoal[s.id]?.firstOrNull()
+                when (s) {
+                    is SoalBenarSalah, is SoalSusunBlok -> assertNull(s.id, p)
+                    is SoalIsiRumpang -> {
+                        assertNotNull(s.id, p)
+                        assertEquals(s.id, s.pilihan.size, p!!.perPilihan.size)
+                        assertEquals(s.id, p.perPilihan[s.jawaban], p.utama)
+                    }
+                    is SoalCariBug -> {
+                        assertNotNull(s.id, p?.perbaikan)
+                        assertEquals(s.id, HasilJalan.SELESAI, p!!.perbaikan!!.hasil)
+                    }
+                    else -> assertNotNull(s.id, p)
+                }
+            }
+            jejak.latihan.values.forEach { l ->
+                l.jejak.values.forEach { j -> assertTrue("${l.soalId} ${j.id}", j.peristiwa.isNotEmpty()) }
+            }
+        }
     }
 }

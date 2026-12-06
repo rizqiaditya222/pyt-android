@@ -195,6 +195,9 @@
     <string name="latihan_hampir">Hampir!</string>
     <string name="latihan_muncul_lagi">Soal ini akan muncul lagi sebelum misi</string>
     <string name="latihan_perbaikan">Perbaikannya:</string>
+    <string name="latihan_lihat_pyt">Lihat Pyt menjalankannya</string>
+    <string name="latihan_lihat_kode_awal">Jalankan kode awal</string>
+    <string name="latihan_lihat_perbaikan">Jalankan perbaikan</string>
     <string name="latihan_keluaran_susunan">Keluaran susunanmu: %1$s</string>
     <string name="latihan_susunan_galat">Susunanmu belum bisa dijalankan Pyt sampai selesai.</string>
     <string name="latihan_tidak_ada_keluaran">(tidak ada output)</string>

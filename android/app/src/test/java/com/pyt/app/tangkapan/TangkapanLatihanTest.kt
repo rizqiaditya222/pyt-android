@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.pyt.app.domain.model.Chip
+import com.pyt.app.domain.model.KeadaanPeragaan
 import com.pyt.app.domain.model.PapanSusun
 import com.pyt.app.domain.model.SesiLatihan
 import com.pyt.app.domain.model.SoalBenarSalah
@@ -16,6 +18,7 @@ import com.pyt.app.domain.model.SoalPilihan
 import com.pyt.app.domain.model.SoalSusunBlok
 import com.pyt.app.domain.model.SoalTebakOutput
 import com.pyt.app.domain.model.StatistikSesi
+import com.pyt.app.domain.model.StatusBaris
 import com.pyt.app.domain.usecase.AcakPilihan
 import com.pyt.app.fixture.DataUji
 import com.pyt.app.presentation.component.StatusSegmen
@@ -129,6 +132,37 @@ class TangkapanLatihanTest {
     @Test fun susunBlokMenjawab() = tiga("SusunBlok", "L12", soal<SoalSusunBlok>("L12"), Tahap.MENJAWAB)
     @Test fun susunBlokBenar() = tiga("SusunBlok", "L12", soal<SoalSusunBlok>("L12"), Tahap.BENAR)
     @Test fun susunBlokSalah() = tiga("SusunBlok", "L12", soal<SoalSusunBlok>("L12"), Tahap.SALAH)
+
+    // ---- Peragaan soal latihan ("Lihat Pyt menjalankannya") ----
+
+    @Test fun tebakOutputSalahTombolPeragaan() = tangkap("Latihan_TebakOutput_salah_tombolPeragaan") {
+        LatihanIsi(keadaan("L12", soal<SoalTebakOutput>("L12"), Tahap.SALAH).copy(bisaDiperagakan = true), aksiLatihanKosong) {}
+    }
+
+    @Test fun cariBugBenarTombolPeragaan() = tangkap("Latihan_CariBug_benar_tombolPeragaan") {
+        LatihanIsi(
+            keadaan("L06", soal<SoalCariBug>("L06"), Tahap.BENAR).copy(bisaDiperagakan = true, adaPerbaikan = true),
+            aksiLatihanKosong,
+        ) {}
+    }
+
+    /** Tengah peragaan L12-S1 (`for i in range(3): print(i)`): baris 2 berjalan, chip `i = 1`, balon "1". */
+    @Test fun tebakOutputMemeragakan() = tangkap("Latihan_TebakOutput_memeragakan") {
+        val s = soal<SoalTebakOutput>("L12")
+        val kode = s.kode.trimEnd('\n').lines()
+        LatihanIsi(
+            keadaan("L12", s, Tahap.SALAH).copy(
+                memeragakan = true,
+                kodePeragaan = kode,
+                peragaan = KeadaanPeragaan.awal(kode.size).copy(
+                    statusBaris = listOf(StatusBaris.BIASA, StatusBaris.BERJALAN),
+                    chip = mapOf(1 to Chip.Variabel("i", "1"), 2 to Chip.Keluaran("1")),
+                    balon = "1",
+                ),
+            ),
+            aksiLatihanKosong,
+        ) {}
+    }
 
     @Test fun pembukaLevel() = tangkap("PembukaLevel") {
         PembukaIsi(PembukaViewModel.dariLevel(PembukaUiState(levelId = "L11"), DataUji.level("L11")), {}, {})

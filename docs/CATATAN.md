@@ -840,3 +840,19 @@ Tanpa atribut splash, Android 15 di Infinix (XOS) membungkus ikon launcher denga
 ## 2026-12-06: medali terkunci
 
 Akun tanpa lencana terbuka menampilkan PNG terkunci lama sehingga terlihat seperti versi lama. `MedaliLencana` kini memakai artboard Rive medali juga untuk yang terkunci: dijeda, saturasi 0 lewat `RenderEffect` (alfa 0.75), dan gembok di kanan bawah. Android < 12 (tanpa RenderEffect) dan animasi mati tetap memakai PNG.
+
+## 2026-12-06: peragaan soal latihan
+
+Bagian A dari rencana peragaan dan varian soal (keputusan pemilik proyek: varian dipakai saat level diulang, Review, dan Tantangan; peragaan lewat tombol; varian pilot Bab 3–4).
+
+- Format data di docs/05 §Peragaan soal latihan. `precompute.py` menulis `peragaanSoal` untuk semua soal berkode (100 soal di 20 level) dan menambah `peristiwa` ke jejak `latihan`. Bagian `puzzle` semua berkas jejak tidak berubah (dibandingkan dengan HEAD).
+- `Langkah.Akhir.ucapan` kini boleh null: peragaan soal latihan tidak punya ucapan akhir, jadi balon terakhir dibiarkan.
+- `SusunLangkahPeragaan.untukSoal(jejak, ekspresi)` memakai inti pemetaan peristiwa yang sama dengan puzzle.
+- `PemutarSoalViewModel` membuat `PanggungRive(levelAsal)` baru setiap kali peragaan diputar. `versiPanggung` naik (artboard dimuat ulang) hanya bila sudah ada input Rive yang menyala.
+- Jendela kode latihan memakai komponen baru `JendelaPeragaanSoal`. `AreaPeragaan` milik Puzzle tidak dipindah (ada kodeAwal dan meter tenaga), berbeda dari rencana awal.
+- Rencana awal meminta precompute gagal bila ada aksi `pyt.*` tanpa animasi di panggung level itu. Tidak dibuat: `RiveKontrak.inputAksi` memang mengembalikan null untuk banyak gerak yang sah (mis. `jalan` kedua di level 3), dan peragaan tetap berjalan dengan durasi cadangan.
+- Pengaturan "Animasi Pyt" tidak memengaruhi peragaan latihan, sama dengan misi S7.
+- Tidak ada di design/screens: tombol "Lihat Pyt menjalankannya" (`VarianTombol.LEMBUT`, 48 dp) di atas Lanjut, dan dua tombol "Jalankan kode awal" / "Jalankan perbaikan" untuk cari bug. Tangkapan: `Latihan_TebakOutput_salah_tombolPeragaan`, `Latihan_CariBug_benar_tombolPeragaan`, `Latihan_TebakOutput_memeragakan`.
+- Uji: test domain, parser, dan ViewModel (`LatihanViewModelTest`: tombol hanya untuk soal berkode, urutan peragaan, Lanjut membatalkan, cari bug dua jejak, isi rumpang memakai pilihan pemain, susun blok). `testDebugUnitTest`, `lint` (0 galat, tanpa peringatan baru), `assembleDebug`, dan `verifikasi_soal` lulus. Belum diuji di perangkat.
+- Server perlu `npm run seed` ulang agar `GET /level/:id/jejak` membawa `peragaanSoal`. Sebelum itu, aplikasi memakai jejak bawaan di assets (salinLevel) bila cache server belum ada; cache server lama tanpa `peragaanSoal` membuat tombol tidak muncul.
+

@@ -23,8 +23,11 @@ sealed interface Langkah {
     /** Perulangan tanpa akhir: hanya putaran awal yang diperagakan. */
     data object TidakBerhenti : Langkah
 
-    /** Penutup: ekspresi dan ucapan dari umpan balik, lalu tanda baris penyebab. */
-    data class Akhir(val ekspresi: String, val ucapan: String, val tanda: TandaBaris?) : Langkah
+    /**
+     * Penutup: ekspresi dan ucapan dari umpan balik, lalu tanda baris penyebab.
+     * [ucapan] null (peragaan soal latihan): balon terakhir dibiarkan.
+     */
+    data class Akhir(val ekspresi: String, val ucapan: String?, val tanda: TandaBaris?) : Langkah
 }
 
 data class TandaBaris(val baris: Int, val status: StatusBaris)
