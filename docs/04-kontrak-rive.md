@@ -222,7 +222,7 @@ Perubahan adegan:
 | `anim_pyt_idle` | 300 x 400 | Pyt (instance `Dragon/Pyt`) bernapas, sesekali menoleh atau menguap secara acak, berkedip dari `head` | Otomatis, berulang |
 | `anim_pyt_rayakan` | 300 x 400 | Pyt (instance `Dragon/Pyt Happy`) melompat senang dengan semburan api kecil | Otomatis, berulang |
 | `anim_fx_confetti` | 390 x 390, latar transparan | 16 kepingan confetti warna palet meledak lalu jatuh (1,7 dtk) | Main sekali saat dimuat. View Model `Efek`, trigger `mulai` untuk mengulang |
-| `anim_fx_peti` | 256 x 256, latar transparan | Peti misi harian | `tertutup` (bergoyang sesekali). Trigger `Efek.mulai` → `buka` → `terbuka` (berkilau, berulang) |
+| `anim_fx_peti` | 256 x 256, latar transparan | Peti misi harian | `tertutup` (bergoyang sesekali). Trigger `Efek.mulai` → `buka` → `terbuka` (berkilau, berulang). Boolean `Efek.terbuka` = true → langsung `terbuka` tanpa `buka` (peti yang sudah diklaim, 2026-12-07) |
 | `ikon apel` | 200 x 200, latar transparan | Apel (2026-12-07, dibuat dari acuan `Game Power Icons`): badan merah bergradasi, tangkai, daun, kilau | Animasi `goyang` berulang di state machine bawaan: bergoyang ±5°, naik-turun 4, kilau berkedip |
 
 ## Nama final versi 2026-11-28 (berkas lama, untuk riwayat)

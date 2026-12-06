@@ -317,8 +317,9 @@ fun IsiPeti(
 }
 
 /**
- * Peti Rive `anim_fx_peti`: tertutup (bergoyang sesekali), lalu `buka` → `terbuka` saat [bukaSekarang].
- * Peti yang sudah dibuka sebelumnya ([terbukaDiam]) memakai gambar diam agar animasi buka tidak terulang.
+ * Peti Rive `anim_fx_peti`: tertutup (bergoyang sesekali), lalu `buka` → loop `terbuka` saat [bukaSekarang].
+ * Peti yang sudah dibuka sebelumnya ([terbukaDiam]) langsung masuk loop `terbuka` lewat `Efek.terbuka`,
+ * tanpa memutar ulang `buka`.
  */
 @Composable
 fun IkonPeti(terbukaDiam: Boolean, bukaSekarang: Boolean, modifier: Modifier, ukuranGambar: Dp = 140.dp) {
@@ -327,14 +328,15 @@ fun IkonPeti(terbukaDiam: Boolean, bukaSekarang: Boolean, modifier: Modifier, uk
             Image(painterResource(if (terbuka) R.drawable.ic_peti_terbuka else R.drawable.ic_peti_tertutup), null, Modifier.size(ukuranGambar))
         }
     }
-    if (terbukaDiam || !LocalTampilan.current.animasiPyt) {
+    if (!LocalTampilan.current.animasiPyt) {
         gambar(terbukaDiam || bukaSekarang)
         return
     }
     RiveArtboard(
         RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.FX_PETI, modifier,
+        boolean = if (terbukaDiam) mapOf(RiveKontrak.ViewModel.PROPERTI_TERBUKA to true) else emptyMap(),
         pemicu = mapOf(RiveKontrak.ViewModel.TRIGGER_MULAI to if (bukaSekarang) 1 else 0),
-        cadangan = { gambar(bukaSekarang) },
+        cadangan = { gambar(terbukaDiam || bukaSekarang) },
     )
 }
 

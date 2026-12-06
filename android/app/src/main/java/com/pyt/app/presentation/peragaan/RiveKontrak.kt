@@ -235,6 +235,8 @@ object RiveKontrak {
         /** View Model `Efek` milik `anim_fx_confetti` dan `anim_fx_peti`. */
         const val EFEK = "Efek"
         const val TRIGGER_MULAI = "mulai"
+        /** Boolean `Efek.terbuka` (`anim_fx_peti`): true → langsung ke loop `terbuka` tanpa memutar `buka`. */
+        const val PROPERTI_TERBUKA = "terbuka"
 
         /** Boolean `Achievement`: true = keluarga langsung di pose akhir (`stage N langsung`), false = animasi datang. */
         const val LANGSUNG = "langsung"
