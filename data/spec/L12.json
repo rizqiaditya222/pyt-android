@@ -99,7 +99,13 @@
       "kode": "for i in range(3):\n    print(i)",
       "pilihan": ["0\n1\n2", "1\n2\n3", "0\n1\n2\n3"],
       "jawaban": 0,
-      "umpanBalik": "`range(3)` dimulai dari 0 dan berhenti sebelum 3."
+      "umpanBalik": "`range(3)` dimulai dari 0 dan berhenti sebelum 3.",
+      "templat": {
+        "param": [{"n": 2, "n1": 3}, {"n": 4, "n1": 5}, {"n": 5, "n1": 6}],
+        "kode": "for i in range({n}):\n    print(i)",
+        "pengecoh": [{"kode": "for i in range(1, {n1}):\n    print(i)"}, {"kode": "for i in range({n1}):\n    print(i)"}],
+        "teks": {"umpanBalik": "`range({n})` dimulai dari 0 dan berhenti sebelum {n}."}
+      }
     },
     {
       "id": "L12-S2",
@@ -109,7 +115,13 @@
       "kode": "for i in range(1, 4):\n    print(i)",
       "pilihan": ["1\n2\n3", "1\n2\n3\n4", "0\n1\n2\n3"],
       "jawaban": 0,
-      "umpanBalik": "`range(1, 4)` dimulai dari 1 dan berhenti sebelum 4."
+      "umpanBalik": "`range(1, 4)` dimulai dari 1 dan berhenti sebelum 4.",
+      "templat": {
+        "param": [{"b": 3, "b1": 4}, {"b": 5, "b1": 6}, {"b": 6, "b1": 7}],
+        "kode": "for i in range(1, {b}):\n    print(i)",
+        "pengecoh": [{"kode": "for i in range(1, {b1}):\n    print(i)"}, {"kode": "for i in range({b}):\n    print(i)"}],
+        "teks": {"umpanBalik": "`range(1, {b})` dimulai dari 1 dan berhenti sebelum {b}."}
+      }
     },
     {
       "id": "L12-S3",
@@ -129,7 +141,14 @@
       "tabel": {"jenis": "putaran", "kolom": ["Putaran", "i"], "baris": [["1", "2"], ["2", "3"], ["3", null]]},
       "pilihan": ["4", "5", "3"],
       "jawaban": 0,
-      "umpanBalik": "Nilai `i` naik satu setiap putaran dan berhenti sebelum 5."
+      "umpanBalik": "Nilai `i` naik satu setiap putaran dan berhenti sebelum 5.",
+      "templat": {
+        "param": [{"a": 1, "a1": 2, "b": 4}, {"a": 3, "a1": 4, "b": 6}, {"a": 5, "a1": 6, "b": 8}],
+        "kode": "for i in range({a}, {b}):\n    print(i)",
+        "tabel": {"jenis": "putaran", "kolom": ["Putaran", "i"], "baris": [["1"], ["2"], ["3"]], "kosong": [2, 1]},
+        "pengecoh": [{"teks": "{b}"}, {"teks": "{a1}"}],
+        "teks": {"umpanBalik": "Nilai `i` naik satu setiap putaran dan berhenti sebelum {b}."}
+      }
     },
     {
       "id": "L12-S5",
@@ -141,7 +160,13 @@
       "pilihan": ["6", "5", "4"],
       "jawaban": 0,
       "harapan": {"keluaran": ["1", "2", "3", "4", "5"]},
-      "umpanBalik": "Batas akhir harus satu lebih besar dari angka terakhir yang ingin ditampilkan."
+      "umpanBalik": "Batas akhir harus satu lebih besar dari angka terakhir yang ingin ditampilkan.",
+      "templat": {
+        "param": [{"n": 3, "n0": 2, "n1": 4}, {"n": 4, "n0": 3, "n1": 5}, {"n": 6, "n0": 5, "n1": 7}],
+        "kode": "for i in range(1, __):\n    print(i)",
+        "pilihan": ["{n1}", "{n}", "{n0}"],
+        "teks": {"bingkai": "Aku mau menyebut angka 1 sampai {n}.", "pertanyaan": "Agar tampil 1 sampai {n}, isi dengan:"}
+      }
     },
     {
       "id": "L12-S6",

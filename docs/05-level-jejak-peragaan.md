@@ -247,6 +247,47 @@ Setelah soal diperiksa, lembar Benar/Salah menampilkan tombol "Lihat Pyt menjala
 
 Ekspresi akhir Pyt: `confused` bila kode galat atau tidak berhenti, `excited` bila jawaban benar atau kode perbaikan, selain itu `surprised` (termasuk kode berbug cari bug). Tidak ada ucapan akhir; balon terakhir (keluaran) dibiarkan. Aksi `pyt.*` memakai input panggung level asal (`RiveKontrak.inputAksi` / adegan `Scene`); perintah tanpa animasi tetap diperagakan dengan durasi cadangan.
 
+### Varian soal
+
+Soal berkode boleh punya field `templat`. `tools/varian_soal/varian_soal.py` membuat varian darinya secara offline, dan aplikasi tidak pernah membuat soal sendiri. Varian dipakai saat level yang sudah selesai diulang, di Review, dan di Tantangan Harian; main pertama selalu memakai soal asli (keputusan 2026-12-06). Pilot: L11–L12, menyusul L13–L20.
+
+```jsonc
+"templat": {
+  "param": [{"n": 4, "n1": 3}, {"n": 5, "n1": 4}, {"n": 6, "n1": 5}],    // set nilai eksplisit, tanpa eval
+  "kode": "for i in range({n}):
+    print(\"lompat\")",
+  "pengecoh": [{"kode": "print(\"lompat\")"}, {"kode": "for i in range({n1}):
+    print(\"lompat\")"}],
+  "teks": {"umpanBalik": "`range({n})` membuat isi perulangan berjalan {n} kali."}
+}
+```
+
+| Field | Dipakai | Isi |
+| --- | --- | --- |
+| `param` | semua | Daftar set nilai. `{nama}` di semua teks templat diganti nilainya; kurung kurawal lain dibiarkan. |
+| `kode` | semua | Kode soal. Jawaban dihitung dengan menjalankannya. |
+| `pengecoh` | tebak_output, lacak_variabel | Pilihan salah: `{"kode": ...}` (keluaran kode yang mewakili miskonsepsi) atau `{"teks": ...}`. |
+| `pilihan` | isi_rumpang | Token per pilihan, indeks 0 = jawaban. `harapan` dihitung dari pilihan 0 dengan kunci yang sama seperti soal asli. |
+| `perbaikan` | cari_bug | Kode yang diperbaiki. `harapan` dihitung darinya; `barisSalah` dari baris yang berubah. |
+| `tabel` | lacak_variabel | `{"jenis", "kolom", "baris": [[kolom pertama]], "kosong": [baris, kolom]}`. Semua sel dihitung, lalu satu dikosongkan. |
+| `teks` | semua | Field teks yang ikut berubah (`bingkai`, `pertanyaan`, `umpanBalik`). |
+
+`benar_salah` dan `susun_blok` tidak bervarian. Varian ditolak bila pilihannya kembar, sama dengan soal asli atau varian lain, atau tidak lolos `verifikasi_soal` untuk jenisnya. Skrip gagal bila satu soal menghasilkan kurang dari 3 varian sah.
+
+Keluaran `data/generated/<level>.varian.json` berisi soal utuh (bentuk sama dengan spec, tanpa `templat`) ditambah nomor `varian` mulai 1. Soal asli adalah varian 0:
+
+```jsonc
+{"level": "L12", "soal": {"L12-S1": [{"id": "L12-S1", "jenis": "tebak_output", "kode": "for i in range(2):
+    print(i)",
+                                      "pilihan": ["0
+1", "1
+2", "0
+1
+2"], "jawaban": 0, "varian": 1, ...}, ...]}}
+```
+
+Urutan pipeline: `varian_soal.py` → `precompute.py` (juga membuat `peragaanSoal` untuk setiap varian) → `verifikasi_soal.py`.
+
 ### Backend
 
 Soal ikut tersimpan di kolom JSONB spesifikasi level, tanpa tabel baru. `npm run seed` memeriksa bentuknya (7 soal, id berurutan, misi di S7 yang merujuk puzzle level itu, dan jejak latihan BENAR untuk setiap `susun_blok`). Isi soal diperiksa oleh `verifikasi_soal`, tidak oleh seed.

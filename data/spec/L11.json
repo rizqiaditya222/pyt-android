@@ -99,7 +99,13 @@
       "kode": "for i in range(3):\n    print(\"lompat\")",
       "pilihan": ["lompat\nlompat\nlompat", "lompat", "lompat\nlompat"],
       "jawaban": 0,
-      "umpanBalik": "`range(3)` membuat isi perulangan berjalan 3 kali."
+      "umpanBalik": "`range(3)` membuat isi perulangan berjalan 3 kali.",
+      "templat": {
+        "param": [{"n": 4, "n1": 3}, {"n": 5, "n1": 4}, {"n": 6, "n1": 5}],
+        "kode": "for i in range({n}):\n    print(\"lompat\")",
+        "pengecoh": [{"kode": "print(\"lompat\")"}, {"kode": "for i in range({n1}):\n    print(\"lompat\")"}],
+        "teks": {"umpanBalik": "`range({n})` membuat isi perulangan berjalan {n} kali."}
+      }
     },
     {
       "id": "L11-S2",
@@ -118,7 +124,12 @@
       "kode": "for i in range(2):\n    print(\"lompat\")\nprint(\"Sampai!\")",
       "pilihan": ["lompat\nlompat\nSampai!", "lompat\nSampai!\nlompat\nSampai!", "lompat\nlompat"],
       "jawaban": 0,
-      "umpanBalik": "`print(\"Sampai!\")` tidak menjorok, jadi hanya berjalan sekali setelah perulangan selesai."
+      "umpanBalik": "`print(\"Sampai!\")` tidak menjorok, jadi hanya berjalan sekali setelah perulangan selesai.",
+      "templat": {
+        "param": [{"n": 3, "kata": "lompat"}, {"n": 2, "kata": "loncat"}, {"n": 3, "kata": "loncat"}],
+        "kode": "for i in range({n}):\n    print(\"{kata}\")\nprint(\"Sampai!\")",
+        "pengecoh": [{"kode": "for i in range({n}):\n    print(\"{kata}\")\n    print(\"Sampai!\")"}, {"kode": "for i in range({n}):\n    print(\"{kata}\")"}]
+      }
     },
     {
       "id": "L11-S4",
@@ -128,7 +139,12 @@
       "kode": "for i in range(2):\n    print(\"lompat\")\n    print(\"Sampai!\")",
       "pilihan": ["lompat\nSampai!\nlompat\nSampai!", "lompat\nlompat\nSampai!", "lompat\nSampai!"],
       "jawaban": 0,
-      "umpanBalik": "Kedua baris menjorok, jadi keduanya ikut diulang."
+      "umpanBalik": "Kedua baris menjorok, jadi keduanya ikut diulang.",
+      "templat": {
+        "param": [{"n": 3, "kata": "lompat"}, {"n": 2, "kata": "loncat"}, {"n": 3, "kata": "loncat"}],
+        "kode": "for i in range({n}):\n    print(\"{kata}\")\n    print(\"Sampai!\")",
+        "pengecoh": [{"kode": "for i in range({n}):\n    print(\"{kata}\")\nprint(\"Sampai!\")"}, {"kode": "print(\"{kata}\")\nprint(\"Sampai!\")"}]
+      }
     },
     {
       "id": "L11-S5",
@@ -140,7 +156,13 @@
       "pilihan": ["4", "3", "5"],
       "jawaban": 0,
       "harapan": {"keluaran": ["lompat", "lompat", "lompat", "lompat"]},
-      "umpanBalik": "`range(4)` berarti 4 putaran."
+      "umpanBalik": "`range(4)` berarti 4 putaran.",
+      "templat": {
+        "param": [{"n": 3, "n0": 2, "n2": 4, "batu": "Dua"}, {"n": 5, "n0": 4, "n2": 6, "batu": "Empat"}, {"n": 6, "n0": 5, "n2": 7, "batu": "Lima"}],
+        "kode": "for i in range(__):\n    print(\"lompat\")",
+        "pilihan": ["{n}", "{n0}", "{n2}"],
+        "teks": {"bingkai": "{batu} batu ditambah tepi seberang. Berapa kali aku harus melompat?", "pertanyaan": "Agar `lompat` tampil {n} kali, isi dengan:", "umpanBalik": "`range({n})` berarti {n} putaran."}
+      }
     },
     {
       "id": "L11-S6",
@@ -152,7 +174,13 @@
       "barisSalah": 3,
       "perbaikan": "for i in range(3):\n    print(\"siap\")\n    pyt.lompat()",
       "harapan": {"aksi": ["lompat", "lompat", "lompat"]},
-      "umpanBalik": "`pyt.lompat()` harus menjorok supaya masuk ke dalam perulangan."
+      "umpanBalik": "`pyt.lompat()` harus menjorok supaya masuk ke dalam perulangan.",
+      "templat": {
+        "param": [{"n": 2}, {"n": 4}, {"n": 5}],
+        "kode": "for i in range({n}):\n    print(\"siap\")\npyt.lompat()",
+        "perbaikan": "for i in range({n}):\n    print(\"siap\")\n    pyt.lompat()",
+        "teks": {"pertanyaan": "Kode ini seharusnya membuat Pyt lompat {n} kali, tetapi Pyt hanya lompat sekali."}
+      }
     },
     {
       "id": "L11-S7",
