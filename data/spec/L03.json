@@ -141,7 +141,13 @@
         "telur + 1"
       ],
       "jawaban": 0,
-      "umpanBalik": "`telur + 1` dihitung dulu (3 + 1), lalu hasilnya disimpan lagi ke `telur`."
+      "umpanBalik": "`telur + 1` dihitung dulu (3 + 1), lalu hasilnya disimpan lagi ke `telur`.",
+      "templat": {
+        "param": [{"t": 2, "k": 1}, {"t": 5, "k": 1}, {"t": 3, "k": 2}],
+        "kode": "telur = {t}\ntelur = telur + {k}\nprint(telur)",
+        "pengecoh": [{"teks": "{t}"}, {"teks": "telur + {k}"}],
+        "teks": {"umpanBalik": "`telur + {k}` dihitung dulu ({t} + {k}), lalu hasilnya disimpan lagi ke `telur`."}
+      }
     },
     {
       "id": "L03-S2",
@@ -185,7 +191,14 @@
         "4"
       ],
       "jawaban": 0,
-      "umpanBalik": "Setiap `hari = hari + 1` menambah isi `hari` satu."
+      "umpanBalik": "Setiap `hari = hari + 1` menambah isi `hari` satu.",
+      "templat": {
+        "param": [{"h": 2, "k": 1, "p1": "3", "p2": "5"}, {"h": 1, "k": 2, "p1": "3", "p2": "7"}, {"h": 3, "k": 2, "p1": "5", "p2": "9"}],
+        "kode": "hari = {h}\nhari = hari + {k}\nhari = hari + {k}",
+        "tabel": {"jenis": "setelahBaris", "kolom": ["Setelah baris", "hari"], "baris": [["1"], ["2"], ["3"]], "kosong": [2, 1]},
+        "pengecoh": [{"teks": "{p1}"}, {"teks": "{p2}"}],
+        "teks": {"umpanBalik": "Setiap `hari = hari + {k}` menambah isi `hari` sebanyak {k}."}
+      }
     },
     {
       "id": "L03-S4",
@@ -205,7 +218,13 @@
           "3"
         ]
       },
-      "umpanBalik": "1 + 2 = 3, jadi `hari` berisi 3."
+      "umpanBalik": "1 + 2 = 3, jadi `hari` berisi 3.",
+      "templat": {
+        "param": [{"h": 2, "k": 3, "k0": 2, "k1": 4, "t": 5, "ke": "kelima"}, {"h": 1, "k": 3, "k0": 2, "k1": 4, "t": 4, "ke": "keempat"}, {"h": 3, "k": 2, "k0": 1, "k1": 3, "t": 5, "ke": "kelima"}],
+        "kode": "hari = {h}\nhari = hari + __\nprint(hari)",
+        "pilihan": ["{k}", "{k0}", "{k1}"],
+        "teks": {"bingkai": "Aku ingin langsung melompat ke hari {ke}.", "pertanyaan": "Agar yang tampil {t}, isi dengan:", "umpanBalik": "{h} + {k} = {t}, jadi `hari` berisi {t}."}
+      }
     },
     {
       "id": "L03-S5",
@@ -220,7 +239,13 @@
           "2"
         ]
       },
-      "umpanBalik": "`print(hari)` berjalan sebelum `hari` ditambah. Tukar baris 2 dan 3."
+      "umpanBalik": "`print(hari)` berjalan sebelum `hari` ditambah. Tukar baris 2 dan 3.",
+      "templat": {
+        "param": [{"h": 2, "ke": "ketiga"}, {"h": 3, "ke": "keempat"}, {"h": 4, "ke": "kelima"}],
+        "kode": "hari = {h}\nprint(hari)\nhari = hari + 1",
+        "perbaikan": "hari = {h}\nhari = hari + 1\nprint(hari)",
+        "teks": {"bingkai": "Aku bilang {h}, padahal sudah hari {ke}!"}
+      }
     },
     {
       "id": "L03-S6",
@@ -234,7 +259,13 @@
         "2"
       ],
       "jawaban": 0,
-      "umpanBalik": "`\"umur\"` bertanda kutip, jadi yang tampil teksnya, bukan isi variabelnya."
+      "umpanBalik": "`\"umur\"` bertanda kutip, jadi yang tampil teksnya, bukan isi variabelnya.",
+      "templat": {
+        "param": [{"v": "tinggi", "a": 4, "a1": 5}, {"v": "telur", "a": 3, "a1": 4}, {"v": "hari", "a": 1, "a1": 2}],
+        "kode": "{v} = {a}\n{v} = {v} + 1\nprint(\"{v}\")",
+        "pengecoh": [{"teks": "{a1}"}, {"teks": "{a}"}],
+        "teks": {"umpanBalik": "`\"{v}\"` bertanda kutip, jadi yang tampil teksnya, bukan isi variabelnya."}
+      }
     },
     {
       "id": "L03-S7",

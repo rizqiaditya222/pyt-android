@@ -90,7 +90,13 @@
       "kode": "suara = \"cicit\"\nprint(suara)",
       "pilihan": ["cicit", "suara", "\"cicit\""],
       "jawaban": 0,
-      "umpanBalik": "`print(suara)` menampilkan isi variabel `suara`."
+      "umpanBalik": "`print(suara)` menampilkan isi variabel `suara`.",
+      "templat": {
+        "param": [{"a": "ciap"}, {"a": "dengkur"}, {"a": "raung"}],
+        "kode": "suara = \"{a}\"\nprint(suara)",
+        "pengecoh": [{"teks": "suara"}, {"teks": "\"{a}\""}],
+        "teks": {"bingkai": "Aku mencoba suara baru. Apa yang terdengar?"}
+      }
     },
     {
       "id": "L02-S2",
@@ -101,7 +107,13 @@
       "tabel": {"jenis": "setelahBaris", "kolom": ["Setelah baris", "suara"], "baris": [["1", "cicit"], ["2", null]]},
       "pilihan": ["raung", "cicit", "cicit raung"],
       "jawaban": 0,
-      "umpanBalik": "Nilai baru menimpa nilai lama. Variabel hanya menyimpan satu nilai."
+      "umpanBalik": "Nilai baru menimpa nilai lama. Variabel hanya menyimpan satu nilai.",
+      "templat": {
+        "param": [{"a": "ciap", "b": "auman"}, {"a": "dengkur", "b": "raung"}, {"a": "cicit", "b": "dengkur"}],
+        "kode": "suara = \"{a}\"\nsuara = \"{b}\"",
+        "tabel": {"jenis": "setelahBaris", "kolom": ["Setelah baris", "suara"], "baris": [["1"], ["2"]], "kosong": [1, 1]},
+        "pengecoh": [{"teks": "{a}"}, {"teks": "{a} {b}"}]
+      }
     },
     {
       "id": "L02-S3",
@@ -111,7 +123,13 @@
       "kode": "suara = \"cicit\"\nsuara = \"raung\"\nprint(suara)",
       "pilihan": ["raung", "cicit", "cicit raung", "cicit\nraung"],
       "jawaban": 0,
-      "umpanBalik": "Saat `print` berjalan, isi `suara` sudah berganti menjadi raung."
+      "umpanBalik": "Saat `print` berjalan, isi `suara` sudah berganti menjadi raung.",
+      "templat": {
+        "param": [{"a": "ciap", "b": "auman"}, {"a": "dengkur", "b": "raung"}, {"a": "cicit", "b": "dengkur"}],
+        "kode": "suara = \"{a}\"\nsuara = \"{b}\"\nprint(suara)",
+        "pengecoh": [{"teks": "{a}"}, {"teks": "{a} {b}"}, {"teks": "{a}\n{b}"}],
+        "teks": {"umpanBalik": "Saat `print` berjalan, isi `suara` sudah berganti menjadi {b}."}
+      }
     },
     {
       "id": "L02-S4",
@@ -121,7 +139,12 @@
       "kode": "suara = \"cicit\"\nprint(suara)\nsuara = \"raung\"\nprint(suara)",
       "pilihan": ["cicit\nraung", "raung\nraung", "cicit\ncicit", "raung"],
       "jawaban": 0,
-      "umpanBalik": "Setiap `print` menampilkan isi variabel pada saat baris itu dijalankan."
+      "umpanBalik": "Setiap `print` menampilkan isi variabel pada saat baris itu dijalankan.",
+      "templat": {
+        "param": [{"a": "ciap", "b": "auman"}, {"a": "dengkur", "b": "raung"}, {"a": "cicit", "b": "dengkur"}],
+        "kode": "suara = \"{a}\"\nprint(suara)\nsuara = \"{b}\"\nprint(suara)",
+        "pengecoh": [{"teks": "{b}\n{b}"}, {"teks": "{a}\n{a}"}, {"teks": "{b}"}]
+      }
     },
     {
       "id": "L02-S5",

@@ -148,7 +148,13 @@
         "Jalan"
       ],
       "jawaban": 0,
-      "umpanBalik": "`if siap:` bernilai False, jadi `print(\"Jalan\")` dilewati. `print(\"Selesai\")` tidak menjorok, jadi tetap berjalan."
+      "umpanBalik": "`if siap:` bernilai False, jadi `print(\"Jalan\")` dilewati. `print(\"Selesai\")` tidak menjorok, jadi tetap berjalan.",
+      "templat": {
+        "param": [{"x": "Lari", "y": "Diam"}, {"x": "Terbang", "y": "Hinggap"}, {"x": "Maju", "y": "Berhenti"}],
+        "kode": "menyala = True\nsiap = False\nif menyala:\n    if siap:\n        print(\"{x}\")\nprint(\"{y}\")",
+        "pengecoh": [{"teks": "{x}\n{y}"}, {"teks": "{x}"}],
+        "teks": {"umpanBalik": "`if siap:` bernilai False, jadi `print(\"{x}\")` dilewati. `print(\"{y}\")` tidak menjorok, jadi tetap berjalan."}
+      }
     },
     {
       "id": "L08-S2",
@@ -177,7 +183,13 @@
           "jalan"
         ]
       },
-      "umpanBalik": "Kedua kondisi harus `True`. `true` dengan huruf kecil dianggap nama variabel."
+      "umpanBalik": "Kedua kondisi harus `True`. `true` dengan huruf kecil dianggap nama variabel.",
+      "templat": {
+        "param": [{"a": "terang", "b": "berani"}, {"a": "cerah", "b": "kuat"}, {"a": "aman", "b": "bangun"}],
+        "kode": "{a} = True\n{b} = __\nif {a}:\n    if {b}:\n        pyt.jalan()",
+        "pilihan": ["True", "False", "true"],
+        "teks": {"bingkai": "Aku hanya jalan kalau `{a}` dan `{b}` sama-sama True."}
+      }
     },
     {
       "id": "L08-S4",
@@ -191,7 +203,13 @@
         "False"
       ],
       "jawaban": 0,
-      "umpanBalik": "Kondisinya False, jadi isi `if` dilewati dan tidak ada yang tampil."
+      "umpanBalik": "Kondisinya False, jadi isi `if` dilewati dan tidak ada yang tampil.",
+      "templat": {
+        "param": [{"v": "berani", "s": "Maju"}, {"v": "cerah", "s": "Terbang"}, {"v": "lapar", "s": "Makan"}],
+        "kode": "{v} = False\nif {v}:\n    print(\"{s}\")",
+        "pengecoh": [{"teks": "{s}"}, {"teks": "False"}],
+        "teks": {"bingkai": "Isi `{v}` False. Apa yang terjadi?"}
+      }
     },
     {
       "id": "L08-S5",
@@ -206,7 +224,13 @@
           "jalan"
         ]
       },
-      "umpanBalik": "Isi `if siap:` harus digeser satu langkah lagi, jadi 8 spasi."
+      "umpanBalik": "Isi `if siap:` harus digeser satu langkah lagi, jadi 8 spasi.",
+      "templat": {
+        "param": [{"a": "terang", "b": "berani"}, {"a": "cerah", "b": "kuat"}, {"a": "aman", "b": "bangun"}],
+        "kode": "{a} = True\n{b} = True\nif {a}:\n    if {b}:\n    pyt.jalan()",
+        "perbaikan": "{a} = True\n{b} = True\nif {a}:\n    if {b}:\n        pyt.jalan()",
+        "teks": {"umpanBalik": "Isi `if {b}:` harus digeser satu langkah lagi, jadi 8 spasi."}
+      }
     },
     {
       "id": "L08-S6",
@@ -220,7 +244,13 @@
         "A\nB\nC"
       ],
       "jawaban": 0,
-      "umpanBalik": "`if menyala:` False, jadi semua baris di dalamnya (A dan B) dilewati. Hanya C yang tampil."
+      "umpanBalik": "`if menyala:` False, jadi semua baris di dalamnya (A dan B) dilewati. Hanya C yang tampil.",
+      "templat": {
+        "param": [{"x": "P", "y": "Q", "z": "R"}, {"x": "Satu", "y": "Dua", "z": "Tiga"}, {"x": "X", "y": "Y", "z": "Z"}],
+        "kode": "menyala = False\nsiap = True\nif menyala:\n    if siap:\n        print(\"{x}\")\n    print(\"{y}\")\nprint(\"{z}\")",
+        "pengecoh": [{"teks": "{y}\n{z}"}, {"teks": "{x}\n{y}\n{z}"}],
+        "teks": {"umpanBalik": "`if menyala:` False, jadi semua baris di dalamnya ({x} dan {y}) dilewati. Hanya {z} yang tampil."}
+      }
     },
     {
       "id": "L08-S7",

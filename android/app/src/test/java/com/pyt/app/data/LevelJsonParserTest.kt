@@ -37,8 +37,9 @@ class LevelJsonParserTest {
         assertEquals(level.varianSoal.getValue("L12-S1")[1], v2)
         assertEquals(level.soal.first(), level.soalVarian("L12-S1", 0))
         assertNull(level.soalVarian("L12-S1", 4))
-        // Level tanpa varian.
-        assertTrue(DataUji.level("L01").varianSoal.isEmpty())
+        // Benar/salah dan susun blok tidak bervarian.
+        assertNull(DataUji.level("L01").soalVarian("L01-S2", 1))
+        assertNull(DataUji.level("L02").soalVarian("L02-S5", 1))
     }
 
     @Test

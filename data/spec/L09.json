@@ -162,7 +162,13 @@
         "Terbang\nBerteduh"
       ],
       "jawaban": 0,
-      "umpanBalik": "\"cerah\" tidak sama dengan \"hujan\", jadi kondisinya True."
+      "umpanBalik": "\"cerah\" tidak sama dengan \"hujan\", jadi kondisinya True.",
+      "templat": {
+        "param": [{"c": "berawan", "lain": "Berteduh", "ub": "\"berawan\" tidak sama dengan \"hujan\", jadi kondisinya True."}, {"c": "hujan", "lain": "Terbang", "ub": "\"hujan\" sama dengan \"hujan\", jadi kondisinya False dan `else` yang berjalan."}, {"c": "berangin", "lain": "Berteduh", "ub": "\"berangin\" tidak sama dengan \"hujan\", jadi kondisinya True."}],
+        "kode": "cuaca = \"{c}\"\nif cuaca != \"hujan\":\n    print(\"Terbang\")\nelse:\n    print(\"Berteduh\")",
+        "pengecoh": [{"teks": "{lain}"}, {"teks": "Terbang\nBerteduh"}],
+        "teks": {"bingkai": "Cuacanya {c}. Apa kata Pyt?", "umpanBalik": "{ub}"}
+      }
     },
     {
       "id": "L09-S2",
@@ -191,7 +197,13 @@
           "Pelan-pelan"
         ]
       },
-      "umpanBalik": "\"licin\" tidak sama dengan \"aman\", jadi pakai `!=`. `=` di dalam `if` membuat galat."
+      "umpanBalik": "\"licin\" tidak sama dengan \"aman\", jadi pakai `!=`. `=` di dalam `if` membuat galat.",
+      "templat": {
+        "param": [{"j": "berlumpur"}, {"j": "gelap"}, {"j": "curam"}],
+        "kode": "jalan = \"{j}\"\nif jalan __ \"aman\":\n    print(\"Pelan-pelan\")",
+        "pilihan": ["!=", "==", "="],
+        "teks": {"bingkai": "Jalannya {j}, aku harus pelan.", "umpanBalik": "\"{j}\" tidak sama dengan \"aman\", jadi pakai `!=`. `=` di dalam `if` membuat galat."}
+      }
     },
     {
       "id": "L09-S4",
@@ -205,7 +217,13 @@
         "Kiri\nKanan"
       ],
       "jawaban": 0,
-      "umpanBalik": "Isinya sama, jadi `!=` bernilai False dan `else` yang berjalan."
+      "umpanBalik": "Isinya sama, jadi `!=` bernilai False dan `else` yang berjalan.",
+      "templat": {
+        "param": [{"s": "berduri", "lain": "Kanan", "b": "Semak ini berduri.", "ub": "Isinya berbeda, jadi `!=` bernilai True dan `if` yang berjalan."}, {"s": "lebat", "lain": "Kanan", "b": "Semak ini lebat.", "ub": "Isinya berbeda, jadi `!=` bernilai True dan `if` yang berjalan."}, {"s": "Aman", "lain": "Kanan", "b": "Papan semaknya bertuliskan Aman.", "ub": "\"Aman\" dan \"aman\" berbeda karena huruf besar, jadi `!=` bernilai True."}],
+        "kode": "semak = \"{s}\"\nif semak != \"aman\":\n    print(\"Kiri\")\nelse:\n    print(\"Kanan\")",
+        "pengecoh": [{"teks": "{lain}"}, {"teks": "Kiri\nKanan"}],
+        "teks": {"bingkai": "{b}", "umpanBalik": "{ub}"}
+      }
     },
     {
       "id": "L09-S5",
@@ -220,7 +238,12 @@
           "ke_kiri"
         ]
       },
-      "umpanBalik": "Pyt harus belok kiri kalau semaknya tidak aman. Pakai `!=`."
+      "umpanBalik": "Pyt harus belok kiri kalau semaknya tidak aman. Pakai `!=`.",
+      "templat": {
+        "param": [{"s": "lebat"}, {"s": "gelap"}, {"s": "licin"}],
+        "kode": "semak = \"{s}\"\nif semak == \"aman\":\n    pyt.ke_kiri()\nelse:\n    pyt.ke_kanan()",
+        "perbaikan": "semak = \"{s}\"\nif semak != \"aman\":\n    pyt.ke_kiri()\nelse:\n    pyt.ke_kanan()"
+      }
     },
     {
       "id": "L09-S6",
@@ -234,7 +257,13 @@
         "(tidak ada output)"
       ],
       "jawaban": 0,
-      "umpanBalik": "5 sama dengan 5, jadi `angka != 5` bernilai False."
+      "umpanBalik": "5 sama dengan 5, jadi `angka != 5` bernilai False.",
+      "templat": {
+        "param": [{"a": 3, "b": 3, "lain": "Beda", "ub": "3 sama dengan 3, jadi `angka != 3` bernilai False."}, {"a": 4, "b": 7, "lain": "Sama", "ub": "4 tidak sama dengan 7, jadi `angka != 7` bernilai True."}, {"a": 8, "b": 2, "lain": "Sama", "ub": "8 tidak sama dengan 2, jadi `angka != 2` bernilai True."}],
+        "kode": "angka = {a}\nif angka != {b}:\n    print(\"Beda\")\nelse:\n    print(\"Sama\")",
+        "pengecoh": [{"teks": "{lain}"}, {"teks": "(tidak ada output)"}],
+        "teks": {"umpanBalik": "{ub}"}
+      }
     },
     {
       "id": "L09-S7",

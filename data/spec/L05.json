@@ -100,7 +100,12 @@
       "kode": "print(\"Halo, \" + \"Pyt\")",
       "pilihan": ["Halo, Pyt", "Halo,Pyt", "\"Halo, \" + \"Pyt\"", "Galat"],
       "jawaban": 0,
-      "umpanBalik": "`+` menyambung dua teks persis apa adanya, termasuk spasi di dalam tanda kutip."
+      "umpanBalik": "`+` menyambung dua teks persis apa adanya, termasuk spasi di dalam tanda kutip.",
+      "templat": {
+        "param": [{"x": "Hai", "y": "Mira"}, {"x": "Halo", "y": "Kai"}, {"x": "Selamat pagi", "y": "Rin"}],
+        "kode": "print(\"{x}, \" + \"{y}\")",
+        "pengecoh": [{"teks": "{x},{y}"}, {"teks": "\"{x}, \" + \"{y}\""}, {"teks": "Galat"}]
+      }
     },
     {
       "id": "L05-S2",
@@ -110,7 +115,13 @@
       "kode": "nama = \"Pyt\"\nprint(\"Halo, aku \" + nama)",
       "pilihan": ["Halo, aku Pyt", "Halo, aku nama", "Halo, akuPyt"],
       "jawaban": 0,
-      "umpanBalik": "`nama` tanpa tanda kutip diganti dengan isinya, yaitu Pyt."
+      "umpanBalik": "`nama` tanpa tanda kutip diganti dengan isinya, yaitu Pyt.",
+      "templat": {
+        "param": [{"s": "Hai,", "n": "Mira"}, {"s": "Halo,", "n": "Kai"}, {"s": "Selamat pagi,", "n": "Rin"}],
+        "kode": "nama = \"{n}\"\nprint(\"{s} \" + nama)",
+        "pengecoh": [{"teks": "{s} nama"}, {"teks": "{s}{n}"}],
+        "teks": {"bingkai": "Kali ini aku menyapa temanku.", "umpanBalik": "`nama` tanpa tanda kutip diganti dengan isinya, yaitu {n}."}
+      }
     },
     {
       "id": "L05-S3",
@@ -122,7 +133,13 @@
       "pilihan": ["+", "-", "*"],
       "jawaban": 0,
       "harapan": {"variabel": {"salam": "Halo, Pyt"}},
-      "umpanBalik": "Teks hanya bisa disambung dengan `+`. Tanda `-` dan `*` di antara dua teks menghasilkan `TypeError`."
+      "umpanBalik": "Teks hanya bisa disambung dengan `+`. Tanda `-` dan `*` di antara dua teks menghasilkan `TypeError`.",
+      "templat": {
+        "param": [{"s": "Hai,", "n": "Mira"}, {"s": "Halo,", "n": "Kai"}, {"s": "Selamat pagi,", "n": "Rin"}],
+        "kode": "nama = \"{n}\"\nsalam = \"{s} \" __ nama",
+        "pilihan": ["+", "-", "*"],
+        "teks": {"pertanyaan": "Agar `salam` berisi `{s} {n}`, isi dengan:"}
+      }
     },
     {
       "id": "L05-S4",
@@ -134,7 +151,12 @@
       "pilihan": ["Hai Pyt", "Hai Mira", "Hai nama"],
       "jawaban": 0,
       "verifikasi": {"ekspresi": "salam"},
-      "umpanBalik": "`salam` dibuat saat baris 2 berjalan. Mengganti `nama` sesudahnya tidak mengubah `salam`."
+      "umpanBalik": "`salam` dibuat saat baris 2 berjalan. Mengganti `nama` sesudahnya tidak mengubah `salam`.",
+      "templat": {
+        "param": [{"s": "Hai", "a": "Mira", "b": "Kai"}, {"s": "Halo", "a": "Kai", "b": "Rin"}, {"s": "Hai", "a": "Rin", "b": "Pyt"}],
+        "kode": "nama = \"{a}\"\nsalam = \"{s} \" + nama\nnama = \"{b}\"",
+        "pengecoh": [{"teks": "{s} {b}"}, {"teks": "{s} nama"}]
+      }
     },
     {
       "id": "L05-S5",
@@ -157,7 +179,13 @@
       "barisSalah": 3,
       "perbaikan": "nama = \"Pyt\"\nsalam = \"Halo, aku \" + nama\nprint(salam)",
       "harapan": {"keluaran": ["Halo, aku Pyt"]},
-      "umpanBalik": "`Salam` tidak sama dengan `salam`. Huruf besar dan kecil dibedakan, jadi muncul `NameError`."
+      "umpanBalik": "`Salam` tidak sama dengan `salam`. Huruf besar dan kecil dibedakan, jadi muncul `NameError`.",
+      "templat": {
+        "param": [{"v": "sapaan", "V": "Sapaan"}, {"v": "pesan", "V": "Pesan"}, {"v": "ucapan", "V": "Ucapan"}],
+        "kode": "nama = \"Pyt\"\n{v} = \"Halo, aku \" + nama\nprint({V})",
+        "perbaikan": "nama = \"Pyt\"\n{v} = \"Halo, aku \" + nama\nprint({v})",
+        "teks": {"umpanBalik": "`{V}` tidak sama dengan `{v}`. Huruf besar dan kecil dibedakan, jadi muncul `NameError`."}
+      }
     },
     {
       "id": "L05-S7",

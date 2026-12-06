@@ -245,7 +245,7 @@ class LapisanDataTest {
     @Test
     fun levelDisinkronkanKeRoomDenganETag() = runBlocking {
         u.masukSebagai()
-        u.jawab(200, DataUji.teksSpec("L02"))
+        u.jawab(200, DataUji.teksSpecServer("L02"))
         u.jawab(200, DataUji.teksJejak("L02"), "ETag" to "\"abc123\"")
         u.level.sinkronkan("L02")
         u.server.takeRequest()
@@ -254,7 +254,7 @@ class LapisanDataTest {
         assertEquals(DataUji.teksJejak("L02"), JejakTerkemas.buka(u.db.levelDao().jejak("L02")!!.isi))
 
         // Kedua kali: jejak tidak berubah (304), cache tetap.
-        u.jawab(200, DataUji.teksSpec("L02"))
+        u.jawab(200, DataUji.teksSpecServer("L02"))
         u.jawab(304)
         u.level.sinkronkan("L02")
         u.server.takeRequest()
@@ -285,7 +285,7 @@ class LapisanDataTest {
     @Test
     fun jejakGagalDiunduhSpesifikasiTidakDisimpan() = runBlocking {
         u.masukSebagai()
-        u.jawab(200, DataUji.teksSpec("L01"))
+        u.jawab(200, DataUji.teksSpecServer("L01"))
         u.jawab(500, "")
         assertTrue(runCatching { u.level.sinkronkan("L01") }.isFailure)
         assertNull(u.db.levelDao().level("L01"))

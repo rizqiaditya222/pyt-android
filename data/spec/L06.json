@@ -100,7 +100,13 @@
       "kode": "menyala = True\nif menyala:\n    print(\"Jalan!\")",
       "pilihan": ["Jalan!", "(tidak ada output)", "True"],
       "jawaban": 0,
-      "umpanBalik": "Kondisinya `True`, jadi baris yang menjorok di bawah `if` dijalankan."
+      "umpanBalik": "Kondisinya `True`, jadi baris yang menjorok di bawah `if` dijalankan.",
+      "templat": {
+        "param": [{"v": "terang", "s": "Maju!", "b": "Jalannya terang! Apa yang kukatakan?"}, {"v": "siap", "s": "Ayo!", "b": "Aku sudah siap! Apa yang kukatakan?"}, {"v": "aman", "s": "Lewat!", "b": "Jalannya aman! Apa yang kukatakan?"}],
+        "kode": "{v} = True\nif {v}:\n    print(\"{s}\")",
+        "pengecoh": [{"teks": "(tidak ada output)"}, {"teks": "True"}],
+        "teks": {"bingkai": "{b}"}
+      }
     },
     {
       "id": "L06-S3",
@@ -110,7 +116,13 @@
       "kode": "menyala = False\nif menyala:\n    print(\"Jalan!\")\nprint(\"Selesai\")",
       "pilihan": ["Selesai", "Jalan!\nSelesai", "Jalan!", "(tidak ada output)"],
       "jawaban": 0,
-      "umpanBalik": "Baris yang menjorok dilewati karena kondisinya `False`. Baris yang tidak menjorok tetap berjalan."
+      "umpanBalik": "Baris yang menjorok dilewati karena kondisinya `False`. Baris yang tidak menjorok tetap berjalan.",
+      "templat": {
+        "param": [{"v": "terang", "s": "Maju!", "t": "Diam", "b": "Jalannya gelap. Apa yang terjadi?"}, {"v": "siap", "s": "Ayo!", "t": "Tunggu", "b": "Aku belum siap. Apa yang terjadi?"}, {"v": "aman", "s": "Lewat!", "t": "Berhenti", "b": "Jalannya belum aman. Apa yang terjadi?"}],
+        "kode": "{v} = False\nif {v}:\n    print(\"{s}\")\nprint(\"{t}\")",
+        "pengecoh": [{"teks": "{s}\n{t}"}, {"teks": "{s}"}, {"teks": "(tidak ada output)"}],
+        "teks": {"bingkai": "{b}"}
+      }
     },
     {
       "id": "L06-S4",
@@ -122,7 +134,13 @@
       "pilihan": ["True", "False", "true"],
       "jawaban": 0,
       "harapan": {"aksi": ["jalan"]},
-      "umpanBalik": "`if` hanya menjalankan isinya bila kondisinya `True`."
+      "umpanBalik": "`if` hanya menjalankan isinya bila kondisinya `True`.",
+      "templat": {
+        "param": [{"v": "jalan_aman"}, {"v": "sudah_siap"}, {"v": "lampu_hijau"}],
+        "kode": "{v} = __\nif {v}:\n    pyt.jalan()",
+        "pilihan": ["True", "False", "true"],
+        "teks": {"bingkai": "Aku hanya berani jalan kalau `{v}` bernilai True."}
+      }
     },
     {
       "id": "L06-S5",
@@ -133,7 +151,12 @@
       "barisSalah": 3,
       "perbaikan": "menyala = True\nif menyala:\n    print(\"Jalan!\")",
       "harapan": {"keluaran": ["Jalan!"]},
-      "umpanBalik": "Isi `if` harus menjorok 4 spasi. Tanpa itu muncul `IndentationError`."
+      "umpanBalik": "Isi `if` harus menjorok 4 spasi. Tanpa itu muncul `IndentationError`.",
+      "templat": {
+        "param": [{"v": "terang", "s": "Maju!"}, {"v": "siap", "s": "Ayo!"}, {"v": "aman", "s": "Lewat!"}],
+        "kode": "{v} = True\nif {v}:\nprint(\"{s}\")",
+        "perbaikan": "{v} = True\nif {v}:\n    print(\"{s}\")"
+      }
     },
     {
       "id": "L06-S6",
@@ -144,7 +167,13 @@
       "barisSalah": 2,
       "perbaikan": "menyala = True\nif menyala:\n    pyt.jalan()",
       "harapan": {"aksi": ["jalan"]},
-      "umpanBalik": "`=` hanya untuk memberi nilai, bukan di dalam `if`. Cukup tulis `if menyala:`."
+      "umpanBalik": "`=` hanya untuk memberi nilai, bukan di dalam `if`. Cukup tulis `if menyala:`.",
+      "templat": {
+        "param": [{"v": "terang"}, {"v": "siap"}, {"v": "aman"}],
+        "kode": "{v} = True\nif {v} = True:\n    pyt.jalan()",
+        "perbaikan": "{v} = True\nif {v}:\n    pyt.jalan()",
+        "teks": {"bingkai": "Kondisinya True, tapi aku diam saja. Kenapa?", "umpanBalik": "`=` hanya untuk memberi nilai, bukan di dalam `if`. Cukup tulis `if {v}:`."}
+      }
     },
     {
       "id": "L06-S7",

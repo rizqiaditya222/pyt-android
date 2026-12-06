@@ -134,7 +134,12 @@
         "a + b"
       ],
       "jawaban": 0,
-      "umpanBalik": "`+` tidak menambah spasi. Teksnya langsung menempel."
+      "umpanBalik": "`+` tidak menambah spasi. Teksnya langsung menempel.",
+      "templat": {
+        "param": [{"x": "Hai", "y": "Mira"}, {"x": "Halo", "y": "Kai"}, {"x": "Ayo", "y": "Terbang"}],
+        "kode": "a = \"{x}\"\nb = \"{y}\"\nprint(a + b)",
+        "pengecoh": [{"teks": "{x} {y}"}, {"teks": "a + b"}]
+      }
     },
     {
       "id": "L04-S2",
@@ -163,7 +168,13 @@
           "Aku Pyt"
         ]
       },
-      "umpanBalik": "Tanpa tanda kutip, `nama` diganti isinya. `Nama` dengan huruf besar adalah variabel lain."
+      "umpanBalik": "Tanpa tanda kutip, `nama` diganti isinya. `Nama` dengan huruf besar adalah variabel lain.",
+      "templat": {
+        "param": [{"sapa": "Hai", "n": "Mira"}, {"sapa": "Halo", "n": "Kai"}, {"sapa": "Hai", "n": "Rin"}],
+        "kode": "nama = \"{n}\"\nprint(\"{sapa} \" + __)",
+        "pilihan": ["nama", "\"nama\"", "Nama"],
+        "teks": {"bingkai": "Aku mau menyapa {n}.", "pertanyaan": "Agar yang tampil `{sapa} {n}`, isi dengan:"}
+      }
     },
     {
       "id": "L04-S4",
@@ -181,7 +192,13 @@
       "verifikasi": {
         "ekspresi": "kata"
       },
-      "umpanBalik": "Isi lama `\"Ha\"` disambung dengan `\"lo\"`, lalu disimpan lagi ke `kata`."
+      "umpanBalik": "Isi lama `\"Ha\"` disambung dengan `\"lo\"`, lalu disimpan lagi ke `kata`.",
+      "templat": {
+        "param": [{"a": "Ter", "b": "bang"}, {"a": "Ce", "b": "rah"}, {"a": "Sa", "b": "pa"}],
+        "kode": "kata = \"{a}\"\nkata = kata + \"{b}\"",
+        "pengecoh": [{"teks": "{a}"}, {"teks": "{b}"}],
+        "teks": {"umpanBalik": "Isi lama `\"{a}\"` disambung dengan `\"{b}\"`, lalu disimpan lagi ke `kata`."}
+      }
     },
     {
       "id": "L04-S5",
@@ -196,7 +213,13 @@
           "Pyt Awan"
         ]
       },
-      "umpanBalik": "Tambahkan `\" \"` di antara kedua nama agar ada spasinya."
+      "umpanBalik": "Tambahkan `\" \"` di antara kedua nama agar ada spasinya.",
+      "templat": {
+        "param": [{"d": "Mira", "b": "Awan"}, {"d": "Kai", "b": "Bukit"}, {"d": "Rin", "b": "Tebing"}],
+        "kode": "depan = \"{d}\"\nbelakang = \"{b}\"\nprint(depan + belakang)",
+        "perbaikan": "depan = \"{d}\"\nbelakang = \"{b}\"\nprint(depan + \" \" + belakang)",
+        "teks": {"bingkai": "Nama temanku keluar menempel!"}
+      }
     },
     {
       "id": "L04-S6",
@@ -210,7 +233,13 @@
         "Hai nama"
       ],
       "jawaban": 0,
-      "umpanBalik": "`sapa` dibuat saat `nama` masih \"Pyt\". Mengganti `nama` sesudahnya tidak mengubah `sapa`."
+      "umpanBalik": "`sapa` dibuat saat `nama` masih \"Pyt\". Mengganti `nama` sesudahnya tidak mengubah `sapa`.",
+      "templat": {
+        "param": [{"a": "Mira", "b": "Kai"}, {"a": "Kai", "b": "Rin"}, {"a": "Rin", "b": "Pyt"}],
+        "kode": "nama = \"{a}\"\nsapa = \"Hai \" + nama\nnama = \"{b}\"\nprint(sapa)",
+        "pengecoh": [{"teks": "Hai {b}"}, {"teks": "Hai nama"}],
+        "teks": {"umpanBalik": "`sapa` dibuat saat `nama` masih \"{a}\". Mengganti `nama` sesudahnya tidak mengubah `sapa`."}
+      }
     },
     {
       "id": "L04-S7",

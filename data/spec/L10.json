@@ -112,7 +112,13 @@
       "kode": "print(7 > 5)",
       "pilihan": ["True", "False", "7"],
       "jawaban": 0,
-      "umpanBalik": "7 memang lebih besar dari 5."
+      "umpanBalik": "7 memang lebih besar dari 5.",
+      "templat": {
+        "param": [{"a": 3, "b": 8, "lain": "True", "ub": "3 tidak lebih besar dari 8."}, {"a": 9, "b": 4, "lain": "False", "ub": "9 memang lebih besar dari 4."}, {"a": 6, "b": 6, "lain": "True", "ub": "6 sama dengan 6, jadi tidak lebih besar."}],
+        "kode": "print({a} > {b})",
+        "pengecoh": [{"teks": "{lain}"}, {"teks": "{a}"}],
+        "teks": {"umpanBalik": "{ub}"}
+      }
     },
     {
       "id": "L10-S2",
@@ -131,7 +137,13 @@
       "kode": "angka = 3\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
       "pilihan": ["kiri", "kanan", "lurus"],
       "jawaban": 0,
-      "umpanBalik": "`3 < 5` bernilai `True`, jadi cabang pertama yang berjalan."
+      "umpanBalik": "`3 < 5` bernilai `True`, jadi cabang pertama yang berjalan.",
+      "templat": {
+        "param": [{"a": 2, "p1": "kanan", "p2": "lurus", "ub": "`2 < 5` bernilai `True`, jadi cabang pertama yang berjalan."}, {"a": 8, "p1": "kiri", "p2": "lurus", "ub": "`8 < 5` bernilai `False`, lalu `8 > 5` bernilai `True`, jadi cabang `elif` yang berjalan."}, {"a": 4, "p1": "kanan", "p2": "lurus", "ub": "`4 < 5` bernilai `True`, jadi cabang pertama yang berjalan."}],
+        "kode": "angka = {a}\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
+        "pengecoh": [{"teks": "{p1}"}, {"teks": "{p2}"}],
+        "teks": {"bingkai": "Papannya bertuliskan {a}. Jalan mana yang kupilih?", "umpanBalik": "{ub}"}
+      }
     },
     {
       "id": "L10-S4",
@@ -141,7 +153,13 @@
       "kode": "angka = 5\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
       "pilihan": ["lurus", "kiri", "kanan"],
       "jawaban": 0,
-      "umpanBalik": "5 tidak lebih kecil dan tidak lebih besar dari 5, jadi yang berjalan `else`."
+      "umpanBalik": "5 tidak lebih kecil dan tidak lebih besar dari 5, jadi yang berjalan `else`.",
+      "templat": {
+        "param": [{"a": 7}, {"a": 3}, {"a": 9}],
+        "kode": "angka = {a}\nif angka < {a}:\n    print(\"kiri\")\nelif angka > {a}:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
+        "pengecoh": [{"teks": "kiri"}, {"teks": "kanan"}],
+        "teks": {"bingkai": "Sekarang papannya {a}. Jalan mana yang kupilih?", "umpanBalik": "{a} tidak lebih kecil dan tidak lebih besar dari {a}, jadi yang berjalan `else`."}
+      }
     },
     {
       "id": "L10-S5",
@@ -152,7 +170,14 @@
       "tabel": {"jenis": "kondisi", "kolom": ["Kondisi", "Hasil"], "baris": [["angka < 5", "False"], ["angka > 5", null]]},
       "pilihan": ["True", "False"],
       "jawaban": 0,
-      "umpanBalik": "Cabang `elif` berjalan, jadi Pyt belok kanan."
+      "umpanBalik": "Cabang `elif` berjalan, jadi Pyt belok kanan.",
+      "templat": {
+        "param": [{"a": 6}, {"a": 8}, {"a": 9}],
+        "kode": "angka = {a}\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
+        "tabel": {"jenis": "kondisi", "kolom": ["Kondisi", "Hasil"], "baris": [["angka < 5"], ["angka > 5"]], "kosong": [1, 1]},
+        "pengecoh": [{"teks": "False"}],
+        "teks": {"bingkai": "Papannya {a}. Ayo periksa satu per satu."}
+      }
     },
     {
       "id": "L10-S6",
@@ -162,7 +187,13 @@
       "kode": "angka = 9\nif angka > 5:\n    print(\"besar\")\nelif angka > 8:\n    print(\"sangat besar\")",
       "pilihan": ["besar", "sangat besar", "besar\nsangat besar"],
       "jawaban": 0,
-      "umpanBalik": "Kedua kondisi `True`, tetapi setelah cabang pertama berjalan, sisanya dilewati."
+      "umpanBalik": "Kedua kondisi `True`, tetapi setelah cabang pertama berjalan, sisanya dilewati.",
+      "templat": {
+        "param": [{"a": 10, "b": 5, "c": 8}, {"a": 9, "b": 3, "c": 7}, {"a": 12, "b": 6, "c": 10}],
+        "kode": "angka = {a}\nif angka > {b}:\n    print(\"besar\")\nelif angka > {c}:\n    print(\"sangat besar\")",
+        "pengecoh": [{"teks": "sangat besar"}, {"teks": "besar\nsangat besar"}],
+        "teks": {"bingkai": "Angka {a} cocok untuk dua jalan. Mana yang kupilih?"}
+      }
     },
     {
       "id": "L10-S7",

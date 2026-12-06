@@ -7,6 +7,9 @@ import com.pyt.app.domain.model.Level
 import com.pyt.app.domain.model.Puzzle
 import com.pyt.app.domain.model.Susunan
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import java.io.File
@@ -31,6 +34,15 @@ object DataUji {
 
     fun teksSpec(id: String) = File(folderData, "spec/$id.json").readText()
     fun teksJejak(id: String) = File(folderData, "generated/$id.jejak.json").readText()
+
+    /** Bentuk `GET /level/:id` setelah seed: `templat` dibuang, varian digabung sebagai `varianSoal` (docs/06). */
+    fun teksSpecServer(id: String): String {
+        val spec = Json.parseToJsonElement(teksSpec(id)).jsonObject
+        val soal = JsonArray(spec.getValue("soal").jsonArray.map { s -> JsonObject(s.jsonObject - "templat") })
+        val varian = File(folderData, "generated/$id.varian.json").takeIf { it.exists() }
+            ?.let { Json.parseToJsonElement(it.readText()).jsonObject.getValue("soal") }
+        return JsonObject(spec + ("soal" to soal) + listOfNotNull(varian?.let { "varianSoal" to it })).toString()
+    }
 
     /** Level beserta variannya bila ada, seperti LevelAssetSource. */
     fun level(id: String): Level {

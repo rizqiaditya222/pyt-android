@@ -75,7 +75,12 @@
       "kode": "print(\"Halo\")",
       "pilihan": ["Halo", "\"Halo\"", "print Halo", "Galat"],
       "jawaban": 0,
-      "umpanBalik": "Tanda kutip hanya penanda teks, jadi tidak ikut tampil."
+      "umpanBalik": "Tanda kutip hanya penanda teks, jadi tidak ikut tampil.",
+      "templat": {
+        "param": [{"kata": "Hai"}, {"kata": "Cicit"}, {"kata": "Apa kabar"}],
+        "kode": "print(\"{kata}\")",
+        "pengecoh": [{"teks": "\"{kata}\""}, {"teks": "print {kata}"}, {"teks": "Galat"}]
+      }
     },
     {
       "id": "L01-S2",
@@ -94,7 +99,13 @@
       "kode": "nama = \"Pyt\"\nprint(nama)",
       "pilihan": ["Pyt", "nama", "\"Pyt\"", "NameError"],
       "jawaban": 0,
-      "umpanBalik": "Tanpa tanda kutip, `nama` dibaca sebagai variabel, jadi yang tampil isinya."
+      "umpanBalik": "Tanpa tanda kutip, `nama` dibaca sebagai variabel, jadi yang tampil isinya.",
+      "templat": {
+        "param": [{"n": "Mira"}, {"n": "Kai"}, {"n": "Rin"}],
+        "kode": "nama = \"{n}\"\nprint(nama)",
+        "pengecoh": [{"teks": "nama"}, {"teks": "\"{n}\""}, {"teks": "NameError"}],
+        "teks": {"bingkai": "Nama temanku sudah disimpan. Sekarang apa yang kusebut?"}
+      }
     },
     {
       "id": "L01-S4",
@@ -104,7 +115,13 @@
       "kode": "nama = \"Pyt\"\nprint(\"nama\")",
       "pilihan": ["nama", "Pyt", "\"nama\"", "NameError"],
       "jawaban": 0,
-      "umpanBalik": "Dengan tanda kutip, `\"nama\"` adalah teks biasa, bukan variabel."
+      "umpanBalik": "Dengan tanda kutip, `\"nama\"` adalah teks biasa, bukan variabel.",
+      "templat": {
+        "param": [{"v": "teman", "V": "Teman", "n": "Mira", "apa": "nama temanku"}, {"v": "warna", "V": "Warna", "n": "biru", "apa": "warna kesukaanku"}, {"v": "makanan", "V": "Makanan", "n": "apel", "apa": "makanan kesukaanku"}],
+        "kode": "{v} = \"{n}\"\nprint(\"{v}\")",
+        "pengecoh": [{"teks": "{n}"}, {"teks": "\"{v}\""}, {"teks": "NameError"}],
+        "teks": {"umpanBalik": "Dengan tanda kutip, `\"{v}\"` adalah teks biasa, bukan variabel."}
+      }
     },
     {
       "id": "L01-S5",
@@ -116,7 +133,13 @@
       "pilihan": ["nama", "\"nama\"", "Nama"],
       "jawaban": 0,
       "harapan": {"keluaran": ["Pyt"]},
-      "umpanBalik": "`Nama` dan `nama` berbeda bagi Python, jadi `Nama` menghasilkan `NameError`."
+      "umpanBalik": "`Nama` dan `nama` berbeda bagi Python, jadi `Nama` menghasilkan `NameError`.",
+      "templat": {
+        "param": [{"v": "teman", "V": "Teman", "n": "Mira", "apa": "nama temanku"}, {"v": "warna", "V": "Warna", "n": "biru", "apa": "warna kesukaanku"}, {"v": "makanan", "V": "Makanan", "n": "apel", "apa": "makanan kesukaanku"}],
+        "kode": "{v} = \"{n}\"\nprint(__)",
+        "pilihan": ["{v}", "\"{v}\"", "{V}"],
+        "teks": {"bingkai": "Bantu aku menyebut {apa}!", "pertanyaan": "Agar yang tampil `{n}`, isi dengan:", "umpanBalik": "`{V}` dan `{v}` berbeda bagi Python, jadi `{V}` menghasilkan `NameError`."}
+      }
     },
     {
       "id": "L01-S6",
@@ -127,7 +150,13 @@
       "barisSalah": 1,
       "perbaikan": "nama = \"Pyt\"\nprint(nama)",
       "harapan": {"keluaran": ["Pyt"]},
-      "umpanBalik": "Python membaca dari atas. Variabel dipakai sebelum dibuat, jadi muncul `NameError`. Tukar urutan kedua baris."
+      "umpanBalik": "Python membaca dari atas. Variabel dipakai sebelum dibuat, jadi muncul `NameError`. Tukar urutan kedua baris.",
+      "templat": {
+        "param": [{"v": "teman", "V": "Teman", "n": "Mira", "apa": "nama temanku"}, {"v": "warna", "V": "Warna", "n": "biru", "apa": "warna kesukaanku"}, {"v": "makanan", "V": "Makanan", "n": "apel", "apa": "makanan kesukaanku"}],
+        "kode": "print({v})\n{v} = \"{n}\"",
+        "perbaikan": "{v} = \"{n}\"\nprint({v})",
+        "teks": {"bingkai": "Aku bingung, kenapa {apa} tidak keluar?"}
+      }
     },
     {
       "id": "L01-S7",
