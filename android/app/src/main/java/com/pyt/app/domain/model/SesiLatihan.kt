@@ -13,6 +13,8 @@ data class PercobaanSoal(
     val waktuMs: Long,
     /** Lama soal tampil sampai diperiksa. */
     val durasiMs: Long,
+    /** Varian soal yang dijawab (0 = soal asli, docs/05 §Varian soal). */
+    val varian: Int = 0,
 )
 
 enum class StatusSoal {

@@ -144,7 +144,7 @@ class LatihanRepositoryImpl @Inject constructor(
     }
 }
 
-private fun RefSoalDto.keDomain() = RefSoal(levelId, soalId)
+private fun RefSoalDto.keDomain() = RefSoal(levelId, soalId, varian)
 
 internal fun HasilSesiDto.keDomain(): HasilSesi {
     val xp = xpDidapat?.let { total ->

@@ -128,6 +128,7 @@ abstract class PemutarSoalViewModel(
         private set
     private var jejak: Map<String, JejakLatihan> = emptyMap()
     private var peragaanSoal: Map<String, PeragaanSoal> = emptyMap()
+    private var varianSoal: Map<String, Int> = emptyMap()
     private val susunLangkah = SusunLangkahPeragaan()
     private var jobPeragaan: Job? = null
     private var mulaiSoalMs = 0L
@@ -137,16 +138,19 @@ abstract class PemutarSoalViewModel(
     val state: StateFlow<LatihanUiState> = _state.asStateFlow()
 
     /**
-     * Mulai antrean dengan [soal]; [jejak] = jejak susun blok latihan per id soal,
-     * [peragaan] = jejak peragaan soal berkode per id soal.
+     * Mulai antrean dengan [soal] (sudah dalam variannya); [jejak] = jejak susun blok latihan per id soal,
+     * [peragaan] = jejak peragaan soal berkode per id soal (untuk varian yang sama), [varian] = nomor varian
+     * per id soal yang ikut dicatat di [PercobaanSoal] (tanpa entri = soal asli).
      */
     protected fun mulai(
         soal: List<SoalLatihan>,
         jejak: Map<String, JejakLatihan>,
         peragaan: Map<String, PeragaanSoal> = emptyMap(),
+        varian: Map<String, Int> = emptyMap(),
     ) {
         this.jejak = jejak
         this.peragaanSoal = peragaan
+        this.varianSoal = varian
         sesi = SesiLatihan(soal)
         tampilkanSoal()
     }
@@ -249,7 +253,7 @@ abstract class PemutarSoalViewModel(
                 adaPerbaikan = programPeragaan(baru, perbaikan = true) != null,
             )
         }
-        catat(soal, PercobaanSoal(soal.id, p.teksJawaban, p.benar, sekarang, sekarang - mulaiSoalMs))
+        catat(soal, PercobaanSoal(soal.id, p.teksJawaban, p.benar, sekarang, sekarang - mulaiSoalMs, varianSoal[soal.id] ?: 0))
     }
 
     /** Lanjut dari lembar umpan balik. Saat masuk putaran ulang pertama kali, tampilkan layar soal ulang. */

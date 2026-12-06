@@ -73,6 +73,8 @@ data class JawabanSoalDto(
     /** ISO 8601 UTC. */
     val waktu: String,
     val durasiMs: Long,
+    /** Varian soal (docs/06); 0 = soal asli. */
+    val varian: Int = 0,
 )
 
 @Serializable
@@ -194,7 +196,7 @@ data class IsiGalatDto(val kode: String, val pesan: String = "")
 // Review, Tantangan Harian (M12), Peringkat (M13).
 
 @Serializable
-data class RefSoalDto(val levelId: String, val soalId: String)
+data class RefSoalDto(val levelId: String, val soalId: String, val varian: Int = 0)
 
 @Serializable
 data class KekuatanBabDto(val bab: Int, val akurasi: Int, val kekuatan: String, val segmen: Int)

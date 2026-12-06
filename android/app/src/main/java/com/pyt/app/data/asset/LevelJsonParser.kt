@@ -22,6 +22,7 @@ import com.pyt.app.domain.model.Soal
 import com.pyt.app.domain.model.SoalBenarSalah
 import com.pyt.app.domain.model.SoalCariBug
 import com.pyt.app.domain.model.SoalIsiRumpang
+import com.pyt.app.domain.model.SoalLatihan
 import com.pyt.app.domain.model.SoalLacakVariabel
 import com.pyt.app.domain.model.SoalMisi
 import com.pyt.app.domain.model.SoalSusunBlok
@@ -56,6 +57,9 @@ class LevelJsonParser @Inject constructor() {
     fun level(teks: String): Level = json.decodeFromString<LevelDto>(teks).keDomain()
 
     fun jejakLevel(teks: String): JejakLevel = json.decodeFromString<JejakLevelDto>(teks).keDomain()
+
+    /** Isi <level>.varian.json: id soal -> varian 1..n. */
+    fun varian(teks: String): Map<String, List<SoalLatihan>> = json.decodeFromString<VarianLevelDto>(teks).soal.keDomain()
 }
 
 // ---- DTO: nama field mengikuti JSON ----
@@ -71,7 +75,13 @@ private data class LevelDto(
     val adeganPenutup: List<AdeganDto> = emptyList(),
     val puzzle: List<PuzzleDto>,
     val soal: List<SoalDto> = emptyList(),
+    /** Dari server: varian digabung ke spesifikasi oleh seed (docs/05 §Varian soal). */
+    val varianSoal: Map<String, List<SoalDto>> = emptyMap(),
 )
+
+/** data/generated/<level>.varian.json (keluaran tools/varian_soal), dibundel di assets. */
+@Serializable
+private data class VarianLevelDto(val level: String, val soal: Map<String, List<SoalDto>>)
 
 // Field `harapan` dan `verifikasi` hanya untuk tools/verifikasi_soal, jadi diabaikan di sini.
 @Serializable
@@ -310,7 +320,11 @@ private fun LevelDto.keDomain() = Level(
     adeganPenutup = adeganPenutup.map { Adegan(it.pembicara, it.teks) },
     puzzle = puzzle.map { it.keDomain() },
     soal = soal.map { it.keDomain() },
+    varianSoal = varianSoal.keDomain(),
 )
+
+private fun Map<String, List<SoalDto>>.keDomain(): Map<String, List<SoalLatihan>> =
+    mapValues { (_, daftar) -> daftar.map { it.keDomain() as SoalLatihan } }
 
 private fun SoalDto.keDomain(): Soal = when (this) {
     is SoalMisiDto -> SoalMisi(id, puzzle)

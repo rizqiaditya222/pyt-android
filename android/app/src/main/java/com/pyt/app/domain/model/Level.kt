@@ -12,7 +12,16 @@ data class Level(
     val puzzle: List<Puzzle>,
     /** Tujuh soal berurutan (S1–S6 latihan, S7 misi). Kosong untuk level yang belum punya soal latihan. */
     val soal: List<Soal> = emptyList(),
+    /**
+     * Varian soal latihan per id soal (docs/05 §Varian soal). Elemen ke-i = varian i+1; varian 0 = soal asli
+     * di [soal]. Setiap varian ber-id sama dengan soal aslinya.
+     */
+    val varianSoal: Map<String, List<SoalLatihan>> = emptyMap(),
 ) {
+    /** Soal [id] dalam varian [varian], atau null bila varian itu tidak ada. */
+    fun soalVarian(id: String, varian: Int): SoalLatihan? =
+        if (varian == 0) soal.filterIsInstance<SoalLatihan>().firstOrNull { it.id == id } else varianSoal[id]?.getOrNull(varian - 1)
+
     /** Jumlah soal yang dimainkan: tujuh untuk level bersoal latihan, selain itu jumlah puzzle. */
     val jumlahSoal: Int get() = soal.size.takeIf { it > 0 } ?: puzzle.size
 }

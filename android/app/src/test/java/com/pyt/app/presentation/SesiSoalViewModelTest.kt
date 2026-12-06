@@ -158,6 +158,17 @@ class SesiSoalViewModelTest {
     }
 
     @Test
+    fun varian_dari_server_dipakai_dan_ikut_terkirim_varian_tak_dikenal_jadi_soal_asli() = runTest(dispatcher) {
+        val repo = LatihanPalsu(listOf(RefSoal("L12", "L12-S1", 2), RefSoal("L01", "L01-S1", 3)))
+        val vm = buat(repo, JenisSesi.REVIEW)
+        assertEquals(DataUji.level("L12").varianSoal.getValue("L12-S1")[1], vm.ui.value.latihan.soal)
+        jawab(vm, benar = true)
+        assertEquals(DataUji.level("L01").soal.first(), vm.ui.value.latihan.soal)
+        jawab(vm, benar = true)
+        assertEquals(listOf(2, 0), repo.kiriman.single().second.map { it.varian })
+    }
+
+    @Test
     fun soal_salah_diulang_tanpa_layar_soal_ulang_dan_semua_jawaban_terkirim() = runTest(dispatcher) {
         val repo = LatihanPalsu(campuran.take(2))
         val vm = buat(repo, JenisSesi.REVIEW)

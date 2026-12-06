@@ -32,7 +32,12 @@ object DataUji {
     fun teksSpec(id: String) = File(folderData, "spec/$id.json").readText()
     fun teksJejak(id: String) = File(folderData, "generated/$id.jejak.json").readText()
 
-    fun level(id: String): Level = parser.level(teksSpec(id))
+    /** Level beserta variannya bila ada, seperti LevelAssetSource. */
+    fun level(id: String): Level {
+        val level = parser.level(teksSpec(id))
+        val varian = File(folderData, "generated/$id.varian.json").takeIf { it.exists() } ?: return level
+        return level.copy(varianSoal = parser.varian(varian.readText()))
+    }
     fun jejak(id: String): JejakLevel = parser.jejakLevel(teksJejak(id))
 
     /** Peta kunci susunan -> id jejak, dibaca langsung dari JSON tanpa lewat parser aplikasi. */

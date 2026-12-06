@@ -23,7 +23,12 @@ class SalinLevelTest {
         listOf(
             File(folderData, "spec/$id.json"),
             File(folderData, "generated/$id.jejak.json"),
-        )
+        ) + listOf(File(folderData, "generated/$id.varian.json")).filter { it.exists() }
+    }
+
+    @Test
+    fun varian_soal_ikut_dibundel() {
+        assertTrue(File(folderAsset, "L12.varian.json").exists())
     }
 
     @Test

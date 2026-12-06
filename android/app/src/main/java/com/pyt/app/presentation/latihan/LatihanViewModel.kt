@@ -5,12 +5,14 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.pyt.app.domain.model.PercobaanSoal
 import com.pyt.app.domain.model.SoalLatihan
+import com.pyt.app.domain.model.StatusLevel
 import com.pyt.app.domain.repository.LevelRepository
 import com.pyt.app.domain.repository.ProgresRepository
 import com.pyt.app.domain.usecase.NilaiJawaban
 import com.pyt.app.presentation.navigation.Rute
 import com.pyt.app.presentation.peragaan.RiveKontrak
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -39,14 +41,23 @@ class LatihanViewModel @Inject constructor(
         viewModelScope.launch {
             runCatching {
                 val level = levelRepo.level(levelId)
-                level to levelRepo.jejak(levelId)
-            }.onSuccess { (level, jejak) ->
-                val latihan = level.soal.filterIsInstance<SoalLatihan>()
+                Triple(level, levelRepo.jejak(levelId), progres.status.first()[levelId] == StatusLevel.SELESAI)
+            }.onSuccess { (level, jejak, diulang) ->
+                val asli = level.soal.filterIsInstance<SoalLatihan>()
                 _state.update { it.copy(jumlahSoal = level.soal.size) }
-                if (latihan.isEmpty()) {
+                if (asli.isEmpty()) {
                     _state.update { it.copy(keMisi = true) }
                 } else {
-                    mulai(latihan, jejak.latihan, jejak.peragaanSoal.mapNotNull { (id, v) -> v.firstOrNull()?.let { id to it } }.toMap())
+                    // Main pertama memakai soal asli; level yang diulang memakai varian acak bila ada (docs/05 §Varian soal).
+                    val varian = asli.associate { s ->
+                        val n = level.varianSoal[s.id]?.size ?: 0
+                        s.id to if (diulang && n > 0) 1 + acak.nextInt(n) else 0
+                    }
+                    val latihan = asli.map { s -> level.soalVarian(s.id, varian.getValue(s.id)) ?: s }
+                    val peragaan = asli.mapNotNull { s ->
+                        jejak.peragaanSoal[s.id]?.getOrNull(varian.getValue(s.id))?.let { s.id to it }
+                    }.toMap()
+                    mulai(latihan, jejak.latihan, peragaan, varian.filterValues { it > 0 })
                 }
             }.onFailure { e ->
                 Log.e(TAG, "Gagal memuat $levelId", e)

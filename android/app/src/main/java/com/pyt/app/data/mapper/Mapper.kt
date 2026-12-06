@@ -34,6 +34,7 @@ fun PercobaanSoal.keDto() = JawabanSoalDto(
     benar = benar,
     waktu = waktuIso(waktuMs),
     durasiMs = durasiMs,
+    varian = varian,
 )
 
 fun Percobaan.keDto() = PercobaanDto(

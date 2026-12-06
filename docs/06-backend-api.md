@@ -67,6 +67,8 @@ Sandi salah untuk email yang sudah ada → 401 `SANDI_SALAH`. Sandi kurang dari 
 }
 ```
 
+`jawabanSoal[].varian` (opsional, bawaan 0, 2026-12-06): nomor varian soal yang dijawab (docs/05 §Varian soal). 0 = soal asli, n = `spesifikasi.varianSoal[soalId][n-1]`. Server menilai ulang terhadap varian itu dan menolak varian yang tidak ada (422 `HASIL_TIDAK_SAH`). Field yang sama berlaku untuk `POST /review/hasil` dan `POST /tantangan/hasil`. `GET /review` dan `GET /tantangan` mengembalikan `soal: [{levelId, soalId, varian}]`: varian Review diundi setiap permintaan, varian Tantangan tetap untuk pengguna dan tanggal yang sama (benih `pengguna|tanggal|soalId`), jadi `tantangan_harian` tidak perlu kolom baru. `GET /level/:id` membawa `varianSoal` bila level punya varian; `templat` tidak dikirim.
+
 `jawaban` ditulis dalam bentuk yang bisa dinilai ulang server: teks pilihan (tebak output, isi rumpang, lacak variabel), `true`/`false` (benar/salah), nomor baris mulai dari 1 (cari bug), atau kunci susunan (susun blok, dicocokkan ke `latihan` di berkas jejak). Server menghitung ulang `benar` dari spesifikasi level dan menolak kiriman bila berbeda. Kelengkapan tidak diwajibkan, agar antrean dari versi aplikasi lama tetap diterima.
 
 Bila `selesai`, server menandai level SELESAI dan membuka level berikutnya (TERBUKA). Server memeriksa bahwa percobaan terakhir untuk setiap puzzle berhasil, dengan mencocokkan kunci susunannya ke jejak BENAR. Permintaan dengan `idKlien` yang sama tidak diproses dua kali.
@@ -83,7 +85,7 @@ Bila `selesai`, server menandai level SELESAI dan membuka level berikutnya (TERB
 | `progres_level` | `pengguna_id`, `level_id`, `status` (TERBUKA/SELESAI), `selesai_pada` |
 | `percobaan` | `pengguna_id`, `puzzle_id`, `kunci_susunan`, `hasil`, `petunjuk_dipakai`, `waktu` |
 | `kiriman_hasil` | `id_klien` unik, `pengguna_id`, `diterima_pada` |
-| `percobaan_soal` | `pengguna_id`, `level_id`, `soal_id`, `jawaban`, `benar`, `waktu`, `durasi_ms`, `id_klien` (migrasi 002, M8). Juga dipakai sebagai riwayat soal untuk Review (M12) |
+| `percobaan_soal` | `pengguna_id`, `level_id`, `soal_id`, `jawaban`, `benar`, `waktu`, `durasi_ms`, `id_klien` (migrasi 002, M8), `varian` (migrasi 009, bawaan 0). Juga dipakai sebagai riwayat soal untuk Review (M12); statistik tetap per `soal_id` dasar |
 | `pengguna` (migrasi 003) | tambahan `zona_waktu` (IANA, bawaan `Asia/Jakarta`) dan `target_harian` (10/20/30/50, bawaan 20) |
 | `xp_log` | `pengguna_id`, `sumber`, `jumlah`, `waktu`, `tanggal` (hari lokal saat XP didapat), `level_id`, `id_klien`. Unik per (`id_klien`, `sumber`) dan satu `TARGET_HARIAN` per pengguna per tanggal |
 | `lencana_pengguna` | `pengguna_id` + `kode` (kunci), `waktu`, `id_klien` |

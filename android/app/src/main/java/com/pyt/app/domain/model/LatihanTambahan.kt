@@ -3,7 +3,8 @@ package com.pyt.app.domain.model
 import java.time.LocalDate
 
 /** Satu soal latihan dari level mana pun (Review dan Tantangan Harian, docs/08 M12). */
-data class RefSoal(val levelId: String, val soalId: String)
+/** Soal sesi Review/Tantangan. [varian] dipilih server (docs/06), 0 = soal asli. */
+data class RefSoal(val levelId: String, val soalId: String, val varian: Int = 0)
 
 /** Kekuatan per bab di layar Review (mockup 08): label dan 1–4 segmen. */
 enum class Kekuatan { KUAT, SEDANG, PERLU_LATIHAN }

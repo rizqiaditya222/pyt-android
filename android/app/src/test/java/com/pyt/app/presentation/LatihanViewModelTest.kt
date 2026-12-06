@@ -325,6 +325,32 @@ class LatihanViewModelTest {
     }
 
     @Test
+    fun main_pertama_memakai_soal_asli_dan_level_yang_diulang_memakai_varian() = runTest(dispatcher) {
+        val level = DataUji.level("L12")
+        val asli = level.soal.first() as SoalTebakOutput
+        val pertama = buat("L12")
+        assertEquals(asli, pertama.state.value.soal)
+        jawab(pertama, benar = true)
+        assertEquals(0, progres.percobaanSoal("L12").last().varian)
+
+        progres.selesaikanLevel("L12")
+        progres.mulaiLevel("L12")
+        val ulang = buat("L12")
+        val soal = ulang.state.value.soal as SoalTebakOutput
+        val varian = level.varianSoal.getValue("L12-S1").indexOf(soal) + 1
+        assertTrue("S1 harus salah satu varian", varian >= 1)
+        assertEquals(asli.id, soal.id)
+        jawab(ulang, benar = true)
+        assertEquals(varian, progres.percobaanSoal("L12").last().varian)
+        // Peragaan memakai jejak varian yang sama.
+        ulang.lihatPeragaan()
+        advanceUntilIdle()
+        assertEquals(soal.kode.trimEnd('\n').lines(), ulang.state.value.kodePeragaan)
+        val keluaran = DataUji.jejak("L12").peragaanSoal.getValue("L12-S1")[varian].utama.keluaran
+        assertEquals(soal.pilihan[soal.jawaban], keluaran.joinToString(BARIS_BARU))
+    }
+
+    @Test
     fun pembuka_memulai_level_dan_menuju_latihan() = runTest(dispatcher) {
         val vm = PembukaViewModel(SavedStateHandle(mapOf(Rute.ARG_LEVEL to "L11")), LevelPalsu, progres)
         runCurrent()
@@ -349,3 +375,5 @@ class LatihanViewModelTest {
         }
     }
 }
+
+private const val BARIS_BARU = "\n"

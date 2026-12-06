@@ -102,11 +102,16 @@ class SesiSoalViewModel @Inject constructor(
                 val soal = mutableListOf<SoalLatihan>()
                 val jejak = mutableMapOf<String, JejakLatihan>()
                 val peragaan = mutableMapOf<String, PeragaanSoal>()
+                val varian = mutableMapOf<String, Int>()
                 for (r in ref) {
-                    val s = levelRepo.level(r.levelId).soal.filterIsInstance<SoalLatihan>().firstOrNull { it.id == r.soalId } ?: continue
+                    val level = levelRepo.level(r.levelId)
+                    // Varian pilihan server; bila belum ada di data perangkat (cache lama), pakai soal asli.
+                    val v = r.varian.takeIf { level.soalVarian(r.soalId, it) != null } ?: 0
+                    val s = level.soalVarian(r.soalId, v) ?: continue
                     val jl = levelRepo.jejak(r.levelId)
                     if (s is SoalSusunBlok) jl.latihan[s.id]?.let { jejak[s.id] = it }
-                    jl.peragaanSoal[s.id]?.firstOrNull()?.let { peragaan[s.id] = it }
+                    jl.peragaanSoal[s.id]?.getOrNull(v)?.let { peragaan[s.id] = it }
+                    if (v > 0) varian[s.id] = v
                     levelSoal[s.id] = r.levelId
                     soal += s
                 }
@@ -116,7 +121,7 @@ class SesiSoalViewModel @Inject constructor(
                 }
                 _state.update { it.copy(jumlahSoal = soal.size) }
                 _sesi.update { it.copy(tahap = TahapSesi.MAIN, jumlahSoal = soal.size) }
-                mulai(soal, jejak, peragaan)
+                mulai(soal, jejak, peragaan, varian)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

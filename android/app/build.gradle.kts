@@ -110,6 +110,8 @@ val salinLevel = tasks.register<SalinLevelTask>("salinLevel") {
     levelTerbundel.forEach { id ->
         sumber.from(folderData.file("spec/$id.json"))
         sumber.from(folderData.file("generated/$id.jejak.json"))
+        // Varian soal (tools/varian_soal) hanya ada untuk level bertemplat.
+        sumber.from(folderData.dir("generated").asFileTree.matching { include("$id.varian.json") })
     }
     kamus.from(folderData.dir("kamus").asFileTree.matching { include("*.json") })
 }
