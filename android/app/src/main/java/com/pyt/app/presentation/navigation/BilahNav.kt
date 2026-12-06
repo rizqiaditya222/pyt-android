@@ -1,5 +1,6 @@
 package com.pyt.app.presentation.navigation
 
+import com.pyt.app.presentation.gamifikasi.pilihBersuara
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
@@ -12,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -72,7 +72,7 @@ fun BilahNav(aktif: Tab, onPilih: (Tab) -> Unit) {
             val dipilih = t == aktif
             Column(
                 Modifier.clip(PytBentuk.r16)
-                    .selectable(dipilih, role = Role.Tab, interactionSource = null, indication = null) { onPilih(t) }
+                    .pilihBersuara(dipilih, role = Role.Tab) { onPilih(t) }
                     .then(if (dipilih) Modifier.background(PytWarna.jenisBiruLatar) else Modifier)
                     .defaultMinSize(minWidth = 52.dp, minHeight = 48.dp)
                     .padding(horizontal = 10.dp, vertical = 6.dp),

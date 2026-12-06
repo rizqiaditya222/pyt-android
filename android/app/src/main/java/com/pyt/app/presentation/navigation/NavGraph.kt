@@ -24,6 +24,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.pyt.app.R
+import com.pyt.app.presentation.beranda.BeriMakanScreen
 import com.pyt.app.presentation.beranda.BerandaScreen
 import com.pyt.app.presentation.cerita.CeritaScreen
 import com.pyt.app.presentation.gamifikasi.LocalTampilan
@@ -38,6 +39,7 @@ import com.pyt.app.presentation.misi.MisiScreen
 import com.pyt.app.presentation.onboarding.OnboardingScreen
 import com.pyt.app.presentation.pembuka.PembukaScreen
 import com.pyt.app.presentation.pembuka.TujuanPembuka
+import com.pyt.app.presentation.materi.MateriScreen
 import com.pyt.app.presentation.pengaturan.PengaturanScreen
 import com.pyt.app.presentation.peta.PetaScreen
 import com.pyt.app.presentation.profil.ProfilScreen
@@ -114,10 +116,11 @@ fun NavGraph(sesi: SesiViewModel = hiltViewModel(), tampilanVm: TampilanViewMode
                             keReview = { nav.keTab(Tab.LATIHAN) },
                             keTantangan = { nav.navigate(Rute.Tantangan) },
                             keKamus = { nav.navigate(Rute.Kamus) },
+                            keBeriMakan = { nav.navigate(Rute.BeriMakan) },
                         )
                     }
                     composable<Rute.Peta> {
-                        PetaScreen(keMisi = { nav.navigate(Rute.Pembuka(it)) }, keProfil = { nav.keTab(Tab.PROFIL) })
+                        PetaScreen(keMisi = { nav.navigate(Rute.Pembuka(it)) })
                     }
                     composable<Rute.LatihanTab> {
                         ReviewScreen(mulai = { bab -> nav.navigate(Rute.SesiSoal(JenisSesi.REVIEW.name, bab = bab)) })
@@ -128,6 +131,7 @@ fun NavGraph(sesi: SesiViewModel = hiltViewModel(), tampilanVm: TampilanViewMode
                     }
                     composable<Rute.Lencana> { LencanaScreen(kembali = { nav.popBackStack() }) }
                     composable<Rute.Pengaturan> { PengaturanScreen(kembali = { nav.popBackStack() }) }
+                    composable<Rute.BeriMakan> { BeriMakanScreen(kembali = { nav.popBackStack() }) }
 
                     // M12: Tantangan Harian, Kamus, dan sesi soal Review/Tantangan.
                     composable<Rute.Tantangan> {
@@ -147,12 +151,22 @@ fun NavGraph(sesi: SesiViewModel = hiltViewModel(), tampilanVm: TampilanViewMode
                     }
                     composable<Rute.SesiSoal> { SesiSoalScreen(tutup = { nav.popBackStack() }) }
 
-                    // Satu level: Pembuka → Latihan → Misi → Puzzle → Sesi Selesai
+                    // Satu level: Pembuka → Materi → Latihan → Misi → Puzzle → Sesi Selesai
                     composable<Rute.Pembuka> {
                         PembukaScreen(
                             keTujuan = { levelId, tujuan ->
-                                val ke: Rute = if (tujuan == TujuanPembuka.LATIHAN) Rute.Latihan(levelId) else Rute.Misi(levelId)
-                                nav.navigate(ke) { popUpTo<Rute.Pembuka> { inclusive = true } }
+                                nav.navigate(Rute.Materi(levelId, keMisi = tujuan == TujuanPembuka.MISI)) {
+                                    popUpTo<Rute.Pembuka> { inclusive = true }
+                                }
+                            },
+                            tutup = { nav.keAkar() },
+                        )
+                    }
+                    composable<Rute.Materi> {
+                        MateriScreen(
+                            keSoal = { levelId, keMisi ->
+                                val ke: Rute = if (keMisi) Rute.Misi(levelId) else Rute.Latihan(levelId)
+                                nav.navigate(ke) { popUpTo<Rute.Materi> { inclusive = true } }
                             },
                             tutup = { nav.keAkar() },
                         )

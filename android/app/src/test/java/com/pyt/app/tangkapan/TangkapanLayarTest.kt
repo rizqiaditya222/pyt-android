@@ -62,7 +62,7 @@ class TangkapanLayarTest {
         blok.forEach { papan = papan.taruh(it) }
         return PuzzleUiState(
             mode = ModePuzzle.MENYUSUN, levelUrutan = 1, nomorSoal = 1, jumlahSoal = 1,
-            instruksi = l01.instruksi, papan = papan, petunjuk = l01.petunjuk,
+            instruksi = l01.instruksi, teksMisi = l01.misi.teks, papan = papan, petunjuk = l01.petunjuk,
         ).ubah()
     }
 

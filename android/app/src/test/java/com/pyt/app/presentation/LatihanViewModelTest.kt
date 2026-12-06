@@ -98,7 +98,7 @@ class LatihanViewModelTest {
 
     @Test
     fun semua_benar_langsung_ke_misi_dan_jawaban_tercatat() = runTest(dispatcher) {
-        val vm = buat("L04")
+        val vm = buat("L06")
         val urutan = mutableListOf<String>()
         repeat(6) {
             urutan += vm.state.value.soal!!.id
@@ -106,16 +106,16 @@ class LatihanViewModelTest {
             vm.lanjut()
             runCurrent()
         }
-        assertEquals((1..6).map { "L04-S$it" }, urutan)
+        assertEquals((1..6).map { "L06-S$it" }, urutan)
         assertTrue(vm.state.value.keMisi)
-        val catatan = progres.percobaanSoal("L04")
+        val catatan = progres.percobaanSoal("L06")
         assertEquals(6, catatan.size)
         assertTrue(catatan.all { it.benar && it.durasiMs == 3_000L })
     }
 
     @Test
     fun soal_salah_diulang_setelah_layar_soal_ulang_sampai_benar() = runTest(dispatcher) {
-        val vm = buat("L04")
+        val vm = buat("L06")
         jawab(vm, benar = false) // S1 salah
         assertEquals(StatusSegmen.SALAH, vm.state.value.segmen[0])
         vm.lanjut(); runCurrent()
@@ -128,18 +128,18 @@ class LatihanViewModelTest {
         assertFalse(vm.state.value.keMisi)
 
         vm.cobaLagi(); runCurrent()
-        assertEquals("L04-S1", vm.state.value.soal!!.id)
+        assertEquals("L06-S1", vm.state.value.soal!!.id)
         assertTrue(vm.state.value.mengulang)
         assertEquals(StatusSegmen.AKTIF, vm.state.value.segmen[0])
 
         // Salah lagi: diulang lagi tanpa layar soal ulang kedua.
         jawab(vm, benar = false); vm.lanjut(); runCurrent()
         assertNull(vm.state.value.ulang)
-        assertEquals("L04-S1", vm.state.value.soal!!.id)
+        assertEquals("L06-S1", vm.state.value.soal!!.id)
 
         jawab(vm, benar = true); vm.lanjut(); runCurrent()
         assertTrue(vm.state.value.keMisi)
-        assertEquals(listOf(false, true, true, true, true, true, false, true), progres.percobaanSoal("L04").map { it.benar })
+        assertEquals(listOf(false, true, true, true, true, true, false, true), progres.percobaanSoal("L06").map { it.benar })
     }
 
     @Test
@@ -158,7 +158,7 @@ class LatihanViewModelTest {
 
     @Test
     fun susun_blok_dan_lacak_variabel_l08_dinilai_dari_jejak_dan_kunci() = runTest(dispatcher) {
-        val vm = buat("L08")
+        val vm = buat("L12")
         repeat(6) {
             val soal = vm.state.value.soal!!
             if (soal is SoalSusunBlok) {
@@ -175,14 +175,14 @@ class LatihanViewModelTest {
         assertTrue(vm.state.value.papan!!.baris.all { it == null })
         jawab(vm, benar = true)
         assertEquals(susun.target.keluaran, vm.state.value.hasil!!.keluaran)
-        val kunci = progres.percobaanSoal("L08").last { it.soalId == susun.id }.jawaban
-        val jl = DataUji.jejak("L08").latihan.getValue(susun.id)
+        val kunci = progres.percobaanSoal("L12").last { it.soalId == susun.id }.jawaban
+        val jl = DataUji.jejak("L12").latihan.getValue(susun.id)
         assertTrue(kunci in jl.susunan)
     }
 
     @Test
     fun petunjuk_hanya_untuk_susun_blok_dan_tampil_di_balon() = runTest(dispatcher) {
-        val vm = buat("L08")
+        val vm = buat("L12")
         assertEquals(vm.state.value.soal!!.bingkai, vm.state.value.balon)
         repeat(5) { jawab(vm, benar = true); vm.lanjut(); runCurrent() }
         val susun = vm.state.value.soal as SoalSusunBlok
@@ -203,18 +203,18 @@ class LatihanViewModelTest {
 
     @Test
     fun pembuka_memulai_level_dan_menuju_latihan() = runTest(dispatcher) {
-        val vm = PembukaViewModel(SavedStateHandle(mapOf(Rute.ARG_LEVEL to "L07")), LevelPalsu, progres)
+        val vm = PembukaViewModel(SavedStateHandle(mapOf(Rute.ARG_LEVEL to "L11")), LevelPalsu, progres)
         runCurrent()
         val s = vm.state.value
-        assertEquals(7, s.urutan)
+        assertEquals(11, s.urutan)
         assertEquals(6, s.jumlahLatihan)
         assertEquals(21, s.xpMaksimal)
         assertTrue(s.balon!!.startsWith("Sungainya deras!"))
-        progres.catatPercobaanSoal("L07", com.pyt.app.domain.model.PercobaanSoal("L07-S1", "x", true, 1, 1))
+        progres.catatPercobaanSoal("L11", com.pyt.app.domain.model.PercobaanSoal("L11-S1", "x", true, 1, 1))
         vm.mulai(); runCurrent()
         assertEquals(TujuanPembuka.LATIHAN, vm.state.value.tujuan)
         // Mulai level menghapus jawaban sesi sebelumnya.
-        assertTrue(progres.percobaanSoal("L07").isEmpty())
+        assertTrue(progres.percobaanSoal("L11").isEmpty())
     }
 
     @Test

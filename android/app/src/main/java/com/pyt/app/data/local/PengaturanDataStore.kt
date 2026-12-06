@@ -6,7 +6,9 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.pyt.app.domain.model.FotoProfil
 import com.pyt.app.domain.model.Pengaturan
 import com.pyt.app.domain.repository.PengaturanRepository
 import kotlinx.coroutines.flow.Flow
@@ -28,6 +30,7 @@ class PengaturanDataStore(private val store: DataStore<Preferences>) : Pengatura
             getaran = p[GETARAN] ?: bawaan.getaran,
             efekSuara = p[EFEK_SUARA] ?: bawaan.efekSuara,
             onboardingSelesai = p[ONBOARDING] ?: bawaan.onboardingSelesai,
+            keluargaDilihat = p[KELUARGA_DILIHAT] ?: bawaan.keluargaDilihat,
         )
     }
 
@@ -37,10 +40,16 @@ class PengaturanDataStore(private val store: DataStore<Preferences>) : Pengatura
     override suspend fun aturGetaran(aktif: Boolean) = ubah { it[GETARAN] = aktif }
     override suspend fun aturEfekSuara(aktif: Boolean) = ubah { it[EFEK_SUARA] = aktif }
     override suspend fun tandaiOnboardingSelesai() = ubah { it[ONBOARDING] = true }
+    override suspend fun tandaiKeluargaDilihat(jumlah: Int) = ubah { it[KELUARGA_DILIHAT] = jumlah }
 
     val targetTertundaFlow: Flow<Int?> = store.data.map { it[TARGET_TERTUNDA] }
     suspend fun targetTertunda(): Int? = store.data.first()[TARGET_TERTUNDA]
     suspend fun aturTargetTertunda(xp: Int?) = ubah { if (xp == null) it.remove(TARGET_TERTUNDA) else it[TARGET_TERTUNDA] = xp }
+
+    /** Foto profil yang belum berhasil dikirim ke server (2026-12-06). */
+    val fotoTertundaFlow: Flow<FotoProfil?> = store.data.map { FotoProfil.dariKode(it[FOTO_TERTUNDA]) }
+    suspend fun fotoTertunda(): FotoProfil? = FotoProfil.dariKode(store.data.first()[FOTO_TERTUNDA])
+    suspend fun aturFotoTertunda(foto: FotoProfil?) = ubah { if (foto == null) it.remove(FOTO_TERTUNDA) else it[FOTO_TERTUNDA] = foto.kode }
 
     private suspend fun ubah(aksi: (androidx.datastore.preferences.core.MutablePreferences) -> Unit) {
         store.edit { aksi(it) }
@@ -53,7 +62,9 @@ class PengaturanDataStore(private val store: DataStore<Preferences>) : Pengatura
         private val GETARAN = booleanPreferencesKey("getaran")
         private val EFEK_SUARA = booleanPreferencesKey("efek_suara")
         private val ONBOARDING = booleanPreferencesKey("onboarding_selesai")
+        private val KELUARGA_DILIHAT = intPreferencesKey("keluarga_dilihat")
         private val TARGET_TERTUNDA = intPreferencesKey("target_tertunda")
+        private val FOTO_TERTUNDA = stringPreferencesKey("foto_tertunda")
 
         val Context.dataStorePengaturan: DataStore<Preferences> by preferencesDataStore(name = "pengaturan")
     }

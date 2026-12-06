@@ -39,6 +39,8 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pyt.app.R
+import com.pyt.app.presentation.peragaan.RiveKontrak
+import com.pyt.app.presentation.ringkasan.KepalaPytBulat
 import com.pyt.app.domain.model.Bab
 import com.pyt.app.domain.model.Kekuatan
 import com.pyt.app.domain.model.KekuatanBab
@@ -59,6 +61,7 @@ import com.pyt.app.presentation.component.VarianTombol
 import com.pyt.app.presentation.component.teksBerkode
 import com.pyt.app.presentation.gamifikasi.kartuPutih
 import com.pyt.app.presentation.gamifikasi.teks
+import com.pyt.app.presentation.ringkasan.LatarAwan
 import com.pyt.app.ui.theme.PytBayangan
 import com.pyt.app.ui.theme.PytBentuk
 import com.pyt.app.ui.theme.PytTheme
@@ -75,11 +78,10 @@ fun ReviewScreen(mulai: (bab: Int) -> Unit, vm: ReviewViewModel = hiltViewModel(
 /** [onMulai] dengan bab 0 = sesi Review umum. */
 @Composable
 fun ReviewIsi(state: ReviewUiState, onMulai: (bab: Int) -> Unit, onMuatUlang: () -> Unit) {
-    Column(
-        Modifier.fillMaxSize()
-            .background(Brush.verticalGradient(listOf(PytWarna.ulangLangit[1], PytWarna.ulangLangit[2])))
-            .verticalScroll(rememberScrollState()),
-    ) {
+    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(PytWarna.ulangLangit[1], PytWarna.ulangLangit[2])))) {
+    // Awan Rive `cloud` di belakang isi (permintaan pemilik proyek 2026-12-06).
+    LatarAwan(Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 40.dp))
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         KepalaTab(stringResource(R.string.review_label), stringResource(R.string.review_judul))
         Column(
             Modifier.padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 24.dp),
@@ -106,20 +108,21 @@ fun ReviewIsi(state: ReviewUiState, onMulai: (bab: Int) -> Unit, onMuatUlang: ()
             }
         }
     }
+    }
 }
 
-/** Kepala putih tab (Review.dc.html, Peringkat.dc.html): label kecil dan judul besar. */
+/**
+ * Kepala tab (Review.dc.html, Peringkat.dc.html): label kecil dan judul besar. Lembar putih membulat di
+ * belakangnya dibuang atas permintaan pemilik proyek 2026-12-06, jadi teks langsung di atas langit.
+ */
 @Composable
-fun KepalaTab(label: String, judul: String, subjudul: String? = null, tengah: Boolean = false) {
+fun KepalaTab(judul: String, subjudul: String? = null, tengah: Boolean = false) {
     Column(
         Modifier.fillMaxWidth()
-            .bayanganTebal(PytWarna.balonBayangan, PytBayangan.y6, PytBentuk.lembarBawahTerbalik)
-            .background(PytWarna.permukaan, PytBentuk.lembarBawahTerbalik)
             .statusBarsPadding()
             .padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 18.dp),
         horizontalAlignment = if (tengah) Alignment.CenterHorizontally else Alignment.Start,
     ) {
-        Text(label.uppercase(), style = teks(13.sp, FontWeight.Black).copy(letterSpacing = 0.65.sp), color = if (tengah) PytWarna.primer else PytWarna.teksAbu)
         Text(judul, Modifier.semantics { heading() }, style = teks(24.sp, FontWeight.Black), color = PytWarna.teks)
         if (subjudul != null) Text(subjudul, style = teks(14.sp, FontWeight.Bold), color = PytWarna.teksAbu)
     }
@@ -148,20 +151,25 @@ private fun KartuMulai(r: Review, onMulai: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Image(
-            painterResource(R.drawable.pyt_senang), null,
-            Modifier.size(92.dp).clip(PytBentuk.r22).background(PytWarna.jenisBiruLatar),
-            contentScale = ContentScale.Crop,
-        )
+        // Kepala Pyt Rive (permintaan pemilik proyek 2026-12-06): gambar PNG sebelumnya terpotong dan tidak sejajar.
+        KepalaPytBulat(RiveKontrak.Ekspresi.GEMBIRA, R.drawable.pyt_senang, ukuran = 84.dp)
+        // Judul dan tombol memakai jumlah soal sesi yang sama (uji pengguna 2026-12-06: judul "3 soal menunggu"
+        // tetapi tombol "Mulai 5 soal"). Sesi diisi soal yang pernah salah dulu, lalu soal lain yang pernah dikerjakan.
+        val jumlah = minOf(r.soal.size, r.dikerjakan)
+        val salahDiSesi = minOf(r.menunggu, jumlah)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(R.string.review_siap, jumlah), style = teks(18.sp, FontWeight.Black), color = PytWarna.permukaan)
             Text(
-                if (r.menunggu > 0) stringResource(R.string.review_menunggu, r.menunggu) else stringResource(R.string.review_siap, r.dikerjakan),
-                style = teks(18.sp, FontWeight.Black), color = PytWarna.permukaan,
+                when {
+                    r.menunggu > jumlah -> stringResource(R.string.review_keterangan_banyak, r.menunggu, jumlah)
+                    salahDiSesi > 0 -> stringResource(R.string.review_keterangan_salah, salahDiSesi)
+                    else -> stringResource(R.string.review_keterangan)
+                },
+                style = teks(13.sp, FontWeight.Bold), color = PytWarna.permukaan.copy(alpha = 0.85f),
             )
-            Text(stringResource(R.string.review_keterangan), style = teks(13.sp, FontWeight.Bold), color = PytWarna.permukaan.copy(alpha = 0.85f))
             Spacer(Modifier.height(2.dp))
             TombolTebal(
-                stringResource(R.string.review_mulai, minOf(r.soal.size, r.dikerjakan)), onMulai, Modifier.fillMaxWidth(),
+                stringResource(R.string.review_mulai, jumlah), onMulai, Modifier.fillMaxWidth(),
                 varian = VarianTombol.KUNING, tinggi = 48.dp, bentuk = PytBentuk.r14, bayangan = 4.dp,
                 gayaTeks = teks(15.sp, FontWeight.Black),
             )

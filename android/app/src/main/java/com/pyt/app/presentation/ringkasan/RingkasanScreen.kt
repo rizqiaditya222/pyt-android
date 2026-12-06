@@ -1,5 +1,6 @@
 package com.pyt.app.presentation.ringkasan
 
+import com.pyt.app.domain.model.AturanGamifikasi
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -95,7 +96,7 @@ fun RingkasanIsi(state: RingkasanUiState, onKembali: () -> Unit) {
                     // Sesi Selesai versi akhir (M11): Pyt merayakan + confetti, XP resmi melayang (M13).
                     Box(contentAlignment = Alignment.Center) {
                         KepalaSesiSelesai()
-                        state.hasilXp?.xpDidapat?.takeIf { it > 0 }?.let { XpMelayang(it, Modifier.align(Alignment.BottomCenter)) }
+                        state.hasilXp?.let { h -> h.xpDidapat.takeIf { it > 0 }?.let { XpMelayang(it, Modifier.align(Alignment.BottomCenter), h.apelDidapat) } }
                     }
                 } else {
                     // Ilustrasi atas: Rive `pyt/finish` selebar layar (rasio artboard 390 x 387), berjalan berulang.
@@ -148,7 +149,7 @@ private fun KartuRingkasan(state: RingkasanUiState, r: Ringkasan) {
     ) {
         val sesi = r.sesi
         if (sesi != null) {
-            StatistikSesiBaris(sesi, state.hasilXp?.xpDidapat)
+            StatistikSesiBaris(sesi, state.hasilXp?.xpDidapat, state.hasilXp?.apelDidapat, state.hasilXp?.poinApel)
             state.hasilXp?.let { h ->
                 KartuStreak(h, state.hariIni)
                 if (h.targetTercapai) KartuPeti()
@@ -248,13 +249,24 @@ private fun Statistik(angka: String, label: String, modifier: Modifier, hijau: B
 
 /** Tiga kotak Sesi Selesai: XP (perkiraan), akurasi, waktu (SesiSelesai.dc.html). */
 @Composable
-private fun StatistikSesiBaris(s: StatistikSesi, xpResmi: Int?) {
+private fun StatistikSesiBaris(s: StatistikSesi, xpResmi: Int?, apel: Int? = null, poinApel: Int? = null) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val detik = s.durasiMs / 1000
-            KotakSesi(stringResource(R.string.sesi_xp), stringResource(R.string.sesi_xp_nilai, xpResmi ?: s.xpPerkiraan), PytWarna.statXp, PytWarna.statXpJudul, PytWarna.statXpNilai, Modifier.weight(1f))
+            if (apel != null) {
+                KotakSesi(stringResource(R.string.sesi_apel), stringResource(R.string.sesi_apel_nilai, apel), PytWarna.statXp, PytWarna.statXpJudul, PytWarna.statXpNilai, Modifier.weight(1f))
+            } else {
+                KotakSesi(stringResource(R.string.sesi_xp), stringResource(R.string.sesi_xp_nilai, xpResmi ?: s.xpPerkiraan), PytWarna.statXp, PytWarna.statXpJudul, PytWarna.statXpNilai, Modifier.weight(1f))
+            }
             KotakSesi(stringResource(R.string.sesi_akurasi), stringResource(R.string.sesi_akurasi_nilai, s.akurasiPersen), PytWarna.statAkurasi, PytWarna.statAkurasiJudul, PytWarna.statAkurasiNilai, Modifier.weight(1f))
             KotakSesi(stringResource(R.string.sesi_waktu), stringResource(R.string.sesi_waktu_nilai, (detik / 60).toInt(), (detik % 60).toInt()), PytWarna.statWaktu, PytWarna.statWaktuJudul, PytWarna.statWaktuNilai, Modifier.weight(1f))
+        }
+        // Poin belajar menjadi apel tiap XP_PER_APEL poin (2026-12-05); jelaskan agar "+0 apel" tidak membingungkan.
+        if (apel != null && xpResmi != null && poinApel != null) {
+            Text(
+                stringResource(R.string.hasil_poin_menuju_apel, xpResmi, AturanGamifikasi.XP_PER_APEL, poinApel),
+                style = PytTeks.labelKecil.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold), color = PytWarna.teksRedup,
+            )
         }
         if (xpResmi == null) Text(stringResource(R.string.sesi_xp_perkiraan), style = PytTeks.labelKecil.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold), color = PytWarna.teksRedup)
     }
@@ -298,7 +310,7 @@ val ringkasanContoh = RingkasanUiState(
     levelBab = listOf(
         LevelPeta(InfoLevel("L01", 1, 1, "Menetas", true), StatusLevel.SELESAI, 1),
         LevelPeta(InfoLevel("L02", 1, 2, "Suara Pertama", true), StatusLevel.TERBUKA, 1),
-        LevelPeta(InfoLevel("L03", 1, 3, "Salam", false), StatusLevel.TERKUNCI, null),
+        LevelPeta(InfoLevel("L05", 1, 3, "Salam", false), StatusLevel.TERKUNCI, null),
     ),
 )
 

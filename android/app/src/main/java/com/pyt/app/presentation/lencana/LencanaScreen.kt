@@ -10,6 +10,18 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.onClick
+import com.pyt.app.presentation.beranda.LayarPencapaian
+import com.pyt.app.presentation.beranda.Pencapaian
+import com.pyt.app.presentation.gamifikasi.MedaliLencana
+import com.pyt.app.presentation.gamifikasi.barisKetuk
+import com.pyt.app.presentation.ringkasan.LatarAwan
+import java.time.LocalDate
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -74,29 +86,43 @@ class LencanaViewModel @Inject constructor(private val gamifikasi: GamifikasiRep
 @Composable
 fun LencanaScreen(kembali: () -> Unit, vm: LencanaViewModel = hiltViewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
-    LencanaIsi(state, kembali)
+    LencanaIsi(state, onKembali = kembali)
 }
 
 @Composable
-fun LencanaIsi(state: LencanaUiState, onKembali: () -> Unit) {
+fun LencanaIsi(state: LencanaUiState, hariIni: LocalDate = LocalDate.now(), onKembali: () -> Unit) {
+    // Lencana yang diketuk dibuka di layar penuh seperti streak dan XP di Beranda (permintaan pemilik proyek 2026-12-06).
+    var dipilih by remember { mutableStateOf<String?>(null) }
+    state.lencana.firstOrNull { it.kode == dipilih }?.let { l ->
+        LayarPencapaian(
+            Pencapaian.Medali(l), hariIni,
+            tombol = stringResource(if (l.terbuka) R.string.lencana_tombol_terbuka else R.string.lencana_tombol_terkunci),
+            onTombol = { dipilih = null }, onTutup = { dipilih = null },
+        )
+    }
     Column(Modifier.fillMaxSize().background(latarLangitM11)) {
         KepalaPutih(
             stringResource(R.string.lencana_judul), onKembali,
             stringResource(R.string.lencana_jumlah, state.terbuka, state.lencana.size),
         )
-        Column(
-            Modifier.weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding()
-                .padding(horizontal = 18.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            state.hampir?.let { KartuHampir(it) }
-            Text(stringResource(R.string.lencana_koleksi), Modifier.semantics { heading() }, style = teks(16.sp, FontWeight.Black), color = PytWarna.teks)
-            // Grid 3 kolom (gap 12 x 10). Terbuka dulu, urutan server dipertahankan.
-            val urut = state.lencana.sortedByDescending { it.terbuka }
-            urut.chunked(3).forEach { baris ->
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    baris.forEach { SelLencana(it, Modifier.weight(1f)) }
-                    repeat(3 - baris.size) { Box(Modifier.weight(1f)) }
+        Box(Modifier.weight(1f)) {
+            // Awan Rive di belakang koleksi (permintaan pemilik proyek 2026-12-06).
+            LatarAwan(Modifier.offset(y = 40.dp))
+            LatarAwan(Modifier.offset(y = 360.dp).graphicsLayer { scaleX = -1f; alpha = 0.8f })
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding()
+                    .padding(horizontal = 18.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                state.hampir?.let { KartuHampir(it) { dipilih = it.kode } }
+                Text(stringResource(R.string.lencana_koleksi), Modifier.semantics { heading() }, style = teks(16.sp, FontWeight.Black), color = PytWarna.teks)
+                // Grid 3 kolom (gap 12 x 10). Terbuka dulu, urutan server dipertahankan.
+                val urut = state.lencana.sortedByDescending { it.terbuka }
+                urut.chunked(3).forEach { baris ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        baris.forEach { l -> SelLencana(l, Modifier.weight(1f)) { dipilih = l.kode } }
+                        repeat(3 - baris.size) { Box(Modifier.weight(1f)) }
+                    }
                 }
             }
         }
@@ -104,9 +130,9 @@ fun LencanaIsi(state: LencanaUiState, onKembali: () -> Unit) {
 }
 
 @Composable
-private fun KartuHampir(l: Lencana) {
+private fun KartuHampir(l: Lencana, onBuka: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().kartuPutih(22.dp).padding(14.dp),
+        Modifier.fillMaxWidth().kartuPutih(22.dp).barisKetuk(onBuka).padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -130,19 +156,23 @@ private fun KartuHampir(l: Lencana) {
 }
 
 @Composable
-private fun SelLencana(l: Lencana, modifier: Modifier) {
+private fun SelLencana(l: Lencana, modifier: Modifier, onBuka: () -> Unit) {
     val cd = if (l.terbuka) "${l.nama}. ${l.syarat}" else stringResource(R.string.lencana_cd_terkunci, l.nama) + ". " + l.syarat
-    Column(
-        modifier.clearAndSetSemantics { contentDescription = cd },
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Image(painterResource(gambarLencana(l.kode, l.terbuka)), null, Modifier.size(76.dp))
-        Text(
-            l.nama, style = teks(12.sp, FontWeight.Black).copy(lineHeight = 1.2.em),
-            color = if (l.terbuka) PytWarna.teks else PytWarna.teksAbu, textAlign = TextAlign.Center,
-        )
-        Text(l.syarat, style = teks(11.sp, FontWeight.Bold).copy(lineHeight = 1.2.em), color = PytWarna.teksAbu, textAlign = TextAlign.Center)
+    Box(modifier.clearAndSetSemantics { contentDescription = cd; onClick { onBuka(); true } }) {
+        Column(
+            Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            MedaliLencana(l.kode, l.terbuka, Modifier.size(92.dp))
+            Text(
+                l.nama, style = teks(12.sp, FontWeight.Black).copy(lineHeight = 1.2.em),
+                color = if (l.terbuka) PytWarna.teks else PytWarna.teksAbu, textAlign = TextAlign.Center,
+            )
+            Text(l.syarat, style = teks(11.sp, FontWeight.Bold).copy(lineHeight = 1.2.em), color = PytWarna.teksAbu, textAlign = TextAlign.Center)
+        }
+        // Lapisan ketuk di atas medali: RiveAnimationView menahan sentuhan sendiri (uji perangkat 2026-12-06).
+        Box(Modifier.matchParentSize().barisKetuk(onBuka))
     }
 }
 

@@ -10,6 +10,7 @@ import com.pyt.app.data.network.dto.KartuKamusDto
 import com.pyt.app.data.network.dto.KirimReviewDto
 import com.pyt.app.data.network.dto.KirimTantanganDto
 import com.pyt.app.data.network.dto.RefSoalDto
+import com.pyt.app.domain.model.FotoProfil
 import com.pyt.app.domain.model.HariTantangan
 import com.pyt.app.domain.model.HasilSesi
 import com.pyt.app.domain.model.HasilXp
@@ -107,7 +108,7 @@ class LatihanRepositoryImpl @Inject constructor(
             mulai = LocalDate.parse(d.mulai),
             akhir = LocalDate.parse(d.akhir),
             sisaHari = d.sisaHari,
-            peserta = d.peserta.map { PesertaPeringkat(it.peringkat, it.nama, it.xp, it.kamu) },
+            peserta = d.peserta.map { PesertaPeringkat(it.peringkat, it.nama, it.xp, it.kamu, FotoProfil.dariKode(it.fotoProfil)) },
         )
     }
 
@@ -149,7 +150,10 @@ internal fun HasilSesiDto.keDomain(): HasilSesi {
     val xp = xpDidapat?.let { total ->
         val s = streak ?: return@let null
         val t = targetHarian ?: return@let null
-        HasilXp(total, rincianXp.map { it.keDomain() }, s.keDomain(), t.keDomain(), targetTercapai, lencanaBaru.map { it.keDomain() })
+        HasilXp(
+            total, rincianXp.map { it.keDomain() }, s.keDomain(), t.keDomain(), targetTercapai, lencanaBaru.map { it.keDomain() },
+            apelDidapat, apel, poinApel,
+        )
     }
     return HasilSesi(xp, tantanganSelesai = selesai)
 }

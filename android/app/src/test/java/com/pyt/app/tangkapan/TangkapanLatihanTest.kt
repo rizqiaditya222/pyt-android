@@ -102,42 +102,42 @@ class TangkapanLatihanTest {
     private fun tiga(nama: String, levelId: String, s: SoalLatihan, tahap: Tahap) =
         tangkap("Latihan_${nama}_${tahap.name.lowercase()}") { LatihanIsi(keadaan(levelId, s, tahap), aksiLatihanKosong) {} }
 
-    @Test fun tebakOutputMenjawab() = tiga("TebakOutput", "L08", soal<SoalTebakOutput>("L08"), Tahap.MENJAWAB)
-    @Test fun tebakOutputBenar() = tiga("TebakOutput", "L08", soal<SoalTebakOutput>("L08"), Tahap.BENAR)
-    @Test fun tebakOutputSalah() = tiga("TebakOutput", "L08", soal<SoalTebakOutput>("L08"), Tahap.SALAH)
+    @Test fun tebakOutputMenjawab() = tiga("TebakOutput", "L12", soal<SoalTebakOutput>("L12"), Tahap.MENJAWAB)
+    @Test fun tebakOutputBenar() = tiga("TebakOutput", "L12", soal<SoalTebakOutput>("L12"), Tahap.BENAR)
+    @Test fun tebakOutputSalah() = tiga("TebakOutput", "L12", soal<SoalTebakOutput>("L12"), Tahap.SALAH)
 
-    @Test fun benarSalahMenjawab() = tiga("BenarSalah", "L08", soal<SoalBenarSalah>("L08"), Tahap.MENJAWAB)
-    @Test fun benarSalahBenar() = tiga("BenarSalah", "L08", soal<SoalBenarSalah>("L08"), Tahap.BENAR)
-    @Test fun benarSalahSalah() = tiga("BenarSalah", "L08", soal<SoalBenarSalah>("L08"), Tahap.SALAH)
+    @Test fun benarSalahMenjawab() = tiga("BenarSalah", "L12", soal<SoalBenarSalah>("L12"), Tahap.MENJAWAB)
+    @Test fun benarSalahBenar() = tiga("BenarSalah", "L12", soal<SoalBenarSalah>("L12"), Tahap.BENAR)
+    @Test fun benarSalahSalah() = tiga("BenarSalah", "L12", soal<SoalBenarSalah>("L12"), Tahap.SALAH)
 
-    @Test fun isiRumpangMenjawab() = tiga("IsiRumpang", "L07", soal<SoalIsiRumpang>("L07"), Tahap.MENJAWAB)
-    @Test fun isiRumpangBenar() = tiga("IsiRumpang", "L07", soal<SoalIsiRumpang>("L07"), Tahap.BENAR)
-    @Test fun isiRumpangSalah() = tiga("IsiRumpang", "L07", soal<SoalIsiRumpang>("L07"), Tahap.SALAH)
+    @Test fun isiRumpangMenjawab() = tiga("IsiRumpang", "L11", soal<SoalIsiRumpang>("L11"), Tahap.MENJAWAB)
+    @Test fun isiRumpangBenar() = tiga("IsiRumpang", "L11", soal<SoalIsiRumpang>("L11"), Tahap.BENAR)
+    @Test fun isiRumpangSalah() = tiga("IsiRumpang", "L11", soal<SoalIsiRumpang>("L11"), Tahap.SALAH)
 
     /** Chip `!=`, `==`, `=` dan kode `==`: tanpa ligatur, dua tanda sama dengan tetap terpisah (M-04). */
-    @Test fun isiRumpangTandaSamaDengan() = tiga("IsiRumpangL05", "L05", soal<SoalIsiRumpang>("L05"), Tahap.MENJAWAB)
-    @Test fun benarSalahTandaSamaDengan() = tiga("BenarSalahL05", "L05", soal<SoalBenarSalah>("L05"), Tahap.MENJAWAB)
+    @Test fun isiRumpangTandaSamaDengan() = tiga("IsiRumpangL05", "L07", soal<SoalIsiRumpang>("L07"), Tahap.MENJAWAB)
+    @Test fun benarSalahTandaSamaDengan() = tiga("BenarSalahL05", "L07", soal<SoalBenarSalah>("L07"), Tahap.MENJAWAB)
 
-    @Test fun lacakVariabelMenjawab() = tiga("LacakVariabel", "L08", soal<SoalLacakVariabel>("L08"), Tahap.MENJAWAB)
-    @Test fun lacakVariabelBenar() = tiga("LacakVariabel", "L08", soal<SoalLacakVariabel>("L08"), Tahap.BENAR)
-    @Test fun lacakVariabelSalah() = tiga("LacakVariabel", "L08", soal<SoalLacakVariabel>("L08"), Tahap.SALAH)
+    @Test fun lacakVariabelMenjawab() = tiga("LacakVariabel", "L12", soal<SoalLacakVariabel>("L12"), Tahap.MENJAWAB)
+    @Test fun lacakVariabelBenar() = tiga("LacakVariabel", "L12", soal<SoalLacakVariabel>("L12"), Tahap.BENAR)
+    @Test fun lacakVariabelSalah() = tiga("LacakVariabel", "L12", soal<SoalLacakVariabel>("L12"), Tahap.SALAH)
 
-    @Test fun cariBugMenjawab() = tiga("CariBug", "L04", soal<SoalCariBug>("L04"), Tahap.MENJAWAB)
-    @Test fun cariBugBenar() = tiga("CariBug", "L04", soal<SoalCariBug>("L04"), Tahap.BENAR)
-    @Test fun cariBugSalah() = tiga("CariBug", "L04", soal<SoalCariBug>("L04"), Tahap.SALAH)
+    @Test fun cariBugMenjawab() = tiga("CariBug", "L06", soal<SoalCariBug>("L06"), Tahap.MENJAWAB)
+    @Test fun cariBugBenar() = tiga("CariBug", "L06", soal<SoalCariBug>("L06"), Tahap.BENAR)
+    @Test fun cariBugSalah() = tiga("CariBug", "L06", soal<SoalCariBug>("L06"), Tahap.SALAH)
 
-    @Test fun susunBlokMenjawab() = tiga("SusunBlok", "L08", soal<SoalSusunBlok>("L08"), Tahap.MENJAWAB)
-    @Test fun susunBlokBenar() = tiga("SusunBlok", "L08", soal<SoalSusunBlok>("L08"), Tahap.BENAR)
-    @Test fun susunBlokSalah() = tiga("SusunBlok", "L08", soal<SoalSusunBlok>("L08"), Tahap.SALAH)
+    @Test fun susunBlokMenjawab() = tiga("SusunBlok", "L12", soal<SoalSusunBlok>("L12"), Tahap.MENJAWAB)
+    @Test fun susunBlokBenar() = tiga("SusunBlok", "L12", soal<SoalSusunBlok>("L12"), Tahap.BENAR)
+    @Test fun susunBlokSalah() = tiga("SusunBlok", "L12", soal<SoalSusunBlok>("L12"), Tahap.SALAH)
 
     @Test fun pembukaLevel() = tangkap("PembukaLevel") {
-        PembukaIsi(PembukaViewModel.dariLevel(PembukaUiState(levelId = "L07"), DataUji.level("L07")), {}, {})
+        PembukaIsi(PembukaViewModel.dariLevel(PembukaUiState(levelId = "L11"), DataUji.level("L11")), {}, {})
     }
 
     @Test fun soalUlang() = tangkap("SoalUlang") {
-        val s = soal<SoalTebakOutput>("L08")
+        val s = soal<SoalTebakOutput>("L12")
         LatihanIsi(
-            keadaan("L08", s, Tahap.SALAH).copy(segmen = listOf(StatusSegmen.SALAH) + List(5) { StatusSegmen.SELESAI }, ulang = listOf(SoalUlang(1, s))),
+            keadaan("L12", s, Tahap.SALAH).copy(segmen = listOf(StatusSegmen.SALAH) + List(5) { StatusSegmen.SELESAI }, ulang = listOf(SoalUlang(1, s))),
             aksiLatihanKosong,
         ) {}
     }

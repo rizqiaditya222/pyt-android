@@ -1,5 +1,6 @@
 package com.pyt.app.presentation.component
 
+import com.pyt.app.presentation.gamifikasi.ketukBersuara
 import com.pyt.app.presentation.gamifikasi.masukSlot
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -230,7 +231,7 @@ private fun BarisSusun(
                         .masukSlot(blok.id)
                         .alpha(if (seret.sumber == sumber) 0.3f else 1f)
                         .semantics { contentDescription = cd }
-                        .clickable(role = Role.Button) { aksi.ketukBaris(indeks) }
+                        .ketukBersuara { aksi.ketukBaris(indeks) }
                         .bisaDiseret(seret, sumber, blok.kode, lebarPenuh = true, aksi),
                     lebarPenuh = true,
                     token = token[blok.id],
@@ -257,7 +258,7 @@ private fun TombolGeser(deskripsi: String, aktif: Boolean, kiri: Boolean, onClic
     Box(
         Modifier.size(width = 32.dp, height = 48.dp)
             .semantics { contentDescription = deskripsi }
-            .clickable(enabled = aktif, role = Role.Button, onClick = onClick),
+            .ketukBersuara(enabled = aktif, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         IkonGaris(

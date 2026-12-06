@@ -13,6 +13,12 @@ import javax.inject.Inject
  */
 class SusunPeta @Inject constructor() {
 
+    private companion object {
+        /** Bab 1 adalah Pyt sendiri; tuntas bab 2, 3, 4 membawa pulang Mira, Kai, Rin (docs/01 §Cerita). */
+        const val BAB_SAUDARA_PERTAMA = 2
+        const val BAB_SAUDARA_TERAKHIR = 4
+    }
+
     operator fun invoke(
         bab: List<Bab>,
         level: List<InfoLevel>,
@@ -40,6 +46,10 @@ class SusunPeta @Inject constructor() {
             telurTotal = levelBabAktif.size,
             levelSelesai = levelPeta.count { it.status == StatusLevel.SELESAI },
             levelTotal = levelPeta.size,
+            keluarga = 1 + (BAB_SAUDARA_PERTAMA..BAB_SAUDARA_TERAKHIR).count { b ->
+                val isi = levelPeta.filter { it.info.bab == b }
+                isi.isNotEmpty() && isi.all { it.status == StatusLevel.SELESAI }
+            },
         )
     }
 }

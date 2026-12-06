@@ -39,7 +39,7 @@ class PetaViewModelTest {
         override suspend fun level() = listOf(
             InfoLevel("L01", 1, 1, "Menetas", true),
             InfoLevel("L02", 1, 2, "Suara Pertama", true),
-            InfoLevel("L03", 1, 3, "Salam", true),
+            InfoLevel("L05", 1, 3, "Salam", true),
         )
     }
 
@@ -67,7 +67,7 @@ class PetaViewModelTest {
 
         // Sebelumnya kartu tertahan di L02 karena pilihan otomatis disimpan seperti pilihan pemain.
         progres.mulaiLevel("L02"); progres.selesaikanLevel("L02"); advanceUntilIdle()
-        assertEquals("L03", vm.kartu())
+        assertEquals("L05", vm.kartu())
     }
 
     @Test
@@ -86,6 +86,6 @@ class PetaViewModelTest {
         assertEquals("L01", vm.kartu())
 
         progres.selesaikanLevel("L02"); advanceUntilIdle()
-        assertEquals("L03", vm.kartu())
+        assertEquals("L05", vm.kartu())
     }
 }

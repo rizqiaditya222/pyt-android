@@ -50,6 +50,14 @@ import com.pyt.app.presentation.component.TombolTebal
 import com.pyt.app.presentation.gamifikasi.kartuPutih
 import com.pyt.app.presentation.gamifikasi.teks
 import com.pyt.app.presentation.review.KepalaTab
+import com.pyt.app.presentation.gamifikasi.gambarFotoProfil
+import com.pyt.app.domain.model.FotoProfil
+import androidx.compose.foundation.Image
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.pyt.app.presentation.ringkasan.LatarAwan
+import androidx.compose.foundation.layout.statusBarsPadding
 import com.pyt.app.ui.theme.PytBentuk
 import com.pyt.app.ui.theme.PytTheme
 import com.pyt.app.ui.theme.PytWarna
@@ -65,18 +73,18 @@ fun PeringkatScreen(vm: PeringkatViewModel = hiltViewModel()) {
 @Composable
 fun PeringkatIsi(state: PeringkatUiState, onMuatUlang: () -> Unit) {
     val p = state.peringkat
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    BoxWithConstraints(
+        Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(PytWarna.ulangLangit[1], PytWarna.ulangLangit[2]))),
+    ) {
         val tinggiLayar = maxHeight
+        // Awan Rive `cloud` di belakang podium (permintaan pemilik proyek 2026-12-06).
+        LatarAwan(Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 40.dp))
         var tinggiAtas by remember { mutableStateOf(0.dp) }
         val kepadatan = LocalDensity.current
-        Column(
-            Modifier.fillMaxSize()
-                .background(Brush.verticalGradient(listOf(PytWarna.ulangLangit[1], PytWarna.ulangLangit[2])))
-                .verticalScroll(rememberScrollState()),
-        ) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             Column(Modifier.onSizeChanged { tinggiAtas = with(kepadatan) { it.height.toDp() } }) {
                 KepalaTab(
-                    stringResource(R.string.peringkat_liga), stringResource(R.string.peringkat_judul),
+                    stringResource(R.string.peringkat_judul),
                     subjudul = p?.let {
                         if (it.sisaHari <= 0) stringResource(R.string.peringkat_berakhir_hari_ini)
                         else stringResource(R.string.peringkat_berakhir, it.sisaHari)
@@ -127,7 +135,17 @@ private fun Avatar(peserta: PesertaPeringkat, ukuran: Dp) {
             .background(latar, PytBentuk.bulat),
         contentAlignment = Alignment.Center,
     ) {
-        Text(peserta.nama.take(1).uppercase(), style = teks((ukuran.value * 0.42f).sp, FontWeight.Black), color = huruf)
+        val foto = peserta.fotoProfil
+        if (foto != null) {
+            // Foto pilihan peserta (2026-12-06); cincin warna peringkat tetap terlihat di tepinya.
+            Image(
+                painterResource(gambarFotoProfil(foto)), null,
+                Modifier.fillMaxSize().padding(3.dp).clip(PytBentuk.bulat).background(PytWarna.permukaan, PytBentuk.bulat),
+                contentScale = ContentScale.Crop,
+            )
+        } else {
+            Text(peserta.nama.take(1).uppercase(), style = teks((ukuran.value * 0.42f).sp, FontWeight.Black), color = huruf)
+        }
     }
 }
 
@@ -197,7 +215,9 @@ internal fun PeringkatPreview() {
                 memuat = false,
                 peringkat = Peringkat(
                     LocalDate.of(2026, 11, 30), LocalDate.of(2026, 12, 6), 3,
-                    nama.mapIndexed { i, n -> PesertaPeringkat(i + 1, n, 560 - i * 50, kamu = i == 4) },
+                    nama.mapIndexed { i, n ->
+                        PesertaPeringkat(i + 1, n, 560 - i * 50, kamu = i == 4, fotoProfil = FotoProfil.entries.getOrNull(i))
+                    },
                 ),
             ),
             {},

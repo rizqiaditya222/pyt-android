@@ -27,6 +27,11 @@ data class Peta(
     val telurTotal: Int,
     val levelSelesai: Int,
     val levelTotal: Int,
+    /**
+     * Naga di keluarga Pyt (Beranda, Rive `achievement family`): Pyt, lalu satu saudara per bab 2–4 yang
+     * tuntas, yaitu Mira (level 6), Kai (level 9), dan Rin (level 12). Rentang 1..4.
+     */
+    val keluarga: Int = 1,
 )
 
 data class LevelPeta(

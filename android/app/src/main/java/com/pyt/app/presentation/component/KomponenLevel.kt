@@ -1,6 +1,6 @@
 package com.pyt.app.presentation.component
 
-import androidx.compose.ui.semantics.Role
+import com.pyt.app.presentation.gamifikasi.ketukBersuara
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
@@ -8,7 +8,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.foundation.layout.sizeIn
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -270,7 +269,7 @@ private fun ChipRumpang(token: String?, pilihan: List<String>, onPilih: (String)
             Modifier.padding(horizontal = 2.dp)
                 .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                 .semantics { contentDescription = cd }
-                .clickable(role = Role.Button) { buka = true },
+                .ketukBersuara { buka = true },
             contentAlignment = Alignment.Center,
         ) {
             Text(

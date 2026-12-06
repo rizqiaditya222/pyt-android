@@ -55,5 +55,6 @@ object PytIkon {
         "M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1",
     )
     val lonceng = garis("lonceng", 2.4f, "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9", "M10.3 21a1.9 1.9 0 0 0 3.4 0")
+    val pensil = garis("pensil", 2.4f, "M4 20h4L19 9l-4-4L4 16z", "M13.5 6.5l4 4")
     val ulang = garis("ulang", 2.6f, "M4 12a8 8 0 1 0 2.4-5.7", "M4 4v4h4")
 }

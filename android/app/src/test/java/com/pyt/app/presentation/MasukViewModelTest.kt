@@ -44,7 +44,7 @@ class MasukViewModelTest {
 
     private val katalog = object : KatalogRepository {
         override suspend fun bab() = listOf(Bab(1, "Bukit Sarang", "Variabel"))
-        override suspend fun level() = listOf(InfoLevel("L01", 1, 1, "Menetas", true), InfoLevel("L03", 1, 3, "Salam", false))
+        override suspend fun level() = listOf(InfoLevel("L01", 1, 1, "Menetas", true), InfoLevel("L05", 1, 3, "Salam", false))
     }
     private val level = object : LevelRepository {
         override suspend fun level(id: String): Level = DataUji.level(id)

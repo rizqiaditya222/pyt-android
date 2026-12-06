@@ -159,10 +159,10 @@ class LapisanDataTest {
         u.jawab(200, peta(l01 = "SELESAI", l02 = "TERBUKA"))
         assertTrue(u.progres.segarkan())
 
-        assertEquals(listOf("L01", "L02", "L03"), u.katalog.level().map { it.id })
-        assertFalse("tersedia mengikuti server", u.katalog.level().first { it.id == "L03" }.tersedia)
+        assertEquals(listOf("L01", "L02", "L05"), u.katalog.level().map { it.id })
+        assertFalse("tersedia mengikuti server", u.katalog.level().first { it.id == "L05" }.tersedia)
         assertEquals(
-            mapOf("L01" to StatusLevel.SELESAI, "L02" to StatusLevel.TERBUKA, "L03" to StatusLevel.TERKUNCI),
+            mapOf("L01" to StatusLevel.SELESAI, "L02" to StatusLevel.TERBUKA, "L05" to StatusLevel.TERKUNCI),
             u.progres.status.first(),
         )
     }
@@ -173,7 +173,7 @@ class LapisanDataTest {
         u.jawab(200, peta(l01 = "SELESAI", l02 = "TERBUKA"))
         u.progres.segarkan()
         u.masukSebagai(id = "pengguna-2")
-        assertEquals(12, u.katalog.level().size)
+        assertEquals(20, u.katalog.level().size)
         assertEquals(emptyMap<String, StatusLevel>(), u.progres.status.first())
     }
 
@@ -263,16 +263,16 @@ class LapisanDataTest {
         assertEquals(DataUji.jejak("L02"), u.level.jejak("L02"))
     }
 
-    /** Jejak terbesar (L09, 3,7 MB) harus muat di CursorWindow SQLite Android (2 MB) setelah dikemas. */
+    /** Jejak terbesar (L15, 3,7 MB) harus muat di CursorWindow SQLite Android (2 MB) setelah dikemas. */
     @Test
     fun jejakTerbesarDikemasDiBawahBatasCursorWindow() = runBlocking {
-        val teks = DataUji.teksJejak("L09")
+        val teks = DataUji.teksJejak("L15")
         val kemasan = JejakTerkemas.kemas(teks)
         assertTrue("kemasan ${kemasan.length} karakter", kemasan.length < 1_000_000)
         assertEquals(teks, JejakTerkemas.buka(kemasan))
 
-        u.db.levelDao().simpanJejak(JejakCache("L09", kemasan, "\"v1\""))
-        assertEquals(DataUji.jejak("L09"), u.level.jejak("L09"))
+        u.db.levelDao().simpanJejak(JejakCache("L15", kemasan, "\"v1\""))
+        assertEquals(DataUji.jejak("L15"), u.level.jejak("L15"))
     }
 
     /** Cache lama tanpa kemasan tetap terbaca. */

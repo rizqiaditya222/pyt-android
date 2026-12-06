@@ -103,10 +103,10 @@ class PemutarPeragaanTest {
         assertTrue(saatBerhenti.chip.isEmpty())
     }
 
-    /** Meter tenaga L11 mengikuti nilai terakhir `tenaga`: 3, lalu berkurang setiap kepakan sampai 0. */
+    /** Meter tenaga L17 mengikuti nilai terakhir `tenaga`: 3, lalu berkurang setiap kepakan sampai 0. */
     @Test
     fun nilai_variabel_terakhir_mengikuti_tenaga_di_susunan_benar_l11() = runTest {
-        val k = DataUji.semuaSusunan(listOf("L11")).first { it.jejak.hasil == Hasil.BENAR }
+        val k = DataUji.semuaSusunan(listOf("L17")).first { it.jejak.hasil == Hasil.BENAR }
         val tenaga = mutableListOf<String>()
         val langkah = SusunLangkahPeragaan()(k.jejak, k.puzzle)
         PemutarPeragaan(PanggungPalsu(), durasi).putar(langkah, k.puzzle.jumlahBaris) { keadaan ->

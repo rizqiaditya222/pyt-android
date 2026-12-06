@@ -20,13 +20,13 @@ data class GerakScene(
 class AdeganScene(private val jenis: Jenis) {
 
     enum class Jenis {
-        /** L09: posisi 0 awal, 1–3 pohon (pohon 3 = Kai). */
+        /** L15: posisi 0 awal, 1–3 pohon (pohon 3 = Kai). */
         POHON,
 
-        /** L10, L11: tinggi 0–4, langkan di tinggi 3. */
+        /** L16–L19: tinggi 0–4, langkan di tinggi 3. */
         LANGKAH,
 
-        /** L12: seperti [LANGKAH], puncak di tinggi 3 dan Rin di tinggi 2. */
+        /** L20: seperti [LANGKAH], puncak di tinggi 3 dan Rin di tinggi 2. */
         TEBING,
     }
 

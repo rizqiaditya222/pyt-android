@@ -63,7 +63,7 @@ fun Modifier.masukSlot(kunci: Any?): Modifier = composed {
 
 /** "+N XP" yang naik dan memudar sekali saat tampil. */
 @Composable
-fun XpMelayang(xp: Int, modifier: Modifier = Modifier) {
+fun XpMelayang(xp: Int, modifier: Modifier = Modifier, apel: Int? = null) {
     val naik = remember { Animatable(0f) }
     val pudar = remember { Animatable(1f) }
     LaunchedEffect(xp) {
@@ -73,7 +73,12 @@ fun XpMelayang(xp: Int, modifier: Modifier = Modifier) {
         launch { pudar.animateTo(0f, tween(600, delayMillis = 800)) }
     }
     Text(
-        stringResource(R.string.sesi_soal_xp, xp),
+        // Sejak 2026-12-05 poin belajar menjadi apel; XP baru didapat saat apel dimakan Pyt.
+        when {
+            apel == null -> stringResource(R.string.sesi_soal_xp, xp)
+            apel > 0 -> stringResource(R.string.hasil_apel, apel)
+            else -> stringResource(R.string.hasil_poin, xp)
+        },
         modifier.graphicsLayer {
             translationY = -naik.value * 60.dp.toPx()
             alpha = pudar.value

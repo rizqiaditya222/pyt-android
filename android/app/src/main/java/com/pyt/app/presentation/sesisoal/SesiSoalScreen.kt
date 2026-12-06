@@ -1,5 +1,8 @@
 package com.pyt.app.presentation.sesisoal
 
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import com.pyt.app.domain.model.AturanGamifikasi
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -125,7 +128,7 @@ private fun LayarSelesai(state: SesiSoalUiState, onTutup: () -> Unit) {
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(18.dp)) {
                 Box(contentAlignment = Alignment.Center) {
                     KepalaSesiSelesai()
-                    state.hasil?.xp?.xpDidapat?.takeIf { it > 0 }?.let { XpMelayang(it, Modifier.align(Alignment.BottomCenter)) }
+                    state.hasil?.xp?.let { h -> h.xpDidapat.takeIf { it > 0 }?.let { XpMelayang(it, Modifier.align(Alignment.BottomCenter), h.apelDidapat) } }
                 }
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
@@ -147,9 +150,19 @@ private fun LayarSelesai(state: SesiSoalUiState, onTutup: () -> Unit) {
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         Text(
-                            if (xp.xpDidapat > 0) stringResource(R.string.sesi_soal_xp, xp.xpDidapat) else stringResource(R.string.sesi_soal_tanpa_xp),
+                            when {
+                                xp.xpDidapat <= 0 -> stringResource(R.string.sesi_soal_tanpa_xp)
+                                xp.apelDidapat == null -> stringResource(R.string.sesi_soal_xp, xp.xpDidapat)
+                                else -> stringResource(R.string.hasil_apel_poin, xp.apelDidapat, xp.xpDidapat)
+                            },
                             style = PytTeks.judulLembar, color = PytWarna.teks,
                         )
+                        if (xp.xpDidapat > 0 && xp.apelDidapat != null && xp.poinApel != null) {
+                            Text(
+                                stringResource(R.string.hasil_poin_menuju_apel, xp.xpDidapat, AturanGamifikasi.XP_PER_APEL, xp.poinApel),
+                                style = PytTeks.labelKecil.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold), color = PytWarna.teksRedup,
+                            )
+                        }
                         KartuStreak(xp, LocalDate.now())
                         if (xp.targetTercapai) KartuPeti()
                         xp.lencanaBaru.forEach { KartuLencanaBaru(it) }

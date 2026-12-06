@@ -21,7 +21,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.random.Random
 
-/** Penilaian semua 48 soal latihan L01–L08 dengan data asli. */
+/** Penilaian semua 48 soal latihan L01–L12 dengan data asli. */
 class NilaiJawabanTest {
 
     private val nilai = NilaiJawaban()
@@ -52,14 +52,14 @@ class NilaiJawabanTest {
                 diperiksa++
             }
         }
-        // 6 soal per level, dikurangi satu susun blok di L02, L08, dan L11 (Susunan Soal §Sebaran).
-        assertEquals(6 * DataUji.levelTersedia.size - DataUji.levelTersedia.count { it in setOf("L02", "L08", "L11") }, diperiksa)
+        // 6 soal per level, dikurangi satu susun blok di L02, L12, dan L17 (Susunan Soal §Sebaran).
+        assertEquals(6 * DataUji.levelTersedia.size - DataUji.levelTersedia.count { it in setOf("L02", "L12", "L17") }, diperiksa)
     }
 
     /** Setiap susunan di tabel jejak latihan dinilai sesuai hasil precompute. */
     @Test
     fun susun_blok_dinilai_dari_jejak_latihan() {
-        listOf("L02", "L08").forEach { id ->
+        listOf("L02", "L12").forEach { id ->
             val jejak = DataUji.jejak(id)
             DataUji.level(id).soal.filterIsInstance<SoalSusunBlok>().forEach { s ->
                 val jl = jejak.latihan.getValue(s.id)
@@ -76,8 +76,8 @@ class NilaiJawabanTest {
 
     @Test
     fun indentasi_tidak_sah_dinilai_salah_dengan_galat_indentasi() {
-        val s = DataUji.level("L08").soal.filterIsInstance<SoalSusunBlok>().single()
-        val jl = DataUji.jejak("L08").latihan.getValue(s.id)
+        val s = DataUji.level("L12").soal.filterIsInstance<SoalSusunBlok>().single()
+        val jl = DataUji.jejak("L12").latihan.getValue(s.id)
         // Baris pertama digeser tanpa baris pembuka blok di atasnya.
         val salah = Susunan(s.blok.mapIndexed { i, b -> BarisSusunan(b, if (i == 0) 1 else b.indent) })
         val p = nilai(s, Jawaban.Susun(salah), jl)
@@ -93,7 +93,7 @@ class NilaiJawabanTest {
 
     @Test
     fun papan_latihan_diacak_tetap_dan_tidak_sama_dengan_jawaban() {
-        val s = DataUji.level("L08").soal.filterIsInstance<SoalSusunBlok>().single()
+        val s = DataUji.level("L12").soal.filterIsInstance<SoalSusunBlok>().single()
         val a = PapanSusun.kosong(s)
         assertEquals(a, PapanSusun.kosong(s))
         assertEquals(s.semuaBlok.toSet(), a.blok.toSet())

@@ -1,5 +1,6 @@
 package com.pyt.app.presentation.peta
 
+import com.pyt.app.presentation.gamifikasi.ketukBersuara
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalDensity
@@ -14,7 +15,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -30,7 +30,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -54,7 +53,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -73,10 +71,8 @@ import com.pyt.app.domain.model.InfoLevel
 import com.pyt.app.domain.model.LevelPeta
 import com.pyt.app.domain.model.StatusLevel
 import com.pyt.app.domain.usecase.SusunPeta
-import com.pyt.app.presentation.component.BilahProgres
 import com.pyt.app.presentation.component.IkonGaris
 import com.pyt.app.presentation.component.PytIkon
-import com.pyt.app.presentation.component.TombolBulat
 import com.pyt.app.presentation.component.TombolTebal
 import com.pyt.app.ui.theme.PytBayangan
 import com.pyt.app.ui.theme.PytBentuk
@@ -86,67 +82,20 @@ import com.pyt.app.ui.theme.PytWarna
 import com.pyt.app.ui.theme.bayanganTebal
 
 @Composable
-fun PetaScreen(keMisi: (String) -> Unit, keProfil: () -> Unit, vm: PetaViewModel = hiltViewModel()) {
+fun PetaScreen(keMisi: (String) -> Unit, vm: PetaViewModel = hiltViewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
-    PetaIsi(state, onPilih = vm::pilih, onMain = keMisi, onAkun = keProfil)
+    PetaIsi(state, onPilih = vm::pilih, onMain = keMisi)
 }
 
 /** Peta.dc.html + PetaPenuh.dc.html */
 @Composable
-fun PetaIsi(state: PetaUiState, onPilih: (LevelPeta) -> Unit, onMain: (String) -> Unit, onAkun: () -> Unit = {}) {
+fun PetaIsi(state: PetaUiState, onPilih: (LevelPeta) -> Unit, onMain: (String) -> Unit) {
     val peta = state.peta
     Box(Modifier.fillMaxSize().background(PytWarna.latarPeta)) {
         if (peta == null) return@Box
         PetaPenuh(peta.level, peta.bab, peta.levelAktif, state.ekspresiPyt, onPilih, Modifier.fillMaxSize())
-        KepalaPeta(peta.babAktif, peta.telurDitemukan, peta.telurTotal, peta.levelSelesai, peta.levelTotal, onAkun)
         state.dipilih?.let {
             KartuLevel(it, onMain, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 12.dp, end = 12.dp, bottom = 18.dp))
-        }
-    }
-}
-
-@Composable
-private fun KepalaPeta(bab: Bab, telur: Int, telurTotal: Int, selesai: Int, total: Int, onAkun: () -> Unit) {
-    Column(
-        Modifier.fillMaxWidth()
-            .shadow(16.dp, RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp), ambientColor = PytWarna.bayanganLembut, spotColor = PytWarna.bayanganLembut)
-            .background(PytWarna.permukaan.copy(alpha = 0.94f), RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp))
-            .statusBarsPadding()
-            .padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    stringResource(R.string.peta_bab, bab.urutan, bab.judul.uppercase()),
-                    style = PytTeks.labelKecil.copy(fontSize = 12.sp), color = PytWarna.teksSekunder,
-                )
-                Text(bab.konsep, style = PytTeks.judulLembar.copy(fontSize = 22.sp), color = PytWarna.teks)
-            }
-            val cdTelur = stringResource(R.string.peta_cd_telur, telur, telurTotal)
-            Row(
-                Modifier.semantics { contentDescription = cdTelur }
-                    .bayanganTebal(PytWarna.telurBayangan, PytBayangan.y3, RoundedCornerShape(20.dp))
-                    .background(PytWarna.kuningPucat, RoundedCornerShape(20.dp))
-                    .height(40.dp).padding(start = 8.dp, end = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                IkonTelur(22.dp)
-                Text(stringResource(R.string.peta_telur, telur, telurTotal), style = PytTeks.label.copy(fontWeight = FontWeight.Black), color = PytWarna.teks)
-            }
-            // Tombol akun membuka tab Profil (M11). Keluar ada di Pengaturan.
-            TombolBulat(stringResource(R.string.peta_cd_akun), onAkun, latar = PytWarna.permukaanBiruMuda) {
-                IkonGaris(PytIkon.akun, stringResource(R.string.peta_cd_akun), PytWarna.primer, ukuran = 22.dp)
-            }
-        }
-        val cdProgres = stringResource(R.string.peta_cd_progres, selesai, total)
-        Row(Modifier.semantics(mergeDescendants = true) { contentDescription = cdProgres }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            BilahProgres(
-                maxOf(selesai.toFloat() / total, 0.04f), Modifier.weight(1f),
-                warnaTrek = PytWarna.trekNetral, tinggi = 10.dp, tebalIsi = 10.dp,
-            )
-            Text(stringResource(R.string.peta_progres, selesai, total), style = PytTeks.labelKecil, color = PytWarna.teksSekunder)
         }
     }
 }
@@ -171,8 +120,11 @@ private const val LEBAR_PETA = RiveKontrak.Ukuran.BAB_LEBAR
 private const val TINGGI_BAB = RiveKontrak.Ukuran.BAB_TINGGI
 /** Awan `pyt/cloud` (441 x 283) ditampilkan selebar peta. */
 private const val TINGGI_AWAN = RiveKontrak.Ukuran.AWAN_TINGGI * LEBAR_PETA / RiveKontrak.Ukuran.AWAN_LEBAR
-/** Peta mulai di bawah kepala (top 96 di Peta.dc.html). */
-private const val ATAS_DESAIN = 96f
+/**
+ * Peta mulai sedikit di bawah status bar. Dulu 96 (di bawah kartu kepala bab/telur, Peta.dc.html); kartu itu
+ * dibuang atas permintaan pemilik proyek 2026-12-06.
+ */
+private const val ATAS_DESAIN = 16f
 
 /**
  * Jarak antara bawah satu bab dan atas bab berikutnya. Dulu setinggi awan (~250), terlalu jauh antarbab
@@ -187,19 +139,22 @@ private fun atasBab(i: Int) = i * (TINGGI_BAB + JARAK_BAB)
 private fun atasAwan(i: Int) = atasBab(i) + TINGGI_BAB + (JARAK_BAB - TINGGI_AWAN) / 2
 private val TINGGI_PETA = atasBab(3) + TINGGI_BAB
 
+/** Jumlah level per bab (perluasan 2026-12-06: 4 bab x 5 level). */
+private const val LEVEL_PER_BAB = 5
+
 /**
- * Titik tengah node level 1..12, relatif terhadap artboard babnya (390 x 419).
+ * Titik tengah node level 1..20, relatif terhadap artboard babnya (390 x 419).
  * Satu tempat konstanta posisi (docs/04 §Peta). Disesuaikan dengan isi `chapter1`–`chapter4`.
  */
 private val NODE_PER_BAB = listOf(
-    // chapter1: langit kiri, rumput depan pulau sarang, di bawah kanan pulau
-    listOf(Offset(80f, 100f), Offset(175f, 268f), Offset(300f, 345f)),
-    // chapter2: langit kanan atas (tidak menimpa topi jamur), rumput kiri bawah, lereng kanan
-    listOf(Offset(235f, 60f), Offset(110f, 330f), Offset(290f, 345f)),
-    // chapter3: langit kiri, sungai di antara batu, semak kanan bawah
-    listOf(Offset(85f, 105f), Offset(165f, 245f), Offset(300f, 330f)),
-    // chapter4: langit kiri, puncak tebing kanan bendera, sisi kanan tebing
-    listOf(Offset(80f, 105f), Offset(235f, 240f), Offset(325f, 290f)),
+    // chapter1: langit kiri, lalu zig-zag turun di depan pulau sarang
+    listOf(Offset(80f, 100f), Offset(185f, 170f), Offset(85f, 245f), Offset(190f, 310f), Offset(305f, 360f)),
+    // chapter2: langit kanan atas (tidak menimpa topi jamur), lalu zig-zag di rumput
+    listOf(Offset(235f, 60f), Offset(120f, 150f), Offset(215f, 230f), Offset(100f, 310f), Offset(285f, 355f)),
+    // chapter3: langit kiri, lalu sungai di antara batu, sampai semak kanan bawah
+    listOf(Offset(85f, 100f), Offset(185f, 170f), Offset(90f, 245f), Offset(190f, 305f), Offset(305f, 350f)),
+    // chapter4: langit kiri, lalu naik ke sisi kanan tebing
+    listOf(Offset(80f, 100f), Offset(185f, 155f), Offset(95f, 225f), Offset(220f, 255f), Offset(325f, 300f)),
 )
 
 /** Posisi label bab di dalam artboard babnya (kiri untuk bab 1–2, kanan untuk 3–4). */
@@ -209,7 +164,7 @@ private const val LEBAR_KEPALA_PYT = 110f
 
 /**
  * Kiri atas kepala Pyt untuk node di [node]: di kanan atas node, atau tepat di atasnya bila tidak muat di layar
- * (node L12 di tepi kanan; di kirinya ada node L11).
+ * (node L20 di tepi kanan; di kirinya ada node L17).
  */
 private fun posisiKepalaPyt(node: Offset): Offset =
     if (node.x + 26f + LEBAR_KEPALA_PYT <= LEBAR_PETA) {
@@ -219,14 +174,14 @@ private fun posisiKepalaPyt(node: Offset): Offset =
     }
 
 private fun posisiNode(nomor: Int): Offset? {
-    val bab = (nomor - 1) / 3
-    val p = NODE_PER_BAB.getOrNull(bab)?.getOrNull((nomor - 1) % 3) ?: return null
+    val bab = (nomor - 1) / LEVEL_PER_BAB
+    val p = NODE_PER_BAB.getOrNull(bab)?.getOrNull((nomor - 1) % LEVEL_PER_BAB) ?: return null
     return Offset(p.x, atasBab(bab) + p.y)
 }
 
 /** Jalur titik-titik yang melewati semua node, dihaluskan dengan kurva kuadrat di antara titik tengah. */
 private fun jalurNode(): Path {
-    val titik = (1..12).mapNotNull(::posisiNode)
+    val titik = (1..NODE_PER_BAB.size * LEVEL_PER_BAB).mapNotNull(::posisiNode)
     return Path().apply {
         moveTo(titik.first().x, titik.first().y)
         for (i in 1 until titik.lastIndex) {
@@ -248,7 +203,7 @@ private fun PetaPenuh(
 ) {
     BoxWithConstraints(modifier) {
         val s = maxWidth / LEBAR_PETA
-        // Kepala peta tetap di atas dan memuat status bar: peta dimulai di bawahnya.
+        // Peta dimulai di bawah status bar.
         val atasPeta = ATAS_DESAIN + WindowInsets.statusBars.asPaddingValues().calculateTopPadding() / s
         val gulir = rememberScrollState()
         val tinggiLayar = with(LocalDensity.current) { maxHeight.toPx() }
@@ -268,7 +223,7 @@ private fun PetaPenuh(
         }
         Box(Modifier.fillMaxSize().verticalScroll(gulir)) {
             // Tanpa ruang di bawah bab 4: semaknya menyentuh tepi bawah area peta, di belakang kartu level
-            // (uji perangkat 2026-12-04: dulu 130 unit langit polos). Node L12 dinaikkan agar tetap di atas kartu.
+            // (uji perangkat 2026-12-04: dulu 130 unit langit polos). Node L20 dinaikkan agar tetap di atas kartu.
             Box(Modifier.fillMaxWidth().height(s * (atasPeta + TINGGI_PETA))) {
                 // Lapisan dasar: gradien zona per bab. Artboard bab berlatar transparan (docs/04 §Nama final).
                 Canvas(Modifier.fillMaxWidth().height(s * TINGGI_PETA).offset(y = s * atasPeta)) {
@@ -382,7 +337,7 @@ private fun NodeLevel(level: LevelPeta, aktif: Boolean, onClick: () -> Unit, s: 
             .size(s * lebar, s * (tinggi + 9f))
             .scale(skala)
             .semantics { contentDescription = cd }
-            .clickable(role = Role.Button, onClick = onClick),
+            .ketukBersuara(onClick = onClick),
     ) {
         Column(
             Modifier.size(s * lebar, s * tinggi)
@@ -457,9 +412,9 @@ fun petaContoh(status: Map<String, StatusLevel> = emptyMap()): PetaUiState {
         Bab(1, "Bukit Sarang", "Variabel"), Bab(2, "Hutan Jamur", "Percabangan"),
         Bab(3, "Sungai Batu", "Perulangan for"), Bab(4, "Tebing Angin", "Perulangan while"),
     )
-    val level = (1..12).map { n ->
+    val level = (1..20).map { n ->
         val id = "L" + n.toString().padStart(2, '0')
-        InfoLevel(id, (n - 1) / 3 + 1, n, mapOf("L01" to "Menetas", "L02" to "Suara Pertama", "L03" to "Salam")[id], n <= 2)
+        InfoLevel(id, (n - 1) / 5 + 1, n, mapOf("L01" to "Menetas", "L02" to "Suara Pertama", "L03" to "Hari Kedua")[id], n <= 2)
     }
     val peta = SusunPeta()(bab, level, status, mapOf("L01" to 1, "L02" to 1))
     return PetaUiState(peta, peta.levelAktif)

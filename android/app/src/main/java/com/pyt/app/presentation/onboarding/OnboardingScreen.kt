@@ -1,5 +1,6 @@
 package com.pyt.app.presentation.onboarding
 
+import com.pyt.app.presentation.gamifikasi.pilihBersuara
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -16,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -173,7 +173,7 @@ fun TombolPilihanTarget(p: PilihanTarget, dipilih: Boolean, onClick: () -> Unit)
     val latar = if (dipilih) PytWarna.jenisBiruLatar else PytWarna.permukaan
     Box(
         Modifier.fillMaxWidth().clip(PytBentuk.r18).background(garis)
-            .selectable(dipilih, onClick = onClick, role = Role.RadioButton, interactionSource = null, indication = null)
+            .pilihBersuara(dipilih, role = Role.RadioButton, onClick = onClick)
             .padding(start = 2.dp, top = 2.dp, end = 2.dp, bottom = 5.dp),
     ) {
         Row(

@@ -19,7 +19,7 @@ class AdeganSceneTest {
     private fun AdeganScene.semua(vararg perintah: String) = perintah.map { gerak(it)!! }
 
     @Test
-    fun `L09 benar - jalan ke tiga pohon lalu menyapa Kai`() {
+    fun `L15 benar - jalan ke tiga pohon lalu menyapa Kai`() {
         val a = AdeganScene(Jenis.POHON)
         val g = a.semua("jalan", "jalan", "jalan", "sapa")
         assertEquals(listOf(1, 2, 3, null), g.map { it.posisi })
@@ -30,7 +30,7 @@ class AdeganSceneTest {
     }
 
     @Test
-    fun `L09 jalan keempat mentok dan sapa sebelum pohon 3 kosong`() {
+    fun `L15 jalan keempat mentok dan sapa sebelum pohon 3 kosong`() {
         val a = AdeganScene(Jenis.POHON)
         assertEquals(Durasi.SAPA_KOSONG, a.gerak("sapa")!!.durasiMs)
         val g = a.semua("jalan", "jalan", "jalan", "jalan")
@@ -40,7 +40,7 @@ class AdeganSceneTest {
     }
 
     @Test
-    fun `L10 benar - kepak tiga kali lalu hinggap di langkan`() {
+    fun `L16 benar - kepak tiga kali lalu hinggap di langkan`() {
         val a = AdeganScene(Jenis.LANGKAH)
         val g = a.semua("kepak", "kepak", "kepak", "hinggap")
         assertEquals(listOf(1, 2, 3, null), g.map { it.posisi })
@@ -54,7 +54,7 @@ class AdeganSceneTest {
     }
 
     @Test
-    fun `L10 terpental di tinggi 1 dan 2, kelewatan di tinggi 4, hinggap di tanah`() {
+    fun `L16 terpental di tinggi 1 dan 2, kelewatan di tinggi 4, hinggap di tanah`() {
         val a = AdeganScene(Jenis.LANGKAH)
         assertEquals(Durasi.HINGGAP_DI_TEMPAT, a.gerak("hinggap")!!.durasiMs)
         a.gerak("kepak")
@@ -71,7 +71,7 @@ class AdeganSceneTest {
     }
 
     @Test
-    fun `L12 menyapa Rin di tinggi 2 atau di puncak, selain itu sapa kosong`() {
+    fun `L20 menyapa Rin di tinggi 2 atau di puncak, selain itu sapa kosong`() {
         val a = AdeganScene(Jenis.TEBING)
         assertEquals(Durasi.SAPA_KOSONG, a.gerak("sapa")!!.durasiMs)
         a.semua("kepak", "kepak")

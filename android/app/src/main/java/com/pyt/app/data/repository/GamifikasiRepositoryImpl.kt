@@ -9,8 +9,14 @@ import com.pyt.app.data.mapper.keDomain
 import com.pyt.app.data.network.PytApi
 import com.pyt.app.data.network.dto.DaftarLencanaDto
 import com.pyt.app.data.network.dto.HasilDiterimaDto
+import com.pyt.app.data.network.dto.MakanApelDto
+import com.pyt.app.data.network.dto.FotoProfilDto
 import com.pyt.app.data.network.dto.ProfilDto
 import com.pyt.app.data.network.dto.TargetDto
+import com.pyt.app.domain.model.FotoProfil
+import com.pyt.app.domain.model.GalatMakan
+import com.pyt.app.domain.model.HasilBeriMakan
+import com.pyt.app.domain.model.HasilMakan
 import com.pyt.app.domain.model.HasilXp
 import com.pyt.app.domain.model.Lencana
 import com.pyt.app.domain.model.Profil
@@ -22,6 +28,8 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.Json
+import retrofit2.HttpException
+import java.io.IOException
 import java.time.Instant
 import java.time.ZoneId
 import javax.inject.Inject
@@ -59,6 +67,8 @@ class GamifikasiRepositoryImpl @Inject constructor(
 
     override val targetTertunda: Flow<Int?> = pengaturan.targetTertundaFlow
 
+    override val fotoTertunda: Flow<FotoProfil?> = pengaturan.fotoTertundaFlow
+
     override fun hasilXp(idKlien: String): Flow<HasilXp?> = milikPengguna(KunciCache.hasil(idKlien)).map { c ->
         c?.let { baca(HasilDiterimaDto.serializer(), it.isi)?.keHasilXp() }
     }
@@ -69,6 +79,10 @@ class GamifikasiRepositoryImpl @Inject constructor(
             pengaturan.targetTertunda()?.let { xp ->
                 api.aturTarget(TargetDto(xp))
                 pengaturan.aturTargetTertunda(null)
+            }
+            pengaturan.fotoTertunda()?.let { foto ->
+                api.aturFoto(FotoProfilDto(foto.kode))
+                pengaturan.aturFotoTertunda(null)
             }
             val sekarang = System.currentTimeMillis()
             val profilMentah = api.profil().string()
@@ -89,7 +103,28 @@ class GamifikasiRepositoryImpl @Inject constructor(
         return segarkan()
     }
 
+    override suspend fun aturFoto(foto: FotoProfil): Boolean {
+        pengaturan.aturFotoTertunda(foto)
+        return segarkan()
+    }
+
     override suspend fun aturTargetNanti(xp: Int) = pengaturan.aturTargetTertunda(xp)
+
+    override suspend fun beriMakan(idKlien: String): HasilBeriMakan = try {
+        val h = api.beriMakan(MakanApelDto(idKlien))
+        // Profil (apel, XP) di cache diperbarui di belakang; kegagalannya tidak membatalkan hasil.
+        segarkan()
+        HasilBeriMakan.Berhasil(HasilMakan(h.xpDidapat, h.totalXp, h.apel, h.apelDimakan, h.poinApel))
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: HttpException) {
+        HasilBeriMakan.Gagal(if (e.code() == 409) GalatMakan.APEL_KURANG else GalatMakan.LAINNYA)
+    } catch (e: IOException) {
+        HasilBeriMakan.Gagal(GalatMakan.TANPA_KONEKSI)
+    } catch (e: Exception) {
+        Log.w(TAG, "Memberi makan gagal: ${e.javaClass.simpleName}")
+        HasilBeriMakan.Gagal(GalatMakan.LAINNYA)
+    }
 
     private fun <T> baca(serializer: kotlinx.serialization.KSerializer<T>, isi: String): T? =
         runCatching { json.decodeFromString(serializer, isi) }
@@ -113,5 +148,8 @@ internal fun HasilDiterimaDto.keHasilXp(): HasilXp? {
         targetHarian = (targetHarian ?: return null).keDomain(),
         targetTercapai = targetTercapai,
         lencanaBaru = lencanaBaru.map { it.keDomain() },
+        apelDidapat = apelDidapat,
+        apel = apel,
+        poinApel = poinApel,
     )
 }

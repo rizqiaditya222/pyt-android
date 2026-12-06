@@ -27,7 +27,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Soal latihan L01–L08 dari data/spec dan jejak susun blok latihan dari data/generated (docs/05 §Soal latihan). */
+/** Soal latihan L01–L12 dari data/spec dan jejak susun blok latihan dari data/generated (docs/05 §Soal latihan). */
 class SoalLatihanParserTest {
 
     private val level by lazy { DataUji.levelTersedia.associateWith(DataUji::level) }
@@ -52,16 +52,24 @@ class SoalLatihanParserTest {
         val harapan = mapOf(
             "L01" to listOf(3, 1, 1, 0, 1, 0),
             "L02" to listOf(3, 1, 0, 1, 0, 1),
-            "L03" to listOf(3, 0, 1, 1, 1, 0),
-            "L04" to listOf(2, 1, 1, 0, 2, 0),
-            "L05" to listOf(3, 1, 1, 0, 1, 0),
-            "L06" to listOf(4, 1, 0, 1, 0, 0),
+            "L03" to listOf(2, 1, 1, 1, 1, 0),
+            "L04" to listOf(2, 1, 1, 1, 1, 0),
+            "L05" to listOf(3, 0, 1, 1, 1, 0),
+            "L06" to listOf(2, 1, 1, 0, 2, 0),
             "L07" to listOf(3, 1, 1, 0, 1, 0),
-            "L08" to listOf(2, 1, 1, 1, 0, 1),
-            "L09" to listOf(3, 0, 0, 2, 1, 0),
-            "L10" to listOf(2, 1, 1, 1, 1, 0),
-            "L11" to listOf(3, 0, 0, 1, 1, 1),
-            "L12" to listOf(2, 1, 1, 1, 1, 0),
+            "L08" to listOf(3, 1, 1, 0, 1, 0),
+            "L09" to listOf(3, 1, 1, 0, 1, 0),
+            "L10" to listOf(4, 1, 0, 1, 0, 0),
+            "L11" to listOf(3, 1, 1, 0, 1, 0),
+            "L12" to listOf(2, 1, 1, 1, 0, 1),
+            "L13" to listOf(2, 1, 1, 1, 1, 0),
+            "L14" to listOf(2, 1, 1, 1, 1, 0),
+            "L15" to listOf(3, 0, 0, 2, 1, 0),
+            "L16" to listOf(2, 1, 1, 1, 1, 0),
+            "L17" to listOf(3, 0, 0, 1, 1, 1),
+            "L18" to listOf(2, 1, 1, 1, 1, 0),
+            "L19" to listOf(2, 1, 1, 1, 1, 0),
+            "L20" to listOf(2, 1, 1, 1, 1, 0),
         )
         level.forEach { (id, l) ->
             val s = l.soal
@@ -138,18 +146,18 @@ class SoalLatihanParserTest {
         assertEquals(1 to 1, tabel.selKosong)
         assertEquals("raung", lacak.pilihan[lacak.jawaban])
 
-        val tanpaTabel = level.getValue("L03").soal[3] as SoalLacakVariabel
+        val tanpaTabel = level.getValue("L05").soal[3] as SoalLacakVariabel
         assertNull(tanpaTabel.tabel)
         assertEquals("Nilai `salam` di akhir:", tanpaTabel.pertanyaan)
 
-        val susun = level.getValue("L08").soal[5] as SoalSusunBlok
+        val susun = level.getValue("L12").soal[5] as SoalSusunBlok
         assertEquals(3, susun.jumlahBaris)
         assertEquals(1, susun.indentMaksimal)
         assertEquals(listOf("b1", "b2", "b3", "d1"), susun.semuaBlok.map { it.id })
         assertEquals("M-08", susun.pengecoh.single().miskonsepsi)
         assertEquals(listOf("1", "2", "3", "Selesai"), susun.target.keluaran)
         assertEquals(1, susun.petunjuk.size)
-        assertEquals("Batunya kuberi nomor mulai dari 1. Apa ini betul?", (level.getValue("L08").soal[2] as SoalLatihan).bingkai)
+        assertEquals("Batunya kuberi nomor mulai dari 1. Apa ini betul?", (level.getValue("L12").soal[2] as SoalLatihan).bingkai)
     }
 
     @Test
@@ -191,7 +199,7 @@ class SoalLatihanParserTest {
     fun statistik_latihan_sesuai_precompute() {
         val l02 = DataUji.jejak("L02").latihan.getValue("L02-S5").statistik
         assertEquals(listOf(12, 7, 1, 0), listOf(l02.susunan, l02.jejakBerbeda, l02.susunanBenar, l02.indentasiTidakSah))
-        val l08 = DataUji.jejak("L08").latihan.getValue("L08-S6").statistik
+        val l08 = DataUji.jejak("L12").latihan.getValue("L12-S6").statistik
         assertEquals(listOf(12, 11, 1, 180), listOf(l08.susunan, l08.jejakBerbeda, l08.susunanBenar, l08.indentasiTidakSah))
     }
 

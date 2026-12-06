@@ -1,8 +1,8 @@
 package com.pyt.app.presentation.component
 
+import com.pyt.app.presentation.gamifikasi.ketukBersuara
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -30,7 +30,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -90,11 +89,9 @@ fun TombolTebal(
         modifier = modifier
             .bayanganTebal(varian.bayangan, bayangan, bentuk, ditekan = ditekan || !aktif)
             .background(if (aktif) varian.isi else varian.isi.copy(alpha = 0.5f), bentuk)
-            .clickable(
+            .ketukBersuara(
                 interactionSource = interaksi,
-                indication = null,
                 enabled = aktif,
-                role = Role.Button,
                 onClick = onClick,
             )
             .heightIn(min = maxOf(tinggi, 48.dp))
@@ -129,10 +126,8 @@ fun TombolBulat(
     Box(
         modifier = modifier
             .size(48.dp)
-            .clickable(
+            .ketukBersuara(
                 interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                role = Role.Button,
                 onClickLabel = deskripsi,
                 onClick = onClick,
             ),

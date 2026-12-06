@@ -53,6 +53,8 @@ data class PuzzleUiState(
     /** Soal latihan sebelum misi ini. Lebih dari 0: bilah atas memakai 6 segmen + bintang misi (K27). */
     val jumlahLatihan: Int = 0,
     val instruksi: String = "",
+    /** Teks misi soal ini, tetap tampil di layar susun agar pemain tahu tujuannya (uji pengguna 2026-12-06). */
+    val teksMisi: String = "",
     val papan: PapanSusun? = null,
     val keadaan: KeadaanPeragaan? = null,
     val ekspresi: String = RiveKontrak.Ekspresi.NETRAL,
@@ -61,7 +63,7 @@ data class PuzzleUiState(
     val inputPanggung: Map<String, Boolean> = emptyMap(),
     val scenePanggung: KendaliScene = KendaliScene(),
     val versiPanggung: Int = 0,
-    /** Variabel yang ditampilkan sebagai meter tenaga di panggung (L11), `null` bila tidak ada. */
+    /** Variabel yang ditampilkan sebagai meter tenaga di panggung (L17), `null` bila tidak ada. */
     val variabelMeter: String? = null,
     /** Baris tetap dari lingkungan (mis. `angka = 7`), tampil di atas baris susunan. */
     val kodeAwal: List<String> = emptyList(),
@@ -128,6 +130,7 @@ class PuzzleViewModel @Inject constructor(
                         jumlahSoal = level.puzzle.size,
                         jumlahLatihan = level.soal.count { it is SoalLatihan },
                         instruksi = p.instruksi,
+                        teksMisi = p.misi.teks,
                         papan = PapanSusun.kosong(p),
                         kodeAwal = p.kodeAwal,
                         petunjuk = p.petunjuk,

@@ -16,10 +16,14 @@ sealed interface Rute {
     @Serializable data object Profil : Rute
     @Serializable data object Lencana : Rute
     @Serializable data object Pengaturan : Rute
+    /** Memberi makan Pyt dengan apel (2026-12-05). */
+    @Serializable data object BeriMakan : Rute
     /** Target harian (K24). [keLevelPertama] = datang dari Cerita, lanjut ke Pembuka L01. */
     @Serializable data class Onboarding(val keLevelPertama: Boolean = false) : Rute
     /** Pembuka level (PembukaLevel.dc.html), lalu soal latihan S1–S6 (docs/08 M8). */
     @Serializable data class Pembuka(val levelId: String) : Rute
+    /** Materi pengantar (kartu Kamus) sebelum soal level (2026-12-06). [keMisi] = level tanpa soal latihan. */
+    @Serializable data class Materi(val levelId: String, val keMisi: Boolean = false) : Rute
     @Serializable data class Latihan(val levelId: String) : Rute
     @Serializable data class Misi(val levelId: String, val soal: Int = 0) : Rute
     @Serializable data class Puzzle(val levelId: String, val soal: Int) : Rute
@@ -33,6 +37,7 @@ sealed interface Rute {
     companion object {
         const val ARG_LEVEL = "levelId"
         const val ARG_SOAL = "soal"
+        const val ARG_KE_MISI = "keMisi"
         const val LEVEL_PERTAMA = "L01"
         const val ARG_JENIS = "jenis"
         const val ARG_BAB = "bab"

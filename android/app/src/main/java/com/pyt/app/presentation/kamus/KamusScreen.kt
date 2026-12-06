@@ -188,46 +188,52 @@ fun KartuKamusIsi(k: KartuKamus?, onKembali: () -> Unit, onLatih: (String) -> Un
             }
         }
         if (k == null) return@Column
-        Column(
-            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            Column(
-                Modifier.fillMaxWidth()
-                    .bayanganTebal(PytWarna.tombolKuningBayangan, PytBayangan.y6, PytBentuk.r28)
-                    .background(PytWarna.tombolKuning, PytBentuk.r28)
-                    .padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                Text(k.judul, Modifier.semantics { heading() }, style = PytTeks.kode.copy(fontSize = 32.sp, fontWeight = FontWeight.Bold), color = PytWarna.kartuKamusJudul)
-                Text(k.penjelasan, style = teks(16.sp, FontWeight.Black), color = PytWarna.kartuKamusTeks)
-            }
-            Column(Modifier.fillMaxWidth().kartuPutih(26.dp).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(stringResource(R.string.kamus_contoh), style = teks(17.sp, FontWeight.Black), color = PytWarna.teks)
-                KotakKodeSoal(k.contoh, ukuran = 16)
-                if (k.keluaran.isNotEmpty()) {
-                    Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text(stringResource(R.string.kamus_output), Modifier.padding(top = 6.dp), style = teks(13.sp, FontWeight.Black).copy(letterSpacing = 1.sp), color = PytWarna.teksAbu)
-                        Text(
-                            k.keluaran.joinToString("\n"),
-                            Modifier.background(PytWarna.targetLatar, PytBentuk.r10).padding(horizontal = 12.dp, vertical = 6.dp),
-                            style = PytTeks.kode.copy(fontSize = 16.sp), color = PytWarna.permukaan,
-                        )
-                    }
-                }
-            }
-            Text(
-                stringResource(R.string.kamus_ingat, k.ingat),
-                Modifier.fillMaxWidth().background(PytWarna.chipPerintahBaruLatar, PytBentuk.r22).padding(16.dp),
-                style = teks(15.sp, FontWeight.Black), color = PytWarna.chipPerintahBaruTeks,
-            )
-        }
+        IsiKartuKamus(k, Modifier.weight(1f))
         TombolTebal(stringResource(R.string.kamus_latih), { onLatih(k.konsep) }, Modifier.fillMaxWidth().padding(18.dp))
     }
 }
 
+/** Isi kartu Kamus yang bisa digulir: judul dan penjelasan, contoh dan keluarannya, lalu catatan "Ingat". */
+@Composable
+fun IsiKartuKamus(k: KartuKamus, modifier: Modifier = Modifier) {
+    Column(
+        modifier.verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Column(
+            Modifier.fillMaxWidth()
+                .bayanganTebal(PytWarna.tombolKuningBayangan, PytBayangan.y6, PytBentuk.r28)
+                .background(PytWarna.tombolKuning, PytBentuk.r28)
+                .padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(k.judul, Modifier.semantics { heading() }, style = PytTeks.kode.copy(fontSize = 32.sp, fontWeight = FontWeight.Bold), color = PytWarna.kartuKamusJudul)
+            Text(k.penjelasan, style = teks(16.sp, FontWeight.Black), color = PytWarna.kartuKamusTeks)
+        }
+        Column(Modifier.fillMaxWidth().kartuPutih(26.dp).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(R.string.kamus_contoh), style = teks(17.sp, FontWeight.Black), color = PytWarna.teks)
+            KotakKodeSoal(k.contoh, ukuran = 16)
+            if (k.keluaran.isNotEmpty()) {
+                Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(stringResource(R.string.kamus_output), Modifier.padding(top = 6.dp), style = teks(13.sp, FontWeight.Black).copy(letterSpacing = 1.sp), color = PytWarna.teksAbu)
+                    Text(
+                        k.keluaran.joinToString("\n"),
+                        Modifier.background(PytWarna.targetLatar, PytBentuk.r10).padding(horizontal = 12.dp, vertical = 6.dp),
+                        style = PytTeks.kode.copy(fontSize = 16.sp), color = PytWarna.permukaan,
+                    )
+                }
+            }
+        }
+        Text(
+            stringResource(R.string.kamus_ingat, k.ingat),
+            Modifier.fillMaxWidth().background(PytWarna.chipPerintahBaruLatar, PytBentuk.r22).padding(16.dp),
+            style = teks(15.sp, FontWeight.Black), color = PytWarna.chipPerintahBaruTeks,
+        )
+    }
+}
+
 private val CONTOH = KartuKamus(
-    "else", "L05", 2, "if / else", "Memilih satu dari dua jalan",
+    "else", "L07", 2, "if / else", "Memilih satu dari dua jalan",
     "else dijalankan saat kondisi if bernilai False. Hanya SATU dari dua blok yang dijalankan.",
     "arah = \"kanan\"\nif arah == \"kiri\":\n    print(\"Belok kiri\")\nelse:\n    print(\"Belok kanan\")",
     listOf("Belok kanan"), "else tidak punya kondisi, langsung diikuti titik dua.", true,
@@ -242,7 +248,7 @@ internal fun KamusPreview() {
                 bagian = listOf(
                     BagianKamus(
                         Bab(2, "Hutan Jamur", "Percabangan"),
-                        listOf(CONTOH, CONTOH.copy(konsep = "perbandingan", judul = "==  !=", ringkas = "Operator perbandingan"), CONTOH.copy(konsep = "elif", judul = "elif", level = "L06", terbuka = false)),
+                        listOf(CONTOH, CONTOH.copy(konsep = "perbandingan", judul = "==  !=", ringkas = "Operator perbandingan"), CONTOH.copy(konsep = "elif", judul = "elif", level = "L10", terbuka = false)),
                     ),
                 ),
                 terkumpul = 8, total = 20, baru = setOf("else"),

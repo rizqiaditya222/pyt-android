@@ -101,6 +101,10 @@ data class HasilDiterimaDto(
     val targetHarian: TargetHarianDto? = null,
     val targetTercapai: Boolean = false,
     val lencanaBaru: List<LencanaBaruDto> = emptyList(),
+    // Apel (2026-12-05): poin kiriman ini menjadi apel. Null bila server belum diperbarui.
+    val apelDidapat: Int? = null,
+    val apel: Int? = null,
+    val poinApel: Int? = null,
 )
 
 @Serializable
@@ -130,6 +134,27 @@ data class ProfilDto(
     val akurasi: Int? = null,
     val xp7Hari: List<XpHariDto> = emptyList(),
     val penguasaan: List<PenguasaanDto> = emptyList(),
+    /** Apel (2026-12-05): [totalXp] = apel dimakan x 10, [poin] = poin belajar dari xp_log. */
+    val poin: Int = 0,
+    val apel: Int = 0,
+    val apelDimakan: Int = 0,
+    val poinApel: Int = 0,
+    /** Foto profil (2026-12-06): pyt, khai, mira, rin, atau null. */
+    val fotoProfil: String? = null,
+)
+
+/** `POST /profil/makan`. */
+@Serializable
+data class MakanApelDto(val idKlien: String, val jumlah: Int = 1)
+
+@Serializable
+data class HasilMakanDto(
+    val xpDidapat: Int,
+    val duplikat: Boolean = false,
+    val totalXp: Int,
+    val apel: Int,
+    val apelDimakan: Int,
+    val poinApel: Int,
 )
 
 @Serializable
@@ -155,6 +180,10 @@ data class ProgresLencanaDto(val nilai: Int, val target: Int)
 
 @Serializable
 data class TargetDto(val targetHarian: Int)
+
+/** `PUT /profil/foto` (2026-12-06). */
+@Serializable
+data class FotoProfilDto(val fotoProfil: String?)
 
 @Serializable
 data class GalatDto(val galat: IsiGalatDto)
@@ -222,10 +251,20 @@ data class HasilSesiDto(
     val targetHarian: TargetHarianDto? = null,
     val targetTercapai: Boolean = false,
     val lencanaBaru: List<LencanaBaruDto> = emptyList(),
+    // Apel (2026-12-05): poin kiriman ini menjadi apel. Null bila server belum diperbarui.
+    val apelDidapat: Int? = null,
+    val apel: Int? = null,
+    val poinApel: Int? = null,
 )
 
 @Serializable
-data class PesertaPeringkatDto(val peringkat: Int, val nama: String, val xp: Int, val kamu: Boolean = false)
+data class PesertaPeringkatDto(
+    val peringkat: Int,
+    val nama: String,
+    val xp: Int,
+    val kamu: Boolean = false,
+    val fotoProfil: String? = null,
+)
 
 @Serializable
 data class PeringkatDto(val mulai: String, val akhir: String, val sisaHari: Int, val peserta: List<PesertaPeringkatDto>)

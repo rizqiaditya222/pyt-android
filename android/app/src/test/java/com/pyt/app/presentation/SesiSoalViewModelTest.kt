@@ -96,7 +96,7 @@ class SesiSoalViewModelTest {
         override suspend fun peringkat(): Peringkat = error("tidak dipakai")
     }
 
-    private val campuran = listOf(RefSoal("L01", "L01-S2"), RefSoal("L02", "L02-S5"), RefSoal("L04", "L04-S1"), RefSoal("L08", "L08-S3"))
+    private val campuran = listOf(RefSoal("L01", "L01-S2"), RefSoal("L02", "L02-S5"), RefSoal("L06", "L06-S1"), RefSoal("L12", "L12-S3"))
 
     @Before
     fun siapkan() = Dispatchers.setMain(dispatcher)
@@ -148,7 +148,7 @@ class SesiSoalViewModelTest {
             jawab(vm, benar = true)
         }
         assertEquals(campuran.map { it.soalId }, urutan.map { it.first })
-        assertEquals(RiveKontrak.Artboard.PANGGUNG["L08"], urutan.last().second)
+        assertEquals(RiveKontrak.Artboard.PANGGUNG["L12"], urutan.last().second)
         assertEquals(TahapSesi.SELESAI, vm.ui.value.tahap)
         val (_, jawaban, _) = repo.kiriman.single()
         assertEquals(4, jawaban.size)

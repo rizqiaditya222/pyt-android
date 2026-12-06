@@ -107,7 +107,7 @@ class JaringanUji : AutoCloseable {
              "level":[
                {"id":"L01","bab":1,"urutan":1,"judul":"Menetas","status":"$l01","tersedia":true},
                {"id":"L02","bab":1,"urutan":2,"judul":"Suara Pertama","status":"$l02","tersedia":true},
-               {"id":"L03","bab":1,"urutan":3,"judul":"Salam","status":"$l03","tersedia":false}]}
+               {"id":"L05","bab":1,"urutan":3,"judul":"Salam","status":"$l03","tersedia":false}]}
         """.trimIndent()
     }
 }

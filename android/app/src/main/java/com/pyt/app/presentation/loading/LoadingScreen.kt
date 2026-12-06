@@ -32,6 +32,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pyt.app.R
+import com.pyt.app.presentation.ringkasan.LatarAwan
+import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.ui.graphics.Brush
 import com.pyt.app.presentation.component.BilahProgres
 import com.pyt.app.ui.theme.PytTeks
 import com.pyt.app.ui.theme.PytTheme
@@ -49,12 +52,16 @@ fun LoadingScreen(keTujuan: (TujuanLoading) -> Unit, vm: LoadingViewModel = hilt
 fun LoadingIsi(state: LoadingUiState, modifier: Modifier = Modifier) {
     val progres by animateFloatAsState(state.progres.coerceAtLeast(0.1f), label = "progresLoading")
     Column(
-        modifier.fillMaxSize().background(PytWarna.loadingLatar).padding(horizontal = 24.dp),
+        // Langit bergradasi dan awan (permintaan pemilik proyek 2026-12-06), sama dengan layar soal ulang.
+        modifier.fillMaxSize()
+            .background(Brush.verticalGradient(0f to PytWarna.ulangLangit[0], 0.55f to PytWarna.ulangLangit[1], 1f to PytWarna.ulangLangit[2]))
+            .padding(horizontal = 24.dp),
         verticalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         // Rive `pyt/head` (keputusan pemilik proyek 2026-12-02; sebelumnya `full` di depan `cloud`).
         Box(Modifier.fillMaxWidth().height(360.dp), contentAlignment = Alignment.Center) {
+            LatarAwan(Modifier.requiredWidth(LEBAR_AWAN_LOADING))
             RiveArtboard(
                 RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.KEPALA,
                 Modifier.width(300.dp).aspectRatio(RiveKontrak.Ukuran.KEPALA_LEBAR / RiveKontrak.Ukuran.KEPALA_TINGGI),
@@ -82,6 +89,9 @@ fun LoadingIsi(state: LoadingUiState, modifier: Modifier = Modifier) {
         )
     }
 }
+
+/** Awan selebar layar ponsel umum; kolom loading punya padding samping, jadi lebarnya ditetapkan. */
+private val LEBAR_AWAN_LOADING = 420.dp
 
 @Preview(widthDp = 390, heightDp = 844)
 @Composable

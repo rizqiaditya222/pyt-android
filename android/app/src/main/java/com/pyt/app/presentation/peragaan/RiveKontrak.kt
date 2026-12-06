@@ -40,38 +40,76 @@ object RiveKontrak {
          * [ViewModel.LIHAT_X], [ViewModel.LIHAT_Y], dan [ViewModel.PEJAM] (2026-12-05).
          */
         const val MASUK = "login screen"
+        /** Layar Beri Makan (2026-12-05): Pyt `full` di padang rumput, apel yang bisa diseret. View Model `Dragon`. */
+        const val BERI_MAKAN = "feed pyt"
         /**
          * Pyt dan keluarganya (Mira, Kai, Rin) untuk kepala Beranda, View Model `Achievement`
          * ([ViewModel.TERKUMPUL]). Setiap naga melompat bila diketuk (listener di state machine).
          */
         const val KELUARGA = "achievement family"
+        /**
+         * Ikon vektor beranimasi (2026-12-06, dibuat ulang dari gambar `icons`): api untuk streak (animasi `nyala`)
+         * dan petir untuk XP (animasi `kilat`), 200 x 200, latar transparan, berulang di state machine bawaan.
+         */
+        const val IKON_API = "ikon api"
+        const val IKON_PETIR = "ikon petir"
+
+        /**
+         * Medali lencana (235 x 235, latar transparan, animasi `kedip` berulang: kilatan putih sekilas dan tiga
+         * bintang berkedip). Gambar medali dibuat pemilik proyek 2026-12-06; urutan artboard tidak sama dengan
+         * urutan lencana, jadi pemetaannya per kode lencana backend.
+         */
+        val MEDALI = mapOf(
+            "baru_menetas" to "medal1",
+            "bab1" to "medal1 2",
+            "bab2" to "medal1 3",
+            "tanpa_cela" to "medal1 4",
+            "bab3" to "medal1 5",
+            "bab4" to "medal1 6",
+            "reuni" to "medal1 7",
+            "streak3" to "medal1 8",
+            "streak7" to "medal1 9",
+        )
 
         /** Panggung level 1 dan 2 (dulu `level1`). */
         const val PANGGUNG_LEVEL1 = "level1&2"
 
-        /** Panggung per level (id level -> artboard). Level 9–12 memakai View Model `Scene` ([Scene]). */
+        /**
+         * Panggung per level (id level -> artboard). 20 level, 5 per bab (perluasan 2026-12-06): level baru memakai
+         * ulang panggung yang sudah ada. Artboard `level 9`–`level 12` memakai View Model `Scene` ([Scene]).
+         */
         val PANGGUNG = mapOf(
             "L01" to PANGGUNG_LEVEL1,
             "L02" to PANGGUNG_LEVEL1,
-            "L03" to "level3",
-            "L04" to "level4",
-            "L05" to "level 5",
-            "L06" to "level 6",
-            "L07" to "level 7",
-            "L08" to "level 8",
-            "L09" to "level 9",
-            "L10" to "level 10 & 11",
-            "L11" to "level 10 & 11",
-            "L12" to "level 12",
+            "L03" to PANGGUNG_LEVEL1,
+            "L04" to PANGGUNG_LEVEL1,
+            "L05" to "level3",
+            "L06" to "level4",
+            "L07" to "level 5",
+            "L08" to "level4",
+            "L09" to "level 5",
+            "L10" to "level 6",
+            "L11" to "level 7",
+            "L12" to "level 8",
+            "L13" to "level 7",
+            "L14" to "level 8",
+            "L15" to "level 9",
+            "L16" to "level 10 & 11",
+            "L17" to "level 10 & 11",
+            "L18" to "level 10 & 11",
+            "L19" to "level 10 & 11",
+            "L20" to "level 12",
         )
+
+        fun panggung(levelId: String): String = PANGGUNG[levelId] ?: PANGGUNG_LEVEL1
 
         /**
          * Misi menampilkan panggung level dengan Fit COVER (diperbesar sampai penuh, keputusan pemilik proyek
          * 2026-12-02), jadi sisi kiri/kanan adegan terpotong. Rata kiri bila Pyt berdiri di kiri adegan,
-         * tengah bila Pyt di tengah (diukur dari tangkapan perangkat L01–L08).
+         * tengah bila Pyt di tengah (diukur dari tangkapan perangkat L01–L12).
          */
-        fun rataMisi(levelId: String): app.rive.runtime.kotlin.core.Alignment = when (levelId) {
-            "L05", "L07" -> app.rive.runtime.kotlin.core.Alignment.CENTER
+        fun rataMisi(levelId: String): app.rive.runtime.kotlin.core.Alignment = when (panggung(levelId)) {
+            "level 5", "level 7" -> app.rive.runtime.kotlin.core.Alignment.CENTER
             else -> app.rive.runtime.kotlin.core.Alignment.CENTER_LEFT
         }
 
@@ -94,7 +132,7 @@ object RiveKontrak {
 
         /**
          * Tempat balon saat Pyt diam (Pembuka, Latihan): kalimatnya panjang, jadi balon tebing level 10–12 yang
-         * sempit diganti langit kiri atas (uji perangkat 2026-12-04: balon pembuka L12 terpotong lembar).
+         * sempit diganti langit kiri atas (uji perangkat 2026-12-04: balon pembuka L20 terpotong lembar).
          */
         fun tempatBalonDiam(artboard: String): TempatBalon =
             tempatBalon(artboard).let { if (it == TempatBalon.TEBING) TempatBalon.KIRI_ATAS else it }
@@ -131,35 +169,36 @@ object RiveKontrak {
 
     /**
      * Input Rive yang dinyalakan untuk perintah Pyt (PE-01) ke-[ke] dengan nama [perintah] di level [levelId]
-     * (docs/04 §Perilaku panggung level 3–12, docs/Alur 12 Level.md). `null` bila tidak ada animasi untuknya:
+     * (docs/04 §Perilaku panggung level 3–12, docs/Alur 12 Level.md). Ditentukan oleh panggungnya, sehingga level
+     * yang memakai ulang panggung (2026-12-06) mendapat gerak yang sama. `null` bila tidak ada animasi untuknya:
      * peragaan tetap berjalan dengan durasi cadangan.
      */
-    fun inputAksi(levelId: String, perintah: String, ke: Int): String? = when (levelId) {
-        "L03" -> if (perintah == "jalan" && ke == 1) Input.Level3.MAJU else null
-        "L04" -> if (perintah == "jalan" && ke == 1) Input.Level4.BERJALAN else null
-        "L05" -> when (perintah) {
+    fun inputAksi(levelId: String, perintah: String, ke: Int): String? = when (Artboard.panggung(levelId)) {
+        "level3" -> if (perintah == "jalan" && ke == 1) Input.Level3.MAJU else null
+        "level4" -> if (perintah == "jalan" && ke == 1) Input.Level4.BERJALAN else null
+        "level 5" -> when (perintah) {
             "ke_kiri" -> Input.Level5.KIRI.takeIf { ke == 1 }
             // Belok kanan berhenti di depan semak (Alur 12 Level).
             "ke_kanan" -> Input.Level5.SETENGAH_KANAN.takeIf { ke == 1 }
             else -> null
         }
-        "L06" -> when (perintah) {
+        "level 6" -> when (perintah) {
             "ke_kiri" -> Input.Level6.KIRI
             "jalan" -> Input.Level6.TENGAH
             "ke_kanan" -> Input.Level6.KANAN
             else -> null
         }
-        "L07", "L08" -> if (perintah == "lompat") Input.Langkah.LANGKAH.getOrNull(ke - 1) else null
+        "level 7", "level 8" -> if (perintah == "lompat") Input.Langkah.LANGKAH.getOrNull(ke - 1) else null
         else -> null
     }
 
     /**
      * Input Rive yang dinyalakan berurutan setelah peragaan susunan benar selesai (kosong bila level tidak punya
-     * adegan penutup). L03: Pyt meraung, lalu tiga balon telur muncul, penutup Bab 1. `isFinish` hanya berjalan
+     * adegan penutup). L05: Pyt meraung, lalu tiga balon telur muncul, penutup Bab 1. `isFinish` hanya berjalan
      * setelah `isRoar` (keputusan pemilik proyek dan uji inspector 2026-12-02).
      */
     fun inputBenar(levelId: String): List<String> = when (levelId) {
-        "L03" -> listOf(Input.Level3.MERAUNG, Input.Level3.SELESAI)
+        "L05" -> listOf(Input.Level3.MERAUNG, Input.Level3.SELESAI)
         else -> emptyList()
     }
 
@@ -178,13 +217,33 @@ object RiveKontrak {
         const val LIHAT_Y = "lihatY"
         /** Boolean: kelopak menutup (layer `pejam` di state machine `head`), dipakai saat sandi diketik. */
         const val PEJAM = "pejam"
+        /**
+         * Trigger `Dragon`: memainkan timeline `jump` milik `full` sekali (layer `ketuk lompat`), lalu kembali diam.
+         * Selama lompatan (1,4 dtk) wajah `head` berganti `excited` dan bintang muncul (layer `lompat gembira` dan
+         * `lompat bintang`), menimpa [PROPERTI_EKSPRESI] sementara (2026-12-05).
+         */
+        const val LOMPAT = "lompat"
+        /**
+         * Number `Dragon` di artboard `feed pyt`: geser apel dari tempatnya (satuan artboard, converter
+         * `191.5+x` dan `183+y`) dan [APEL_MAKAN] 0..1 mengecilkan apel sampai hilang.
+         */
+        const val APEL_X = "apelX"
+        const val APEL_Y = "apelY"
+        const val APEL_MAKAN = "apelMakan"
         /** View Model `Efek` milik `anim_fx_confetti` dan `anim_fx_peti`. */
         const val EFEK = "Efek"
         const val TRIGGER_MULAI = "mulai"
 
+        /** Boolean `Achievement`: true = keluarga langsung di pose akhir (`stage N langsung`), false = animasi datang. */
+        const val LANGSUNG = "langsung"
         /** Number di View Model `Achievement`: jumlah naga yang tampil (1 = Pyt saja, 4 = sekeluarga). */
         const val TERKUMPUL = "collected"
         const val TERKUMPUL_MAKS = 4
+        /**
+         * Trigger yang ditembak listener ketuk tiap naga di `achievement family`: `lompat` milik View Model `Dragon`
+         * bersarang (bukan `ketukPyt` dkk. di `Achievement`, yang tidak dipakai listener). Didengar untuk suara lompat.
+         */
+        val KETUK_NAGA = setOf("Pyt/$LOMPAT", "Mira/$LOMPAT", "Rin/$LOMPAT", "Kai/$LOMPAT")
     }
 
     /**
@@ -203,10 +262,10 @@ object RiveKontrak {
         val ARTBOARD = setOf("level 9", "level 10 & 11", "level 12")
 
         /** Jenis adegan untuk level 9–12, `null` untuk level lain. */
-        fun adegan(levelId: String): AdeganScene.Jenis? = when (levelId) {
-            "L09" -> AdeganScene.Jenis.POHON
-            "L10", "L11" -> AdeganScene.Jenis.LANGKAH
-            "L12" -> AdeganScene.Jenis.TEBING
+        fun adegan(levelId: String): AdeganScene.Jenis? = when (Artboard.panggung(levelId)) {
+            "level 9" -> AdeganScene.Jenis.POHON
+            "level 10 & 11" -> AdeganScene.Jenis.LANGKAH
+            "level 12" -> AdeganScene.Jenis.TEBING
             else -> null
         }
 
@@ -275,6 +334,15 @@ object RiveKontrak {
         /** Titik tengah antara dua mata Pyt di artboard `login screen`, untuk arah lirikan. */
         const val MASUK_MATA_X = 217f
         const val MASUK_MATA_Y = 195f
+        /** Artboard `feed pyt` (390 x 844): titik apel diam, mulut, dan tengah mata Pyt. */
+        const val MAKAN_LEBAR = 390f
+        const val MAKAN_TINGGI = 844f
+        const val MAKAN_APEL_X = 191.5f
+        const val MAKAN_APEL_Y = 183f
+        const val MAKAN_MULUT_X = 236f
+        const val MAKAN_MULUT_Y = 528f
+        const val MAKAN_MATA_X = 224f
+        const val MAKAN_MATA_Y = 460f
         const val KEPALA_LEBAR = 500f
         const val KEPALA_TINGGI = 443f
         const val UTUH_LEBAR = 464f

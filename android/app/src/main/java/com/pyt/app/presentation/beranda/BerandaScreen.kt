@@ -1,5 +1,7 @@
 package com.pyt.app.presentation.beranda
 
+import androidx.compose.ui.text.style.TextOverflow
+import com.pyt.app.presentation.gamifikasi.ketukBersuara
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -19,7 +21,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,7 +42,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -60,7 +67,7 @@ import com.pyt.app.domain.model.StatusLevel
 import com.pyt.app.domain.model.TargetHarian
 import com.pyt.app.presentation.component.TombolTebal
 import com.pyt.app.presentation.component.VarianTombol
-import com.pyt.app.presentation.gamifikasi.AvatarInisial
+import com.pyt.app.presentation.gamifikasi.AvatarProfil
 import com.pyt.app.presentation.gamifikasi.KeluargaPyt
 import com.pyt.app.presentation.gamifikasi.barisKetuk
 import com.pyt.app.presentation.gamifikasi.bayanganDalam
@@ -82,12 +89,13 @@ fun BerandaScreen(
     keReview: () -> Unit,
     keTantangan: () -> Unit,
     keKamus: () -> Unit,
+    keBeriMakan: () -> Unit,
     vm: BerandaViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.segarkan() }
     LaunchedEffect(state.perluOnboarding) { if (state.perluOnboarding) keOnboarding() }
-    BerandaIsi(state, keLevel, keProfil, keLencana) { f ->
+    BerandaIsi(state, keLevel, keProfil, keLencana, onBeriMakan = keBeriMakan) { f ->
         when (f) {
             FiturBeranda.REVIEW -> keReview()
             FiturBeranda.TANTANGAN -> keTantangan()
@@ -105,8 +113,29 @@ fun BerandaIsi(
     onMain: (String) -> Unit,
     onProfil: () -> Unit,
     onLencana: () -> Unit,
+    onBeriMakan: () -> Unit = {},
     onFitur: (FiturBeranda) -> Unit = {},
 ) {
+    var info by remember { mutableStateOf<InfoChip?>(null) }
+    when (info) {
+        // Streak dan XP: layar pencapaian penuh dengan ikon Rive beranimasi (2026-12-06).
+        InfoChip.STREAK -> LayarPencapaian(
+            Pencapaian.Streak(state.streak, state.streakTerbaik), java.time.LocalDate.now(),
+            tombol = stringResource(R.string.beranda_target_main),
+            onTombol = { info = null; state.levelAktif?.let { l -> onMain(l.info.id) } },
+            onTutup = { info = null },
+        )
+        InfoChip.XP -> LayarPencapaian(
+            Pencapaian.Xp(state.totalXp), java.time.LocalDate.now(),
+            tombol = stringResource(R.string.beranda_xp_apel),
+            onTombol = { info = null; onBeriMakan() },
+            onTutup = { info = null },
+        )
+        else -> Unit
+    }
+    if (info == InfoChip.TARGET) {
+        DialogTarget(state, onTutup = { info = null }, onMain = { info = null; state.levelAktif?.let { l -> onMain(l.info.id) } })
+    }
     BoxWithConstraints(Modifier.fillMaxSize().background(latarLangitM11)) {
         // Kepala mengisi sisa tinggi layar agar kartu tidak menggantung di atas ruang kosong
         // (uji perangkat 2026-12-04). Minimal setinggi mockup, maksimal 380 dp agar kartu tetap terlihat.
@@ -114,14 +143,14 @@ fun BerandaIsi(
         val kepadatan = LocalDensity.current
         val tinggiKepala = (maxHeight - tinggiIsi).coerceIn(TINGGI_KEPALA_MIN, TINGGI_KEPALA_MAKS)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-            Kepala(state, onProfil, tinggiKepala)
+            Kepala(state, onProfil, tinggiKepala, onChip = { if (it == InfoChip.APEL) onBeriMakan() else info = it })
             Column(
                 Modifier.offsetAtas(34.dp).onSizeChanged { tinggiIsi = with(kepadatan) { it.height.toDp() } }
                     .padding(horizontal = 16.dp),
                 // Mockup: gap 14 diukur dari tepi kartu; bayangan padat 6 dp di sini ikut memakan ruang.
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                KartuMisiHarian(state.target ?: TargetHarian(PilihanTarget.BAWAAN.xp, 0, false))
+                KartuMisiHarian(state.target ?: TargetHarian(PilihanTarget.BAWAAN.xp, 0, false)) { info = InfoChip.TARGET }
                 state.levelAktif?.let { KartuLevel(it, state, onMain) }
                 GridFitur(state, onLencana, onFitur)
                 Spacer(Modifier.height(12.dp))
@@ -141,18 +170,20 @@ private val TINGGI_KEPALA_MIN = 262.dp
 private val TINGGI_KEPALA_MAKS = 380.dp
 
 @Composable
-private fun Kepala(state: BerandaUiState, onProfil: () -> Unit, tinggi: Dp) {
+private fun Kepala(state: BerandaUiState, onProfil: () -> Unit, tinggi: Dp, onChip: (InfoChip) -> Unit) {
     Box(Modifier.fillMaxWidth().height(tinggi).clip(androidx.compose.ui.graphics.RectangleShape)) {
-        // Pyt sekeluarga (Rive `achievement family`): satu naga per telur yang ditemukan. Ketuk naga untuk
+        // Pyt sekeluarga (Rive `achievement family`): Pyt ditambah satu saudara per bab 2–4 yang tuntas. Ketuk naga untuk
         // membuatnya melompat. Tanpa balon sapaan (keputusan pemilik proyek 2026-12-05).
-        KeluargaPyt(1 + state.telurDitemukan, Modifier.fillMaxSize())
+        KeluargaPyt(state.keluarga, Modifier.fillMaxSize(), datang = state.keluargaMasuk)
         Row(
             Modifier.fillMaxWidth().statusBarsPadding().padding(start = 14.dp, end = 14.dp, top = 14.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            // Nama depan saja dan pil boleh menyusut (uji perangkat 2026-12-06: nama panjang mendorong chip keluar).
             Row(
-                Modifier.bayanganTebal(PytWarna.balonBayangan, PytBayangan.y4, PytBentuk.pill)
+                Modifier.weight(1f, fill = false).padding(end = 8.dp)
+                    .bayanganTebal(PytWarna.balonBayangan, PytBayangan.y4, PytBentuk.pill)
                     .background(PytWarna.permukaan, PytBentuk.pill)
                     .clip(PytBentuk.pill)
                     .barisKetuk(onProfil)
@@ -161,31 +192,40 @@ private fun Kepala(state: BerandaUiState, onProfil: () -> Unit, tinggi: Dp) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                AvatarInisial(state.nama, 34.dp, 16.sp)
-                Text(state.nama, style = teks(15.sp, FontWeight.Black), color = PytWarna.teks, maxLines = 1)
+                AvatarProfil(state.nama, state.foto, 34.dp, 16.sp)
+                Text(
+                    AturanGamifikasi.namaDepan(state.nama), style = teks(15.sp, FontWeight.Black), color = PytWarna.teks,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 ChipStatus(R.drawable.ic_streak, "${state.streak}", PytWarna.streakTeks, PytWarna.permukaan, PytWarna.balonBayangan,
-                    stringResource(R.string.beranda_cd_streak, state.streak))
+                    stringResource(R.string.beranda_cd_streak, state.streak)) { onChip(InfoChip.STREAK) }
                 ChipStatus(R.drawable.ic_xp, "${state.totalXp}", PytWarna.jenisBiruTeks, PytWarna.permukaan, PytWarna.balonBayangan,
-                    stringResource(R.string.beranda_cd_xp, state.totalXp))
+                    stringResource(R.string.beranda_cd_xp, state.totalXp)) { onChip(InfoChip.XP) }
+                // Telur diganti apel (2026-12-05): ketuk untuk memberi makan Pyt.
                 ChipStatus(
-                    R.drawable.ic_telur_utuh, stringResource(R.string.beranda_telur, state.telurDitemukan, state.telurTotal),
+                    R.drawable.ic_apel, "${state.apel}",
                     PytWarna.jenisOranyeTeks, PytWarna.chipPerintahBaruLatar, PytWarna.kuningLembutBayangan,
-                    stringResource(R.string.beranda_cd_telur, state.telurDitemukan, state.telurTotal),
-                )
+                    stringResource(R.string.beranda_cd_apel, state.apel),
+                ) { onChip(InfoChip.APEL) }
             }
         }
     }
 }
 
 @Composable
-private fun ChipStatus(@DrawableRes ikon: Int, nilai: String, warna: Color, latar: Color, bayangan: Color, cd: String) {
+private fun ChipStatus(
+    @DrawableRes ikon: Int, nilai: String, warna: Color, latar: Color, bayangan: Color, cd: String, onKetuk: () -> Unit,
+) {
     Row(
         Modifier.bayanganTebal(bayangan, PytBayangan.y4, PytBentuk.pill)
             .background(latar, PytBentuk.pill)
+            .clip(PytBentuk.pill)
+            .ketukBersuara(onClick = onKetuk)
+            .heightIn(min = 48.dp)
             .padding(horizontal = 10.dp, vertical = 6.dp)
-            .clearAndSetSemantics { contentDescription = cd },
+            .clearAndSetSemantics { contentDescription = cd; role = Role.Button; onClick { onKetuk(); true } },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -194,10 +234,39 @@ private fun ChipStatus(@DrawableRes ikon: Int, nilai: String, warna: Color, lata
     }
 }
 
+/** Chip status di kepala Beranda. Streak dan XP membuka [LayarPencapaian], apel membuka layar Beri Makan. TARGET: kartu target harian. */
+enum class InfoChip { STREAK, XP, APEL, TARGET }
+
 @Composable
-private fun KartuMisiHarian(target: TargetHarian) {
+private fun DialogTarget(state: BerandaUiState, onTutup: () -> Unit, onMain: () -> Unit) {
+    val target = state.target ?: TargetHarian(PilihanTarget.BAWAAN.xp, 0, false)
+    val ikon = if (target.tercapai) R.drawable.ic_peti_terbuka else R.drawable.ic_peti_tertutup
+    val judul = stringResource(R.string.beranda_target_judul, minOf(target.xpHariIni, target.target), target.target)
+    val isi = stringResource(R.string.beranda_target_isi, AturanGamifikasi.BONUS_TARGET)
+    AlertDialog(
+        onDismissRequest = onTutup,
+        containerColor = PytWarna.permukaan,
+        icon = { Image(painterResource(ikon), null, Modifier.size(44.dp)) },
+        title = { Text(judul, style = teks(22.sp, FontWeight.Black), color = PytWarna.teks) },
+        text = { Text(isi, style = teks(15.sp, FontWeight.Bold), color = PytWarna.teksRedup) },
+        confirmButton = {
+            if (state.levelAktif != null) {
+                TextButton(onMain) { Text(stringResource(R.string.beranda_target_main), style = teks(15.sp, FontWeight.Black), color = PytWarna.primer) }
+            }
+        },
+        dismissButton = {
+            TextButton(onTutup) { Text(stringResource(R.string.beranda_tutup), style = teks(15.sp, FontWeight.Black), color = PytWarna.primer) }
+        },
+    )
+}
+
+@Composable
+private fun KartuMisiHarian(target: TargetHarian, onKetuk: () -> Unit) {
+    // Bisa diketuk untuk penjelasan cara mengisi (2026-12-06: kartu diam membingungkan pemilik proyek).
     Row(
-        Modifier.fillMaxWidth().kartuPutih(24.dp).padding(horizontal = 16.dp, vertical = 14.dp),
+        Modifier.fillMaxWidth().kartuPutih(24.dp).clip(PytBentuk.r24)
+            .ketukBersuara(onClickLabel = stringResource(R.string.beranda_cd_target), onClick = onKetuk)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -330,6 +399,14 @@ private fun KartuFitur(
             .clip(PytBentuk.r22)
             .then(if (onClick != null) Modifier.barisKetuk(onClick) else Modifier),
     ) {
+        // Siluet lingkaran seperti kartu level biru (permintaan pemilik proyek 2026-12-06): satu besar terpotong di
+        // kanan atas, satu kecil di kanan bawah, dari warna bayangan kartu yang ditipiskan.
+        Canvas(Modifier.matchParentSize()) {
+            val d = density
+            val warna = bayangan.copy(alpha = ALFA_SILUET)
+            drawCircle(warna, 46f * d, Offset(size.width + 22f * d - 46f * d, -30f * d + 46f * d))
+            drawCircle(warna, 30f * d, Offset(size.width - 18f * d, size.height + 34f * d - 30f * d))
+        }
         Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Image(painterResource(ikon), null, Modifier.size(44.dp))
             Text(judul, style = teks(16.sp, FontWeight.Black), color = PytWarna.teks)
@@ -347,16 +424,19 @@ private fun KartuFitur(
     }
 }
 
+/** Kepekatan siluet lingkaran di kartu fitur. */
+private const val ALFA_SILUET = 0.35f
+
 /** Data contoh untuk Preview dan tangkapan layar (Main.dc.html). */
 val berandaContoh = BerandaUiState(
-    nama = "Rizqi", streak = 7, totalXp = 340, telurDitemukan = 1, telurTotal = 3,
+    nama = "Rizqi", streak = 7, totalXp = 340, apel = 4, telurDitemukan = 1, telurTotal = 5,
     target = TargetHarian(50, 30, false),
-    levelAktif = LevelPeta(InfoLevel("L05", 2, 5, "Jamur yang Menyala", true), StatusLevel.TERBUKA, 6),
+    levelAktif = LevelPeta(InfoLevel("L07", 2, 5, "Jamur yang Menyala", true), StatusLevel.TERBUKA, 6),
     bab = Bab(2, "Hutan Jamur", "Percabangan"),
     levelBab = listOf(
-        LevelPeta(InfoLevel("L04", 2, 4, "a", true), StatusLevel.SELESAI, 6),
-        LevelPeta(InfoLevel("L05", 2, 5, "b", true), StatusLevel.TERBUKA, 6),
-        LevelPeta(InfoLevel("L06", 2, 6, "c", true), StatusLevel.TERKUNCI, 6),
+        LevelPeta(InfoLevel("L06", 2, 4, "a", true), StatusLevel.SELESAI, 6),
+        LevelPeta(InfoLevel("L07", 2, 5, "b", true), StatusLevel.TERBUKA, 6),
+        LevelPeta(InfoLevel("L10", 2, 6, "c", true), StatusLevel.TERKUNCI, 6),
     ),
     lencanaTerbuka = 3, lencanaTotal = 9,
 )

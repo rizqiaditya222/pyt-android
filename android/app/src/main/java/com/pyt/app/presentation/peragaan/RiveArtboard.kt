@@ -5,7 +5,9 @@ import android.util.Log
 import androidx.annotation.RawRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -19,6 +21,10 @@ import app.rive.runtime.kotlin.core.Alignment
 import app.rive.runtime.kotlin.core.Fit
 import app.rive.runtime.kotlin.core.Loop
 import app.rive.runtime.kotlin.core.ViewModelInstance
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.launch
 
 private const val TAG = "RiveArtboard"
 
@@ -57,9 +63,34 @@ fun RiveArtboard(
     pemicu: Map<String, Int> = emptyMap(),
     jeda: Boolean = false,
     deskripsi: String? = null,
+    /** Trigger View Model yang didengar (boleh berjalur, mis. `Pyt/lompat`): [onPemicuRive] dipanggil setiap trigger itu ditembak dari dalam Rive (mis. listener ketuk). */
+    dengar: Set<String> = emptySet(),
+    onPemicuRive: (String) -> Unit = {},
     cadangan: @Composable () -> Unit = {},
 ) {
     var gagal by remember(berkas, artboard) { mutableStateOf(false) }
+    var tampilan by remember(berkas, artboard) { mutableStateOf<RiveAnimationView?>(null) }
+    val panggil by rememberUpdatedState(onPemicuRive)
+    LaunchedEffect(tampilan, dengar) {
+        val v = tampilan ?: return@LaunchedEffect
+        if (dengar.isEmpty()) return@LaunchedEffect
+        var vmi = v.stateMachines.firstOrNull()?.viewModelInstance
+        while (vmi == null) {
+            delay(50)
+            vmi = v.stateMachines.firstOrNull()?.viewModelInstance
+        }
+        coroutineScope {
+            dengar.forEach { nama ->
+                launch {
+                    // Nilai awal StateFlow bukan tembakan; tiap tembakan berikutnya membuat TriggerUnit baru.
+                    val trigger = runCatching { vmi.bersarang(nama).let { (induk, t) -> induk.getTriggerProperty(t) } }
+                        .onFailure { Log.w(TAG, "Trigger '$nama' tidak bisa didengar", it) }
+                        .getOrNull() ?: return@launch
+                    trigger.valueFlow.drop(1).collect { panggil(nama) }
+                }
+            }
+        }
+    }
     val semantik = if (deskripsi != null) Modifier.semantics { contentDescription = deskripsi } else Modifier
     if (LocalInspectionMode.current || !riveTersedia || gagal) {
         Box(modifier.then(semantik)) { cadangan() }
@@ -71,6 +102,7 @@ fun RiveArtboard(
             RiveAnimationView(ctx).also { v ->
                 runCatching {
                     v.setRiveResource(berkas, artboard, null, RiveKontrak.STATE_MACHINE, true, true, fit, alignment, Loop.AUTO)
+                    tampilan = v
                 }.onFailure {
                     Log.w(TAG, "Gagal memuat artboard $artboard", it)
                     gagal = true

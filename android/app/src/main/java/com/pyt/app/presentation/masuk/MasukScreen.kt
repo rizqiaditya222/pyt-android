@@ -1,5 +1,6 @@
 package com.pyt.app.presentation.masuk
 
+import com.pyt.app.presentation.gamifikasi.ketukBersuara
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Spring
@@ -10,7 +11,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -63,7 +63,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.heading
@@ -491,7 +490,7 @@ private fun Atau() {
 @Composable
 private fun Tautan(teks: String, onClick: () -> Unit, modifier: Modifier = Modifier, aktif: Boolean = true) {
     Box(
-        modifier.heightIn(min = 48.dp).clickable(enabled = aktif, role = Role.Button, onClick = onClick).padding(horizontal = 6.dp),
+        modifier.heightIn(min = 48.dp).ketukBersuara(enabled = aktif, onClick = onClick).padding(horizontal = 6.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(

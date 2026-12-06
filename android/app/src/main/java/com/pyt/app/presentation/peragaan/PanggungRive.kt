@@ -113,7 +113,7 @@ class PanggungRive(
         delay(durasi.aksiMs)
     }
 
-    /** Adegan penutup panggung saat susunan benar (mis. raung lalu telur di L03): input dinyalakan satu per satu. */
+    /** Adegan penutup panggung saat susunan benar (mis. raung lalu telur di L05): input dinyalakan satu per satu. */
     suspend fun benar() {
         RiveKontrak.inputBenar(levelId).forEach { nama ->
             _input.value = _input.value + (nama to true)
@@ -165,7 +165,7 @@ fun PanggungLevel(
     BoxWithConstraints(modifier.fillMaxWidth().height(tinggiAnimasi).clipToBounds().background(PytWarna.langitLevel1)) {
         // penuh: bila panggung lebih tinggi dari artboard selebar layar, adegan diperbesar sampai penuh
         // (rata kiri-bawah, sisi kanan terpotong) agar tidak ada pita langit di atas adegan gelap
-        // (uji perangkat 2026-12-04, L04). Bila lebih pendek, hasilnya sama dengan FIT_WIDTH.
+        // (uji perangkat 2026-12-04, L06). Bila lebih pendek, hasilnya sama dengan FIT_WIDTH.
         val skalaLebar = maxWidth / RiveKontrak.Ukuran.LEVEL1_LEBAR
         val skala = if (penuh) maxOf(skalaLebar, tinggiAnimasi / RiveKontrak.Ukuran.LEVEL1_TINGGI) else skalaLebar
         val tinggiArtboard = skala * RiveKontrak.Ukuran.LEVEL1_TINGGI

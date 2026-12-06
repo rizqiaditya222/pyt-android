@@ -40,10 +40,24 @@ class SusunPetaTest {
     fun level_terbuka_tanpa_data_tidak_bisa_dimainkan_dan_aktif_tetap_level_selesai_terakhir() {
         val p = susun(
             bab, level,
-            mapOf("L01" to StatusLevel.SELESAI, "L02" to StatusLevel.SELESAI, "L03" to StatusLevel.TERBUKA),
+            mapOf("L01" to StatusLevel.SELESAI, "L02" to StatusLevel.SELESAI, "L05" to StatusLevel.TERBUKA),
         )
         assertFalse(p.level[2].bisaDimainkan)
         assertEquals("L02", p.levelAktif.info.id)
         assertEquals(2, p.telurDitemukan)
+    }
+
+    @Test
+    fun saudara_datang_saat_bab_2_sampai_4_tuntas_bukan_setiap_level() {
+        val semuaBab = (1..4).map { Bab(it, "Bab $it", "k") }
+        val semuaLevel = (1..12).map { n -> InfoLevel("L%02d".format(n), (n - 1) / 3 + 1, n, null, tersedia = true) }
+        fun keluarga(selesai: Int) = susun(semuaBab, semuaLevel, (1..selesai).associate { "L%02d".format(it) to StatusLevel.SELESAI }).keluarga
+        assertEquals(1, keluarga(0))
+        assertEquals(1, keluarga(3)) // bab 1 milik Pyt sendiri
+        assertEquals(1, keluarga(5))
+        assertEquals(2, keluarga(6)) // Mira
+        assertEquals(2, keluarga(8))
+        assertEquals(3, keluarga(9)) // Kai
+        assertEquals(4, keluarga(12)) // Rin
     }
 }

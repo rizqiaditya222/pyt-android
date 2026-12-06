@@ -17,6 +17,10 @@ import com.pyt.app.domain.model.Streak
 import com.pyt.app.domain.model.TargetHarian
 import com.pyt.app.fixture.DataUji
 import com.pyt.app.presentation.beranda.BerandaIsi
+import com.pyt.app.presentation.beranda.IsiPencapaian
+import com.pyt.app.presentation.beranda.Pencapaian
+import com.pyt.app.presentation.beranda.BeriMakanIsi
+import com.pyt.app.presentation.beranda.BeriMakanUiState
 import com.pyt.app.presentation.beranda.berandaContoh
 import com.pyt.app.presentation.lencana.LencanaIsi
 import com.pyt.app.presentation.lencana.lencanaContoh
@@ -77,7 +81,43 @@ class TangkapanGamifikasiTest {
 
     @Test fun beranda() = tangkap("Beranda") { DenganNav(Tab.BERANDA) { BerandaIsi(berandaContoh, {}, {}, {}) } }
 
-    @Test fun profil() = tangkap("Profil") { DenganNav(Tab.PROFIL) { ProfilIsi(profilContoh) {} } }
+    // Layar pencapaian dari chip streak dan XP (2026-12-06). Rive tidak dirender Robolectric: ikon cadangan.
+    @Test fun pencapaianStreak() = tangkap("PencapaianStreak") {
+        IsiPencapaian(Pencapaian.Streak(4, 7), LocalDate.of(2026, 12, 6), "Main sekarang", {}, {})
+    }
+
+    @Test fun pencapaianXp() = tangkap("PencapaianXp") {
+        IsiPencapaian(Pencapaian.Xp(130), LocalDate.of(2026, 12, 6), "Beri makan Pyt", {}, {})
+    }
+
+    /** Lencana terbuka diketuk: medali (gambar diam di Robolectric), pil TERBUKA, syarat. */
+    @Test fun pencapaianLencana() = tangkap("PencapaianLencana") {
+        IsiPencapaian(Pencapaian.Medali(lencanaContoh.lencana[0]), LocalDate.of(2026, 12, 6), "Mantap!", {}, {})
+    }
+
+    /** Lencana terkunci diketuk: medali abu-abu, pil BELUM TERBUKA, bilah progres. */
+    @Test fun pencapaianLencanaTerkunci() = tangkap("PencapaianLencanaTerkunci") {
+        IsiPencapaian(Pencapaian.Medali(lencanaContoh.lencana[7]), LocalDate.of(2026, 12, 6), "Siap!", {}, {})
+    }
+
+    @Test fun beriMakan() = tangkap("BeriMakan") {
+        BeriMakanIsi(BeriMakanUiState(apel = 3, totalXp = 120, poinApel = 6, dimuat = true), {}, { true })
+    }
+
+    @Test fun beriMakanHabis() = tangkap("BeriMakanHabis") {
+        BeriMakanIsi(BeriMakanUiState(apel = 0, totalXp = 120, poinApel = 2, dimuat = true), {}, { false })
+    }
+
+    @Test fun profil() = tangkap("Profil") { DenganNav(Tab.PROFIL) { ProfilIsi(profilContoh, {}) } }
+
+    /** Nama akun panjang: Beranda hanya nama depan, chip tetap di layar; Profil paling banyak dua baris. */
+    @Test fun berandaNamaPanjang() = tangkap("BerandaNamaPanjang") {
+        DenganNav(Tab.BERANDA) { BerandaIsi(berandaContoh.copy(nama = NAMA_PANJANG), {}, {}, {}) }
+    }
+
+    @Test fun profilNamaPanjang() = tangkap("ProfilNamaPanjang") {
+        DenganNav(Tab.PROFIL) { ProfilIsi(profilContoh.copy(nama = NAMA_PANJANG), {}) }
+    }
 
     @Test fun lencana() = tangkap("Lencana") { LencanaIsi(lencanaContoh) {} }
 
@@ -91,14 +131,14 @@ class TangkapanGamifikasiTest {
     @Test fun review() = tangkap("Review") { DenganNav(Tab.LATIHAN) { ReviewPreview() } }
     @Test fun tantangan() = tangkap("Tantangan") {
         val hari = LocalDate.now()
-        val soal = listOf("L01" to "Variabel", "L04" to "Percabangan", "L08" to "Perulangan for", "L05" to "Percabangan", "L07" to "Perulangan for")
+        val soal = listOf("L01" to "Variabel", "L06" to "Percabangan", "L12" to "Perulangan for", "L07" to "Percabangan", "L11" to "Perulangan for")
             .map { (id, bab) -> BarisTantangan(DataUji.level(id).soal.filterIsInstance<SoalLatihan>()[1], bab) }
         TantanganIsi(
             TantanganUiState(
                 memuat = false,
                 tantangan = Tantangan(
                     terkunci = false, tanggal = hari,
-                    soal = soal.zip(listOf("L01", "L04", "L08", "L05", "L07")).map { (b, id) -> RefSoal(id, b.soal.id) },
+                    soal = soal.zip(listOf("L01", "L06", "L12", "L07", "L11")).map { (b, id) -> RefSoal(id, b.soal.id) },
                     selesai = false,
                     pekan = (0..6).map { HariTantangan(hari.minusDays(3).plusDays(it.toLong()), it in listOf(0, 1, 3)) },
                     xpSelesai = 10, xpTanpaPetunjuk = 10,
@@ -109,6 +149,7 @@ class TangkapanGamifikasiTest {
         )
     }
     @Test fun kamus() = tangkap("Kamus") { KamusPreview() }
+    @Test fun materi() = tangkap("Materi") { com.pyt.app.presentation.materi.MateriIsi(com.pyt.app.presentation.materi.materiContoh, {}, {}) }
     @Test fun kartuKamus() = tangkap("KartuKamus") { KartuKamusPreview() }
     @Test fun peringkat() = tangkap("Peringkat") { DenganNav(Tab.PERINGKAT) { PeringkatPreview() } }
     @Test fun sesiSoalSelesai() = tangkap("SesiSoalSelesai") { SesiSoalSelesaiPreview() }
@@ -131,5 +172,9 @@ class TangkapanGamifikasiTest {
                 hariIni = LocalDate.of(2026, 12, 3),
             ),
         ) {}
+    }
+
+    private companion object {
+        const val NAMA_PANJANG = "Muhammad Rizqi Aditya Pratama Wijayakusuma"
     }
 }

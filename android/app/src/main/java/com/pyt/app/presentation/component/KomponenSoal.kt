@@ -1,8 +1,8 @@
 package com.pyt.app.presentation.component
 
+import com.pyt.app.presentation.gamifikasi.ketukBersuara
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -206,7 +206,7 @@ fun KartuPilihan(teks: String, keadaan: KeadaanPilihan, onClick: () -> Unit, mod
     }
     Row(
         modifier.fillMaxWidth().kartuTebal(w, PytBentuk.r16)
-            .clickable(enabled = aktif, role = Role.RadioButton, onClick = onClick)
+            .ketukBersuara(enabled = aktif, role = Role.RadioButton, onClick = onClick)
             .semantics { selected = keadaan == KeadaanPilihan.DIPILIH }
             .heightIn(min = 48.dp)
             .padding(horizontal = 14.dp, vertical = 10.dp),
@@ -236,7 +236,7 @@ fun KartuBenarSalah(nilai: Boolean, keadaan: KeadaanPilihan, onClick: () -> Unit
     val label = stringResource(if (nilai) R.string.latihan_benar else R.string.latihan_salah)
     Column(
         modifier.kartuTebal(w, PytBentuk.r22)
-            .clickable(enabled = aktif, role = Role.RadioButton, onClick = onClick)
+            .ketukBersuara(enabled = aktif, role = Role.RadioButton, onClick = onClick)
             .semantics { selected = keadaan == KeadaanPilihan.DIPILIH }
             .padding(vertical = 18.dp, horizontal = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -287,7 +287,7 @@ fun PilihanIsian(
             val bentuk = PytBentuk.r16
             val gaya = PytTeks.kode.copy(fontSize = 20.sp)
             val dasar = Modifier.widthIn(min = 64.dp).heightIn(min = 56.dp)
-                .clickable(enabled = aktif, role = Role.Button) { onPilih(indeks) }
+                .ketukBersuara(enabled = aktif) { onPilih(indeks) }
             if (pakai) {
                 val cd = stringResource(R.string.latihan_cd_sudah_dipakai, teks)
                 Box(
@@ -361,7 +361,7 @@ fun KodeBisaDiketuk(
                         if (keadaan == KeadaanPilihan.BIASA) Modifier
                         else Modifier.border(2.dp, w.garis, PytBentuk.r10).background(w.latar, PytBentuk.r10),
                     )
-                    .clickable(enabled = aktif, role = Role.RadioButton, onClickLabel = cd) { onKetuk(nomor) }
+                    .ketukBersuara(enabled = aktif, role = Role.RadioButton, onClickLabel = cd) { onKetuk(nomor) }
                     .semantics { selected = keadaan == KeadaanPilihan.DIPILIH }
                     .heightIn(min = 48.dp)
                     .padding(horizontal = 8.dp),

@@ -1,5 +1,7 @@
 package com.pyt.app.domain.repository
 
+import com.pyt.app.domain.model.FotoProfil
+import com.pyt.app.domain.model.HasilBeriMakan
 import com.pyt.app.domain.model.HasilXp
 import com.pyt.app.domain.model.Lencana
 import com.pyt.app.domain.model.Pengaturan
@@ -26,8 +28,17 @@ interface GamifikasiRepository {
     /** Ubah target harian di server. False bila gagal; dicoba lagi saat [segarkan] berikutnya. */
     suspend fun aturTarget(xp: Int): Boolean
 
+    /** Foto profil yang belum berhasil dikirim ke server; sudah berlaku di layar. */
+    val fotoTertunda: Flow<FotoProfil?>
+
+    /** Ubah foto profil di server (`PUT /profil/foto`). False bila gagal; dicoba lagi saat [segarkan] berikutnya. */
+    suspend fun aturFoto(foto: FotoProfil): Boolean
+
     /** Simpan target untuk dikirim pada [segarkan] berikutnya, tanpa menunggu jaringan (Onboarding). */
     suspend fun aturTargetNanti(xp: Int)
+
+    /** Beri Pyt satu apel (`POST /profil/makan`). [idKlien] sama bila dikirim ulang. Butuh jaringan. */
+    suspend fun beriMakan(idKlien: String): HasilBeriMakan
 }
 
 /** Pengaturan lokal (DataStore). */
@@ -39,6 +50,7 @@ interface PengaturanRepository {
     suspend fun aturGetaran(aktif: Boolean)
     suspend fun aturEfekSuara(aktif: Boolean)
     suspend fun tandaiOnboardingSelesai()
+    suspend fun tandaiKeluargaDilihat(jumlah: Int)
 }
 
 /** Pengingat harian lokal (WorkManager). Antarmuka agar ViewModel diuji tanpa Android. */

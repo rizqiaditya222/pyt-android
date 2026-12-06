@@ -16,7 +16,7 @@ import org.junit.Test
 /** Pencarian Kamus dan pemetaan hasil sesi Review/Tantangan (docs/08 M12). */
 class KamusTest {
     private val kartu = KartuKamus(
-        "for-range", "L07", 3, "for range()", "Mengulang sebanyak n kali", "", "", emptyList(), "", true,
+        "for-range", "L11", 3, "for range()", "Mengulang sebanyak n kali", "", "", emptyList(), "", true,
     )
 
     @Test

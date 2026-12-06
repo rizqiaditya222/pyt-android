@@ -56,7 +56,7 @@ class PuzzleViewModelTest {
         override suspend fun level() = listOf(
             InfoLevel("L01", 1, 1, "Menetas", true),
             InfoLevel("L02", 1, 2, "Suara Pertama", true),
-            InfoLevel("L03", 1, 3, "Salam", false),
+            InfoLevel("L05", 1, 3, "Salam", false),
         )
     }
 
@@ -167,8 +167,8 @@ class PuzzleViewModelTest {
         advanceUntilIdle()
         assertEquals(NavigasiPuzzle.KeRingkasan("L02"), vm.state.value.navigasi)
         assertEquals(StatusLevel.SELESAI, progres.status.value["L02"])
-        // L03 terbuka tapi datanya belum ada: tampil "Segera" di peta.
-        assertEquals(StatusLevel.TERBUKA, progres.status.value["L03"])
+        // L05 terbuka tapi datanya belum ada: tampil "Segera" di peta.
+        assertEquals(StatusLevel.TERBUKA, progres.status.value["L05"])
     }
 
     @Test

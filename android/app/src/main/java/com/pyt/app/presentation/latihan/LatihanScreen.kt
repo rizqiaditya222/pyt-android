@@ -1,5 +1,7 @@
 package com.pyt.app.presentation.latihan
 
+import com.pyt.app.presentation.ringkasan.KepalaPytBulat
+import com.pyt.app.presentation.ringkasan.LatarAwan
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
@@ -87,6 +89,9 @@ import com.pyt.app.presentation.gamifikasi.goyangSaat
 import com.pyt.app.presentation.peragaan.PanggungLevel
 import com.pyt.app.presentation.peragaan.tinggiPanggungAlami
 import com.pyt.app.presentation.peragaan.RiveKontrak
+import androidx.compose.foundation.layout.aspectRatio
+import app.rive.runtime.kotlin.core.Fit
+import com.pyt.app.presentation.peragaan.RiveArtboard
 import com.pyt.app.ui.theme.PytBayangan
 import com.pyt.app.ui.theme.PytBentuk
 import com.pyt.app.ui.theme.PytTeks
@@ -330,9 +335,14 @@ private fun PilihanIsianSoal(state: LatihanUiState, soal: SoalPilihan, aksi: Aks
 @Composable
 private fun SoalUlangIsi(state: LatihanUiState, ulang: List<SoalUlang>, onCobaLagi: () -> Unit, onTutup: () -> Unit) {
     val deskripsi = stringResource(R.string.latihan_cd_progres, state.nomor, state.jumlahSoal, state.soalSelesai)
+    Box(
+        Modifier.fillMaxSize()
+            .background(Brush.verticalGradient(0f to PytWarna.ulangLangit[0], 0.55f to PytWarna.ulangLangit[1], 1f to PytWarna.ulangLangit[2])),
+    ) {
+    // Awan Rive `cloud` di belakang isi (permintaan pemilik proyek 2026-12-05).
+    LatarAwan(Modifier.statusBarsPadding().padding(top = 40.dp))
     Column(
         Modifier.fillMaxSize()
-            .background(Brush.verticalGradient(0f to PytWarna.ulangLangit[0], 0.55f to PytWarna.ulangLangit[1], 1f to PytWarna.ulangLangit[2]))
             .statusBarsPadding().navigationBarsPadding()
             .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp),
@@ -344,12 +354,8 @@ private fun SoalUlangIsi(state: LatihanUiState, ulang: List<SoalUlang>, onCobaLa
             verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
         ) {
             Box {
-                Image(
-                    painterResource(R.drawable.pyt_kaget), stringResource(R.string.cd_pyt),
-                    Modifier.size(180.dp).bayanganTebal(PytWarna.balonBayangan, PytBayangan.y8, PytBentuk.bulat)
-                        .clip(PytBentuk.bulat).background(PytWarna.permukaan).border(6.dp, PytWarna.permukaan, PytBentuk.bulat).padding(24.dp),
-                    contentScale = ContentScale.Fit,
-                )
+                // Rive `head` kaget, menggantikan gambar PNG (permintaan pemilik proyek 2026-12-05).
+                KepalaPytBulat(RiveKontrak.Ekspresi.KAGET, R.drawable.pyt_kaget)
                 Box(
                     Modifier.align(Alignment.BottomEnd).offset(x = 6.dp, y = (-6).dp).size(52.dp)
                         .background(PytWarna.permukaan, PytBentuk.bulat).padding(4.dp).background(PytWarna.ulangLencana, PytBentuk.bulat),
@@ -372,6 +378,7 @@ private fun SoalUlangIsi(state: LatihanUiState, ulang: List<SoalUlang>, onCobaLa
             stringResource(R.string.ulang_coba), onCobaLagi, Modifier.fillMaxWidth(),
             varian = VarianTombol.KUNING, bentuk = PytBentuk.r18, gayaTeks = PytTeks.tombol.copy(fontSize = 18.sp),
         )
+    }
     }
 }
 
@@ -433,12 +440,12 @@ private object AksiKosong : AksiLatihan {
 /** Aksi tanpa efek, untuk Preview dan tangkapan layar. */
 val aksiLatihanKosong: AksiLatihan = AksiKosong
 
-/** Contoh soal L08-S1 untuk Preview. */
+/** Contoh soal L12-S1 untuk Preview. */
 val latihanContoh = LatihanUiState(
-    levelId = "L08", jumlahSoal = 7, nomor = 1,
+    levelId = "L12", jumlahSoal = 7, nomor = 1,
     segmen = listOf(StatusSegmen.AKTIF) + List(5) { StatusSegmen.BELUM },
     soal = SoalTebakOutput(
-        "L08-S1", "for-range", "Batunya kuhitung dari nol!", null,
+        "L12-S1", "for-range", "Batunya kuhitung dari nol!", null,
         "for i in range(3):\n    print(i)", listOf("0\n1\n2", "1\n2\n3", "0\n1\n2\n3"), 0,
         "`range(3)` dimulai dari 0 dan berhenti sebelum 3.",
     ),

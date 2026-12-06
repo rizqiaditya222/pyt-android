@@ -30,7 +30,24 @@ data class Profil(
     val diperbarui: LocalDate,
     /** Nama tampilan dari server, null untuk akun lama tanpa nama. */
     val nama: String? = null,
+    /** Apel yang bisa diberikan ke Pyt (2026-12-05). [totalXp] = apel dimakan x [AturanGamifikasi.XP_PER_APEL]. */
+    val apel: Int = 0,
+    val apelDimakan: Int = 0,
+    /** Poin menuju apel berikutnya (0..9). */
+    val poinApel: Int = 0,
+    /** Foto profil pilihan (2026-12-06); null = lingkaran inisial. */
+    val fotoProfil: FotoProfil? = null,
 )
+
+/** Jawaban `POST /profil/makan`. */
+data class HasilMakan(val xpDidapat: Int, val totalXp: Int, val apel: Int, val apelDimakan: Int, val poinApel: Int)
+
+enum class GalatMakan { APEL_KURANG, TANPA_KONEKSI, LAINNYA }
+
+sealed interface HasilBeriMakan {
+    data class Berhasil(val hasil: HasilMakan) : HasilBeriMakan
+    data class Gagal(val galat: GalatMakan) : HasilBeriMakan
+}
 
 data class ProgresLencana(val nilai: Int, val target: Int)
 
@@ -53,6 +70,10 @@ data class HasilXp(
     val targetHarian: TargetHarian,
     val targetTercapai: Boolean,
     val lencanaBaru: List<LencanaBaru>,
+    /** Apel dari poin kiriman ini, null bila server belum mengirim (2026-12-05). */
+    val apelDidapat: Int? = null,
+    val apel: Int? = null,
+    val poinApel: Int? = null,
 )
 
 data class LencanaBaru(val kode: String, val nama: String)
@@ -82,7 +103,18 @@ data class Pengaturan(
     val efekSuara: Boolean = true,
     /** Onboarding target harian sudah dilewati (K24). */
     val onboardingSelesai: Boolean = false,
+    /** Naga keluarga Pyt yang animasi datangnya sudah pernah tampil di Beranda (1..4). */
+    val keluargaDilihat: Int = 1,
 )
+
+/** Empat pilihan foto profil (permintaan pemilik proyek 2026-12-06). [kode] = nilai `fotoProfil` di server. */
+enum class FotoProfil(val kode: String) {
+    PYT("pyt"), KHAI("khai"), MIRA("mira"), RIN("rin");
+
+    companion object {
+        fun dariKode(kode: String?): FotoProfil? = entries.firstOrNull { it.kode == kode }
+    }
+}
 
 /** Aturan tampilan gamifikasi yang murni (diuji tanpa Android). */
 object AturanGamifikasi {
@@ -125,6 +157,9 @@ object AturanGamifikasi {
         return Duration.between(sekarang, tujuan)
     }
 
+    /** Poin belajar per apel, juga XP per apel yang dimakan Pyt (server: `XP.PER_APEL`). */
+    const val XP_PER_APEL = 10
+
     /** Bonus peti saat target harian tercapai (server: `TARGET_HARIAN`, docs/06 §Gamifikasi). */
     const val BONUS_TARGET = 10
 
@@ -137,6 +172,12 @@ object AturanGamifikasi {
         val huruf = lokal.takeWhile { it.isLetter() }.ifEmpty { lokal }
         return huruf.replaceFirstChar { it.uppercaseChar() }
     }
+
+    /**
+     * Nama depan untuk tempat sempit (pil profil di Beranda): kata pertama dari [nama]. Uji perangkat 2026-12-06:
+     * nama akun yang panjang mendorong chip streak, XP, dan apel keluar layar.
+     */
+    fun namaDepan(nama: String): String = nama.trim().takeWhile { !it.isWhitespace() }
 
     /** Target harian yang berlaku [hariIni]: profil dari hari lain berarti XP hari ini belum ada. */
     fun targetHariIni(profil: Profil, hariIni: LocalDate): TargetHarian =

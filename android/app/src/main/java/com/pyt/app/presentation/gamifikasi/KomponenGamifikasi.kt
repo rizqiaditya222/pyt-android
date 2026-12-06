@@ -1,9 +1,11 @@
 package com.pyt.app.presentation.gamifikasi
 
+import androidx.compose.ui.BiasAlignment
+import androidx.compose.ui.graphics.asComposeRenderEffect
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -39,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.rive.runtime.kotlin.core.Fit
 import com.pyt.app.R
+import com.pyt.app.domain.model.FotoProfil
 import com.pyt.app.domain.model.PilihanTarget
 import com.pyt.app.presentation.component.IkonGaris
 import com.pyt.app.presentation.component.PytIkon
@@ -103,16 +107,22 @@ fun PytSenangLatar(modifier: Modifier = Modifier) {
  * Bila animasi dimatikan, tampil gambar Pyt senang.
  */
 @Composable
-fun KeluargaPyt(terkumpul: Int, modifier: Modifier = Modifier) {
+fun KeluargaPyt(terkumpul: Int, modifier: Modifier = Modifier, datang: Boolean = false) {
     if (!LocalTampilan.current.animasiPyt) {
         PytSenangLatar(modifier)
         return
     }
+    val putar = LocalSuara.current
     RiveArtboard(
         RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.KELUARGA, modifier,
         fit = Fit.COVER, alignment = app.rive.runtime.kotlin.core.Alignment.BOTTOM_CENTER,
         angka = mapOf(RiveKontrak.ViewModel.TERKUMPUL to terkumpul.coerceIn(1, RiveKontrak.ViewModel.TERKUMPUL_MAKS).toFloat()),
+        // false hanya saat saudara baru datang; selain itu langsung ke pose akhir tanpa animasi datang.
+        boolean = mapOf(RiveKontrak.ViewModel.LANGSUNG to !datang),
         deskripsi = stringResource(R.string.cd_keluarga_pyt),
+        // Suara lompat saat naga diketuk (2026-12-06). Ketukan ditangani listener Rive, aplikasi mendengar trigger-nya.
+        dengar = RiveKontrak.ViewModel.KETUK_NAGA,
+        onPemicuRive = { putar(Efek.LOMPAT) },
         cadangan = { PytSenangLatar(Modifier.fillMaxSize()) },
     )
 }
@@ -202,6 +212,29 @@ fun AvatarInisial(nama: String, ukuran: Dp, ukuranHuruf: TextUnit, modifier: Mod
     }
 }
 
+/** Avatar akun: [foto] pilihan pengguna bila ada, selain itu lingkaran inisial [nama]. */
+@Composable
+fun AvatarProfil(nama: String, foto: FotoProfil?, ukuran: Dp, ukuranHuruf: TextUnit, modifier: Modifier = Modifier) {
+    if (foto == null) {
+        AvatarInisial(nama, ukuran, ukuranHuruf, modifier)
+    } else {
+        Image(
+            painterResource(gambarFotoProfil(foto)), null,
+            modifier.size(ukuran).clip(PytBentuk.bulat).background(PytWarna.permukaan, PytBentuk.bulat),
+            contentScale = ContentScale.Crop,
+        )
+    }
+}
+
+/** Gambar foto profil di `drawable-nodpi`. */
+@DrawableRes
+fun gambarFotoProfil(foto: FotoProfil): Int = when (foto) {
+    FotoProfil.PYT -> R.drawable.profile_pyt
+    FotoProfil.KHAI -> R.drawable.profile_khai
+    FotoProfil.MIRA -> R.drawable.profile_mira
+    FotoProfil.RIN -> R.drawable.profile_rin
+}
+
 /** Gambar lencana P1 (Aset_Visual.md §6). Kode tak dikenal memakai bentuk Baru Menetas. */
 @DrawableRes
 fun gambarLencana(kode: String, terbuka: Boolean): Int = when (kode) {
@@ -215,6 +248,60 @@ fun gambarLencana(kode: String, terbuka: Boolean): Int = when (kode) {
     "tanpa_cela" -> if (terbuka) R.drawable.badge_tanpa_cela else R.drawable.badge_tanpa_cela_terkunci
     else -> if (terbuka) R.drawable.badge_baru_menetas else R.drawable.badge_baru_menetas_terkunci
 }
+
+/**
+ * Medali lencana dari artboard Rive medali. Terbuka: berwarna dengan animasi `kedip`. Terkunci (uji perangkat
+ * 2026-12-06: gambar PNG lama terlihat seperti versi lama): medali Rive yang sama, abu-abu, dijeda, dan diberi
+ * gembok. Gambar diam dipakai bila animasi dimatikan, artboard tidak ada, atau Android < 12 (tanpa RenderEffect).
+ */
+@Composable
+fun MedaliLencana(kode: String, terbuka: Boolean, modifier: Modifier = Modifier) {
+    val diam: @Composable () -> Unit = {
+        Box(modifier, contentAlignment = Alignment.Center) {
+            Image(painterResource(gambarLencana(kode, terbuka)), null, Modifier.fillMaxSize(UKURAN_GAMBAR_MEDALI))
+        }
+    }
+    val artboard = RiveKontrak.Artboard.MEDALI[kode]
+    val bisaAbu = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
+    if (artboard == null || !LocalTampilan.current.animasiPyt || (!terbuka && !bisaAbu)) {
+        diam()
+        return
+    }
+    if (terbuka) {
+        RiveArtboard(RiveKontrak.Berkas.PYT, artboard, modifier, cadangan = diam)
+        return
+    }
+    Box(modifier) {
+        RiveArtboard(
+            RiveKontrak.Berkas.PYT, artboard,
+            Modifier.fillMaxSize().graphicsLayer {
+                renderEffect = efekAbu
+                alpha = ALFA_MEDALI_TERKUNCI
+            },
+            jeda = true, cadangan = diam,
+        )
+        Box(
+            Modifier.align(BiasAlignment(0.62f, 0.22f)).fillMaxSize(0.3f)
+                .background(PytWarna.permukaan, PytBentuk.bulat).padding(3.dp)
+                .background(PytWarna.nodeTerkunciTeks, PytBentuk.bulat),
+            contentAlignment = Alignment.Center,
+        ) { IkonGaris(PytIkon.kunci, null, PytWarna.permukaan, Modifier.fillMaxSize(0.55f)) }
+    }
+}
+
+/** Saturasi 0 untuk medali terkunci (API 31+). */
+private val efekAbu by lazy {
+    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+        android.graphics.RenderEffect.createColorFilterEffect(
+            android.graphics.ColorMatrixColorFilter(android.graphics.ColorMatrix().apply { setSaturation(0f) }),
+        ).asComposeRenderEffect()
+    } else null
+}
+
+private const val ALFA_MEDALI_TERKUNCI = 0.75f
+
+/** Gambar diam lencana mengisi kotak penuh agar ukurannya setara medali Rive (uji perangkat 2026-12-06). */
+private const val UKURAN_GAMBAR_MEDALI = 1f
 
 /** Nama pilihan target (Onboarding.dc.html). */
 @Composable
@@ -231,6 +318,4 @@ fun namaTarget(p: PilihanTarget): String = stringResource(
 fun formatJam(menit: Int): String = "%02d.%02d".format(menit / 60, menit % 60)
 
 /** Baris yang bisa diketuk, tinggi minimal 48 dp. */
-fun Modifier.barisKetuk(onClick: () -> Unit, role: Role = Role.Button): Modifier = this.clickable(
-    interactionSource = null, indication = null, role = role, onClick = onClick,
-)
+fun Modifier.barisKetuk(onClick: () -> Unit, role: Role = Role.Button): Modifier = this.ketukBersuara(role = role, onClick = onClick)

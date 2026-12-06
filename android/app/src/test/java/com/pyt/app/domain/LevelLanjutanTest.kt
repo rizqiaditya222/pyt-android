@@ -54,7 +54,7 @@ class LevelLanjutanTest {
      */
     @Test
     fun validasi_indentasi_identik_dengan_precompute() {
-        // L12 punya 165 juta kombinasi indentasi, diperiksa lewat sampel di test berikutnya.
+        // L20 punya 165 juta kombinasi indentasi, diperiksa lewat sampel di test berikutnya.
         DataUji.levelTersedia.filter { it !in LEVEL_SAMPEL }.forEach { levelId ->
             DataUji.level(levelId).puzzle.forEach { p ->
                 val jp = DataUji.jejak(levelId).puzzle.getValue(p.id)
@@ -70,7 +70,7 @@ class LevelLanjutanTest {
     }
 
     /**
-     * L12 (K22): untuk sampel kelompok urutan blok + isian, semua 3^7 indentasi dinilai seperti precompute.
+     * L20 (K22): untuk sampel kelompok urutan blok + isian, semua 3^7 indentasi dinilai seperti precompute.
      * Indentasi tidak sah → IndentationError lokal, sah dengan blok `sintaksSalah` → SyntaxError lokal di baris
      * blok itu, selain itu harus ada di tabel. Jumlah totalnya sama dengan statistik.
      */
@@ -118,8 +118,8 @@ class LevelLanjutanTest {
 
     @Test
     fun indentasi_tidak_sah_ditolak_lokal_dengan_umpan_balik_indentasi() {
-        val p = DataUji.level("L04").puzzle.single()
-        val jp = DataUji.jejak("L04").puzzle.getValue(p.id)
+        val p = DataUji.level("L06").puzzle.single()
+        val jp = DataUji.jejak("L06").puzzle.getValue(p.id)
         // Jawaban benar, tetapi baris di dalam if tidak digeser.
         val s = Susunan(p.blok.map { BarisSusunan(it, 0, it.rumpang?.jawaban) })
         val h = cari(s, jp, p)
@@ -174,7 +174,7 @@ class LevelLanjutanTest {
 
     @Test
     fun papan_lengkap_menunggu_isian_rumpang() {
-        val p = DataUji.level("L05").puzzle.single()
+        val p = DataUji.level("L07").puzzle.single()
         var papan = PapanSusun.kosong(p)
         p.blok.forEach { papan = papan.taruh(it.id) }
         assertFalse(papan.lengkap)
@@ -182,7 +182,7 @@ class LevelLanjutanTest {
         papan = papan.pilihToken(rumpang.id, rumpang.rumpang!!.jawaban)
         p.blok.forEachIndexed { i, b -> repeat(b.indent) { papan = papan.geser(i, +1) } }
         assertTrue(papan.lengkap)
-        val h = cari(papan.susunan()!!, DataUji.jejak("L05").puzzle.getValue(p.id), p)
+        val h = cari(papan.susunan()!!, DataUji.jejak("L07").puzzle.getValue(p.id), p)
         assertTrue(h is HasilCari.Ditemukan && h.jejak.hasil == Hasil.BENAR)
         // Geser dibatasi indentMaksimal dan tidak berlaku untuk baris kosong.
         assertTrue(papan.geser(1, +1).geser(1, +1).indent[1] <= p.indentMaksimal)
@@ -215,7 +215,7 @@ class LevelLanjutanTest {
     }
 
     private companion object {
-        val LEVEL_SAMPEL = setOf("L12")
+        val LEVEL_SAMPEL = setOf("L20")
     }
 
     /** Menelusuri semua susunan seperti `susunan_semua` di precompute.py (kunci unik). */

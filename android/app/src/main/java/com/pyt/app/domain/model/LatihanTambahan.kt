@@ -58,7 +58,14 @@ data class KartuKamus(
     val terbuka: Boolean,
 )
 
-data class PesertaPeringkat(val peringkat: Int, val nama: String, val xp: Int, val kamu: Boolean)
+data class PesertaPeringkat(
+    val peringkat: Int,
+    val nama: String,
+    val xp: Int,
+    val kamu: Boolean,
+    /** Foto profil pilihan peserta (2026-12-06); null = lingkaran inisial. */
+    val fotoProfil: FotoProfil? = null,
+)
 
 /** Peringkat pekan ini (M13, K23). [sisaHari] 0 = berakhir hari ini. */
 data class Peringkat(val mulai: LocalDate, val akhir: LocalDate, val sisaHari: Int, val peserta: List<PesertaPeringkat>)

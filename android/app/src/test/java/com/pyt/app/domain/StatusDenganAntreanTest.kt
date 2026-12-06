@@ -25,25 +25,25 @@ class StatusDenganAntreanTest {
         val hasil = gabung(mapOf("L01" to TERBUKA, "L02" to TERKUNCI), urutan, listOf("L01"))
         assertEquals(SELESAI, hasil["L01"])
         assertEquals(TERBUKA, hasil["L02"])
-        assertEquals(null, hasil["L03"])
+        assertEquals(null, hasil["L05"])
     }
 
     @Test
     fun beberapaLevelLuringBerurutanLintasBab() {
-        val hasil = gabung(mapOf("L01" to TERBUKA), urutan, listOf("L01", "L02", "L03"))
-        assertEquals(listOf(SELESAI, SELESAI, SELESAI, TERBUKA), listOf("L01", "L02", "L03", "L04").map { hasil[it] })
+        val hasil = gabung(mapOf("L01" to TERBUKA), urutan, listOf("L01", "L02", "L05"))
+        assertEquals(listOf(SELESAI, SELESAI, SELESAI, TERBUKA), listOf("L01", "L02", "L05", "L06").map { hasil[it] })
     }
 
     @Test
     fun ulangLevelTidakMenurunkanLevelBerikutnyaYangSudahSelesai() {
-        val server = mapOf("L01" to SELESAI, "L02" to SELESAI, "L03" to TERBUKA)
+        val server = mapOf("L01" to SELESAI, "L02" to SELESAI, "L05" to TERBUKA)
         assertEquals(server, gabung(server, urutan, listOf("L01")))
     }
 
     @Test
     fun levelTerakhirTidakMembukaApaPun() {
-        val hasil = gabung(emptyMap(), urutan, listOf("L12"))
-        assertEquals(mapOf("L12" to SELESAI), hasil)
+        val hasil = gabung(emptyMap(), urutan, listOf("L20"))
+        assertEquals(mapOf("L20" to SELESAI), hasil)
     }
 
     @Test

@@ -13,7 +13,7 @@ import org.junit.Test
 /** Antrean soal latihan: soal salah diulang di akhir sampai benar (docs/08 K20). */
 class SesiLatihanTest {
 
-    private val latihan = DataUji.level("L04").soal.filterIsInstance<SoalLatihan>()
+    private val latihan = DataUji.level("L06").soal.filterIsInstance<SoalLatihan>()
 
     @Test
     fun semua_benar_berurutan_lalu_selesai() {
@@ -24,7 +24,7 @@ class SesiLatihanTest {
             assertFalse(s.mengulang)
             s = s.jawab(benar = true)
         }
-        assertEquals((1..6).map { "L04-S$it" }, urut)
+        assertEquals((1..6).map { "L06-S$it" }, urut)
         assertTrue(s.status.values.all { it == StatusSoal.BENAR })
         assertNull(s.sekarang)
     }
@@ -36,18 +36,18 @@ class SesiLatihanTest {
         s = s.jawab(true) // S2
         s = s.jawab(false) // S3 salah
         repeat(3) { s = s.jawab(true) } // S4–S6
-        assertEquals(listOf("L04-S1", "L04-S3"), s.antrean)
-        assertEquals(listOf("L04-S1", "L04-S3"), s.menungguUlang.map { it.id })
+        assertEquals(listOf("L06-S1", "L06-S3"), s.antrean)
+        assertEquals(listOf("L06-S1", "L06-S3"), s.menungguUlang.map { it.id })
         assertTrue(s.mengulang)
 
         s = s.jawab(false) // S1 salah lagi: kembali ke akhir
-        assertEquals(listOf("L04-S3", "L04-S1"), s.antrean)
+        assertEquals(listOf("L06-S3", "L06-S1"), s.antrean)
         s = s.jawab(true)
         s = s.jawab(true)
         assertTrue(s.selesai)
-        assertEquals(StatusSoal.DIPERBAIKI, s.status["L04-S1"])
-        assertEquals(StatusSoal.DIPERBAIKI, s.status["L04-S3"])
-        assertEquals(StatusSoal.BENAR, s.status["L04-S2"])
+        assertEquals(StatusSoal.DIPERBAIKI, s.status["L06-S1"])
+        assertEquals(StatusSoal.DIPERBAIKI, s.status["L06-S3"])
+        assertEquals(StatusSoal.BENAR, s.status["L06-S2"])
     }
 
     @Test

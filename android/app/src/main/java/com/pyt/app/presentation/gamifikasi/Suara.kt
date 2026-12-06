@@ -11,18 +11,26 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.foundation.Indication
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import com.pyt.app.R
 
 /**
  * Efek suara (docs/08 M13). Sumber: Mixkit (docs/LISENSI-ASET.md), dipangkas dan dijadikan mono.
- * Level selesai memakai suara benar sampai ada suara khusus.
+ * `jump` dan `finish` dari pemilik proyek (2026-12-06): naga diketuk lalu melompat, dan level selesai.
  */
 enum class Efek(@param:RawRes val raw: Int, val volume: Float) {
     KETUK(R.raw.sfx_ketuk, 0.45f),
     BENAR(R.raw.sfx_benar, 0.8f),
     SALAH(R.raw.sfx_salah, 0.6f),
-    SELESAI(R.raw.sfx_benar, 1f),
+    SELESAI(R.raw.finish, 1f),
+    LOMPAT(R.raw.jump, 0.7f),
 }
 
 /** SoundPool untuk suara pendek; dimuat sekali di akar aplikasi. */
@@ -65,4 +73,38 @@ fun PenyediaSuara(aktif: Boolean, isi: @Composable () -> Unit) {
 fun SuaraSaat(pemicu: Boolean, efek: Efek) {
     val putar = LocalSuara.current
     LaunchedEffect(pemicu) { if (pemicu) putar(efek) }
+}
+
+/**
+ * `clickable` yang memutar [Efek.KETUK] sebelum [onClick] (permintaan pemilik proyek 2026-12-06: bunyi ketuk di
+ * setiap kartu dan tombol). Ikut pengaturan Efek suara lewat [LocalSuara].
+ */
+fun Modifier.ketukBersuara(
+    enabled: Boolean = true,
+    role: Role? = Role.Button,
+    onClickLabel: String? = null,
+    interactionSource: MutableInteractionSource? = null,
+    indication: Indication? = null,
+    onClick: () -> Unit,
+): Modifier = composed {
+    val putar = LocalSuara.current
+    clickable(interactionSource, indication, enabled, onClickLabel, role) {
+        putar(Efek.KETUK)
+        onClick()
+    }
+}
+
+/** `selectable` dengan bunyi ketuk, untuk tab dan pilihan. */
+fun Modifier.pilihBersuara(
+    selected: Boolean,
+    role: Role? = null,
+    interactionSource: MutableInteractionSource? = null,
+    indication: Indication? = null,
+    onClick: () -> Unit,
+): Modifier = composed {
+    val putar = LocalSuara.current
+    selectable(selected, interactionSource, indication, role = role) {
+        putar(Efek.KETUK)
+        onClick()
+    }
 }

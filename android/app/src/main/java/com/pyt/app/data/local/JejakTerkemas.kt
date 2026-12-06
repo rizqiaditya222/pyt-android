@@ -7,7 +7,7 @@ import java.util.zip.GZIPOutputStream
 
 /**
  * Kemasan isi [JejakCache]: gzip lalu Base64, diawali [AWALAN]. Teks jejak termampatkan sekitar 15 kali, jadi
- * baris jejak terbesar (L09) tetap jauh di bawah batas CursorWindow 2 MB. Isi tanpa awalan (cache lama) dibaca apa adanya.
+ * baris jejak terbesar (L15) tetap jauh di bawah batas CursorWindow 2 MB. Isi tanpa awalan (cache lama) dibaca apa adanya.
  */
 object JejakTerkemas {
     const val AWALAN = "gz64:"

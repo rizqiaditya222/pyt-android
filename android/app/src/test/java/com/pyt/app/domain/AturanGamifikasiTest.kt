@@ -109,4 +109,12 @@ class AturanGamifikasiTest {
         assertEquals(PilihanTarget.INTENS, PilihanTarget.dariXp(50))
         assertEquals(PilihanTarget.BAWAAN, PilihanTarget.dariXp(25))
     }
+
+    @Test
+    fun namaDepanDariKataPertama() {
+        assertEquals("Rizqi", AturanGamifikasi.namaDepan("Rizqi Aditya Pratama"))
+        assertEquals("Rizqi", AturanGamifikasi.namaDepan("  Rizqi   Aditya "))
+        assertEquals("Pyt", AturanGamifikasi.namaDepan("Pyt"))
+        assertEquals("", AturanGamifikasi.namaDepan("   "))
+    }
 }

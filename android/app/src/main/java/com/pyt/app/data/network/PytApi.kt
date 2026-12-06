@@ -1,9 +1,12 @@
 package com.pyt.app.data.network
 
+import com.pyt.app.data.network.dto.HasilMakanDto
+import com.pyt.app.data.network.dto.MakanApelDto
 import com.pyt.app.data.network.dto.HasilDiterimaDto
 import com.pyt.app.data.network.dto.HasilSesiDto
 import com.pyt.app.data.network.dto.KirimReviewDto
 import com.pyt.app.data.network.dto.KirimTantanganDto
+import com.pyt.app.data.network.dto.FotoProfilDto
 import com.pyt.app.data.network.dto.PeringkatDto
 import com.pyt.app.data.network.dto.ReviewDto
 import com.pyt.app.data.network.dto.TantanganDto
@@ -71,8 +74,14 @@ interface PytApi {
     @GET("lencana")
     suspend fun lencana(): ResponseBody
 
+    @POST("profil/makan")
+    suspend fun beriMakan(@Body body: MakanApelDto): HasilMakanDto
+
     @PUT("profil/target")
     suspend fun aturTarget(@Body body: TargetDto): TargetDto
+
+    @PUT("profil/foto")
+    suspend fun aturFoto(@Body body: FotoProfilDto): FotoProfilDto
 
     @GET("review")
     suspend fun review(@Query("bab") bab: Int?, @Query("konsep") konsep: String?): ReviewDto

@@ -1,5 +1,6 @@
 package com.pyt.app.presentation.puzzle
 
+import com.pyt.app.presentation.gamifikasi.ketukBersuara
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
@@ -246,7 +247,7 @@ private fun AreaPeragaan(state: PuzzleUiState, modifier: Modifier) {
     val papan = state.papan ?: return
     val keadaan = state.keadaan
     Column(modifier.padding(horizontal = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        // Meter tenaga L11 di atas jendela kode, bukan di panggung, agar tidak menutupi balon dan Pyt.
+        // Meter tenaga L17 di atas jendela kode, bukan di panggung, agar tidak menutupi balon dan Pyt.
         state.nilaiMeter?.takeUnless { state.petunjukTampil }?.let { n ->
             MeterTenagaPanggung(n, Modifier.align(Alignment.End))
         }
@@ -282,6 +283,7 @@ private fun AreaSusun(state: PuzzleUiState, aksi: AksiPuzzle, seret: KeadaanSere
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (state.teksMisi.isNotEmpty()) KartuTujuanMisi(state.teksMisi)
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(stringResource(R.string.puzzle_judul), style = PytTeks.label.copy(fontSize = 18.sp, fontWeight = FontWeight.Black), color = PytWarna.teks)
                 Text(state.instruksi, style = PytTeks.label.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold), color = PytWarna.teksSekunder)
@@ -293,6 +295,21 @@ private fun AreaSusun(state: PuzzleUiState, aksi: AksiPuzzle, seret: KeadaanSere
             aktif = papan?.lengkap == true && state.mode == ModePuzzle.MENYUSUN,
             awal = { IkonGaris(PytIkon.jalankan, null, PytWarna.permukaan); Spacer(Modifier.width(10.dp)) },
         )
+    }
+}
+
+/** Tujuan misi di atas papan susun: tanpa ini pemain hanya melihat "Susun kodenya" dan tidak tahu targetnya. */
+@Composable
+private fun KartuTujuanMisi(teks: String) {
+    Column(
+        Modifier.fillMaxWidth().background(PytWarna.permukaanLembut, PytBentuk.r16).padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            IkonGaris(PytIkon.target, null, PytWarna.teks, ukuran = 16.dp)
+            Text(stringResource(R.string.misi_label), style = PytTeks.label.copy(fontWeight = FontWeight.Black), color = PytWarna.teks)
+        }
+        Text(teks, style = PytTeks.label.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold), color = PytWarna.teks)
     }
 }
 
@@ -334,7 +351,7 @@ private fun BoxScope.LembarPetunjuk(
                 Row(
                     Modifier.fillMaxWidth().height(54.dp)
                         .garisPutus(PytWarna.kuningSorot, 16.dp)
-                        .clickable(role = Role.Button, onClick = onBukaBerikut)
+                        .ketukBersuara(onClick = onBukaBerikut)
                         .padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {

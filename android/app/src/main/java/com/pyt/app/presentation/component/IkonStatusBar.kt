@@ -11,7 +11,7 @@ import androidx.core.view.WindowCompat
 
 /**
  * Ikon status bar terang selama layar ini tampil, lalu dikembalikan saat layar ditutup.
- * Dipakai di atas panggung level yang gelap (uji perangkat 2026-12-04: ikon gelap tak terbaca di L04).
+ * Dipakai di atas panggung level yang gelap (uji perangkat 2026-12-04: ikon gelap tak terbaca di L06).
  */
 @Composable
 fun IkonStatusBarTerang(aktif: Boolean = true) {

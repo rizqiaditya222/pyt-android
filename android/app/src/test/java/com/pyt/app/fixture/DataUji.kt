@@ -19,8 +19,8 @@ object DataUji {
     val folderData = File(System.getProperty("pyt.dataDir") ?: error("pyt.dataDir tidak diset"))
     val levelFase1 = listOf("L01", "L02")
 
-    /** Level yang datanya sudah dibuat (L01–L12). */
-    val levelTersedia = listOf("L01", "L02", "L03", "L04", "L05", "L06", "L07", "L08", "L09", "L10", "L11", "L12")
+    /** Level yang datanya sudah dibuat (L01–L20). */
+    val levelTersedia = (1..20).map { "L" + it.toString().padStart(2, '0') }
 
     /** Statistik precompute per puzzle, dibaca langsung dari JSON. */
     fun statistik(id: String, puzzleId: String): Map<String, Int> =

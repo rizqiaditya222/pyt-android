@@ -3,6 +3,7 @@ package com.pyt.app.data
 import android.app.Application
 import com.pyt.app.data.JaringanUji.Companion.PENGGUNA
 import com.pyt.app.data.kirim.HasilPengiriman
+import com.pyt.app.domain.model.FotoProfil
 import com.pyt.app.domain.model.Hasil
 import com.pyt.app.domain.model.LencanaBaru
 import com.pyt.app.domain.model.Percobaan
@@ -117,6 +118,26 @@ class GamifikasiDataTest {
         u.jawab(200, lencanaJson)
         u.gamifikasi.segarkan()
         assertEquals("/profil", u.server.takeRequest().url.encodedPath)
+    }
+
+    @Test
+    fun fotoProfilTerkirimKeServerDanTerbacaDariProfil() = runBlocking {
+        u.masukSebagai()
+        // Gagal: foto disimpan sebagai tertunda dan sudah berlaku di layar.
+        u.jawab(503, "")
+        assertFalse(u.gamifikasi.aturFoto(FotoProfil.MIRA))
+        assertEquals("/profil/foto", u.server.takeRequest().url.encodedPath)
+        assertEquals(FotoProfil.MIRA, u.gamifikasi.fotoTertunda.first())
+
+        u.jawab(200, """{"fotoProfil":"mira"}""")
+        u.jawab(200, profilJson.replace("\"fieldBaru\":true", "\"fotoProfil\":\"mira\""))
+        u.jawab(200, lencanaJson)
+        assertTrue(u.gamifikasi.segarkan())
+        val req = u.server.takeRequest()
+        assertEquals("PUT", req.method)
+        assertEquals("""{"fotoProfil":"mira"}""", req.body!!.utf8())
+        assertNull(u.gamifikasi.fotoTertunda.first())
+        assertEquals(FotoProfil.MIRA, u.gamifikasi.profil.first()!!.fotoProfil)
     }
 
     @Test

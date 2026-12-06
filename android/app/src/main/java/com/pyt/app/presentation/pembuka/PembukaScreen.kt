@@ -175,9 +175,9 @@ private fun KotakInfo(ikon: androidx.compose.ui.graphics.vector.ImageVector, tek
     }
 }
 
-/** Contoh L07 untuk Preview dan tangkapan layar. */
+/** Contoh L11 untuk Preview dan tangkapan layar. */
 val pembukaContoh = PembukaUiState(
-    levelId = "L07", urutan = 7, bab = 3, judul = "Menyeberangi Batu",
+    levelId = "L11", urutan = 7, bab = 3, judul = "Menyeberangi Batu",
     balon = "Sungainya deras! Ada tiga batu dan tepi seberang. Bantu aku berlatih dulu, ya!",
     perintahBaru = listOf("for i in range():", "pyt.lompat()"),
     jumlahLatihan = 6, xpMaksimal = 21, dimuat = true,

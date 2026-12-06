@@ -3,6 +3,7 @@ package com.pyt.app.presentation.profil
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pyt.app.domain.model.AturanGamifikasi
+import com.pyt.app.domain.model.FotoProfil
 import com.pyt.app.domain.model.Profil
 import com.pyt.app.domain.repository.GamifikasiRepository
 import com.pyt.app.domain.repository.KatalogRepository
@@ -27,6 +28,7 @@ data class ProfilUiState(
     val levelTotal: Int = 0,
     /** Profil belum pernah termuat dan pemuatan terakhir gagal. */
     val gagal: Boolean = false,
+    val foto: FotoProfil? = null,
 )
 
 @HiltViewModel
@@ -46,7 +48,7 @@ class ProfilViewModel @Inject constructor(
             _state.update { it.copy(levelTotal = total) }
         }
         viewModelScope.launch {
-            combine(gamifikasi.profil, sesi.email, ::Pair).collect { (p, email) ->
+            combine(gamifikasi.profil, sesi.email, gamifikasi.fotoTertunda, ::Triple).collect { (p, email, tunda) ->
                 val hariIni = LocalDate.now(jam)
                 _state.update {
                     it.copy(
@@ -55,10 +57,16 @@ class ProfilViewModel @Inject constructor(
                         hariIni = hariIni,
                         streak = p?.let { pr -> AturanGamifikasi.streakHariIni(pr, hariIni) } ?: 0,
                         gagal = it.gagal && p == null,
+                        // Foto yang belum terkirim sudah berlaku di layar (terkirim saat segarkan berikutnya).
+                        foto = tunda ?: p?.fotoProfil,
                     )
                 }
             }
         }
+    }
+
+    fun pilihFoto(foto: FotoProfil) {
+        viewModelScope.launch { gamifikasi.aturFoto(foto) }
     }
 
     fun segarkan() {

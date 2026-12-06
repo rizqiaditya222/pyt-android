@@ -71,7 +71,8 @@ android {
 
 // Data level yang dibundel ke APK (mode luring dan pengembangan awal, docs/02).
 // Disalin dari data/ saat build, jangan disalin manual (docs/07 M0).
-val levelTerbundel = listOf("L01", "L02", "L03", "L04", "L05", "L06", "L07", "L08", "L09", "L10", "L11", "L12")
+// 20 level, 5 per bab (perluasan 2026-12-06).
+val levelTerbundel = (1..20).map { "L" + it.toString().padStart(2, '0') }
 val folderData = rootProject.layout.projectDirectory.dir("../data")
 
 abstract class SalinLevelTask : DefaultTask() {

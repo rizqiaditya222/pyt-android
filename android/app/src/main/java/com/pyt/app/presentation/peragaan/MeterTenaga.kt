@@ -24,12 +24,12 @@ import com.pyt.app.ui.theme.PytWarna
 import com.pyt.app.ui.theme.bayanganTebal
 
 /**
- * Meter tenaga sayap di panggung L11 (docs/Alur 12 Level.md §Level 11): mengikuti nilai variabel `tenaga`
+ * Meter tenaga sayap di panggung L17 (docs/Alur 12 Level.md §Level 11): mengikuti nilai variabel `tenaga`
  * selama peragaan. Tidak ada di desain, jadi bentuknya mengikuti chip di theme.
  */
 object MeterTenaga {
     /** Level yang menampilkan meter, beserta nama variabel yang diikuti. */
-    private val VARIABEL = mapOf("L11" to "tenaga")
+    private val VARIABEL = mapOf("L17" to "tenaga")
 
     /** Kotak yang selalu tampil. Nilai lebih besar (pengecoh `tenaga + 1`) ditampilkan sebagai angka saja. */
     const val KOTAK = 4
