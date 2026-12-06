@@ -353,7 +353,7 @@ Setiap artboard di kedua berkas diawali intro logo "RIVE" di latar hitam sekitar
 | Nama | Tipe | Keterangan |
 | --- | --- | --- |
 | `collected` | Number (`Achievement`) | Jumlah naga yang tampil, 1–4 (`stage 1`–`stage 4`) |
-| `ketukPyt`, `ketukMira`, `ketukRin`, `ketukKai` | Trigger (`Achievement`) | Naga melompat dua kali (0,7 s). Ditembak listener ketuk di artboard itu sendiri, aplikasi tidak perlu menembaknya |
+| `ketukPyt`, `ketukMira`, `ketukRin`, `ketukKai` | Trigger (`Achievement`) | Tidak dipakai listener. Listener ketuk tiap naga menembak `lompat` di `Dragon` bersarang (`Pyt/lompat` dst.); aplikasi mendengarnya untuk suara lompat (2026-12-06) |
 | `Pyt`, `Mira`, `Kai`, `Rin` | View Model `Dragon` | Instans bawaan berkas |
 
 ### `login screen` (layar Masuk/Daftar/Lupa sandi, 2026-12-05)
@@ -366,3 +366,45 @@ Setiap artboard di kedua berkas diawali intro logo "RIVE" di latar hitam sekitar
 - Saat keyboard terbuka, kartu diringkas (hanya isian, tombol utama, pesan) dan dimulai di 30% tinggi layar agar wajah Pyt tetap terlihat.
 - Reaksi: jari di layar → mata melirik ke titik sentuh; mengetik → melirik ke isian, makin ke kanan seiring panjang teks; sandi tersembunyi diketik → `pejam`; berhasil → `excited` + `activity = jump` selama 1,1 detik lalu pindah layar; gagal → `sad` selama 1,8 detik lalu `neutral`.
 
+
+### `feed pyt` (layar Beri Makan, 2026-12-05)
+
+Artboard 390 x 844, View Model `Dragon`, berisi `full` bersarang di padang rumput dan node `Apple`. Dipakai layar penuh dengan `Fit.COVER`.
+
+| Properti `Dragon` | Jenis | Fungsi |
+| --- | --- | --- |
+| `apelX`, `apelY` | Number | Geseran apel dari tempatnya (191.5, 183) dalam satuan artboard (converter `apel x`, `apel y`) |
+| `apelMakan` | Number 0..1 | Mengecilkan apel sampai hilang (converter `apel skala`: `1.5588*max(0,1-x)`) |
+| `lompat` | Trigger | Memainkan timeline `jump` milik `full` sekali (layer `ketuk lompat`), juga dipakai saat naga di `achievement family` diketuk |
+| `lihatX`, `lihatY` | Number −1..1 | Mata mengikuti apel |
+
+Titik acuan di `RiveKontrak.Ukuran`: mulut sekitar (236, 528), tengah mata sekitar (224, 460).
+
+`achievement family` (2026-12-05): loop lompat dan hop dihapus; semua naga diam (`idle`) dan melompat sekali saat diketuk.
+
+## Ikon beranimasi (2026-12-06)
+
+| Artboard | Ukuran | Isi | Animasi (state machine bawaan) | Dipakai |
+| --- | --- | --- | --- | --- |
+| `ikon api` | 200 x 200, transparan | api tiga lapis, dua bara | `nyala`, berulang 1 detik | Layar pencapaian streak (`RiveKontrak.Artboard.IKON_API`) |
+| `ikon petir` | 200 x 200, transparan | petir, kilau, empat percikan | `kilat`, berulang 1 detik | Layar pencapaian XP (`RiveKontrak.Artboard.IKON_PETIR`) |
+
+Tanpa View Model dan input. Artboard `icons` (gambar raster) hanya acuan dan tidak dipakai aplikasi.
+
+### Medali lencana (2026-12-06)
+
+Sembilan artboard 235 x 235 dari pemilik proyek, latar transparan, komponen dan ikut export. Animasi `kedip` (2,5 detik, berulang, diputar state machine bawaan): lingkaran `kilatan` putih menyala sampai 35% sekilas dan tiga bintang empat sudut (`bintang a/b/c`) berkedip bergantian di tepi medali. Pemetaan kode lencana ada di `RiveKontrak.Artboard.MEDALI`:
+
+| Artboard | Lencana |
+| --- | --- |
+| `medal1` | baru_menetas |
+| `medal1 2` | bab1 |
+| `medal1 3` | bab2 |
+| `medal1 4` | tanpa_cela |
+| `medal1 5` | bab3 |
+| `medal1 6` | bab4 |
+| `medal1 7` | reuni |
+| `medal1 8` | streak3 |
+| `medal1 9` | streak7 |
+
+Lencana terkunci tetap memakai gambar diam abu-abu (`badge_*_terkunci`).

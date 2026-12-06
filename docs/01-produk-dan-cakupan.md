@@ -10,14 +10,14 @@ Aplikasi tidak menjalankan Python. Semua susunan yang mungkin sudah dijalankan s
 
 Di Kepulauan Awan, badai menerbangkan tiga dari empat telur naga. Telur yang tersisa menetas menjadi Pyt. Pyt belajar bernama, bersuara, berjalan, lalu menjemput saudaranya Mira, Kai, dan Rin.
 
-4 bab × 3 level = 12 level, satu puzzle per level:
+4 bab × 5 level = 20 level, satu puzzle per level (perluasan 2026-12-06, dulu 4 × 3 = 12; lihat docs/CATATAN.md):
 
 | Bab | Latar | Materi | Level |
 | --- | --- | --- | --- |
-| 1 | Bukit Sarang | Variabel dan print | 1 Menetas, 2 Suara Pertama, 3 Salam |
-| 2 | Hutan Jamur | Percabangan | 4–6 |
-| 3 | Sungai Batu | Perulangan for | 7–9 |
-| 4 | Tebing Angin | Perulangan while | 10–12 |
+| 1 | Bukit Sarang | Variabel dan print | 1 Menetas, 2 Suara Pertama, 3 Hari Kedua, 4 Nama Lengkap, 5 Salam |
+| 2 | Hutan Jamur | Percabangan | 6 Jamur yang Menyala, 7 Kiri atau Kanan, 8 Siap Melangkah, 9 Semak Berduri, 10 Tiga Jalan |
+| 3 | Sungai Batu | Perulangan for | 11 Menyeberangi Batu, 12 Batu Bernomor, 13 Hitung Mundur, 14 Kumpulkan Kerikil, 15 Menghitung Pohon |
+| 4 | Tebing Angin | Perulangan while | 16 Belajar Terbang, 17 Tenaga Sayap, 18 Hitung Kepakan, 19 Seru di Langkan, 20 Rin di Tebing |
 
 ## Cakupan fase 1 (sekarang)
 

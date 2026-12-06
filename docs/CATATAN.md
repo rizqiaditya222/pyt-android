@@ -708,3 +708,135 @@ Dari uji L09–L12 di Infinix dan komentar pemilik proyek.
 - Uji perangkat: lirikan, pejam, reaksi berhasil/gagal, daftar, dan lupa sandi dengan email asli.
 - Mengubah nama tampilan dari Profil belum ada.
 
+
+## Lompat saat diketuk, apel, dan perbaikan Sesi Selesai (2026-12-05 – 2026-12-06)
+
+### Keputusan pemilik proyek
+- Naga di Beranda diam (`idle`) dan hanya melompat saat diketuk. Berlaku untuk keempat naga.
+- Ekspresi `excited` hanya tampil selama lompatan. Ekspresi bawaan keempat naga di instance `Family` sekarang `neutral` (sebelumnya Pyt dan Rin `excited`, Kai `roar`).
+- Kepala Pyt di Sesi Selesai dibuat lebih kecil, dan lingkarannya diturunkan.
+- Poin belajar menjadi apel: setiap 10 poin = 1 apel. XP hanya bertambah saat apel dimakan Pyt (1 apel = 10 XP). Fitur ini di-commit dan di-deploy.
+
+### Keputusan teknis (diputuskan Claude, ubah bila perlu)
+- Penyebab lompat terus: di artboard `full`, layer `ketuk lompat` punya transisi `idle → lompat sekali` tanpa syarat. State `idle` di layer itu juga menimpa layer `activity`, sehingga bisa merusak `walk`/`fly` di layar lain yang memakai `full`.
+- Layer `ketuk lompat` (`full`) sekarang: Entry → `tanpa lompat` (state tanpa animasi, tidak menimpa layer lain) → `lompat sekali` hanya saat trigger `Dragon.lompat` → kembali ke `tanpa lompat` setelah animasi `jump` selesai (exit time 100 %, 1,4 s). Ketukan saat sedang melompat memulai ulang lompatan (`lompat sekali` ↔ `lompat ulang`). Exit State tidak dipakai, karena layer yang sudah di Exit tidak bereaksi lagi pada ketukan berikutnya. Catatan "Empat layer baru ... dua lompatan" di bagian Beranda di atas sudah tidak berlaku.
+- Artboard `head` mendapat dua layer baru di atas layer `expression`: `lompat gembira` (animasi `excited`) dan `lompat bintang` (`stars_on`). Keduanya menyala karena trigger `lompat` yang sama, berlangsung 1,4 s (sama dengan lompatan), lalu kembali ke state kosong sehingga ekspresi dari View Model berlaku lagi. Efek sampingnya: layar Beri Makan juga menampilkan wajah `excited` saat Pyt melompat sesudah makan. Kalau `lompat` ditembak saat `pejam`, wajah `excited` menimpa mata terpejam selama 1,4 s.
+- Semua perubahan diuji dengan `simulateStateMachine` di editor Rive (tanpa ketukan: diam, satu ketukan: satu lompatan, ketukan di tengah lompatan: lompat ulang, ketukan berikutnya setelah diam: lompat lagi). pyt.riv diekspor ulang ke `res/raw`.
+- Sesi Selesai (`KepalaSesiSelesai`): `KepalaPytBulat` mendapat parameter `skala`. Sesi Selesai memakai `SKALA_KEPALA_SELESAI = 1.15` (sebelumnya 1,6 sehingga wajah terpotong lingkaran). Layar soal ulang tetap 1,6. Lingkaran diletakkan di dasar kotak 300 dp (padding bawah 8 dp), bukan di tengah, sehingga tidak menempel status bar dan dekat dengan judul.
+- Apel (backend commit `2eba1e9`, migrasi `006_apel.sql` tabel `makan_apel`): poin belajar tetap di `xp_log` (dipakai streak, target harian, dan peringkat). `apel = floor(poin / 10) - apel dimakan`. `POST /profil/makan` idempoten per `idKlien`. Kiriman poin menjawab `apelDidapat`, `apel`, dan `poinApel`. `GET /profil.totalXp` = apel dimakan × 10.
+- Aplikasi menampilkan kotak APEL di Sesi Selesai hanya bila server mengirim `apelDidapat`. Sebelum deploy, server lama tidak mengirimnya, jadi layar masih menampilkan "TOTAL XP".
+- Akibat dari aturan apel: apel dihitung dari seluruh poin sejak awal, termasuk poin sebelum fitur ini, dan total XP akun lama menjadi 0 sampai apel dimakan.
+
+### Hasil
+- Android: assembleDebug, testDebugUnitTest, dan lint lulus. Uji perangkat (Infinix X6880): Beranda dicek pengguna. Tangkapan Sesi Selesai sebelum perbaikan ada di perangkat. Tangkapan Roborazzi hanya menampilkan gambar cadangan, bukan Rive.
+- Backend: 133 dari 134 test lulus, lint bersih. Yang gagal adalah `auth.test.js` "kode kedaluwarsa ditolak", karena jam server db dev 2,9 s lebih cepat dari jam laptop (test memundurkan `kedaluwarsa` 1 s dengan `now()` db, sedangkan kode membandingkan dengan jam proses Node). Ini hanya terjadi di lingkungan uji. Suite `hasil` sempat timeout saat dijalankan paralel lewat tunnel, tetapi lulus saat dijalankan sendiri.
+- Deploy `scripts/deploy.sh` (backend 2eba1e9, data 3508717): migrasi 006 berjalan (lewat `seed`), 12 level di-seed, API sehat.
+
+### Belum
+- Uji perangkat: Sesi Selesai dengan kepala dan lingkaran baru, kotak APEL, dan memberi makan Pyt setelah deploy.
+- Commit backend belum di-push ke GitHub. Perubahan di repo `pyt-android` (aplikasi apel, Rive, Sesi Selesai) belum di-commit.
+- Uji tes `auth` dengan jam yang tidak bergantung pada selisih jam laptop dan server (mis. memundurkan `kedaluwarsa` lebih jauh, atau membandingkan dengan `now()` db).
+- Lag di build debug: sudah dibuat APK rilis yang ditandatangani kunci debug laptop (`-Pandroid.injected.signing.*`, tanpa mengubah `build.gradle.kts`) untuk perbandingan, tetapi belum terpasang karena wireless debugging terputus. R8 (`isMinifyEnabled`) di rilis masih mati dan perlu aturan ProGuard untuk Rive, jaringan, dan serialisasi.
+
+## 2026-12-06: awan di tab, foto profil, peta tanpa kepala
+
+Permintaan pemilik proyek; menyimpang dari desain berikut:
+- Peringkat dan tab Latihan (Review): awan Rive `cloud` (`LatarAwan`) di belakang isi, tetap di tempat saat digulir. Latar gradien dipindah ke kotak luar.
+- Loading: latar gradien `ulangLangit` (sama dengan soal ulang) menggantikan `loadingLatar` polos, dan awan di belakang kepala Pyt.
+- Peta: kartu kepala (bab, judul, telur, progres level) dibuang (beda dengan Peta.dc.html). `ATAS_DESAIN` 96 → 16. String `peta_bab`, `peta_telur`, `peta_cd_telur`, `peta_progres`, `peta_cd_progres` dihapus.
+- Profil: avatar bisa diketuk (lencana pensil) untuk memilih satu dari empat foto (`FotoProfil`: pyt, khai, mira, rin). Pilihan disimpan di server (`PUT /profil/foto`, kolom `pengguna.foto_profil`, migrasi 007), tampil di Peringkat untuk semua peserta, dan ikut pindah perangkat. Pilihan yang belum terkirim disimpan sebagai `foto_tertunda` dan sudah berlaku di layar. Sebelum memilih, avatar tetap lingkaran inisial. Beranda ikut memakai foto ini.
+- Gambar foto dipindah dari `res/drawable/profile/` ke `res/drawable-nodpi/`, karena Android tidak mendukung subfolder di `res/drawable`.
+- Ganti foto profil memakai konfirmasi: mengetuk foto hanya menandainya, foto dipakai setelah tombol "Simpan" (aktif bila pilihan berbeda dari foto sekarang), lalu muncul toast "Foto profil diganti".
+- Backend `2b5763c` (migrasi 007) sudah di-deploy 2026-12-06; `PUT /profil/foto` menjawab 401 tanpa token. `npm test` belum dijalankan untuk commit ini (tunnel db dev tidak dibuka).
+
+## 2026-12-06: materi pengantar sebelum level
+
+Masukan dosen pembimbing: pemain langsung menjawab soal tanpa materi awal. Keputusan pemilik proyek:
+- Alur level menjadi Pembuka → **Materi** → Latihan → Misi (rute `Rute.Materi`). Tidak ada di desain.
+- Sumber materi = kartu Kamus (`data/kamus`), tanpa teks baru. `PilihMateri`: kartu yang `level`-nya sama dengan level ini; bila tidak ada (L11), kartu konsep yang dipakai soal latihannya (L11 → `while`). Test memastikan L01–L12 semuanya punya materi.
+- Materi muncul setiap level dimulai. Tombol "Lewati" hanya untuk level yang sudah pernah SELESAI. Bila materi gagal dimuat atau kosong, langsung ke soal.
+- Bentuk: kartu geser (penjelasan, contoh, output, "Ingat"), tombol Lanjut lalu "Mulai latihan" (atau "Mulai misi" untuk level tanpa soal latihan). Tidak ada XP dan tidak dicatat ke server.
+- Catatan: L11 ("while dengan nilai berkurang") hanya mendapat kartu `while` umum. Bila perlu kartu khusus, harus menambah konsep baru ke daftar konsep (docs/05, app, backend, verifikasi_soal).
+
+## Suara lompat/selesai dan apel di depan Pyt (2026-12-06, permintaan pemilik proyek)
+
+- `res/raw/jump.wav` dan `finish.wav` dari pemilik proyek. `Efek.LOMPAT` (jump) diputar saat naga di kepala Beranda diketuk dan saat Pyt melompat setelah makan apel. `Efek.SELESAI` kini memakai `finish` (Ringkasan level dan layar Sesi Selesai).
+- Ketukan naga ditangani listener Rive di `achievement family`. Listener itu menembak trigger `lompat` milik `Dragon` bersarang (`Pyt/lompat`, `Mira/lompat`, `Rin/lompat`, `Kai/lompat`), bukan `ketukPyt` dkk. di `Achievement` (trigger itu tidak dipakai). Aplikasi mendengarnya lewat parameter baru `RiveArtboard(dengar, onPemicuRive)` (`valueFlow` trigger View Model). Diuji di Infinix: ketukan Pyt tercatat sebagai `Pyt/lompat`.
+- `feed pyt`: node `Apple` dipindah ke paling depan (di atas `full`), sehingga apel tergambar di depan Pyt. pyt.riv diekspor ulang.
+
+## Target harian di Beranda dan penjelasan apel (2026-12-06, permintaan pemilik proyek)
+
+- Kartu "Misi harian" diganti nama menjadi "Target harian" agar tidak tertukar dengan misi level. Teks bawah kini menjelaskan cara mengisi.
+- Kartu bisa diketuk: dialog menjelaskan sumber poin (latihan benar, misi, combo, Review, Tantangan) dan bonus peti +10, dengan tombol "Main sekarang" ke level aktif.
+- Ringkasan level dan Sesi Selesai menambah satu baris: poin belajar yang didapat, aturan 10 poin = 1 apel, dan progres menuju apel berikutnya (`poinApel`). Sebelumnya hanya tampil "+N poin" atau "+0 apel" tanpa penjelasan.
+
+## 2026-12-06: perluasan menjadi 20 level (5 per bab)
+
+Keputusan pemilik proyek: level baru di bab lama, berupa pendalaman materi lama (tanpa konsep baru), sekitar 20 level. Id boleh bergeser karena pengguna masih penguji.
+
+- Level lama dinomori ulang: L03→L05, L04→L06, L05→L07, L06→L10, L07→L11, L08→L12, L09→L15, L10→L16, L11→L17, L12→L20. Level penutup bab tetap di akhir bab.
+- 8 level baru (spec, jejak precompute, 6 soal latihan + misi), memakai ulang panggung Rive yang ada:
+
+  | Level | Judul | Pendalaman | Panggung |
+  | --- | --- | --- | --- |
+  | L03 | Hari Kedua | mengubah nilai angka (`hari = hari + 1`) | level1&2 |
+  | L04 | Nama Lengkap | menggabung teks dengan spasi | level1&2 |
+  | L08 | Siap Melangkah | `if` di dalam `if` | level4 |
+  | L09 | Semak Berduri | `!=` dan `else` | level 5 |
+  | L13 | Hitung Mundur | mengurangi nilai di dalam `for` | level 7 |
+  | L14 | Kumpulkan Kerikil | menjumlahkan `i` di dalam `for` | level 8 |
+  | L18 | Hitung Kepakan | `print` di dalam `while` | level 10 & 11 |
+  | L19 | Seru di Langkan | `if` di dalam `while` | level 10 & 11 |
+
+- Tidak ada artboard atau state Rive baru: input panggung (`inputAksi`, `rataMisi`, `Scene.adegan`) kini ditentukan oleh artboard, bukan id level, sehingga level baru mendapat gerak yang sama dengan level asal panggungnya. Meter tenaga tetap hanya di L17.
+- Kartu Kamus mengikuti level pertama yang memakai konsepnya: `gabung-teks` → L04, `akumulator` → L13, `if-dalam-perulangan` → L19.
+- Peta: 5 node per bab dengan posisi zig-zag baru di `NODE_PER_BAB`. Dicek di Infinix: semua node terbaca dan tidak saling menimpa; node 2 di depan telur dan node 17 sedikit menutupi bendera.
+- Backend: katalog 20 level, migrasi `008_level_20.sql` memindahkan progres, kiriman, percobaan, jawaban soal, XP, kamus, dan tantangan harian ke id baru (dari id terbesar agar tidak bentrok), lalu membuka (TERBUKA) level baru yang berada sebelum level terjauh pengguna. Diuji di `tests/migrasi.test.js`. Setelah migrasi, `npm run seed` wajib dijalankan.
+- `docs/Alur 12 Level.md` dan `docs/Susunan_Soal_12_Level.md` tetap memakai nomor lama (diberi catatan di atasnya). Rancangan level baru ada di `data/spec`.
+- Hasil: `verifikasi_soal` 120 soal, 0 masalah; Android build + 238 test lulus, lint 0 error; backend 152 test lulus, lint bersih.
+- Deploy 2026-12-06 (backend 474ff19, data d4e11d4): migrasi 008 berjalan, 20 level di-seed, API sehat. Di akun uji, progres lama pindah benar (L01, L02, L05 selesai; L03, L04 terbuka; level aktif L03).
+
+## 2026-12-06: kepala tab Latihan dan Peringkat tanpa lembar putih
+
+Permintaan pemilik proyek, menyimpang dari Review.dc.html dan Peringkat.dc.html: lembar putih membulat (dan bayangannya) di belakang label dan judul `KepalaTab` dibuang. Teks kini langsung di atas langit bergradien dan awan.
+
+## 2026-12-06: ikon api dan petir beranimasi, layar pencapaian streak dan XP
+
+Permintaan pemilik proyek. Tidak ada di desain; tata letak mengikuti tangkapan referensi layar pencapaian (`rev/achievment.jpeg`), dengan ikon dan warna Pyt sendiri.
+- Rive (`pyt.riv`): artboard `icons` hanya berisi gambar raster (api, petir, apel), jadi dibuat ulang dengan shape vektor di dua artboard baru 200 x 200 berlatar transparan: `ikon api` (tiga lapis api dan dua bara, animasi berulang `nyala`) dan `ikon petir` (petir, kilau, empat percikan, animasi berulang `kilat`). Keduanya diputar state machine bawaan. Artboard `icons` dibiarkan sebagai acuan. Apel belum dibuat ulang.
+- Ketuk chip streak atau XP di Beranda membuka `LayarPencapaian` (layar penuh) menggantikan dialog kecil: tombol tutup, ikon Rive dengan angka besar bergaris putih, pil tanggal hari ini, kalimat pencapaian, dan tombol (streak: "Main sekarang" ke level aktif; XP: "Beri makan Pyt"). Streak menampilkan tujuh hari terakhir dengan komponen `BarisHariStreak`, dipisah dari kartu streak Sesi Selesai agar sama persis.
+- Bila animasi dimatikan atau artboard tidak ada, ikon memakai `ic_streak`/`ic_xp`.
+- Artboard baru baru ikut ter-export ke `pyt.riv` setelah dijadikan komponen oleh pemilik proyek (sebelumnya export menghasilkan berkas lama tanpa `icons`, `ikon api`, `ikon petir`). `pyt.riv` 594.566 byte. Diuji di Infinix: api dan petir beranimasi di layar streak dan XP.
+
+## 2026-12-06: siluet di kartu fitur Beranda
+
+Permintaan pemilik proyek, tidak ada di Main.dc.html: kartu Review, Tantangan, Kamus Pyt, dan Lencana diberi dua lingkaran siluet seperti kartu level biru (besar terpotong di kanan atas, kecil di kanan bawah). Warnanya warna bayangan kartu masing-masing dengan alfa 0,35 (`ALFA_SILUET`), jadi tetap dari theme.
+
+## 2026-12-06: tujuan misi di layar susun kode
+
+Laporan uji pengguna: setelah 6 soal latihan lalu masuk misi, layar susun kode hanya menampilkan "Susun kodenya" dan instruksi umum (mis. L03 "Susun dari atas ke bawah"), sehingga pemain tidak tahu targetnya. Teks misi (`puzzle[].misi.teks`) sebelumnya hanya tampil di layar Misi. Sekarang `PuzzleUiState.teksMisi` ditampilkan sebagai kartu "Misi" di atas judul papan susun (`KartuTujuanMisi`). Tidak ada di design/screens: tambahan di luar desain. Akibatnya blok tersedia sedikit turun dan perlu digulir di layar pendek.
+
+## 2026-12-06: medali lencana Rive, awan, dan layar detail lencana
+
+- Medali Rive `medal1` sampai `medal1 9` dipakai untuk lencana terbuka di layar Lencana dan detailnya; artboard awalnya berlatar abu gelap (#282828) dan tidak ikut export (`iscomponent`/`includeinexport` mati), keduanya diperbaiki. `pyt.riv` naik ke 1.448.069 byte karena gambar medali tertanam.
+- Layar Lencana: dua awan Rive `cloud` di belakang koleksi.
+- Lencana diketuk membuka layar penuh seperti streak dan XP (`Pencapaian.Medali`): medali, pil TERBUKA/BELUM TERBUKA, nama, syarat, dan bilah progres untuk yang terkunci.
+- `RiveAnimationView` menahan sentuhan, jadi sel lencana diberi lapisan ketuk transparan di atas medali.
+
+## 2026-12-06: kartu biru Mode Review
+
+- Judul menampilkan jumlah soal yang pernah salah ("3 soal menunggu diulang"), sedangkan tombol menampilkan isi sesi ("Mulai 5 soal"). Sesi Review (`pilihReview`, maks. 5) mendahulukan soal yang pernah salah lalu mengisi sisanya dengan soal lain yang pernah dikerjakan. Sekarang judul dan tombol memakai jumlah sesi yang sama, dan keterangan menyebut berapa yang pernah salah (`review_keterangan_salah`, atau `review_keterangan_banyak` bila yang salah lebih dari isi sesi). String `review_menunggu` dihapus.
+- Gambar PNG Pyt (terpotong, tidak sejajar dengan teks) diganti `KepalaPytBulat` (Rive `head`, ekspresi gembira) 84 dp.
+
+## 2026-12-06: bunyi ketuk dan nama panjang
+
+- Bunyi ketuk (`Efek.KETUK`) di semua tombol dan kartu lewat `Modifier.ketukBersuara` / `pilihBersuara` (Suara.kt), dipakai oleh `TombolTebal`, `TombolBulat`, `barisKetuk`, tab bilah bawah, pilihan jawaban, dan kartu lain. Ikut pengaturan Efek suara. Yang sengaja tidak: blok susun (sudah berbunyi sendiri) dan tirai lembar petunjuk.
+- Nama akun panjang mendorong chip di Beranda dan judul Profil. Beranda kini menampilkan nama depan (`AturanGamifikasi.namaDepan`) dan pilnya boleh menyusut dengan elipsis; Profil menampilkan nama lengkap paling banyak dua baris. Backend belum punya endpoint ubah nama, jadi pengaturan akun belum ada.
+
+## 2026-12-06: splash Android 12+
+
+Tanpa atribut splash, Android 15 di Infinix (XOS) membungkus ikon launcher dengan pelat putih membulat sehingga gambar Pyt tampak kecil di tengah. `values-v31/themes.xml` kini mengatur `windowSplashScreenAnimatedIcon` = `drawable/splash_pyt` (gambar latar depan ikon di-inset 1/6 tiap sisi karena sistem hanya menampilkan 2/3 tengah), latar splash dan latar ikon = `latar_langit`. Latar ikon adaptif (`ic_launcher_background`) diganti dari grid hijau template menjadi warna langit polos.
+
+## 2026-12-06: medali terkunci
+
+Akun tanpa lencana terbuka menampilkan PNG terkunci lama sehingga terlihat seperti versi lama. `MedaliLencana` kini memakai artboard Rive medali juga untuk yang terkunci: dijeda, saturasi 0 lewat `RenderEffect` (alfa 0.75), dan gembok di kanan bawah. Android < 12 (tanpa RenderEffect) dan animasi mati tetap memakai PNG.

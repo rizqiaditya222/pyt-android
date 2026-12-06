@@ -1,5 +1,7 @@
 # Alur 12 Level
 
+> **Penomoran lama (12 level, 3 per bab).** Sejak 2026-12-06 ada 20 level; nomor di dokumen ini adalah nomor lama. Peta nomor: lama 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 → baru L01, L02, L05, L06, L07, L10, L11, L12, L15, L16, L17, L20. Level baru L03, L04, L08, L09, L13, L14, L18, L19 hanya ada di `data/spec` (lihat docs/CATATAN.md).
+
 Satu level berisi satu puzzle. Untuk setiap level ada adegan, blok, jawaban benar, semua kemungkinan hasil precompute, dan animasi yang dibutuhkan.
 
 ## Cara membaca

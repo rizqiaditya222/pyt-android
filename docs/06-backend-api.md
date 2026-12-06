@@ -18,7 +18,9 @@ Express.js + PostgreSQL. REST, JSON, HTTPS. Endpoint yang butuh autentikasi memb
 | GET | `/level/:id/jejak` | Isi `data/generated/<id>.jejak.json` | ya |
 | POST | `/level/:id/hasil` | Kirim daftar percobaan dan tandai level selesai. Respons memuat XP, streak, target harian, dan lencana baru (M10) | ya |
 | GET | `/profil` | Total XP, streak, target harian, level selesai, akurasi, XP 7 hari, penguasaan per bab (M10) | ya |
-| PUT | `/profil/target` | Ubah target harian (10, 20, 30, atau 50 XP) | ya |
+| PUT | `/profil/target` | Ubah target harian (10, 20, 30, atau 50 poin) | ya |
+| PUT | `/profil/foto` | Ubah foto profil: `{"fotoProfil": "pyt" \| "khai" \| "mira" \| "rin" \| null}`. Sejak 2026-12-06 | ya |
+| POST | `/profil/makan` | Beri Pyt apel: `{"idKlien", "jumlah"?}` (1–10, bawaan 1), tiap apel +10 XP. Sejak 2026-12-05 | ya |
 | GET | `/lencana` | Semua lencana P1 dengan status terbuka dan progresnya | ya |
 
 Respons galat seragam: `{"galat": {"kode": "EMAIL_TIDAK_VALID", "pesan": "..."}}`. Pesan dalam bahasa Indonesia tanpa jargon, karena bisa tampil ke pengguna.
@@ -133,6 +135,8 @@ Respons `POST /level/:id/hasil`:
 | `TOKEN_GOOGLE_TIDAK_VALID` | 401 | ID token gagal diverifikasi atau email belum terverifikasi Google |
 | `TOKEN_TIDAK_VALID` | 401 | token akses atau refresh tidak sah, sudah dicabut, atau sudah dirotasi |
 | `TOKEN_KEDALUWARSA` | 401 | token akses habis. Aplikasi memanggil `/auth/refresh` |
+| `APEL_KURANG` | 409 | `POST /profil/makan` dengan apel yang tidak cukup |
+| `FOTO_TIDAK_VALID` | 400 | `PUT /profil/foto` dengan nilai selain pyt, khai, mira, rin, atau null |
 | `TARGET_TIDAK_VALID` | 400 | `PUT /profil/target` dengan nilai selain 10, 20, 30, 50 |
 | `LEVEL_TERKUNCI` | 403 | hasil untuk level yang belum terbuka |
 | `LEVEL_TIDAK_ADA` | 404 | level tidak dikenal atau datanya belum diimpor |
@@ -198,4 +202,17 @@ Aturan perhitungan:
 
 `akurasi` = persen seluruh jawaban latihan yang benar (null bila belum ada). `penguasaan` per bab = soal latihan bab itu yang pernah dijawab benar dibanding semua soal latihan bab yang datanya sudah diimpor (null bila belum ada data).
 
+### Apel (2026-12-05)
+
+Poin yang dicatat di `xp_log` (latihan, misi, combo, Review, Tantangan, bonus target) tidak lagi langsung menjadi XP. Setiap 10 poin = 1 apel, dan XP baru bertambah saat apel dimakan Pyt (`POST /profil/makan`, tabel `makan_apel`, migrasi 006). Streak, target harian, grafik 7 hari, dan Peringkat tetap memakai poin.
+
+- `apel` = floor(poin / 10) − apel dimakan, `poinApel` = poin % 10 (progres menuju apel berikutnya), `totalXp` = apel dimakan × 10.
+- `GET /profil` menambah `poin`, `apel`, `apelDimakan`, `poinApel`; `totalXp` kini XP dari makan.
+- Jawaban `POST /level/:id/hasil`, `/review/hasil`, dan `/tantangan/hasil` menambah `apelDidapat`, `apel`, `poinApel`. `xpDidapat` tetap berarti poin kiriman itu.
+- `POST /profil/makan` idempoten per `idKlien`: kiriman ulang menjawab `duplikat: true` tanpa memotong apel lagi. Respons `{"xpDidapat", "duplikat", "totalXp", "apel", "apelDimakan", "poinApel"}`.
+
 `PUT /profil/target` body `{"targetHarian": 30}`, respons sama. `GET /lencana`: `{"lencana": [{"kode", "nama", "syarat", "terbuka", "waktu", "progres": {"nilai", "target"}}]}`, sembilan lencana urut Aset_Visual. Lencana yang sudah dimiliki selalu berprogres penuh.
+
+### Foto profil (2026-12-06)
+
+Kolom `pengguna.foto_profil` (migrasi 007, CHECK pyt/khai/mira/rin, NULL = lingkaran inisial). `GET /profil` memuat `fotoProfil`, dan setiap peserta `GET /peringkat` memuat `fotoProfil`. `PUT /profil/foto` menjawab `{"fotoProfil"}`. Aplikasi menyimpan pilihan yang belum terkirim (DataStore `foto_tertunda`) dan mengirimnya lagi saat `segarkan` berikutnya, sama seperti target harian.
