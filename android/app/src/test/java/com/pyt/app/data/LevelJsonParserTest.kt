@@ -1,5 +1,6 @@
 package com.pyt.app.data
 
+import com.pyt.app.data.asset.LevelJsonParser
 import com.pyt.app.domain.model.Hasil
 import com.pyt.app.domain.model.HasilJalan
 import com.pyt.app.domain.model.JenisPeristiwa
@@ -9,13 +10,36 @@ import com.pyt.app.domain.model.SoalIsiRumpang
 import com.pyt.app.domain.model.SoalLatihan
 import com.pyt.app.domain.model.SoalSusunBlok
 import com.pyt.app.fixture.DataUji
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 class LevelJsonParserTest {
+
+    @Test
+    fun spec_dari_server_membawa_varian_sama_dengan_bundel_assets() {
+        // Bentuk GET /level/:id setelah seed: varianSoal di dalam spesifikasi (docs/06).
+        val spec = Json.parseToJsonElement(DataUji.teksSpec("L12")).jsonObject
+        val varian = Json.parseToJsonElement(File(DataUji.folderData, "generated/L12.varian.json").readText()).jsonObject
+        val server = JsonObject(spec + ("varianSoal" to varian.getValue("soal")))
+        val level = LevelJsonParser().level(server.toString())
+
+        assertEquals(DataUji.level("L12").varianSoal, level.varianSoal)
+        assertEquals(listOf("L12-S1", "L12-S2", "L12-S4", "L12-S5"), level.varianSoal.keys.sorted())
+        val v2 = level.soalVarian("L12-S1", 2)!!
+        assertEquals("L12-S1", v2.id)
+        assertEquals(level.varianSoal.getValue("L12-S1")[1], v2)
+        assertEquals(level.soal.first(), level.soalVarian("L12-S1", 0))
+        assertNull(level.soalVarian("L12-S1", 4))
+        // Level tanpa varian.
+        assertTrue(DataUji.level("L01").varianSoal.isEmpty())
+    }
 
     @Test
     fun spec_l01_terbaca_lengkap() {
