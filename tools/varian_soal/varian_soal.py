@@ -147,7 +147,9 @@ def buat_varian(asli, param):
         v["perbaikan"] = isi(t["perbaikan"], param)
         v["harapan"] = harapan_dari(asli["harapan"], vs.jalankan(v["perbaikan"]))
         berubah = vs.baris_berubah(v["kode"], v["perbaikan"])
-        if len(berubah) == 1:
+        # Perbaikan yang hanya menukar baris: pertahankan pilihan baris soal asli (mis. L18-S5).
+        tukar = sorted(v["kode"].split("\n")) == sorted(v["perbaikan"].split("\n"))
+        if len(berubah) == 1 and not tukar:
             v["barisSalah"] = next(iter(berubah))
 
     p = v.get("pilihan")

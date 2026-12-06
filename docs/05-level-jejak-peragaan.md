@@ -249,7 +249,7 @@ Ekspresi akhir Pyt: `confused` bila kode galat atau tidak berhenti, `excited` bi
 
 ### Varian soal
 
-Soal berkode boleh punya field `templat`. `tools/varian_soal/varian_soal.py` membuat varian darinya secara offline, dan aplikasi tidak pernah membuat soal sendiri. Varian dipakai saat level yang sudah selesai diulang, di Review, dan di Tantangan Harian; main pertama selalu memakai soal asli (keputusan 2026-12-06). Pilot: L11–L12, menyusul L13–L20.
+Soal berkode boleh punya field `templat`. `tools/varian_soal/varian_soal.py` membuat varian darinya secara offline, dan aplikasi tidak pernah membuat soal sendiri. Varian dipakai saat level yang sudah selesai diulang, di Review, dan di Tantangan Harian; main pertama selalu memakai soal asli (keputusan 2026-12-06). Bab 3–4 (L11–L20) sudah bertemplat: 49 soal, masing-masing 3 varian. Bab 1–2 belum.
 
 ```jsonc
 "templat": {
@@ -268,7 +268,7 @@ Soal berkode boleh punya field `templat`. `tools/varian_soal/varian_soal.py` mem
 | `kode` | semua | Kode soal. Jawaban dihitung dengan menjalankannya. |
 | `pengecoh` | tebak_output, lacak_variabel | Pilihan salah: `{"kode": ...}` (keluaran kode yang mewakili miskonsepsi) atau `{"teks": ...}`. |
 | `pilihan` | isi_rumpang | Token per pilihan, indeks 0 = jawaban. `harapan` dihitung dari pilihan 0 dengan kunci yang sama seperti soal asli. |
-| `perbaikan` | cari_bug | Kode yang diperbaiki. `harapan` dihitung darinya; `barisSalah` dari baris yang berubah. |
+| `perbaikan` | cari_bug | Kode yang diperbaiki. `harapan` dihitung darinya; `barisSalah` dari baris yang berubah. Bila perbaikan hanya menukar urutan baris (mis. L18-S5), `barisSalah` soal asli dipertahankan. |
 | `tabel` | lacak_variabel | `{"jenis", "kolom", "baris": [[kolom pertama]], "kosong": [baris, kolom]}`. Semua sel dihitung, lalu satu dikosongkan. |
 | `teks` | semua | Field teks yang ikut berubah (`bingkai`, `pertanyaan`, `umpanBalik`). |
 

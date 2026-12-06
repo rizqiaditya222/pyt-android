@@ -856,3 +856,15 @@ Bagian A dari rencana peragaan dan varian soal (keputusan pemilik proyek: varian
 - Uji: test domain, parser, dan ViewModel (`LatihanViewModelTest`: tombol hanya untuk soal berkode, urutan peragaan, Lanjut membatalkan, cari bug dua jejak, isi rumpang memakai pilihan pemain, susun blok). `testDebugUnitTest`, `lint` (0 galat, tanpa peringatan baru), `assembleDebug`, dan `verifikasi_soal` lulus. Belum diuji di perangkat.
 - Server perlu `npm run seed` ulang agar `GET /level/:id/jejak` membawa `peragaanSoal`. Sebelum itu, aplikasi memakai jejak bawaan di assets (salinLevel) bila cache server belum ada; cache server lama tanpa `peragaanSoal` membuat tombol tidak muncul.
 
+## 2026-12-06: varian soal (Bab 3–4)
+
+Bagian B dari rencana peragaan dan varian soal. Format di docs/05 §Varian soal, API di docs/06.
+
+- Data: `templat` ditulis untuk 49 soal berkode di L11–L20 (tebak output, isi rumpang, lacak variabel, cari bug), masing-masing 3 varian. Semua varian lulus `verifikasi_soal`, dan keluaran generator deterministik. L20-S5 tidak bervarian: pilihannya hanya True/False dan kolom tabelnya (`tinggi == 2`) tidak bisa diberi parameter.
+- **Teks varian perlu ditinjau pemilik proyek sebelum seed produksi.** Teks varian (bingkai, pertanyaan, umpan balik) ditulis Claude dan diisi dari parameter. Generator hanya memeriksa jawaban dan pilihannya, bukan teksnya.
+- L15-S6: bingkai varian diganti "Kai menambahkan nilai `i` ke total.", karena di varian `i` tidak dimulai dari 1, jadi "nomor putaran" tidak lagi tepat.
+- Generator: perbaikan cari bug yang hanya menukar baris tetap memakai `barisSalah` soal asli. Sebelumnya difflib memilih baris yang berpindah (L18-S5 menjadi baris 5, padahal soal aslinya baris 4 dan umpan baliknya "Tukar baris 4 dan 5").
+- Backend (`06de23e`, `de89238`): migrasi 009 `percobaan_soal.varian`. Seed menggabung `<level>.varian.json` ke `spesifikasi.varianSoal` dan membuang `templat`. Jawaban dinilai terhadap variannya; varian yang tidak ada ditolak 422. Review mengundi varian setiap permintaan. Tantangan memakai benih `pengguna|tanggal|soalId`, jadi tidak perlu kolom baru di `tantangan_harian`. Varian 0 ikut diundi.
+- Android (`937d50a`): main pertama memakai soal asli. Level yang sudah SELESAI dan diulang memakai varian acak. Review dan Tantangan memakai varian dari server; varian yang tidak ada di data perangkat (cache lama) diganti soal asli. Soal yang salah diulang dengan varian yang sama. Peragaan memakai `peragaanSoal[id][varian]`.
+- Uji: `testDebugUnitTest`, `lint` (0 galat), `assembleDebug`. Backend `npm run lint` bersih. `npm test --runInBand`: 156/157 lulus; yang gagal sama dengan sebelumnya (`auth.test.js` "kode kedaluwarsa ditolak", selisih jam db dev). Dijalankan paralel lewat tunnel, beberapa test seed timeout.
+- Belum: deploy backend (migrasi 009 + `npm run seed`, yang juga membawa `peragaanSoal`) menunggu persetujuan pemilik proyek. Uji perangkat untuk peragaan dan varian belum dilakukan.

@@ -167,7 +167,13 @@
         "1\n2"
       ],
       "jawaban": 0,
-      "umpanBalik": "`n` ditambah dulu, baru disebut, jadi 1, 2, 3."
+      "umpanBalik": "`n` ditambah dulu, baru disebut, jadi 1, 2, 3.",
+      "templat": {
+        "param": [{"k": 2, "k0": 1, "urut": "1, 2"}, {"k": 4, "k0": 3, "urut": "1, 2, 3, 4"}, {"k": 5, "k0": 4, "urut": "1, 2, 3, 4, 5"}],
+        "kode": "n = 0\nwhile n < {k}:\n    n = n + 1\n    print(n)",
+        "pengecoh": [{"kode": "n = 0\nwhile n < {k}:\n    print(n)\n    n = n + 1"}, {"kode": "n = 0\nwhile n < {k0}:\n    n = n + 1\n    print(n)"}],
+        "teks": {"umpanBalik": "`n` ditambah dulu, baru disebut, jadi {urut}."}
+      }
     },
     {
       "id": "L18-S2",
@@ -181,7 +187,13 @@
         "0\n1\n2\n3"
       ],
       "jawaban": 0,
-      "umpanBalik": "`n` disebut sebelum ditambah, jadi 0, 1, 2."
+      "umpanBalik": "`n` disebut sebelum ditambah, jadi 0, 1, 2.",
+      "templat": {
+        "param": [{"k": 2, "urut": "0, 1"}, {"k": 4, "urut": "0, 1, 2, 3"}, {"k": 5, "urut": "0, 1, 2, 3, 4"}],
+        "kode": "n = 0\nwhile n < {k}:\n    print(n)\n    n = n + 1",
+        "pengecoh": [{"kode": "n = 0\nwhile n < {k}:\n    n = n + 1\n    print(n)"}, {"kode": "n = 0\nwhile n <= {k}:\n    print(n)\n    n = n + 1"}],
+        "teks": {"umpanBalik": "`n` disebut sebelum ditambah, jadi {urut}."}
+      }
     },
     {
       "id": "L18-S3",
@@ -225,7 +237,14 @@
         "8"
       ],
       "jawaban": 0,
-      "umpanBalik": "Setiap putaran menambah 2. Saat `tinggi` 6, kondisi `6 < 6` False dan perulangan berhenti."
+      "umpanBalik": "Setiap putaran menambah 2. Saat `tinggi` 6, kondisi `6 < 6` False dan perulangan berhenti.",
+      "templat": {
+        "param": [{"k": 3, "b": 9, "naik": "tiga-tiga", "p1": "8", "p2": "12"}, {"k": 1, "b": 3, "naik": "satu-satu", "p1": "2", "p2": "4"}, {"k": 4, "b": 12, "naik": "empat-empat", "p1": "11", "p2": "16"}],
+        "kode": "tinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + {k}",
+        "tabel": {"jenis": "putaran", "kolom": ["Putaran", "tinggi"], "baris": [["1"], ["2"], ["3"]], "kosong": [2, 1]},
+        "pengecoh": [{"teks": "{p1}"}, {"teks": "{p2}"}],
+        "teks": {"bingkai": "Kali ini aku naik {naik}.", "umpanBalik": "Setiap putaran menambah {k}. Saat `tinggi` {b}, kondisi `{b} < {b}` False dan perulangan berhenti."}
+      }
     },
     {
       "id": "L18-S5",
@@ -242,7 +261,12 @@
           "3"
         ]
       },
-      "umpanBalik": "`print(tinggi)` berjalan sebelum `tinggi` ditambah. Tukar baris 4 dan 5."
+      "umpanBalik": "`print(tinggi)` berjalan sebelum `tinggi` ditambah. Tukar baris 4 dan 5.",
+      "templat": {
+        "param": [{"n": 2}, {"n": 4}, {"n": 5}],
+        "kode": "tinggi = 0\nwhile tinggi < {n}:\n    pyt.kepak()\n    print(tinggi)\n    tinggi = tinggi + 1",
+        "perbaikan": "tinggi = 0\nwhile tinggi < {n}:\n    pyt.kepak()\n    tinggi = tinggi + 1\n    print(tinggi)"
+      }
     },
     {
       "id": "L18-S6",
@@ -263,7 +287,13 @@
           "2"
         ]
       },
-      "umpanBalik": "`<=` membuat tiga putaran, dan `>` membuat perulangan tidak berjalan."
+      "umpanBalik": "`<=` membuat tiga putaran, dan `>` membuat perulangan tidak berjalan.",
+      "templat": {
+        "param": [{"n": 3, "n1": 4, "kata": "tiga", "urut": "1, 2, lalu 3"}, {"n": 4, "n1": 5, "kata": "empat", "urut": "1 sampai 4"}, {"n": 1, "n1": 2, "kata": "satu", "urut": "hanya 1"}],
+        "kode": "n = 0\nwhile n __ {n}:\n    n = n + 1\n    print(n)",
+        "pilihan": ["<", "<=", ">"],
+        "teks": {"bingkai": "Aku hanya mau naik {kata} kali.", "pertanyaan": "Agar yang tampil {urut}, isi dengan:", "umpanBalik": "`<=` membuat {n1} putaran, dan `>` membuat perulangan tidak berjalan."}
+      }
     },
     {
       "id": "L18-S7",

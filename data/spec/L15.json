@@ -120,7 +120,13 @@
       "kode": "jumlah = 0\njumlah = jumlah + 1\nprint(jumlah)",
       "pilihan": ["1", "0", "jumlah + 1"],
       "jawaban": 0,
-      "umpanBalik": "Sisi kanan dihitung dulu (0 + 1), lalu hasilnya disimpan kembali ke `jumlah`."
+      "umpanBalik": "Sisi kanan dihitung dulu (0 + 1), lalu hasilnya disimpan kembali ke `jumlah`.",
+      "templat": {
+        "param": [{"a": 2, "k": 1, "mulai": "dua"}, {"a": 0, "k": 2, "mulai": "nol"}, {"a": 5, "k": 3, "mulai": "lima"}],
+        "kode": "jumlah = {a}\njumlah = jumlah + {k}\nprint(jumlah)",
+        "pengecoh": [{"kode": "print({a})"}, {"teks": "jumlah + {k}"}],
+        "teks": {"bingkai": "Aku mulai menghitung dari {mulai}.", "umpanBalik": "Sisi kanan dihitung dulu ({a} + {k}), lalu hasilnya disimpan kembali ke `jumlah`."}
+      }
     },
     {
       "id": "L15-S2",
@@ -131,7 +137,14 @@
       "tabel": {"jenis": "putaran", "kolom": ["Putaran", "jumlah"], "baris": [["1", "1"], ["2", "2"], ["3", null]]},
       "pilihan": ["3", "2", "4"],
       "jawaban": 0,
-      "umpanBalik": "Setiap putaran menambah satu ke nilai sebelumnya."
+      "umpanBalik": "Setiap putaran menambah satu ke nilai sebelumnya.",
+      "templat": {
+        "param": [{"k": 2, "p1": "4", "p2": "8"}, {"k": 3, "p1": "6", "p2": "12"}, {"k": 5, "p1": "10", "p2": "20"}],
+        "kode": "jumlah = 0\nfor i in range(3):\n    jumlah = jumlah + {k}",
+        "tabel": {"jenis": "putaran", "kolom": ["Putaran", "jumlah"], "baris": [["1"], ["2"], ["3"]], "kosong": [2, 1]},
+        "pengecoh": [{"teks": "{p1}"}, {"teks": "{p2}"}],
+        "teks": {"umpanBalik": "Setiap putaran menambah {k} ke nilai sebelumnya."}
+      }
     },
     {
       "id": "L15-S3",
@@ -141,7 +154,13 @@
       "kode": "jumlah = 0\nfor i in range(4):\n    jumlah = jumlah + 2\nprint(jumlah)",
       "pilihan": ["8", "2", "6", "4"],
       "jawaban": 0,
-      "umpanBalik": "4 putaran, masing-masing menambah 2."
+      "umpanBalik": "4 putaran, masing-masing menambah 2.",
+      "templat": {
+        "param": [{"n": 3, "n1": 2, "k": 2, "kata": "dua"}, {"n": 5, "n1": 4, "k": 2, "kata": "dua"}, {"n": 4, "n1": 3, "k": 3, "kata": "tiga"}],
+        "kode": "jumlah = 0\nfor i in range({n}):\n    jumlah = jumlah + {k}\nprint(jumlah)",
+        "pengecoh": [{"teks": "{k}"}, {"kode": "jumlah = 0\nfor i in range({n1}):\n    jumlah = jumlah + {k}\nprint(jumlah)"}, {"teks": "{n}"}],
+        "teks": {"bingkai": "Kali ini aku menambah {kata} setiap putaran.", "umpanBalik": "{n} putaran, masing-masing menambah {k}."}
+      }
     },
     {
       "id": "L15-S4",
@@ -151,7 +170,12 @@
       "kode": "jumlah = 0\nfor i in range(3):\n    jumlah = jumlah + 1\n    print(jumlah)",
       "pilihan": ["1\n2\n3", "3", "0\n1\n2"],
       "jawaban": 0,
-      "umpanBalik": "`print` ada di dalam perulangan, jadi nilai ditampilkan setiap putaran."
+      "umpanBalik": "`print` ada di dalam perulangan, jadi nilai ditampilkan setiap putaran.",
+      "templat": {
+        "param": [{"n": 2}, {"n": 4}, {"n": 5}],
+        "kode": "jumlah = 0\nfor i in range({n}):\n    jumlah = jumlah + 1\n    print(jumlah)",
+        "pengecoh": [{"kode": "jumlah = 0\nfor i in range({n}):\n    jumlah = jumlah + 1\nprint(jumlah)"}, {"kode": "jumlah = 0\nfor i in range({n}):\n    print(jumlah)\n    jumlah = jumlah + 1"}]
+      }
     },
     {
       "id": "L15-S5",
@@ -163,7 +187,13 @@
       "barisSalah": 2,
       "perbaikan": "jumlah = 0\nfor i in range(3):\n    jumlah = jumlah + 1\nprint(jumlah)",
       "harapan": {"keluaran": ["3"]},
-      "umpanBalik": "`jumlah = 0` di dalam perulangan mengulang hitungan dari nol setiap putaran. Pindahkan ke atas, sebelum `for`."
+      "umpanBalik": "`jumlah = 0` di dalam perulangan mengulang hitungan dari nol setiap putaran. Pindahkan ke atas, sebelum `for`.",
+      "templat": {
+        "param": [{"n": 2, "kata": "dua"}, {"n": 4, "kata": "empat"}, {"n": 5, "kata": "lima"}],
+        "kode": "for i in range({n}):\n    jumlah = 0\n    jumlah = jumlah + 1\nprint(jumlah)",
+        "perbaikan": "jumlah = 0\nfor i in range({n}):\n    jumlah = jumlah + 1\nprint(jumlah)",
+        "teks": {"bingkai": "Pohonnya {kata}, tapi hitunganku cuma 1.", "pertanyaan": "Kode ini seharusnya menghitung {n} pohon, tetapi hasilnya 1."}
+      }
     },
     {
       "id": "L15-S6",
@@ -174,7 +204,14 @@
       "tabel": {"jenis": "putaran", "kolom": ["Putaran", "i", "total"], "baris": [["1", "1", "1"], ["2", "2", "3"], ["3", "3", null]]},
       "pilihan": ["6", "5", "3"],
       "jawaban": 0,
-      "umpanBalik": "Yang ditambahkan adalah nilai `i` di putaran itu: 3 + 3 = 6."
+      "umpanBalik": "Yang ditambahkan adalah nilai `i` di putaran itu: 3 + 3 = 6.",
+      "templat": {
+        "param": [{"a": 2, "b": 5, "i3": 4, "prev": 5, "hasil": 9, "p1": "8"}, {"a": 3, "b": 6, "i3": 5, "prev": 7, "hasil": 12, "p1": "11"}, {"a": 4, "b": 7, "i3": 6, "prev": 9, "hasil": 15, "p1": "14"}],
+        "kode": "total = 0\nfor i in range({a}, {b}):\n    total = total + i",
+        "tabel": {"jenis": "putaran", "kolom": ["Putaran", "i", "total"], "baris": [["1"], ["2"], ["3"]], "kosong": [2, 2]},
+        "pengecoh": [{"teks": "{p1}"}, {"teks": "{prev}"}],
+        "teks": {"bingkai": "Kai menambahkan nilai `i` ke total.", "umpanBalik": "Yang ditambahkan adalah nilai `i` di putaran itu: {prev} + {i3} = {hasil}."}
+      }
     },
     {
       "id": "L15-S7",

@@ -245,7 +245,13 @@
         "kepak\nkepak\nkepak"
       ],
       "jawaban": 0,
-      "umpanBalik": "Perulangan berhenti saat `tinggi` mencapai 2."
+      "umpanBalik": "Perulangan berhenti saat `tinggi` mencapai 2.",
+      "templat": {
+        "param": [{"n": 3, "n0": 2, "n1": 4}, {"n": 4, "n0": 3, "n1": 5}, {"n": 5, "n0": 4, "n1": 6}],
+        "kode": "tinggi = 0\nwhile tinggi < {n}:\n    print(\"kepak\")\n    tinggi = tinggi + 1",
+        "pengecoh": [{"kode": "tinggi = 0\nwhile tinggi < {n0}:\n    print(\"kepak\")\n    tinggi = tinggi + 1"}, {"kode": "tinggi = 0\nwhile tinggi < {n1}:\n    print(\"kepak\")\n    tinggi = tinggi + 1"}],
+        "teks": {"umpanBalik": "Perulangan berhenti saat `tinggi` mencapai {n}."}
+      }
     },
     {
       "id": "L16-S2",
@@ -272,7 +278,13 @@
       "verifikasi": {
         "hitungBaris": 3
       },
-      "umpanBalik": "`tinggi` menjadi 1, 2, lalu 3. Saat 3 < 3 bernilai False, perulangan berhenti."
+      "umpanBalik": "`tinggi` menjadi 1, 2, lalu 3. Saat 3 < 3 bernilai False, perulangan berhenti.",
+      "templat": {
+        "param": [{"n": 2, "n0": 1, "n1": 3, "urut": "1, lalu 2"}, {"n": 4, "n0": 3, "n1": 5, "urut": "1, 2, 3, lalu 4"}, {"n": 5, "n0": 4, "n1": 6, "urut": "1, 2, 3, 4, lalu 5"}],
+        "kode": "tinggi = 0\nwhile tinggi < {n}:\n    tinggi = tinggi + 1",
+        "pengecoh": [{"teks": "{n0}"}, {"teks": "{n1}"}],
+        "teks": {"umpanBalik": "`tinggi` menjadi {urut}. Saat {n} < {n} bernilai False, perulangan berhenti."}
+      }
     },
     {
       "id": "L16-S4",
@@ -286,7 +298,13 @@
         "0"
       ],
       "jawaban": 0,
-      "umpanBalik": "`<=` masih mengizinkan putaran saat `tinggi` bernilai 2, jadi akhirnya 3."
+      "umpanBalik": "`<=` masih mengizinkan putaran saat `tinggi` bernilai 2, jadi akhirnya 3.",
+      "templat": {
+        "param": [{"n": 1, "n1": 2}, {"n": 3, "n1": 4}, {"n": 4, "n1": 5}],
+        "kode": "tinggi = 0\nwhile tinggi <= {n}:\n    tinggi = tinggi + 1\nprint(tinggi)",
+        "pengecoh": [{"kode": "tinggi = 0\nwhile tinggi < {n}:\n    tinggi = tinggi + 1\nprint(tinggi)"}, {"teks": "0"}],
+        "teks": {"umpanBalik": "`<=` masih mengizinkan putaran saat `tinggi` bernilai {n}, jadi akhirnya {n1}."}
+      }
     },
     {
       "id": "L16-S5",
@@ -304,7 +322,12 @@
           "kepak"
         ]
       },
-      "umpanBalik": "Baris 4 tidak menjorok, jadi `tinggi` tidak pernah bertambah di dalam perulangan dan kondisinya selalu True."
+      "umpanBalik": "Baris 4 tidak menjorok, jadi `tinggi` tidak pernah bertambah di dalam perulangan dan kondisinya selalu True.",
+      "templat": {
+        "param": [{"n": 2}, {"n": 4}, {"n": 5}],
+        "kode": "tinggi = 0\nwhile tinggi < {n}:\n    pyt.kepak()\ntinggi = tinggi + 1",
+        "perbaikan": "tinggi = 0\nwhile tinggi < {n}:\n    pyt.kepak()\n    tinggi = tinggi + 1"
+      }
     },
     {
       "id": "L16-S6",
@@ -326,7 +349,13 @@
           "kepak"
         ]
       },
-      "umpanBalik": "`<=` membuat 4 kepakan, dan `>` membuat perulangan tidak berjalan sama sekali."
+      "umpanBalik": "`<=` membuat 4 kepakan, dan `>` membuat perulangan tidak berjalan sama sekali.",
+      "templat": {
+        "param": [{"n": 2, "n1": 3, "kata": "dua"}, {"n": 4, "n1": 5, "kata": "empat"}, {"n": 5, "n1": 6, "kata": "lima"}],
+        "kode": "tinggi = 0\nwhile tinggi __ {n}:\n    pyt.kepak()\n    tinggi = tinggi + 1",
+        "pilihan": ["<", "<=", ">"],
+        "teks": {"bingkai": "Aku mau mengepak tepat {kata} kali.", "pertanyaan": "Agar Pyt mengepak tepat {n} kali, isi dengan:", "umpanBalik": "`<=` membuat {n1} kepakan, dan `>` membuat perulangan tidak berjalan sama sekali."}
+      }
     },
     {
       "id": "L16-S7",

@@ -241,7 +241,13 @@
         "tenaga - 1"
       ],
       "jawaban": 0,
-      "umpanBalik": "3 dikurangi 1, lalu hasilnya disimpan kembali ke `tenaga`."
+      "umpanBalik": "3 dikurangi 1, lalu hasilnya disimpan kembali ke `tenaga`.",
+      "templat": {
+        "param": [{"t": 5, "k": 1, "kata": "satu"}, {"t": 4, "k": 2, "kata": "dua"}, {"t": 6, "k": 3, "kata": "tiga"}],
+        "kode": "tenaga = {t}\ntenaga = tenaga - {k}\nprint(tenaga)",
+        "pengecoh": [{"kode": "print({t})"}, {"teks": "tenaga - {k}"}],
+        "teks": {"bingkai": "Satu kepakan memakai {kata} tenaga.", "umpanBalik": "{t} dikurangi {k}, lalu hasilnya disimpan kembali ke `tenaga`."}
+      }
     },
     {
       "id": "L17-S2",
@@ -276,7 +282,14 @@
         "-1"
       ],
       "jawaban": 0,
-      "umpanBalik": "Saat `tenaga` 0, kondisi `0 > 0` bernilai False dan perulangan berhenti."
+      "umpanBalik": "Saat `tenaga` 0, kondisi `0 > 0` bernilai False dan perulangan berhenti.",
+      "templat": {
+        "param": [{"t": 6, "k": 2, "akhir": "0", "p1": "2", "p2": "-2"}, {"t": 9, "k": 3, "akhir": "0", "p1": "3", "p2": "-3"}, {"t": 5, "k": 2, "akhir": "-1", "p1": "1", "p2": "0"}],
+        "kode": "tenaga = {t}\nwhile tenaga > 0:\n    tenaga = tenaga - {k}",
+        "tabel": {"jenis": "putaran", "kolom": ["Putaran", "tenaga"], "baris": [["1"], ["2"], ["3"]], "kosong": [2, 1]},
+        "pengecoh": [{"teks": "{p1}"}, {"teks": "{p2}"}],
+        "teks": {"umpanBalik": "Saat `tenaga` {akhir}, kondisi `{akhir} > 0` bernilai False dan perulangan berhenti."}
+      }
     },
     {
       "id": "L17-S3",
@@ -290,7 +303,12 @@
         "kepak\nkepak"
       ],
       "jawaban": 0,
-      "umpanBalik": "`print(\"hinggap\")` di luar perulangan, jadi berjalan sekali di akhir."
+      "umpanBalik": "`print(\"hinggap\")` di luar perulangan, jadi berjalan sekali di akhir.",
+      "templat": {
+        "param": [{"n": 3}, {"n": 4}, {"n": 5}],
+        "kode": "tenaga = {n}\nwhile tenaga > 0:\n    print(\"kepak\")\n    tenaga = tenaga - 1\nprint(\"hinggap\")",
+        "pengecoh": [{"kode": "tenaga = {n}\nwhile tenaga > 0:\n    print(\"kepak\")\n    tenaga = tenaga - 1\n    print(\"hinggap\")"}, {"kode": "tenaga = {n}\nwhile tenaga > 0:\n    print(\"kepak\")\n    tenaga = tenaga - 1"}]
+      }
     },
     {
       "id": "L17-S4",
@@ -309,7 +327,13 @@
       "verifikasi": {
         "jumlahAksi": 3
       },
-      "umpanBalik": "`tenaga` bernilai 4, 3, 2 saat diperiksa. Saat 1, kondisi `1 > 1` False."
+      "umpanBalik": "`tenaga` bernilai 4, 3, 2 saat diperiksa. Saat 1, kondisi `1 > 1` False.",
+      "templat": {
+        "param": [{"t": 5, "b": 1, "urut": "5, 4, 3, 2"}, {"t": 5, "b": 2, "urut": "5, 4, 3"}, {"t": 6, "b": 2, "urut": "6, 5, 4, 3"}],
+        "kode": "tenaga = {t}\nwhile tenaga > {b}:\n    pyt.kepak()\n    tenaga = tenaga - 1",
+        "pengecoh": [{"teks": "{t}"}, {"teks": "{b}"}, {"teks": "Tidak berhenti"}],
+        "teks": {"umpanBalik": "`tenaga` bernilai {urut} saat diperiksa. Saat {b}, kondisi `{b} > {b}` False."}
+      }
     },
     {
       "id": "L17-S5",
@@ -327,7 +351,12 @@
           "kepak"
         ]
       },
-      "umpanBalik": "`tenaga` justru bertambah, jadi selalu lebih dari 0. Seharusnya `tenaga = tenaga - 1`."
+      "umpanBalik": "`tenaga` justru bertambah, jadi selalu lebih dari 0. Seharusnya `tenaga = tenaga - 1`.",
+      "templat": {
+        "param": [{"n": 2}, {"n": 4}, {"n": 5}],
+        "kode": "tenaga = {n}\nwhile tenaga > 0:\n    pyt.kepak()\n    tenaga = tenaga + 1",
+        "perbaikan": "tenaga = {n}\nwhile tenaga > 0:\n    pyt.kepak()\n    tenaga = tenaga - 1"
+      }
     },
     {
       "id": "L17-S6",

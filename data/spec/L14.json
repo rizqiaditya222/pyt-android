@@ -175,7 +175,13 @@
         "10"
       ],
       "jawaban": 0,
-      "umpanBalik": "1 + 2 + 3 = 6."
+      "umpanBalik": "1 + 2 + 3 = 6.",
+      "templat": {
+        "param": [{"b": 3, "b0": 2, "b1": 4, "daftar": "1 dan 2", "rumus": "1 + 2 = 3"}, {"b": 5, "b0": 4, "b1": 6, "daftar": "1, 2, 3, dan 4", "rumus": "1 + 2 + 3 + 4 = 10"}, {"b": 6, "b0": 5, "b1": 7, "daftar": "1, 2, 3, 4, dan 5", "rumus": "1 + 2 + 3 + 4 + 5 = 15"}],
+        "kode": "total = 0\nfor i in range(1, {b}):\n    total = total + i\nprint(total)",
+        "pengecoh": [{"kode": "print({b0})"}, {"kode": "total = 0\nfor i in range(1, {b1}):\n    total = total + i\nprint(total)"}],
+        "teks": {"bingkai": "Aku menjumlahkan {daftar}.", "umpanBalik": "{rumus}."}
+      }
     },
     {
       "id": "L14-S2",
@@ -210,7 +216,14 @@
         "4"
       ],
       "jawaban": 0,
-      "umpanBalik": "Putaran ketiga menambah `i` = 3, jadi 3 + 3 = 6."
+      "umpanBalik": "Putaran ketiga menambah `i` = 3, jadi 3 + 3 = 6.",
+      "templat": {
+        "param": [{"a": 2, "b": 5, "i3": 4, "prev": 5, "hasil": 9, "p1": "8", "p2": "5"}, {"a": 3, "b": 6, "i3": 5, "prev": 7, "hasil": 12, "p1": "11", "p2": "6"}, {"a": 4, "b": 7, "i3": 6, "prev": 9, "hasil": 15, "p1": "14", "p2": "7"}],
+        "kode": "total = 0\nfor i in range({a}, {b}):\n    total = total + i",
+        "tabel": {"jenis": "putaran", "kolom": ["Putaran", "total"], "baris": [["1"], ["2"], ["3"]], "kosong": [2, 1]},
+        "pengecoh": [{"teks": "{p1}"}, {"teks": "{p2}"}],
+        "teks": {"umpanBalik": "Putaran ketiga menambah `i` = {i3}, jadi {prev} + {i3} = {hasil}."}
+      }
     },
     {
       "id": "L14-S3",
@@ -239,7 +252,13 @@
           "10"
         ]
       },
-      "umpanBalik": "`range(1, 5)` memberi 1, 2, 3, 4, dan jumlahnya 10."
+      "umpanBalik": "`range(1, 5)` memberi 1, 2, 3, 4, dan jumlahnya 10.",
+      "templat": {
+        "param": [{"b": 4, "b0": 3, "b1": 5, "akhir": 3, "hasil": 6, "daftar": "1, 2, 3"}, {"b": 6, "b0": 5, "b1": 7, "akhir": 5, "hasil": 15, "daftar": "1, 2, 3, 4, 5"}, {"b": 3, "b0": 2, "b1": 4, "akhir": 2, "hasil": 3, "daftar": "1 dan 2"}],
+        "kode": "total = 0\nfor i in range(1, __):\n    total = total + i\nprint(total)",
+        "pilihan": ["{b}", "{b0}", "{b1}"],
+        "teks": {"bingkai": "Kali ini sampai batu {akhir}.", "pertanyaan": "Agar yang tampil {hasil}, isi dengan:", "umpanBalik": "`range(1, {b})` memberi {daftar}, dan jumlahnya {hasil}."}
+      }
     },
     {
       "id": "L14-S5",
@@ -254,7 +273,13 @@
           "6"
         ]
       },
-      "umpanBalik": "`+ 1` hanya menghitung banyak putaran. Tambah `i` untuk menjumlahkan nomor batunya."
+      "umpanBalik": "`+ 1` hanya menghitung banyak putaran. Tambah `i` untuk menjumlahkan nomor batunya.",
+      "templat": {
+        "param": [{"b": 3, "kata": "dua"}, {"b": 5, "kata": "empat"}, {"b": 6, "kata": "lima"}],
+        "kode": "total = 0\nfor i in range(1, {b}):\n    total = total + 1\nprint(total)",
+        "perbaikan": "total = 0\nfor i in range(1, {b}):\n    total = total + i\nprint(total)",
+        "teks": {"bingkai": "Kerikilku cuma {kata}!"}
+      }
     },
     {
       "id": "L14-S6",
@@ -268,7 +293,13 @@
         "5"
       ],
       "jawaban": 0,
-      "umpanBalik": "Tiga putaran, masing-masing menambah 2: 2, 4, 6."
+      "umpanBalik": "Tiga putaran, masing-masing menambah 2: 2, 4, 6.",
+      "templat": {
+        "param": [{"n": 4, "k": 2, "kata": "dua", "kali": "Empat", "urut": "2, 4, 6, 8"}, {"n": 3, "k": 4, "kata": "empat", "kali": "Tiga", "urut": "4, 8, 12"}, {"n": 5, "k": 2, "kata": "dua", "kali": "Lima", "urut": "2, 4, 6, 8, 10"}],
+        "kode": "jumlah = 0\nfor i in range({n}):\n    jumlah = jumlah + {k}\nprint(jumlah)",
+        "pengecoh": [{"teks": "{k}"}, {"kode": "jumlah = 0\nfor i in range({n}):\n    jumlah = jumlah + 1\nprint(jumlah)"}],
+        "teks": {"bingkai": "Setiap batu kuberi {kata} kerikil.", "umpanBalik": "{kali} putaran, masing-masing menambah {k}: {urut}."}
+      }
     },
     {
       "id": "L14-S7",

@@ -244,7 +244,13 @@
         "(tidak ada output)"
       ],
       "jawaban": 0,
-      "umpanBalik": "Perulangan berjalan 3 kali, tetapi kondisi `if` hanya True saat `i` bernilai 2."
+      "umpanBalik": "Perulangan berjalan 3 kali, tetapi kondisi `if` hanya True saat `i` bernilai 2.",
+      "templat": {
+        "param": [{"b": 5, "k": 3, "b0": 4, "kata": "empat"}, {"b": 4, "k": 1, "b0": 3, "kata": "tiga"}, {"b": 6, "k": 5, "b0": 5, "kata": "lima"}],
+        "kode": "for i in range(1, {b}):\n    if i == {k}:\n        print(\"Rin!\")",
+        "pengecoh": [{"kode": "for i in range(1, {b}):\n    print(\"Rin!\")"}, {"teks": "(tidak ada output)"}],
+        "teks": {"bingkai": "Dari {kata} tingkat, Rin hanya ada di satu.", "umpanBalik": "Perulangan berjalan {b0} kali, tetapi kondisi `if` hanya True saat `i` bernilai {k}."}
+      }
     },
     {
       "id": "L20-S2",
@@ -258,7 +264,13 @@
         "sapa\n1\n2\n3"
       ],
       "jawaban": 0,
-      "umpanBalik": "Di putaran kedua, `tinggi` sudah 2 sebelum `if` diperiksa, jadi `sapa` tampil sebelum angka 2."
+      "umpanBalik": "Di putaran kedua, `tinggi` sudah 2 sebelum `if` diperiksa, jadi `sapa` tampil sebelum angka 2.",
+      "templat": {
+        "param": [{"b": 4, "k": 3, "ke": "ketiga"}, {"b": 4, "k": 2, "ke": "kedua"}, {"b": 5, "k": 4, "ke": "keempat"}],
+        "kode": "tinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + 1\n    if tinggi == {k}:\n        print(\"sapa\")\n    print(tinggi)",
+        "pengecoh": [{"kode": "tinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + 1\n    print(tinggi)\n    if tinggi == {k}:\n        print(\"sapa\")"}, {"kode": "print(\"sapa\")\ntinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + 1\n    print(tinggi)"}],
+        "teks": {"umpanBalik": "Di putaran {ke}, `tinggi` sudah {k} sebelum `if` diperiksa, jadi `sapa` tampil sebelum angka {k}."}
+      }
     },
     {
       "id": "L20-S3",
@@ -287,7 +299,13 @@
           "sapa"
         ]
       },
-      "umpanBalik": "`>=` menyapa di tinggi 2 dan 3, sedangkan `!=` menyapa di tinggi 1 dan 3."
+      "umpanBalik": "`>=` menyapa di tinggi 2 dan 3, sedangkan `!=` menyapa di tinggi 1 dan 3.",
+      "templat": {
+        "param": [{"b": 4, "k": 3, "ge": "3 dan 4", "ne": "1, 2, dan 4"}, {"b": 4, "k": 2, "ge": "2, 3, dan 4", "ne": "1, 3, dan 4"}, {"b": 5, "k": 4, "ge": "4 dan 5", "ne": "1, 2, 3, dan 5"}],
+        "kode": "tinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + 1\n    if tinggi __ {k}:\n        pyt.sapa()",
+        "pilihan": ["==", ">=", "!="],
+        "teks": {"bingkai": "Aku mau menyapa tepat di tinggi {k}.", "pertanyaan": "Agar Pyt menyapa tepat di tinggi {k}, isi dengan:", "umpanBalik": "`>=` menyapa di tinggi {ge}, sedangkan `!=` menyapa di tinggi {ne}."}
+      }
     },
     {
       "id": "L20-S5",
@@ -341,7 +359,12 @@
           "sapa"
         ]
       },
-      "umpanBalik": "`pyt.sapa()` harus menjorok dua tingkat supaya masuk ke dalam `if`."
+      "umpanBalik": "`pyt.sapa()` harus menjorok dua tingkat supaya masuk ke dalam `if`.",
+      "templat": {
+        "param": [{"b": 4, "k": 3}, {"b": 4, "k": 2}, {"b": 5, "k": 4}],
+        "kode": "tinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + 1\n    if tinggi == {k}:\n        print(\"Rin terlihat\")\n    pyt.sapa()",
+        "perbaikan": "tinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + 1\n    if tinggi == {k}:\n        print(\"Rin terlihat\")\n        pyt.sapa()"
+      }
     },
     {
       "id": "L20-S7",

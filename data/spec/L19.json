@@ -174,7 +174,13 @@
         "(tidak ada output)"
       ],
       "jawaban": 0,
-      "umpanBalik": "`if` diperiksa tiga kali, tetapi hanya saat `n` bernilai 2 kondisinya True."
+      "umpanBalik": "`if` diperiksa tiga kali, tetapi hanya saat `n` bernilai 2 kondisinya True.",
+      "templat": {
+        "param": [{"b": 4, "k": 3, "seru": "Tiga!", "kata": "tiga", "kali": "empat"}, {"b": 3, "k": 1, "seru": "Satu!", "kata": "satu", "kali": "tiga"}, {"b": 5, "k": 4, "seru": "Empat!", "kata": "empat", "kali": "lima"}],
+        "kode": "n = 0\nwhile n < {b}:\n    n = n + 1\n    if n == {k}:\n        print(\"{seru}\")",
+        "pengecoh": [{"kode": "print(\"{seru}\")\nprint(\"{seru}\")"}, {"teks": "(tidak ada output)"}],
+        "teks": {"bingkai": "Aku hanya bersorak di angka {kata}.", "umpanBalik": "`if` diperiksa {kali} kali, tetapi hanya saat `n` bernilai {k} kondisinya True."}
+      }
     },
     {
       "id": "L19-S2",
@@ -197,7 +203,13 @@
         "1"
       ],
       "jawaban": 0,
-      "umpanBalik": "`i` bernilai 0 sampai 3, dan hanya 0 dan 1 yang kurang dari 2."
+      "umpanBalik": "`i` bernilai 0 sampai 3, dan hanya 0 dan 1 yang kurang dari 2.",
+      "templat": {
+        "param": [{"n": 5, "n0": 4, "k": 3, "k0": 2, "daftar": "0, 1, dan 2"}, {"n": 6, "n0": 5, "k": 2, "k0": 1, "daftar": "0 dan 1"}, {"n": 5, "n0": 4, "k": 4, "k0": 3, "daftar": "0, 1, 2, dan 3"}],
+        "kode": "for i in range({n}):\n    if i < {k}:\n        print(i)",
+        "pengecoh": [{"kode": "for i in range({n}):\n    if i <= {k}:\n        print(i)"}, {"kode": "print({k0})"}],
+        "teks": {"umpanBalik": "`i` bernilai 0 sampai {n0}, dan hanya {daftar} yang kurang dari {k}."}
+      }
     },
     {
       "id": "L19-S4",
@@ -217,7 +229,13 @@
           "Puncak!"
         ]
       },
-      "umpanBalik": "`<` dan `!=` bernilai True saat `n` 1 dan 2, jadi sorakannya muncul dua kali."
+      "umpanBalik": "`<` dan `!=` bernilai True saat `n` 1 dan 2, jadi sorakannya muncul dua kali.",
+      "templat": {
+        "param": [{"b": 4, "daftar": "1, 2, dan 3", "kali": "tiga"}, {"b": 5, "daftar": "1 sampai 4", "kali": "empat"}, {"b": 6, "daftar": "1 sampai 5", "kali": "lima"}],
+        "kode": "n = 0\nwhile n < {b}:\n    n = n + 1\n    if n __ {b}:\n        print(\"Puncak!\")",
+        "pilihan": ["==", "<", "!="],
+        "teks": {"umpanBalik": "`<` dan `!=` bernilai True saat `n` {daftar}, jadi sorakannya muncul {kali} kali."}
+      }
     },
     {
       "id": "L19-S5",
@@ -232,7 +250,12 @@
           "Puncak!"
         ]
       },
-      "umpanBalik": "Isi `if` di dalam perulangan digeser dua langkah, jadi 8 spasi."
+      "umpanBalik": "Isi `if` di dalam perulangan digeser dua langkah, jadi 8 spasi.",
+      "templat": {
+        "param": [{"b": 2}, {"b": 4}, {"b": 5}],
+        "kode": "n = 0\nwhile n < {b}:\n    n = n + 1\n    if n == {b}:\n    print(\"Puncak!\")",
+        "perbaikan": "n = 0\nwhile n < {b}:\n    n = n + 1\n    if n == {b}:\n        print(\"Puncak!\")"
+      }
     },
     {
       "id": "L19-S6",
@@ -250,7 +273,13 @@
       "verifikasi": {
         "hitungBaris": 5
       },
-      "umpanBalik": "`n > 2` True saat `n` 3 dan 4, jadi dua kali."
+      "umpanBalik": "`n > 2` True saat `n` 3 dan 4, jadi dua kali.",
+      "templat": {
+        "param": [{"b": 5, "k": 2, "p1": "2", "daftar": "3, 4, dan 5", "kali": "tiga"}, {"b": 5, "k": 3, "p1": "1", "daftar": "4 dan 5", "kali": "dua"}, {"b": 6, "k": 3, "p1": "2", "daftar": "4, 5, dan 6", "kali": "tiga"}],
+        "kode": "n = 0\nwhile n < {b}:\n    n = n + 1\n    if n > {k}:\n        print(\"Tinggi!\")",
+        "pengecoh": [{"teks": "{p1}"}, {"teks": "{b}"}],
+        "teks": {"umpanBalik": "`n > {k}` True saat `n` {daftar}, jadi {kali} kali."}
+      }
     },
     {
       "id": "L19-S7",
