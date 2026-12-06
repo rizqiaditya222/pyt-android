@@ -191,7 +191,7 @@ State machine level 9–12 dikerjakan Claude di editor Rive mengikuti `docs/Alur
 | Properti `Scene` | Tipe | Arti |
 | --- | --- | --- |
 | `posisi` | Number | L09: 0 awal, 1–3 pohon 1–3 (pohon 3 = Kai). L10–L12: tinggi 0–4. Naikkan satu per satu dan tunggu gerak selesai (±1 dtk). Mengatur `0` mengembalikan Pyt ke awal seketika (untuk Coba lagi) |
-| `sapa` | Trigger | L09: `posisi=3` → sapa Kai (Kai ikut melompat), selain itu sapa kosong (Pyt menoleh ke belakang). L12: `posisi=2` → sapa Rin (Rin di puncak ikut melompat), `posisi` 0, 1, 3, 4 di udara atau di tanah → sapa kosong. Sudah hinggap di puncak → sapa Rin, karena Rin ada di sebelahnya |
+| `sapa` | Trigger | L09: `posisi=3` → sapa Kai (Kai ikut melompat), selain itu sapa kosong (Pyt melompat kecil dan bergoyang miring ±6°, "halo?"; sejak 2026-12-07 tidak lagi berbalik badan, karena di perulangan tampak bolak-balik). L12: `posisi=2` → sapa Rin (Rin di puncak ikut melompat), `posisi` 0, 1, 3, 4 di udara atau di tanah → sapa kosong. Sudah hinggap di puncak → sapa Rin, karena Rin ada di sebelahnya |
 | `mentok` | Trigger | L09: jalan di tempat |
 | `hinggap` | Trigger | L10–L12: `posisi=0` hinggap di tempat (di tanah); `1`–`2` terpental dari tebing; `3` hinggap di langkan (L10–11) / puncak (L12); `4` kelewatan lalu kembali melayang di tinggi 4. Setelah di langkan/puncak, `hinggap` lagi = hinggap di tempat di atas langkan |
 | `kepakDiTempat` | Trigger | L10–L12: kepak di tempat, di udara maupun di langkan/puncak |
@@ -296,7 +296,7 @@ Tidak ada event di kedua berkas. Setiap state machine dijalankan 6 detik tanpa i
 | Ganti ekspresi | `Dragon.expression` di artboard `level1` | Ada |
 | Mulut bicara selama balon tampil | mis. `bicara` | Belum ada. Fase 1 jalan tanpa ini: balon tampil, mulut diam |
 | Tahu kapan animasi satu langkah selesai | Rive Event, mis. `selesai` | Belum dibutuhkan untuk L01 dan L02 karena tidak ada gerak pindah tempat. Pakai durasi cadangan |
-| Posisi kepala Pyt untuk balon ucapan | Koordinat relatif tetap untuk artboard `level1` | Diukur di perangkat (M3): kiri atas balon di (232, 18) dalam koordinat artboard 390 x 280. Diganti 2026-12-04: artboard 390 x 380 dan tempat balon per artboard (`RiveKontrak.Artboard.tempatBalon`) |
+| Posisi kepala Pyt untuk balon ucapan | Koordinat relatif tetap untuk artboard `level1` | Diukur di perangkat (M3): kiri atas balon di (232, 18) dalam koordinat artboard 390 x 280. Diganti 2026-12-04: artboard 390 x 380 dan tempat balon per artboard. Diganti lagi 2026-12-07: balon menempel di kepala Pyt dan mengikuti geraknya (`TataPanggung.kepala`: letak kepala per artboard, per batu `step1`–`step4`, per `Scene.posisi`, dan saat hinggap), lalu dijepit ke dalam panggung. Papan nilai L10 (`angka`) di `level 6` (300, 330), digambar Compose (`PapanNilai`) |
 | Aksi gerak (jalan, lompat, kepak, ambil) | Trigger atau properti per aksi | Mulai Level 3 |
 
 ## Pemetaan hasil ke ekspresi

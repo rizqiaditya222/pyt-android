@@ -120,36 +120,6 @@ object RiveKontrak {
          * (diukur dari tangkapan perangkat 2026-12-04).
          */
         val PANGGUNG_GELAP = setOf("level4")
-
-        /**
-         * Tempat balon ucapan agar tidak menutupi tokoh (uji perangkat 2026-12-04). Level 6: Mira di kanan atas.
-         * Level 10–12: Pyt terbang di kiri dan tengah, lalu hinggap di langkan kanan, dan Rin di puncak kanan,
-         * jadi balon diletakkan di dinding tebing yang selalu kosong.
-         */
-        fun tempatBalon(artboard: String): TempatBalon = when (artboard) {
-            "level 6" -> TempatBalon.KIRI_ATAS
-            "level 10 & 11", "level 12" -> TempatBalon.TEBING
-            else -> TempatBalon.KANAN_ATAS
-        }
-
-        /**
-         * Tempat balon saat Pyt diam (Pembuka, Latihan): kalimatnya panjang, jadi balon tebing level 10–12 yang
-         * sempit diganti langit kiri atas (uji perangkat 2026-12-04: balon pembuka L20 terpotong lembar).
-         */
-        fun tempatBalonDiam(artboard: String): TempatBalon =
-            tempatBalon(artboard).let { if (it == TempatBalon.TEBING) TempatBalon.KIRI_ATAS else it }
-    }
-
-    /** Tempat balon ucapan di panggung level. */
-    enum class TempatBalon {
-        /** Di langit kanan, tepat di bawah bilah atas. */
-        KANAN_ATAS,
-
-        /** Di langit kiri, tepat di bawah bilah atas. */
-        KIRI_ATAS,
-
-        /** Rata kanan di dinding tebing, tumbuh ke atas dari [Ukuran.BALON_TEBING_BAWAH]. */
-        TEBING,
     }
 
     /** Input Boolean state machine. Prolog dan hatch hanya maju: kembali ke false tidak membalik adegan. */
@@ -263,7 +233,8 @@ object RiveKontrak {
         const val PYT = "Pyt"
 
         /** Artboard yang Pyt-nya bersarang di `Scene.Pyt`. Level 6 juga ber-`Scene`, tetapi belum diuji. */
-        val ARTBOARD = setOf("level 9", "level 10 & 11", "level 12")
+        // `level 6` juga ber-View Model `Scene` (docs/04); tanpa jalur `Pyt/` ekspresinya tidak pernah berubah.
+        val ARTBOARD = setOf("level 6", "level 9", "level 10 & 11", "level 12")
 
         /** Jenis adegan untuk level 9–12, `null` untuk level lain. */
         fun adegan(levelId: String): AdeganScene.Jenis? = when (Artboard.panggung(levelId)) {
@@ -322,11 +293,6 @@ object RiveKontrak {
          */
         const val LANGIT_ATAS = 100f
 
-        /** Tepi bawah balon [TempatBalon.TEBING], di kaki dinding tebing level 10–12 (satuan artboard). */
-        const val BALON_TEBING_BAWAH = 335f
-
-        /** Lebar dinding tebing yang kosong, batas lebar balon [TempatBalon.TEBING]. */
-        const val BALON_TEBING_LEBAR = 150f
         const val BAB_LEBAR = 390f
         const val BAB_TINGGI = 419f
         const val AWAN_LEBAR = 441f

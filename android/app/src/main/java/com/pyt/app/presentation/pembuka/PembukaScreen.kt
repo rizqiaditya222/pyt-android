@@ -72,7 +72,7 @@ fun PembukaIsi(state: PembukaUiState, onMulai: () -> Unit, onTutup: () -> Unit) 
         val tinggiPanggung = tinggiPanggungAlami()
         PanggungLevel(
             ekspresi = RiveKontrak.Ekspresi.NETRAL, balon = state.balon, tinggi = tinggiPanggung, artboard = state.artboard, penuh = true,
-            tempatBalon = RiveKontrak.Artboard.tempatBalonDiam(state.artboard),
+            papan = state.papan, tertutupBawah = 28.dp,
         )
         Column(Modifier.fillMaxSize().padding(top = tinggiPanggung - 28.dp)) {
             Column(

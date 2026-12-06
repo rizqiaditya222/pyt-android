@@ -33,4 +33,7 @@ object PytBentuk {
     /** Balon Beranda yang menunjuk ke kanan bawah (Main.dc.html `20px 20px 4px 20px`). */
     val balonKanan = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 4.dp, bottomStart = 20.dp)
     val balonUcapan = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 4.dp)
+
+    /** Balon ucapan dengan ekor di kanan bawah, saat Pyt di sisi kanan panggung (2026-12-07). */
+    val balonUcapanKanan = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomEnd = 4.dp, bottomStart = 18.dp)
 }

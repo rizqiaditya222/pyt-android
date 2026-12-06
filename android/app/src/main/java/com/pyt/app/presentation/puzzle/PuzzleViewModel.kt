@@ -1,5 +1,6 @@
 package com.pyt.app.presentation.puzzle
 
+import com.pyt.app.presentation.peragaan.PapanNilai
 import com.pyt.app.domain.model.BagianTutorial
 import com.pyt.app.domain.repository.GamifikasiRepository
 import kotlinx.coroutines.flow.combine
@@ -70,6 +71,8 @@ data class PuzzleUiState(
     val versiPanggung: Int = 0,
     /** Variabel yang ditampilkan sebagai meter tenaga di panggung (L17), `null` bila tidak ada. */
     val variabelMeter: String? = null,
+    /** Variabel yang ditampilkan di papan panggung (L10 `angka`), `null` bila tidak ada. */
+    val variabelPapan: String? = null,
     /** Baris tetap dari lingkungan (mis. `angka = 7`), tampil di atas baris susunan. */
     val kodeAwal: List<String> = emptyList(),
     val umpanBalik: UmpanBalikTampil? = null,
@@ -88,6 +91,9 @@ data class PuzzleUiState(
 
     /** Nilai meter tenaga saat ini: tampil sejak variabelnya diisi selama peragaan dan hasil. */
     val nilaiMeter: Int? get() = variabelMeter?.let { MeterTenaga.nilai(keadaan?.variabel?.get(it)) }
+
+    /** Isi papan panggung: nilai awal dari `kodeAwal`, lalu mengikuti peragaan. */
+    val papanPanggung: Pair<String, String>? get() = PapanNilai.isi(variabelPapan, kodeAwal, keadaan?.variabel)
 
     /** Bilah progres: soal selesai / jumlah soal (keputusan K2). */
     val progres: Float get() = (if (benar) nomorSoal else nomorSoal - 1).toFloat() / jumlahSoal
@@ -115,6 +121,7 @@ class PuzzleViewModel @Inject constructor(
             nomorSoal = soal + 1,
             artboard = RiveKontrak.Artboard.PANGGUNG[levelId] ?: RiveKontrak.Artboard.PANGGUNG_LEVEL1,
             variabelMeter = MeterTenaga.variabel(levelId),
+            variabelPapan = PapanNilai.variabel(levelId),
         ),
     )
     val state: StateFlow<PuzzleUiState> = _state.asStateFlow()

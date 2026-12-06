@@ -112,15 +112,19 @@ fun BilahAtasLevel(
     }
 }
 
-/** Balon ucapan Pyt: putih, sudut kiri bawah 4 dp, bayangan padat 3 dp (docs/03). */
+/**
+ * Balon ucapan Pyt: putih, sudut lancip 4 dp ke arah Pyt (kiri bawah, atau kanan bawah bila [ekorKanan]),
+ * bayangan padat 3 dp (docs/03).
+ */
 @Composable
-fun BalonUcapan(teks: String, modifier: Modifier = Modifier, lebarMaksimal: Dp = 220.dp) {
+fun BalonUcapan(teks: String, modifier: Modifier = Modifier, lebarMaksimal: Dp = 220.dp, ekorKanan: Boolean = false) {
+    val bentuk = if (ekorKanan) PytBentuk.balonUcapanKanan else PytBentuk.balonUcapan
     Text(
         teksBerkode(teks),
         modifier = modifier
             .widthIn(max = lebarMaksimal)
-            .bayanganTebal(PytWarna.garisLembut, PytBayangan.y3, PytBentuk.balonUcapan)
-            .background(PytWarna.permukaan, PytBentuk.balonUcapan)
+            .bayanganTebal(PytWarna.garisLembut, PytBayangan.y3, bentuk)
+            .background(PytWarna.permukaan, bentuk)
             .padding(horizontal = 14.dp, vertical = 8.dp),
         style = PytTeks.label.copy(fontSize = if (teks.length > 14) 15.sp else 18.sp, fontWeight = FontWeight.Black),
         color = PytWarna.teks,

@@ -217,6 +217,8 @@ private fun IsiPuzzle(state: PuzzleUiState, aksi: AksiPuzzle) {
             scene = state.scenePanggung,
             versi = state.versiPanggung,
             tampilkanPyt = !state.petunjukTampil,
+            papan = state.papanPanggung,
+            tertutupBawah = 22.dp,
         )
         if (state.jumlahLatihan > 0) {
             // Misi = S7: semua segmen latihan selesai, bintang misi aktif (K27, mockup 15–20).

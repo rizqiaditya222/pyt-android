@@ -169,12 +169,7 @@ fun LatihanIsi(state: LatihanUiState, aksi: AksiLatihan, onTutup: () -> Unit) {
         PanggungLevel(
             ekspresi = state.ekspresi, balon = state.balon, tinggi = tinggiPanggung, artboard = state.artboard,
             input = state.inputPanggung, scene = state.scenePanggung, versi = state.versiPanggung, penuh = true,
-            // Saat diperagakan Pyt bergerak, jadi balon mengikuti tempat peragaan seperti di misi.
-            tempatBalon = if (diperagakan) {
-                RiveKontrak.Artboard.tempatBalon(state.artboard)
-            } else {
-                RiveKontrak.Artboard.tempatBalonDiam(state.artboard)
-            },
+            tertutupBawah = 26.dp,
         )
         Column(Modifier.fillMaxSize().padding(top = tinggiPanggung - 26.dp)) {
             if (soal != null) {

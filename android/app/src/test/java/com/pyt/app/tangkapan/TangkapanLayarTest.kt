@@ -1,5 +1,9 @@
 package com.pyt.app.tangkapan
 
+import androidx.compose.ui.unit.dp
+import com.pyt.app.presentation.peragaan.RiveKontrak
+import com.pyt.app.presentation.peragaan.KendaliScene
+import com.pyt.app.presentation.peragaan.PanggungLevel
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
@@ -159,4 +163,30 @@ class TangkapanLayarTest {
     }
 
     @Test fun ringkasan() = tangkap("Ringkasan") { RingkasanIsi(ringkasanContoh) {} }
+
+    // Balon mengikuti kepala Pyt dan papan angka L10 (2026-12-07). Rive tidak jalan di JVM: yang tampil
+    // panggung cadangan, jadi tangkapan ini memeriksa letak balon dan papan terhadap tepi layar.
+    @Test fun balonPanggungTebingHinggap() = tangkap("BalonTebingHinggap") {
+        PanggungLevel(
+            RiveKontrak.Ekspresi.GEMBIRA, "Halo, Rin! Akhirnya aku sampai di puncak!", 383.dp, artboard = "level 12",
+            scene = KendaliScene(
+                angka = mapOf(RiveKontrak.Scene.POSISI to 3f), pemicu = mapOf(RiveKontrak.Scene.HINGGAP to 1),
+            ),
+        )
+    }
+
+    @Test fun balonPanggungTerbangTinggi() = tangkap("BalonTerbangTinggi") {
+        PanggungLevel(
+            RiveKontrak.Ekspresi.BINGUNG, "Wah, aku kelewatan!", 383.dp, artboard = "level 10 & 11",
+            scene = KendaliScene(angka = mapOf(RiveKontrak.Scene.POSISI to 4f)),
+        )
+    }
+
+    @Test fun balonPanggungPapanL10() = tangkap("BalonPapanL10") {
+        PanggungLevel(
+            RiveKontrak.Ekspresi.NETRAL, "Angkanya 7. Jalan mana yang menuju Mira, ya?", 420.dp, artboard = "level 6",
+            penuh = true, papan = "angka" to "7", tertutupBawah = 28.dp,
+        )
+    }
+
 }
