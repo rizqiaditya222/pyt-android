@@ -249,7 +249,7 @@ Ekspresi akhir Pyt: `confused` bila kode galat atau tidak berhenti, `excited` bi
 
 ### Varian soal
 
-Soal berkode boleh punya field `templat`. `tools/varian_soal/varian_soal.py` membuat varian darinya secara offline, dan aplikasi tidak pernah membuat soal sendiri. Varian dipakai saat level yang sudah selesai diulang, di Review, dan di Tantangan Harian; main pertama selalu memakai soal asli (keputusan 2026-12-06). Semua soal berkode di L01–L20 bertemplat (89 soal, masing-masing 3 varian), kecuali L05-S5 (`verifikasi.urutan` belum didukung generator) dan L20-S5 (pilihan hanya True/False).
+Soal berkode boleh punya field `templat`. `tools/varian_soal/varian_soal.py` membuat varian darinya secara offline, dan aplikasi tidak pernah membuat soal sendiri. Varian dipakai saat level yang sudah selesai diulang, di Review, dan di Tantangan Harian; main pertama selalu memakai soal asli (keputusan 2026-12-06). Semua soal berkode di L01–L20 bertemplat (98 dari 120 soal latihan, masing-masing 3 varian; benar/salah dan susun blok tidak bervarian), kecuali L05-S5 (`verifikasi.urutan` belum didukung generator) dan L20-S5 (pilihan hanya True/False).
 
 ```jsonc
 "templat": {
