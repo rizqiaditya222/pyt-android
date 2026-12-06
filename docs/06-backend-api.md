@@ -20,6 +20,7 @@ Express.js + PostgreSQL. REST, JSON, HTTPS. Endpoint yang butuh autentikasi memb
 | GET | `/profil` | Total XP, streak, target harian, level selesai, akurasi, XP 7 hari, penguasaan per bab (M10) | ya |
 | PUT | `/profil/target` | Ubah target harian (10, 20, 30, atau 50 poin) | ya |
 | PUT | `/profil/foto` | Ubah foto profil: `{"fotoProfil": "pyt" \| "khai" \| "mira" \| "rin" \| null}`. Sejak 2026-12-06 | ya |
+| POST | `/profil/peti` | Buka peti target harian hari ini: bonus `TARGET_HARIAN` dicatat sekali sehari bila target hari ini tercapai, menjawab `{"baru","bonus","apelDidapat","poin","apel","poinApel","targetHarian"}`. Sejak 2026-12-07 | ya |
 | PUT | `/profil/tutorial` | Tandai tur tutorial sudah dilihat: `{"bagian": "beranda" \| "puzzle"}`, menjawab `{"tutorialDilihat": [...]}`. Idempoten. Sejak 2026-12-06 (K28) | ya |
 | POST | `/profil/makan` | Beri Pyt apel: `{"idKlien", "jumlah"?}` (1–10, bawaan 1), tiap apel +10 XP. Sejak 2026-12-05 | ya |
 | GET | `/lencana` | Semua lencana P1 dengan status terbuka dan progresnya | ya |
@@ -140,6 +141,7 @@ Respons `POST /level/:id/hasil`:
 | `TOKEN_KEDALUWARSA` | 401 | token akses habis. Aplikasi memanggil `/auth/refresh` |
 | `APEL_KURANG` | 409 | `POST /profil/makan` dengan apel yang tidak cukup |
 | `FOTO_TIDAK_VALID` | 400 | `PUT /profil/foto` dengan nilai selain pyt, khai, mira, rin, atau null |
+| `PETI_BELUM_PENUH` | 409 | `POST /profil/peti` sebelum target harian hari ini tercapai |
 | `TUTORIAL_TIDAK_VALID` | 400 | `PUT /profil/tutorial` dengan bagian selain beranda atau puzzle |
 | `TARGET_TIDAK_VALID` | 400 | `PUT /profil/target` dengan nilai selain 10, 20, 30, 50 |
 | `LEVEL_TERKUNCI` | 403 | hasil untuk level yang belum terbuka |

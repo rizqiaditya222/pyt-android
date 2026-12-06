@@ -263,9 +263,7 @@
     <string name="pencapaian_cd_xp">%1$d XP</string>
     <string name="pencapaian_cd_tanggal">Hari ini, %1$s</string>
     <string name="makan_judul">Beri makan Pyt</string>
-    <string name="makan_petunjuk">Seret apel ke mulut Pyt. Satu apel = %1$d XP.</string>
     <string name="makan_habis">Apelmu habis. Selesaikan level, Review, atau Tantangan Harian untuk dapat apel.</string>
-    <string name="makan_berikutnya">Apel berikutnya: %1$d/%2$d poin</string>
     <string name="makan_xp_naik">+%1$d XP</string>
     <string name="makan_cd_apel">Apel. Seret ke mulut Pyt untuk memberi makan</string>
     <string name="makan_cd_jumlah_apel">%1$d apel</string>
@@ -277,11 +275,10 @@
     <string name="beranda_misi_harian">Target harian</string>
     <string name="beranda_misi_xp">%1$d/%2$d poin</string>
     <string name="beranda_misi_peti">Jawab soal untuk mengisi · +%1$d poin bonus saat penuh</string>
-    <string name="beranda_target_judul">Target harian %1$d/%2$d poin</string>
-    <string name="beranda_target_isi">Poin hari ini terkumpul dari soal latihan yang benar, misi level, combo, Review, dan Tantangan Harian. Penuhi target untuk membuka peti: +%1$d poin bonus, sekali sehari. Target bisa diubah di Pengaturan.</string>
     <string name="beranda_target_main">Main sekarang</string>
     <string name="beranda_cd_target">Lihat cara mengisi target harian</string>
     <string name="beranda_misi_tercapai">Peti terbuka! +%1$d poin bonus</string>
+    <string name="beranda_misi_siap">Peti siap dibuka! Ketuk untuk mengambil +%1$d poin</string>
     <string name="beranda_bab">BAB %1$d · %2$s</string>
     <string name="beranda_main">Main</string>
     <string name="beranda_ulangi">Ulangi</string>
@@ -392,7 +389,7 @@
     <string name="sesi_streak_mulai">Streak dimulai lagi hari ini!</string>
     <string name="sesi_lencana_baru">LENCANA BARU</string>
     <string name="sesi_target_tercapai">Target harian tercapai!</string>
-    <string name="sesi_target_bonus">Peti terbuka: +%1$d poin bonus</string>
+    <string name="sesi_target_bonus">Buka petinya di Beranda: +%1$d poin bonus</string>
     <string name="sesi_target_progres">Target harian %1$d/%2$d poin</string>
     <string name="sesi_cd_hari_streak">%1$s, ada poin</string>
     <string name="sesi_cd_hari_kosong">%1$s, tanpa poin</string>
@@ -504,4 +501,35 @@
     <string name="tutorial_puzzle_petunjuk">Buntu? Ketuk lampu di pojok kanan atas untuk petunjuk sedikit demi sedikit.</string>
     <string name="atur_tutorial">Lihat tutorial lagi</string>
     <string name="atur_tutorial_diulang">Tur tampil lagi saat kamu membuka Beranda dan misi berikutnya.</string>
+
+    <!-- Layar peti dan apel (2026-12-07) -->
+    <string name="hadiah_progres">%1$d/%2$d</string>
+    <string name="peti_buka">Buka peti</string>
+    <string name="peti_lanjut">Lanjut</string>
+    <string name="peti_cd_tertutup">Peti target harian, tertutup</string>
+    <string name="peti_cd_terbuka">Peti target harian, terbuka</string>
+    <string name="peti_plus_poin">+%1$d</string>
+    <string name="peti_pil_mengisi">TARGET HARIAN</string>
+    <string name="peti_pil_siap">SIAP DIBUKA</string>
+    <string name="peti_pil_dibuka">SUDAH DIBUKA</string>
+    <string name="peti_judul_dapat">+%1$d poin bonus!</string>
+    <string name="peti_apel_baru">Poin bonus jadi %1$d apel baru untuk Pyt.</string>
+    <string name="peti_apel_menuju">%1$d/%2$d poin menuju apel berikutnya.</string>
+    <string name="peti_judul_sudah">Peti hari ini sudah dibuka</string>
+    <string name="peti_isi_sudah">Kembali besok untuk peti berikutnya.</string>
+    <string name="peti_judul_siap">Peti siap dibuka!</string>
+    <string name="peti_isi_siap">Target harianmu penuh. Buka petinya untuk mengambil +%1$d poin bonus sebelum tengah malam.</string>
+    <string name="peti_judul_belum">Kumpulkan %1$d poin lagi</string>
+    <string name="peti_isi_belum">Jawab soal sampai target harian penuh, lalu buka peti untuk +%1$d poin bonus.</string>
+    <string name="peti_label_progres">Poin hari ini</string>
+    <string name="peti_galat_belum">Target harian belum penuh.</string>
+    <string name="peti_galat_koneksi">Tidak ada koneksi. Coba lagi saat daring.</string>
+    <string name="peti_galat_lainnya">Peti belum bisa dibuka. Coba lagi sebentar lagi.</string>
+    <string name="apel_cd">%1$d apel</string>
+    <string name="apel_tombol">Main level untuk dapat apel</string>
+    <string name="apel_pil">APEL PYT</string>
+    <string name="apel_judul_ada">Kamu punya %1$d apel</string>
+    <string name="apel_judul_habis">Apelmu habis</string>
+    <string name="apel_isi">Setiap %1$d poin dari level, Review, Tantangan, dan peti jadi 1 apel.</string>
+    <string name="apel_label_progres">Menuju apel berikutnya</string>
 </resources>

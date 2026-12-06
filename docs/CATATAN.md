@@ -889,3 +889,13 @@ Bagian B dari rencana peragaan dan varian soal. Format di docs/05 §Varian soal,
 - Akun baru melihat tur Beranda setelah keluar dari L01 (alur Cerita → target → L01 tidak berubah), dan tur misi di puzzle pertama yang dibuka (L01-S7).
 - Bug yang ditemukan test: tur Beranda bisa mulai sebelum pengaturan termuat (nilai bawaan `perluOnboarding` false), sehingga tampil bersamaan dengan Onboarding. Syarat kini dibaca langsung dari `PengaturanRepository`.
 
+## 2026-12-07: peti harian diklaim, layar apel, Beri Makan lebih ringkas
+
+Permintaan pemilik proyek.
+
+- **Bonus target harian tidak lagi otomatis.** Kiriman hasil tidak mencatat `TARGET_HARIAN`; `targetTercapai` di respons berarti kiriman itu yang membuat target penuh. Pemain membuka peti lewat `POST /profil/peti` pada hari yang sama; peti yang tidak dibuka sampai tengah malam hangus (keputusan pemilik). `targetHarian` kini memuat `petiDibuka`. Kiriman duplikat menghitung ulang `targetTercapai` dari `xp_log`. Bonus lama yang sudah tercatat tidak berubah.
+- **Layar Peti** (ketuk kartu target harian di Beranda, menggantikan dialog target): layar penuh seperti layar streak dengan peti Rive `anim_fx_peti`. Belum penuh: sisa poin dan bilah progres, tombol Main. Penuh: "Buka peti" → klaim ke server, trigger `Efek.mulai` (animasi buka), lalu "+10" dihitung naik. Peti yang sudah dibuka tampil sebagai gambar diam agar animasi buka tidak berulang. Kartu target di Beranda memakai peti Rive yang bergoyang. Kartu peti di Sesi Selesai tidak lagi terbuka sendiri: "Buka petinya di Beranda".
+- **Layar Apel** (ketuk chip apel di Beri Makan): ikon Rive `ikon apel` (dibuat Claude di editor Rive dari acuan `Game Power Icons`), jumlah apel, cara mendapatkannya, progres menuju apel berikutnya, dan tombol ke Peta level.
+- **Beri Makan:** panel petunjuk ("Seret apel...", "Apel berikutnya", bilah progres) dihapus. Galat dan "apel habis" tampil sebagai pesan singkat yang hilang setelah 3 detik.
+- Layar Peti dan Apel memakai kerangka sendiri (`LayarHadiah.kt`, `DialogLayarPenuh`), tidak mengubah `LayarPencapaian.kt`.
+

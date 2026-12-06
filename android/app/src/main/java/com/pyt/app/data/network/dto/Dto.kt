@@ -116,7 +116,18 @@ data class RincianXpDto(val sumber: String, val jumlah: Int)
 data class StreakDto(val sekarang: Int, val terbaik: Int)
 
 @Serializable
-data class TargetHarianDto(val target: Int, val xpHariIni: Int, val tercapai: Boolean)
+data class TargetHarianDto(val target: Int, val xpHariIni: Int, val tercapai: Boolean, val petiDibuka: Boolean = false)
+
+/** Jawaban `POST /profil/peti` (2026-12-07). */
+@Serializable
+data class HasilPetiDto(
+    val baru: Boolean,
+    val bonus: Int,
+    val apelDidapat: Int,
+    val apel: Int,
+    val poinApel: Int,
+    val targetHarian: TargetHarianDto? = null,
+)
 
 @Serializable
 data class LencanaBaruDto(val kode: String, val nama: String)

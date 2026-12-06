@@ -6,6 +6,9 @@ import androidx.lifecycle.viewModelScope
 import com.pyt.app.domain.model.FotoProfil
 import com.pyt.app.domain.model.AturanGamifikasi
 import com.pyt.app.domain.model.Bab
+import com.pyt.app.domain.model.GalatPeti
+import com.pyt.app.domain.model.HasilBukaPeti
+import com.pyt.app.domain.model.HasilPeti
 import com.pyt.app.domain.model.BagianTutorial
 import com.pyt.app.domain.model.LevelPeta
 import com.pyt.app.domain.model.TargetHarian
@@ -59,6 +62,10 @@ data class BerandaUiState(
     val perluOnboarding: Boolean = false,
     /** Langkah tur tutorial Beranda (0-based), null bila tidak tampil (2026-12-06). */
     val langkahTutorial: Int? = null,
+    /** Klaim peti harian (2026-12-07). */
+    val membukaPeti: Boolean = false,
+    val hasilPeti: HasilPeti? = null,
+    val galatPeti: GalatPeti? = null,
 )
 
 /** Jumlah langkah tur Beranda; isinya disusun di BerandaScreen (`langkahTutorialBeranda`). */
@@ -166,6 +173,23 @@ class BerandaViewModel @Inject constructor(
     }
 
     private var tutorialDimulai = false
+
+    /** Buka peti target harian: bonus diklaim ke server, profil disegarkan oleh repository. */
+    fun bukaPeti() {
+        if (_state.value.membukaPeti || _state.value.hasilPeti != null) return
+        _state.update { it.copy(membukaPeti = true, galatPeti = null) }
+        viewModelScope.launch {
+            val h = gamifikasi.bukaPeti()
+            _state.update {
+                when (h) {
+                    is HasilBukaPeti.Berhasil -> it.copy(membukaPeti = false, hasilPeti = h.hasil)
+                    is HasilBukaPeti.Gagal -> it.copy(membukaPeti = false, galatPeti = h.galat)
+                }
+            }
+        }
+    }
+
+    fun tutupPeti() = _state.update { it.copy(hasilPeti = null, galatPeti = null) }
 
     fun lanjutTutorial() {
         val sekarang = _state.value.langkahTutorial ?: return

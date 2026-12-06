@@ -2,6 +2,7 @@ package com.pyt.app.domain.repository
 
 import com.pyt.app.domain.model.BagianTutorial
 import com.pyt.app.domain.model.FotoProfil
+import com.pyt.app.domain.model.HasilBukaPeti
 import com.pyt.app.domain.model.HasilBeriMakan
 import com.pyt.app.domain.model.HasilXp
 import com.pyt.app.domain.model.Lencana
@@ -49,6 +50,9 @@ interface GamifikasiRepository {
 
     /** Simpan target untuk dikirim pada [segarkan] berikutnya, tanpa menunggu jaringan (Onboarding). */
     suspend fun aturTargetNanti(xp: Int)
+
+    /** Buka peti target harian hari ini (`POST /profil/peti`). Butuh jaringan; profil disegarkan setelahnya. */
+    suspend fun bukaPeti(): HasilBukaPeti
 
     /** Beri Pyt satu apel (`POST /profil/makan`). [idKlien] sama bila dikirim ulang. Butuh jaringan. */
     suspend fun beriMakan(idKlien: String): HasilBeriMakan

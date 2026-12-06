@@ -25,7 +25,7 @@ import java.time.ZoneId
 
 fun StreakDto.keDomain() = Streak(sekarang, terbaik)
 
-fun TargetHarianDto.keDomain() = TargetHarian(target, xpHariIni, tercapai)
+fun TargetHarianDto.keDomain() = TargetHarian(target, xpHariIni, tercapai, petiDibuka)
 
 fun RincianXpDto.keDomain() = RincianXp(sumber, jumlah)
 

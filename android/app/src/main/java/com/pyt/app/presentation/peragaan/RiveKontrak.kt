@@ -53,6 +53,8 @@ object RiveKontrak {
          */
         const val IKON_API = "ikon api"
         const val IKON_PETIR = "ikon petir"
+        /** Apel (2026-12-07, dari acuan `Game Power Icons`), 200 x 200, animasi `goyang` berulang: bergoyang dan berkilau. */
+        const val IKON_APEL = "ikon apel"
 
         /**
          * Medali lencana (235 x 235, latar transparan, animasi `kedip` berulang: kilatan putih sekilas dan tiga

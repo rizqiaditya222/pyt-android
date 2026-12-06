@@ -2,6 +2,9 @@ package com.pyt.app.fixture
 
 import com.pyt.app.domain.model.BagianTutorial
 import com.pyt.app.domain.model.GalatMakan
+import com.pyt.app.domain.model.GalatPeti
+import com.pyt.app.domain.model.HasilBukaPeti
+import com.pyt.app.domain.model.HasilPeti
 import com.pyt.app.domain.model.HasilBeriMakan
 import com.pyt.app.domain.model.HasilMakan
 import com.pyt.app.domain.model.HasilXp
@@ -69,6 +72,22 @@ class GamifikasiPalsu(profil: Profil? = null) : GamifikasiRepository {
     override suspend fun aturTargetNanti(xp: Int) {
         targetNanti = xp
         targetTertunda.value = xp
+    }
+
+    var galatPeti: GalatPeti? = null
+    var jumlahBukaPeti = 0
+
+    /** Seperti server: +10 poin bila target hari ini tercapai dan peti belum dibuka. */
+    override suspend fun bukaPeti(): HasilBukaPeti {
+        jumlahBukaPeti++
+        galatPeti?.let { return HasilBukaPeti.Gagal(it) }
+        val p = profil.value ?: return HasilBukaPeti.Gagal(GalatPeti.LAINNYA)
+        if (!p.targetHarian.tercapai) return HasilBukaPeti.Gagal(GalatPeti.BELUM_PENUH)
+        val baru = !p.targetHarian.petiDibuka
+        val poin = p.poinApel + if (baru) 10 else 0
+        val n = p.copy(apel = p.apel + poin / 10, poinApel = poin % 10, targetHarian = p.targetHarian.copy(petiDibuka = true))
+        profil.value = n
+        return HasilBukaPeti.Berhasil(HasilPeti(baru, 10, if (baru) poin / 10 else 0, n.apel, n.poinApel))
     }
 
     var galatMakan: GalatMakan? = null

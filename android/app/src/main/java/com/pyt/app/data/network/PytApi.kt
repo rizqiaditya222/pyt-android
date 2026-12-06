@@ -7,6 +7,7 @@ import com.pyt.app.data.network.dto.HasilSesiDto
 import com.pyt.app.data.network.dto.KirimReviewDto
 import com.pyt.app.data.network.dto.KirimTantanganDto
 import com.pyt.app.data.network.dto.FotoProfilDto
+import com.pyt.app.data.network.dto.HasilPetiDto
 import com.pyt.app.data.network.dto.TutorialDilihatDto
 import com.pyt.app.data.network.dto.TutorialDto
 import com.pyt.app.data.network.dto.PeringkatDto
@@ -78,6 +79,9 @@ interface PytApi {
 
     @POST("profil/makan")
     suspend fun beriMakan(@Body body: MakanApelDto): HasilMakanDto
+
+    @POST("profil/peti")
+    suspend fun bukaPeti(): HasilPetiDto
 
     @PUT("profil/target")
     suspend fun aturTarget(@Body body: TargetDto): TargetDto

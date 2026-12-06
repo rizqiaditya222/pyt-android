@@ -131,7 +131,7 @@ fun NavGraph(sesi: SesiViewModel = hiltViewModel(), tampilanVm: TampilanViewMode
                     }
                     composable<Rute.Lencana> { LencanaScreen(kembali = { nav.popBackStack() }) }
                     composable<Rute.Pengaturan> { PengaturanScreen(kembali = { nav.popBackStack() }) }
-                    composable<Rute.BeriMakan> { BeriMakanScreen(kembali = { nav.popBackStack() }) }
+                    composable<Rute.BeriMakan> { BeriMakanScreen(kembali = { nav.popBackStack() }, keLevel = { nav.keTab(Tab.PETA) }) }
 
                     // M12: Tantangan Harian, Kamus, dan sesi soal Review/Tantangan.
                     composable<Rute.Tantangan> {

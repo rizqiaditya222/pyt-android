@@ -214,24 +214,16 @@ fun BarisHariStreak(streak: Int, hariIni: LocalDate, modifier: Modifier = Modifi
 /** Peti target harian: tertutup, lalu `Efek.mulai` membukanya sesaat setelah tampil. */
 @Composable
 fun KartuPeti() {
+    // Bonus tidak lagi otomatis (2026-12-07): peti tetap tertutup dan bergoyang, dibuka dari Beranda.
     val animasi = LocalTampilan.current.animasiPyt
-    var pemicu by remember { mutableIntStateOf(0) }
-    LaunchedEffect(Unit) {
-        delay(JEDA_BUKA_PETI_MS)
-        pemicu = 1
-    }
     Row(
         Modifier.fillMaxWidth().background(PytWarna.fiturLencanaLatar, PytBentuk.r20).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        val cadangan: @Composable () -> Unit = { Image(painterResource(R.drawable.ic_peti_terbuka), null, Modifier.size(72.dp)) }
+        val cadangan: @Composable () -> Unit = { Image(painterResource(R.drawable.ic_peti_tertutup), null, Modifier.size(72.dp)) }
         if (animasi) {
-            RiveArtboard(
-                RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.FX_PETI, Modifier.size(80.dp),
-                pemicu = mapOf(RiveKontrak.ViewModel.TRIGGER_MULAI to pemicu),
-                cadangan = cadangan,
-            )
+            RiveArtboard(RiveKontrak.Berkas.PYT, RiveKontrak.Artboard.FX_PETI, Modifier.size(80.dp), cadangan = cadangan)
         } else {
             cadangan()
         }
@@ -264,5 +256,3 @@ fun KartuLencanaBaru(l: LencanaBaru) {
     }
 }
 
-/** Peti dibuka setelah layar sempat terlihat tertutup. */
-private const val JEDA_BUKA_PETI_MS = 700L

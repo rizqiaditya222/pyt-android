@@ -104,6 +104,7 @@ fun BerandaScreen(
     BerandaIsi(
         state, keLevel, keProfil, keLencana, onBeriMakan = keBeriMakan,
         onLanjutTutorial = vm::lanjutTutorial, onLewatiTutorial = vm::lewatiTutorial,
+        onBukaPeti = vm::bukaPeti, onTutupPeti = vm::tutupPeti,
     ) { f ->
         when (f) {
             FiturBeranda.REVIEW -> keReview()
@@ -125,12 +126,14 @@ fun BerandaIsi(
     onBeriMakan: () -> Unit = {},
     onLanjutTutorial: () -> Unit = {},
     onLewatiTutorial: () -> Unit = {},
+    onBukaPeti: () -> Unit = {},
+    onTutupPeti: () -> Unit = {},
     onFitur: (FiturBeranda) -> Unit = {},
 ) {
     val pencatat = remember { PencatatSorotan() }
     CompositionLocalProvider(LocalPencatatSorotan provides pencatat) {
         Box(Modifier.fillMaxSize()) {
-            IsiBeranda(state, onMain, onProfil, onLencana, onBeriMakan, onFitur)
+            IsiBeranda(state, onMain, onProfil, onLencana, onBeriMakan, onBukaPeti, onTutupPeti, onFitur)
             state.langkahTutorial?.let { i ->
                 val langkah = langkahTutorialBeranda()
                 LapisanSorotan(langkah[i], i + 1, langkah.size, onLanjutTutorial, onLewatiTutorial)
@@ -166,6 +169,8 @@ private fun IsiBeranda(
     onProfil: () -> Unit,
     onLencana: () -> Unit,
     onBeriMakan: () -> Unit,
+    onBukaPeti: () -> Unit,
+    onTutupPeti: () -> Unit,
     onFitur: (FiturBeranda) -> Unit,
 ) {
     var info by remember { mutableStateOf<InfoChip?>(null) }
@@ -186,7 +191,15 @@ private fun IsiBeranda(
         else -> Unit
     }
     if (info == InfoChip.TARGET) {
-        DialogTarget(state, onTutup = { info = null }, onMain = { info = null; state.levelAktif?.let { l -> onMain(l.info.id) } })
+        // Peti harian (2026-12-07): layar penuh seperti streak; bonus diklaim dengan membuka peti.
+        val tutup = { info = null; onTutupPeti() }
+        LayarPeti(
+            state.target ?: TargetHarian(PilihanTarget.BAWAAN.xp, 0, false),
+            membuka = state.membukaPeti, hasil = state.hasilPeti, galat = state.galatPeti,
+            onBuka = onBukaPeti,
+            onMain = { tutup(); state.levelAktif?.let { l -> onMain(l.info.id) } },
+            onTutup = tutup,
+        )
     }
     BoxWithConstraints(Modifier.fillMaxSize().background(latarLangitM11)) {
         // Kepala mengisi sisa tinggi layar agar kartu tidak menggantung di atas ruang kosong
@@ -293,29 +306,6 @@ private fun ChipStatus(
 enum class InfoChip { STREAK, XP, APEL, TARGET }
 
 @Composable
-private fun DialogTarget(state: BerandaUiState, onTutup: () -> Unit, onMain: () -> Unit) {
-    val target = state.target ?: TargetHarian(PilihanTarget.BAWAAN.xp, 0, false)
-    val ikon = if (target.tercapai) R.drawable.ic_peti_terbuka else R.drawable.ic_peti_tertutup
-    val judul = stringResource(R.string.beranda_target_judul, minOf(target.xpHariIni, target.target), target.target)
-    val isi = stringResource(R.string.beranda_target_isi, AturanGamifikasi.BONUS_TARGET)
-    AlertDialog(
-        onDismissRequest = onTutup,
-        containerColor = PytWarna.permukaan,
-        icon = { Image(painterResource(ikon), null, Modifier.size(44.dp)) },
-        title = { Text(judul, style = teks(22.sp, FontWeight.Black), color = PytWarna.teks) },
-        text = { Text(isi, style = teks(15.sp, FontWeight.Bold), color = PytWarna.teksRedup) },
-        confirmButton = {
-            if (state.levelAktif != null) {
-                TextButton(onMain) { Text(stringResource(R.string.beranda_target_main), style = teks(15.sp, FontWeight.Black), color = PytWarna.primer) }
-            }
-        },
-        dismissButton = {
-            TextButton(onTutup) { Text(stringResource(R.string.beranda_tutup), style = teks(15.sp, FontWeight.Black), color = PytWarna.primer) }
-        },
-    )
-}
-
-@Composable
 private fun KartuMisiHarian(target: TargetHarian, onKetuk: () -> Unit) {
     // Bisa diketuk untuk penjelasan cara mengisi (2026-12-06: kartu diam membingungkan pemilik proyek).
     Row(
@@ -325,7 +315,8 @@ private fun KartuMisiHarian(target: TargetHarian, onKetuk: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Image(painterResource(if (target.tercapai) R.drawable.ic_peti_terbuka else R.drawable.ic_peti_tertutup), null, Modifier.size(58.dp))
+        // Peti Rive bergoyang selama belum dibuka (2026-12-07).
+        IkonPeti(terbukaDiam = target.petiDibuka, bukaSekarang = false, modifier = Modifier.size(58.dp), ukuranGambar = 58.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
                 Text(stringResource(R.string.beranda_misi_harian), Modifier.semantics { heading() }, style = teks(17.sp, FontWeight.Black), color = PytWarna.teks)
@@ -342,7 +333,14 @@ private fun KartuMisiHarian(target: TargetHarian, onKetuk: () -> Unit) {
                 }
             }
             Text(
-                stringResource(if (target.tercapai) R.string.beranda_misi_tercapai else R.string.beranda_misi_peti, AturanGamifikasi.BONUS_TARGET),
+                stringResource(
+                    when {
+                        target.petiDibuka -> R.string.beranda_misi_tercapai
+                        target.tercapai -> R.string.beranda_misi_siap
+                        else -> R.string.beranda_misi_peti
+                    },
+                    AturanGamifikasi.BONUS_TARGET,
+                ),
                 style = teks(12.sp), color = PytWarna.teksAbu,
             )
         }

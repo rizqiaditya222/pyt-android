@@ -1,5 +1,8 @@
 package com.pyt.app.data
 
+import com.pyt.app.domain.model.GalatPeti
+import com.pyt.app.domain.model.HasilPeti
+import com.pyt.app.domain.model.HasilBukaPeti
 import android.app.Application
 import com.pyt.app.data.JaringanUji.Companion.PENGGUNA
 import com.pyt.app.data.kirim.HasilPengiriman
@@ -183,6 +186,26 @@ class GamifikasiDataTest {
         // Lihat tutorial lagi (Pengaturan): tampil lagi di perangkat ini.
         u.gamifikasi.ulangiTutorial()
         assertEquals(emptySet<BagianTutorial>(), u.gamifikasi.tutorialDilihat.first())
+    }
+
+    @Test
+    fun bukaPetiMengklaimBonusLaluMenyegarkanProfil() = runBlocking {
+        u.masukSebagai()
+        u.jawab(409, """{"galat":{"kode":"PETI_BELUM_PENUH","pesan":"x"}}""")
+        assertEquals(HasilBukaPeti.Gagal(GalatPeti.BELUM_PENUH), u.gamifikasi.bukaPeti())
+        val gagal = u.server.takeRequest()
+        assertEquals("POST", gagal.method)
+        assertEquals("/profil/peti", gagal.url.encodedPath)
+
+        u.jawab(200, """{"baru":true,"bonus":10,"apelDidapat":1,"poin":35,"apel":3,"poinApel":5,
+            "targetHarian":{"target":20,"xpHariIni":25,"tercapai":true,"petiDibuka":true}}""")
+        u.jawab(200, profilJson.replace("\"tercapai\":false}", "\"tercapai\":true,\"petiDibuka\":true}"))
+        u.jawab(200, lencanaJson)
+        assertEquals(HasilBukaPeti.Berhasil(HasilPeti(true, 10, 1, 3, 5)), u.gamifikasi.bukaPeti())
+        assertTrue(u.gamifikasi.profil.first()!!.targetHarian.petiDibuka)
+
+        u.jawab(503, "")
+        assertEquals(HasilBukaPeti.Gagal(GalatPeti.LAINNYA), u.gamifikasi.bukaPeti())
     }
 
     @Test

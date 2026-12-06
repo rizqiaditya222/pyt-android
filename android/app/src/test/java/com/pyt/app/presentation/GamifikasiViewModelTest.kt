@@ -1,5 +1,7 @@
 package com.pyt.app.presentation
 
+import com.pyt.app.domain.model.HasilPeti
+import com.pyt.app.domain.model.GalatPeti
 import com.pyt.app.presentation.beranda.JUMLAH_LANGKAH_BERANDA
 import com.pyt.app.domain.model.BagianTutorial
 import com.pyt.app.domain.model.Bab
@@ -150,6 +152,32 @@ class GamifikasiViewModelTest {
         val vm = BerandaViewModel(gamifikasi, atur, KatalogPalsu, ProgresMemoriRepository(KatalogPalsu), SusunPeta(), SesiPalsu(), jam)
         advanceUntilIdle()
         assertNull(vm.state.value.langkahTutorial)
+    }
+
+    @Test
+    fun petiDibukaSekaliSetelahTargetTercapai() = runTest(dispatcher) {
+        gamifikasi.profil.value = profil(kamis, target = 20, xp = 15)
+        atur.tandaiOnboardingSelesai()
+        val vm = BerandaViewModel(gamifikasi, atur, KatalogPalsu, ProgresMemoriRepository(KatalogPalsu), SusunPeta(), SesiPalsu(), jam)
+        advanceUntilIdle()
+        vm.bukaPeti()
+        advanceUntilIdle()
+        assertEquals(GalatPeti.BELUM_PENUH, vm.state.value.galatPeti)
+        assertNull(vm.state.value.hasilPeti)
+
+        gamifikasi.profil.value = profil(kamis, target = 20, xp = 30)
+        vm.tutupPeti()
+        vm.bukaPeti()
+        advanceUntilIdle()
+        assertEquals(HasilPeti(baru = true, bonus = 10, apelDidapat = 1, apel = 1, poinApel = 0), vm.state.value.hasilPeti)
+        assertNull(vm.state.value.galatPeti)
+        assertEquals(true, vm.state.value.target?.petiDibuka)
+        // Ketukan kedua saat hasil masih tampil tidak mengirim ulang.
+        vm.bukaPeti()
+        advanceUntilIdle()
+        assertEquals(2, gamifikasi.jumlahBukaPeti)
+        vm.tutupPeti()
+        assertNull(vm.state.value.hasilPeti)
     }
 
     @Test

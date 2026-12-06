@@ -1,5 +1,10 @@
 package com.pyt.app.presentation.beranda
 
+import com.pyt.app.presentation.gamifikasi.ketukBersuara
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -61,7 +66,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.rive.runtime.kotlin.core.Fit
 import com.pyt.app.R
-import com.pyt.app.domain.model.AturanGamifikasi
 import com.pyt.app.domain.model.GalatMakan
 import com.pyt.app.presentation.component.TombolBulat
 import com.pyt.app.presentation.gamifikasi.teks
@@ -79,9 +83,9 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 
 @Composable
-fun BeriMakanScreen(kembali: () -> Unit, vm: BeriMakanViewModel = hiltViewModel()) {
+fun BeriMakanScreen(kembali: () -> Unit, keLevel: () -> Unit = {}, vm: BeriMakanViewModel = hiltViewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
-    BeriMakanIsi(state, kembali, vm::makan)
+    BeriMakanIsi(state, kembali, vm::makan, keLevel)
 }
 
 /** Apel dianggap sampai di mulut bila jaraknya ke mulut kurang dari ini (satuan artboard). */
@@ -99,7 +103,12 @@ private const val UKURAN_APEL = 110f
  * [onMakan] mengembalikan false bila apel tidak bisa diberikan, dan apel kembali ke tempatnya.
  */
 @Composable
-fun BeriMakanIsi(state: BeriMakanUiState, onKembali: () -> Unit, onMakan: () -> Boolean) {
+fun BeriMakanIsi(state: BeriMakanUiState, onKembali: () -> Unit, onMakan: () -> Boolean, onKeLevel: () -> Unit = {}) {
+    // Chip apel membuka layar Apel seperti layar streak (2026-12-07).
+    var layarApel by remember { mutableStateOf(false) }
+    if (layarApel) {
+        LayarApel(state.apel, state.poinApel, onMain = { layarApel = false; onKeLevel() }, onTutup = { layarApel = false })
+    }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val kepadatan = LocalDensity.current
         val lebar = with(kepadatan) { maxWidth.toPx() }
@@ -210,8 +219,8 @@ fun BeriMakanIsi(state: BeriMakanUiState, onKembali: () -> Unit, onMakan: () -> 
             )
         }
 
-        Kepala(state, onKembali)
-        Panduan(state, Modifier.align(Alignment.BottomCenter))
+        Kepala(state, onKembali, onApel = { layarApel = true })
+        PesanSingkat(state, Modifier.align(Alignment.BottomCenter))
         PlusXp(state, Modifier.align(Alignment.Center))
     }
 }
@@ -227,7 +236,7 @@ private fun kembalikan(cakupan: kotlinx.coroutines.CoroutineScope, dari: Offset,
 }
 
 @Composable
-private fun Kepala(state: BeriMakanUiState, onKembali: () -> Unit) {
+private fun Kepala(state: BeriMakanUiState, onKembali: () -> Unit, onApel: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -237,18 +246,24 @@ private fun Kepala(state: BeriMakanUiState, onKembali: () -> Unit) {
             Image(painterResource(R.drawable.ic_kembali), null, Modifier.size(24.dp))
         }
         Spacer(Modifier.weight(1f))
-        Chip(R.drawable.ic_apel, "${state.apel}", PytWarna.jenisOranyeTeks, stringResource(R.string.makan_cd_jumlah_apel, state.apel))
+        Chip(R.drawable.ic_apel, "${state.apel}", PytWarna.jenisOranyeTeks, stringResource(R.string.makan_cd_jumlah_apel, state.apel), onApel)
         Chip(R.drawable.ic_xp, "${state.totalXp}", PytWarna.jenisBiruTeks, stringResource(R.string.makan_cd_xp, state.totalXp))
     }
 }
 
 @Composable
-private fun Chip(@DrawableRes ikon: Int, nilai: String, warna: Color, cd: String) {
+private fun Chip(@DrawableRes ikon: Int, nilai: String, warna: Color, cd: String, onKetuk: (() -> Unit)? = null) {
     Row(
         Modifier.bayanganTebal(PytWarna.balonBayangan, PytBayangan.y4, PytBentuk.pill)
             .background(PytWarna.permukaan, PytBentuk.pill)
+            .clip(PytBentuk.pill)
+            .then(if (onKetuk != null) Modifier.ketukBersuara(onClick = onKetuk) else Modifier)
+            .heightIn(min = 48.dp)
             .padding(horizontal = 12.dp, vertical = 8.dp)
-            .clearAndSetSemantics { contentDescription = cd },
+            .clearAndSetSemantics {
+                contentDescription = cd
+                if (onKetuk != null) { role = Role.Button; onClick { onKetuk(); true } }
+            },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
@@ -257,44 +272,45 @@ private fun Chip(@DrawableRes ikon: Int, nilai: String, warna: Color, cd: String
     }
 }
 
+/**
+ * Pesan singkat di bawah layar, hilang sendiri setelah [DURASI_PESAN_MS] (2026-12-07: panel petunjuk dan progres apel
+ * dihapus atas permintaan pemilik proyek karena terlalu banyak dan sulit dimengerti; galat dan apel habis tetap diberi tahu).
+ */
 @Composable
-private fun Panduan(state: BeriMakanUiState, modifier: Modifier) {
+private fun PesanSingkat(state: BeriMakanUiState, modifier: Modifier) {
     val pesan = when (state.galat) {
         GalatMakan.APEL_KURANG -> stringResource(R.string.makan_galat_kurang)
         GalatMakan.TANPA_KONEKSI -> stringResource(R.string.makan_galat_koneksi)
         GalatMakan.LAINNYA -> stringResource(R.string.makan_galat_lainnya)
-        null -> if (state.apel > 0 || state.sedangMakan || !state.dimuat) {
-            stringResource(R.string.makan_petunjuk, AturanGamifikasi.XP_PER_APEL)
-        } else {
-            stringResource(R.string.makan_habis)
+        null -> if (state.dimuat && state.apel == 0 && !state.sedangMakan) stringResource(R.string.makan_habis) else null
+    }
+    var tampil by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(pesan) {
+        tampil = pesan
+        if (pesan != null) {
+            delay(DURASI_PESAN_MS)
+            tampil = null
         }
     }
-    Column(
-        modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 14.dp)
-            .bayanganTebal(PytWarna.balonBayangan, PytBayangan.y4, PytBentuk.r16)
-            .background(PytWarna.permukaan, PytBentuk.r16)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+    AnimatedVisibility(
+        tampil != null, modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 14.dp),
+        enter = fadeIn() + slideInVertically { it }, exit = fadeOut() + slideOutVertically { it },
     ) {
         Text(
-            pesan, Modifier.fillMaxWidth().semantics { },
+            tampil.orEmpty(),
+            Modifier.fillMaxWidth()
+                .bayanganTebal(PytWarna.balonBayangan, PytBayangan.y4, PytBentuk.r16)
+                .background(PytWarna.permukaan, PytBentuk.r16)
+                .padding(horizontal = 16.dp, vertical = 12.dp)
+                .semantics { liveRegion = LiveRegionMode.Polite },
             style = teks(15.sp, FontWeight.Bold),
             color = if (state.galat != null) PytWarna.galat else PytWarna.teks,
             textAlign = TextAlign.Center,
         )
-        val per = AturanGamifikasi.XP_PER_APEL
-        Text(
-            stringResource(R.string.makan_berikutnya, state.poinApel, per),
-            Modifier.fillMaxWidth(), style = teks(13.sp, FontWeight.Black), color = PytWarna.teksRedup, textAlign = TextAlign.Center,
-        )
-        Box(Modifier.fillMaxWidth().height(10.dp).background(PytWarna.pilihanGaris, PytBentuk.pill)) {
-            Box(
-                Modifier.fillMaxWidth(state.poinApel.coerceIn(0, per) / per.toFloat()).height(10.dp)
-                    .background(PytWarna.segmenAktif, PytBentuk.pill),
-            )
-        }
     }
 }
+
+private const val DURASI_PESAN_MS = 3_000L
 
 @Composable
 private fun PlusXp(state: BeriMakanUiState, modifier: Modifier) {

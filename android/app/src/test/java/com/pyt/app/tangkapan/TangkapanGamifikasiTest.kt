@@ -1,5 +1,9 @@
 package com.pyt.app.tangkapan
 
+import com.pyt.app.domain.model.GalatPeti
+import com.pyt.app.domain.model.HasilPeti
+import com.pyt.app.presentation.beranda.IsiApel
+import com.pyt.app.presentation.beranda.IsiPeti
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -111,6 +115,16 @@ class TangkapanGamifikasiTest {
     @Test fun pencapaianLencanaTerkunci() = tangkap("PencapaianLencanaTerkunci") {
         IsiPencapaian(Pencapaian.Medali(lencanaContoh.lencana[7]), LocalDate.of(2026, 12, 6), "Siap!", {}, {})
     }
+
+    // Peti harian dan layar apel (2026-12-07).
+    @Test fun petiBelumPenuh() = tangkap("PetiBelumPenuh") { IsiPeti(TargetHarian(50, 30, false), false, null, null, {}, {}, {}) }
+    @Test fun petiSiap() = tangkap("PetiSiap") { IsiPeti(TargetHarian(20, 30, true), false, null, null, {}, {}, {}) }
+    @Test fun petiTerbuka() = tangkap("PetiTerbuka") {
+        IsiPeti(TargetHarian(20, 30, true, petiDibuka = true), false, HasilPeti(true, 10, 1, 4, 2), null, {}, {}, {})
+    }
+    @Test fun petiSudahDibuka() = tangkap("PetiSudahDibuka") { IsiPeti(TargetHarian(20, 30, true, petiDibuka = true), false, null, null, {}, {}, {}) }
+    @Test fun petiGagal() = tangkap("PetiGagal") { IsiPeti(TargetHarian(20, 30, true), false, null, GalatPeti.TANPA_KONEKSI, {}, {}, {}) }
+    @Test fun layarApel() = tangkap("LayarApel") { IsiApel(3, 6, {}, {}) }
 
     @Test fun beriMakan() = tangkap("BeriMakan") {
         BeriMakanIsi(BeriMakanUiState(apel = 3, totalXp = 120, poinApel = 6, dimuat = true), {}, { true })

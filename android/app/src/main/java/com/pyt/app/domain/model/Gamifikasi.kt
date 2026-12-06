@@ -9,7 +9,8 @@ import java.time.LocalTime
 /** Streak hari berurutan dengan XP (docs/06 §Gamifikasi M10). */
 data class Streak(val sekarang: Int, val terbaik: Int)
 
-data class TargetHarian(val target: Int, val xpHariIni: Int, val tercapai: Boolean)
+/** [petiDibuka]: bonus peti hari ini sudah diklaim (2026-12-07; bonus tidak lagi otomatis saat target tercapai). */
+data class TargetHarian(val target: Int, val xpHariIni: Int, val tercapai: Boolean, val petiDibuka: Boolean = false)
 
 data class XpHari(val tanggal: LocalDate, val xp: Int)
 
@@ -45,6 +46,16 @@ data class Profil(
 data class HasilMakan(val xpDidapat: Int, val totalXp: Int, val apel: Int, val apelDimakan: Int, val poinApel: Int)
 
 enum class GalatMakan { APEL_KURANG, TANPA_KONEKSI, LAINNYA }
+
+/** `POST /profil/peti`: [bonus] poin masuk, [apelDidapat] apel baru dari bonus itu. [baru] false bila sudah dibuka sebelumnya. */
+data class HasilPeti(val baru: Boolean, val bonus: Int, val apelDidapat: Int, val apel: Int, val poinApel: Int)
+
+enum class GalatPeti { BELUM_PENUH, TANPA_KONEKSI, LAINNYA }
+
+sealed interface HasilBukaPeti {
+    data class Berhasil(val hasil: HasilPeti) : HasilBukaPeti
+    data class Gagal(val galat: GalatPeti) : HasilBukaPeti
+}
 
 sealed interface HasilBeriMakan {
     data class Berhasil(val hasil: HasilMakan) : HasilBeriMakan
@@ -193,7 +204,7 @@ object AturanGamifikasi {
     /** Target harian yang berlaku [hariIni]: profil dari hari lain berarti XP hari ini belum ada. */
     fun targetHariIni(profil: Profil, hariIni: LocalDate): TargetHarian =
         if (profil.diperbarui == hariIni) profil.targetHarian
-        else TargetHarian(profil.targetHarian.target, 0, false)
+        else TargetHarian(profil.targetHarian.target, 0, false, false)
 
     /**
      * Streak yang masih berlaku [hariIni] dari profil yang mungkin lama (luring). Server menghitung streak

@@ -17,6 +17,9 @@ import com.pyt.app.data.network.dto.TutorialDto
 import com.pyt.app.domain.model.BagianTutorial
 import com.pyt.app.domain.model.FotoProfil
 import com.pyt.app.domain.model.GalatMakan
+import com.pyt.app.domain.model.GalatPeti
+import com.pyt.app.domain.model.HasilBukaPeti
+import com.pyt.app.domain.model.HasilPeti
 import com.pyt.app.domain.model.HasilBeriMakan
 import com.pyt.app.domain.model.HasilMakan
 import com.pyt.app.domain.model.HasilXp
@@ -146,6 +149,21 @@ class GamifikasiRepositoryImpl @Inject constructor(
     } catch (e: Exception) {
         Log.w(TAG, "Memberi makan gagal: ${e.javaClass.simpleName}")
         HasilBeriMakan.Gagal(GalatMakan.LAINNYA)
+    }
+
+    override suspend fun bukaPeti(): HasilBukaPeti = try {
+        val h = api.bukaPeti()
+        segarkan()
+        HasilBukaPeti.Berhasil(HasilPeti(h.baru, h.bonus, h.apelDidapat, h.apel, h.poinApel))
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: HttpException) {
+        HasilBukaPeti.Gagal(if (e.code() == 409) GalatPeti.BELUM_PENUH else GalatPeti.LAINNYA)
+    } catch (e: IOException) {
+        HasilBukaPeti.Gagal(GalatPeti.TANPA_KONEKSI)
+    } catch (e: Exception) {
+        Log.w(TAG, "Membuka peti gagal: ${e.javaClass.simpleName}")
+        HasilBukaPeti.Gagal(GalatPeti.LAINNYA)
     }
 
     private fun <T> baca(serializer: kotlinx.serialization.KSerializer<T>, isi: String): T? =
