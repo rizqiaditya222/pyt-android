@@ -13,6 +13,8 @@ import com.pyt.app.data.network.dto.MakanApelDto
 import com.pyt.app.data.network.dto.FotoProfilDto
 import com.pyt.app.data.network.dto.ProfilDto
 import com.pyt.app.data.network.dto.TargetDto
+import com.pyt.app.data.network.dto.TutorialDto
+import com.pyt.app.domain.model.BagianTutorial
 import com.pyt.app.domain.model.FotoProfil
 import com.pyt.app.domain.model.GalatMakan
 import com.pyt.app.domain.model.HasilBeriMakan
@@ -24,6 +26,7 @@ import com.pyt.app.domain.repository.GamifikasiRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -69,6 +72,14 @@ class GamifikasiRepositoryImpl @Inject constructor(
 
     override val fotoTertunda: Flow<FotoProfil?> = pengaturan.fotoTertundaFlow
 
+    override val tutorialDilihat: Flow<Set<BagianTutorial>?> =
+        combine(profil, pengaturan.tutorialTertundaFlow, pengaturan.tutorialUlangFlow) { p, tertunda, ulang ->
+            p?.let { pr ->
+                pr.tutorialDilihat + tertunda.mapNotNull { BagianTutorial.dariKode(it) } -
+                    ulang.mapNotNull { BagianTutorial.dariKode(it) }.toSet()
+            }
+        }
+
     override fun hasilXp(idKlien: String): Flow<HasilXp?> = milikPengguna(KunciCache.hasil(idKlien)).map { c ->
         c?.let { baca(HasilDiterimaDto.serializer(), it.isi)?.keHasilXp() }
     }
@@ -84,11 +95,15 @@ class GamifikasiRepositoryImpl @Inject constructor(
                 api.aturFoto(FotoProfilDto(foto.kode))
                 pengaturan.aturFotoTertunda(null)
             }
+            val tutorialTerkirim = pengaturan.tutorialTertunda()
+            tutorialTerkirim.forEach { api.tandaiTutorial(TutorialDto(it)) }
             val sekarang = System.currentTimeMillis()
             val profilMentah = api.profil().string()
             val lencanaMentah = api.lencana().string()
             cache.simpan(CacheJson(KunciCache.PROFIL, s.penggunaId, profilMentah, sekarang))
             cache.simpan(CacheJson(KunciCache.LENCANA, s.penggunaId, lencanaMentah, sekarang))
+            // Dihapus setelah profil baru tersimpan, agar tur tidak sempat muncul lagi.
+            if (tutorialTerkirim.isNotEmpty()) pengaturan.hapusTutorialTertunda(tutorialTerkirim)
             true
         } catch (e: CancellationException) {
             throw e
@@ -107,6 +122,13 @@ class GamifikasiRepositoryImpl @Inject constructor(
         pengaturan.aturFotoTertunda(foto)
         return segarkan()
     }
+
+    override suspend fun tandaiTutorial(bagian: BagianTutorial): Boolean {
+        pengaturan.tambahTutorialTertunda(bagian.kode)
+        return segarkan()
+    }
+
+    override suspend fun ulangiTutorial() = pengaturan.aturTutorialUlang(BagianTutorial.entries.map { it.kode }.toSet())
 
     override suspend fun aturTargetNanti(xp: Int) = pengaturan.aturTargetTertunda(xp)
 

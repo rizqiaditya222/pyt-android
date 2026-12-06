@@ -1,5 +1,8 @@
 package com.pyt.app.presentation
 
+import com.pyt.app.presentation.puzzle.JUMLAH_LANGKAH_PUZZLE
+import com.pyt.app.fixture.GamifikasiPalsu
+import com.pyt.app.domain.model.BagianTutorial
 import androidx.lifecycle.SavedStateHandle
 import com.pyt.app.fixture.ProgresMemoriRepository
 import com.pyt.app.domain.model.Bab
@@ -61,6 +64,7 @@ class PuzzleViewModelTest {
     }
 
     private lateinit var progres: ProgresMemoriRepository
+    private val gamifikasi = GamifikasiPalsu()
 
     @Before
     fun siapkan() {
@@ -74,10 +78,33 @@ class PuzzleViewModelTest {
     private fun TestScope.buat(levelId: String): PuzzleViewModel {
         val vm = PuzzleViewModel(
             SavedStateHandle(mapOf(Rute.ARG_LEVEL to levelId, Rute.ARG_SOAL to 0)),
-            LevelPalsu, progres, CariJejak(), SusunLangkahPeragaan(), PilihUmpanBalik(),
+            LevelPalsu, progres, CariJejak(), SusunLangkahPeragaan(), PilihUmpanBalik(), gamifikasi,
         )
         runCurrent()
         return vm
+    }
+
+    @Test
+    fun turMisiTampilSekaliSebelumMenyusun() = runTest(dispatcher) {
+        progres.mulaiLevel("L01")
+        gamifikasi.tutorialDilihat.value = setOf(BagianTutorial.BERANDA)
+        val vm = buat("L01")
+        advanceUntilIdle()
+        assertEquals(0, vm.state.value.langkahTutorial)
+        repeat(JUMLAH_LANGKAH_PUZZLE) { vm.lanjutTutorial() }
+        advanceUntilIdle()
+        assertNull(vm.state.value.langkahTutorial)
+        assertEquals(listOf(BagianTutorial.PUZZLE), gamifikasi.tutorialDitandai)
+        // Sudah ditandai: puzzle berikutnya tanpa tur.
+        assertNull(buat("L01").state.value.langkahTutorial)
+    }
+
+    @Test
+    fun turMisiTidakTampilBilaSudahDilihat() = runTest(dispatcher) {
+        progres.mulaiLevel("L01")
+        val vm = buat("L01")
+        advanceUntilIdle()
+        assertNull(vm.state.value.langkahTutorial)
     }
 
     @Test

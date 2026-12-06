@@ -1,5 +1,7 @@
 package com.pyt.app.presentation
 
+import com.pyt.app.presentation.beranda.JUMLAH_LANGKAH_BERANDA
+import com.pyt.app.domain.model.BagianTutorial
 import com.pyt.app.domain.model.Bab
 import com.pyt.app.domain.model.InfoLevel
 import com.pyt.app.domain.model.Pengaturan
@@ -101,6 +103,53 @@ class GamifikasiViewModelTest {
         assertEquals(TargetHarian(20, 0, false), vm.state.value.target)
         assertEquals("streak putus: kemarin tanpa XP", 0, vm.state.value.streak)
         assertFalse(vm.state.value.perluOnboarding)
+    }
+
+    @Test
+    fun turBerandaHanyaUntukAkunYangBelumMelihat() = runTest(dispatcher) {
+        gamifikasi.profil.value = profil(kamis)
+        atur.tandaiOnboardingSelesai()
+        gamifikasi.tutorialDilihat.value = null
+        val vm = BerandaViewModel(gamifikasi, atur, KatalogPalsu, ProgresMemoriRepository(KatalogPalsu), SusunPeta(), SesiPalsu(), jam)
+        advanceUntilIdle()
+        assertNull("profil belum termuat: tur ditunda", vm.state.value.langkahTutorial)
+
+        gamifikasi.tutorialDilihat.value = setOf(BagianTutorial.PUZZLE)
+        advanceUntilIdle()
+        assertEquals(0, vm.state.value.langkahTutorial)
+        repeat(JUMLAH_LANGKAH_BERANDA - 1) { vm.lanjutTutorial() }
+        assertEquals(JUMLAH_LANGKAH_BERANDA - 1, vm.state.value.langkahTutorial)
+        assertTrue(gamifikasi.tutorialDitandai.isEmpty())
+        vm.lanjutTutorial()
+        advanceUntilIdle()
+        assertNull(vm.state.value.langkahTutorial)
+        assertEquals(listOf(BagianTutorial.BERANDA), gamifikasi.tutorialDitandai)
+    }
+
+    @Test
+    fun turBerandaMenungguOnboardingDanBisaDilewati() = runTest(dispatcher) {
+        gamifikasi.profil.value = profil(kamis)
+        gamifikasi.tutorialDilihat.value = emptySet()
+        val vm = BerandaViewModel(gamifikasi, atur, KatalogPalsu, ProgresMemoriRepository(KatalogPalsu), SusunPeta(), SesiPalsu(), jam)
+        advanceUntilIdle()
+        assertTrue(vm.state.value.perluOnboarding)
+        assertNull("tidak bersamaan dengan Onboarding", vm.state.value.langkahTutorial)
+        atur.tandaiOnboardingSelesai()
+        advanceUntilIdle()
+        assertEquals(0, vm.state.value.langkahTutorial)
+        vm.lewatiTutorial()
+        advanceUntilIdle()
+        assertNull(vm.state.value.langkahTutorial)
+        assertEquals(listOf(BagianTutorial.BERANDA), gamifikasi.tutorialDitandai)
+    }
+
+    @Test
+    fun turBerandaTidakTampilBilaSudahDilihat() = runTest(dispatcher) {
+        gamifikasi.profil.value = profil(kamis)
+        atur.tandaiOnboardingSelesai()
+        val vm = BerandaViewModel(gamifikasi, atur, KatalogPalsu, ProgresMemoriRepository(KatalogPalsu), SusunPeta(), SesiPalsu(), jam)
+        advanceUntilIdle()
+        assertNull(vm.state.value.langkahTutorial)
     }
 
     @Test

@@ -3,6 +3,7 @@ package com.pyt.app.data
 import android.app.Application
 import com.pyt.app.data.JaringanUji.Companion.PENGGUNA
 import com.pyt.app.data.kirim.HasilPengiriman
+import com.pyt.app.domain.model.BagianTutorial
 import com.pyt.app.domain.model.FotoProfil
 import com.pyt.app.domain.model.Hasil
 import com.pyt.app.domain.model.LencanaBaru
@@ -138,6 +139,50 @@ class GamifikasiDataTest {
         assertEquals("""{"fotoProfil":"mira"}""", req.body!!.utf8())
         assertNull(u.gamifikasi.fotoTertunda.first())
         assertEquals(FotoProfil.MIRA, u.gamifikasi.profil.first()!!.fotoProfil)
+    }
+
+    @Test
+    fun tutorialDitandaiPerAkunDanDikirimUlangSaatLuring() = runBlocking {
+        u.masukSebagai()
+        assertNull("profil belum termuat", u.gamifikasi.tutorialDilihat.first())
+        // Server lama tanpa tutorialDilihat: dianggap semua sudah dilihat.
+        u.jawab(200, profilJson)
+        u.jawab(200, lencanaJson)
+        u.gamifikasi.segarkan()
+        u.server.takeRequest(); u.server.takeRequest()
+        assertEquals(BagianTutorial.entries.toSet(), u.gamifikasi.tutorialDilihat.first())
+
+        u.jawab(200, profilJson.replace("\"fieldBaru\":true", "\"tutorialDilihat\":[]"))
+        u.jawab(200, lencanaJson)
+        u.gamifikasi.segarkan()
+        u.server.takeRequest(); u.server.takeRequest()
+        assertEquals(emptySet<BagianTutorial>(), u.gamifikasi.tutorialDilihat.first())
+
+        // Gagal terkirim: tetap berlaku di perangkat ini.
+        u.jawab(503, "")
+        assertFalse(u.gamifikasi.tandaiTutorial(BagianTutorial.BERANDA))
+        assertEquals("/profil/tutorial", u.server.takeRequest().url.encodedPath)
+        assertEquals(setOf(BagianTutorial.BERANDA), u.gamifikasi.tutorialDilihat.first())
+
+        u.jawab(200, """{"tutorialDilihat":["beranda"]}""")
+        u.jawab(200, profilJson.replace("\"fieldBaru\":true", "\"tutorialDilihat\":[\"beranda\"]"))
+        u.jawab(200, lencanaJson)
+        assertTrue(u.gamifikasi.segarkan())
+        val req = u.server.takeRequest()
+        assertEquals("PUT", req.method)
+        assertEquals("""{"bagian":"beranda"}""", req.body!!.utf8())
+        assertEquals(setOf(BagianTutorial.BERANDA), u.gamifikasi.tutorialDilihat.first())
+        u.server.takeRequest(); u.server.takeRequest()
+
+        // Sudah terkirim: segarkan berikutnya langsung ke /profil.
+        u.jawab(200, profilJson.replace("\"fieldBaru\":true", "\"tutorialDilihat\":[\"beranda\"]"))
+        u.jawab(200, lencanaJson)
+        u.gamifikasi.segarkan()
+        assertEquals("/profil", u.server.takeRequest().url.encodedPath)
+
+        // Lihat tutorial lagi (Pengaturan): tampil lagi di perangkat ini.
+        u.gamifikasi.ulangiTutorial()
+        assertEquals(emptySet<BagianTutorial>(), u.gamifikasi.tutorialDilihat.first())
     }
 
     @Test

@@ -1,5 +1,6 @@
 package com.pyt.app.domain.repository
 
+import com.pyt.app.domain.model.BagianTutorial
 import com.pyt.app.domain.model.FotoProfil
 import com.pyt.app.domain.model.HasilBeriMakan
 import com.pyt.app.domain.model.HasilXp
@@ -33,6 +34,18 @@ interface GamifikasiRepository {
 
     /** Ubah foto profil di server (`PUT /profil/foto`). False bila gagal; dicoba lagi saat [segarkan] berikutnya. */
     suspend fun aturFoto(foto: FotoProfil): Boolean
+
+    /**
+     * Tur tutorial yang sudah dilihat akun ini: dari server, ditambah yang ditutup tetapi belum terkirim,
+     * dikurangi yang diminta tampil lagi. Null selama profil belum pernah termuat (tur ditunda).
+     */
+    val tutorialDilihat: Flow<Set<BagianTutorial>?>
+
+    /** Tandai tur selesai atau dilewati (`PUT /profil/tutorial`). Langsung berlaku; dikirim ulang saat [segarkan]. */
+    suspend fun tandaiTutorial(bagian: BagianTutorial): Boolean
+
+    /** Tampilkan semua tur lagi di perangkat ini (Pengaturan). Server tidak diubah. */
+    suspend fun ulangiTutorial()
 
     /** Simpan target untuk dikirim pada [segarkan] berikutnya, tanpa menunggu jaringan (Onboarding). */
     suspend fun aturTargetNanti(xp: Int)

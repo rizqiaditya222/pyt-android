@@ -1,5 +1,6 @@
 package com.pyt.app.fixture
 
+import com.pyt.app.domain.model.BagianTutorial
 import com.pyt.app.domain.model.GalatMakan
 import com.pyt.app.domain.model.HasilBeriMakan
 import com.pyt.app.domain.model.HasilMakan
@@ -47,6 +48,22 @@ class GamifikasiPalsu(profil: Profil? = null) : GamifikasiRepository {
         if (berhasil) profil.update { it?.copy(fotoProfil = foto) }
         fotoTertunda.value = if (berhasil) null else foto
         return berhasil
+    }
+
+    /** Null = profil belum termuat. Bawaan: semua tur sudah dilihat, agar test lama tidak melihat tur. */
+    override val tutorialDilihat = MutableStateFlow<Set<BagianTutorial>?>(BagianTutorial.entries.toSet())
+    val tutorialDitandai = mutableListOf<BagianTutorial>()
+    var jumlahUlangiTutorial = 0
+
+    override suspend fun tandaiTutorial(bagian: BagianTutorial): Boolean {
+        tutorialDitandai += bagian
+        tutorialDilihat.update { (it ?: emptySet()) + bagian }
+        return berhasil
+    }
+
+    override suspend fun ulangiTutorial() {
+        jumlahUlangiTutorial++
+        tutorialDilihat.value = emptySet()
     }
 
     override suspend fun aturTargetNanti(xp: Int) {

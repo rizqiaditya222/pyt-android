@@ -1,5 +1,11 @@
 package com.pyt.app.presentation.puzzle
 
+import com.pyt.app.presentation.component.LangkahSorotan
+import com.pyt.app.presentation.component.LapisanSorotan
+import com.pyt.app.presentation.component.LocalPencatatSorotan
+import com.pyt.app.presentation.component.PencatatSorotan
+import com.pyt.app.presentation.component.targetSorotan
+import androidx.compose.runtime.CompositionLocalProvider
 import com.pyt.app.presentation.gamifikasi.ketukBersuara
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -151,17 +157,49 @@ fun PuzzleScreen(keNavigasi: (NavigasiPuzzle) -> Unit, vm: PuzzleViewModel = hil
         state.navigasi?.let { keNavigasi(it); vm.navigasiSelesai() }
     }
     BackHandler(enabled = state.petunjukTampil) { vm.tutupPetunjuk() }
+    BackHandler(enabled = state.langkahTutorial != null) { vm.lewatiTutorial() }
     GetarSaatSalah(state.umpanBalik != null && !state.benar)
     SuaraSaat(state.umpanBalik != null && state.benar, Efek.BENAR)
     GetarRinganSaat(state.umpanBalik != null && state.benar)
     SuaraSaat(state.umpanBalik != null && !state.benar, Efek.SALAH)
     val aksi = remember(vm) { vm.sebagaiAksi() }
-    PuzzleIsi(state, aksi)
+    PuzzleIsi(state, aksi, onLanjutTutorial = vm::lanjutTutorial, onLewatiTutorial = vm::lewatiTutorial)
 }
+
+/** Kunci target tur misi (2026-12-06). */
+private object TargetPuzzle {
+    const val MISI = "misi"
+    const val PAPAN = "papan"
+    const val JALANKAN = "jalankan"
+    const val BILAH = "bilah"
+}
+
+/** Langkah tur misi, urut. Jumlahnya harus sama dengan [JUMLAH_LANGKAH_PUZZLE]. Teks perlu ditinjau pemilik. */
+@Composable
+private fun langkahTutorialPuzzle(): List<LangkahSorotan> = listOf(
+    LangkahSorotan(TargetPuzzle.MISI, stringResource(R.string.tutorial_puzzle_misi)),
+    LangkahSorotan(TargetPuzzle.PAPAN, stringResource(R.string.tutorial_puzzle_blok)),
+    LangkahSorotan(TargetPuzzle.JALANKAN, stringResource(R.string.tutorial_puzzle_jalankan)),
+    LangkahSorotan(TargetPuzzle.BILAH, stringResource(R.string.tutorial_puzzle_petunjuk)),
+).also { check(it.size == JUMLAH_LANGKAH_PUZZLE) }
 
 /** Main, Peragaan, Benar, Salah, Galat, Petunjuk (.dc.html) dalam satu layar. */
 @Composable
-fun PuzzleIsi(state: PuzzleUiState, aksi: AksiPuzzle) {
+fun PuzzleIsi(state: PuzzleUiState, aksi: AksiPuzzle, onLanjutTutorial: () -> Unit = {}, onLewatiTutorial: () -> Unit = {}) {
+    val pencatat = remember { PencatatSorotan() }
+    CompositionLocalProvider(LocalPencatatSorotan provides pencatat) {
+        Box(Modifier.fillMaxSize()) {
+            IsiPuzzle(state, aksi)
+            state.langkahTutorial?.let { i ->
+                val langkah = langkahTutorialPuzzle()
+                LapisanSorotan(langkah[i], i + 1, langkah.size, onLanjutTutorial, onLewatiTutorial)
+            }
+        }
+    }
+}
+
+@Composable
+private fun IsiPuzzle(state: PuzzleUiState, aksi: AksiPuzzle) {
     val seret = remember { KeadaanSeret() }
     Box(
         Modifier.fillMaxSize().background(PytWarna.latarLangit).onGloballyPositioned { seret.akar = it },
@@ -191,7 +229,7 @@ fun PuzzleIsi(state: PuzzleUiState, aksi: AksiPuzzle) {
                 ),
                 onTutup = aksi::tutup,
                 onPetunjuk = if (menyusun) aksi::bukaPetunjuk else null,
-                modifier = Modifier.statusBarsPadding().padding(top = 6.dp),
+                modifier = Modifier.statusBarsPadding().padding(top = 6.dp).targetSorotan(TargetPuzzle.BILAH),
             )
         } else BilahAtasLevel(
             progres = if (state.progres > 0f) maxOf(state.progres, 0.04f) else 0f,
@@ -201,7 +239,7 @@ fun PuzzleIsi(state: PuzzleUiState, aksi: AksiPuzzle) {
             ),
             onTutup = aksi::tutup,
             onPetunjuk = if (menyusun) aksi::bukaPetunjuk else null,
-            modifier = Modifier.statusBarsPadding().padding(top = 6.dp),
+            modifier = Modifier.statusBarsPadding().padding(top = 6.dp).targetSorotan(TargetPuzzle.BILAH),
             warnaProgres = if (state.benar) PytWarna.sukses else PytWarna.primer,
         )
         if (menyusun) {
@@ -283,15 +321,15 @@ private fun AreaSusun(state: PuzzleUiState, aksi: AksiPuzzle, seret: KeadaanSere
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (state.teksMisi.isNotEmpty()) KartuTujuanMisi(state.teksMisi)
+            if (state.teksMisi.isNotEmpty()) Box(Modifier.targetSorotan(TargetPuzzle.MISI)) { KartuTujuanMisi(state.teksMisi) }
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(stringResource(R.string.puzzle_judul), style = PytTeks.label.copy(fontSize = 18.sp, fontWeight = FontWeight.Black), color = PytWarna.teks)
                 Text(state.instruksi, style = PytTeks.label.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold), color = PytWarna.teksSekunder)
             }
-            if (papan != null) PapanSusunBlok(papan, aksi, seret, kodeAwal = state.kodeAwal)
+            if (papan != null) Box(Modifier.targetSorotan(TargetPuzzle.PAPAN)) { PapanSusunBlok(papan, aksi, seret, kodeAwal = state.kodeAwal) }
         }
         TombolTebal(
-            stringResource(R.string.puzzle_jalankan), aksi::jalankan, Modifier.fillMaxWidth(),
+            stringResource(R.string.puzzle_jalankan), aksi::jalankan, Modifier.fillMaxWidth().targetSorotan(TargetPuzzle.JALANKAN),
             aktif = papan?.lengkap == true && state.mode == ModePuzzle.MENYUSUN,
             awal = { IkonGaris(PytIkon.jalankan, null, PytWarna.permukaan); Spacer(Modifier.width(10.dp)) },
         )

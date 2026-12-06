@@ -35,6 +35,7 @@ Lanjutan penomoran K di CATATAN. Isi sebelum milestone yang terdampak.
 | **K22** | Precompute L12 (257.040 susunan sah) terlalu besar untuk berkas jejak | **Diputuskan 2026-12-04:** susunan yang memakai blok `sintaksSalah` (`if tinggi = 2:`) dinilai lokal sebagai SyntaxError seperti indentasi, sisanya di-precompute. Berkas jejak tetap satu JSONB per level, dikirim dan dibundel dengan gzip | M9 |
 | **K23** | Peringkat mingguan butuh banyak pengguna, sementara uji tertutup kecil | Jadikan opsional (M13). Tampilkan hanya bila liga berisi ≥ 5 pengguna | M13 |
 | **K24** | Onboarding target harian ditampilkan kapan | **Diputuskan 2026-12-04:** setelah Cerita 6, sebelum Pembuka L01 pertama kali | M11 |
+| **K28** | Tutorial awal untuk pengguna baru | **Diputuskan 2026-12-06:** tur sorotan (layar diredupkan, satu bagian disorot, Pyt menjelaskan lewat balon, Lanjut/Lewati). Dua tur: Beranda (6 langkah, saat Beranda pertama tampil setelah Onboarding) dan misi (4 langkah, di puzzle pertama). Penanda per akun di server (`pengguna.tutorial_dilihat`); akun yang sudah ada dianggap sudah melihat. Pengaturan punya "Lihat tutorial lagi" (hanya perangkat itu) | Fase 2 |
 
 ---
 

@@ -20,6 +20,7 @@ Express.js + PostgreSQL. REST, JSON, HTTPS. Endpoint yang butuh autentikasi memb
 | GET | `/profil` | Total XP, streak, target harian, level selesai, akurasi, XP 7 hari, penguasaan per bab (M10) | ya |
 | PUT | `/profil/target` | Ubah target harian (10, 20, 30, atau 50 poin) | ya |
 | PUT | `/profil/foto` | Ubah foto profil: `{"fotoProfil": "pyt" \| "khai" \| "mira" \| "rin" \| null}`. Sejak 2026-12-06 | ya |
+| PUT | `/profil/tutorial` | Tandai tur tutorial sudah dilihat: `{"bagian": "beranda" \| "puzzle"}`, menjawab `{"tutorialDilihat": [...]}`. Idempoten. Sejak 2026-12-06 (K28) | ya |
 | POST | `/profil/makan` | Beri Pyt apel: `{"idKlien", "jumlah"?}` (1–10, bawaan 1), tiap apel +10 XP. Sejak 2026-12-05 | ya |
 | GET | `/lencana` | Semua lencana P1 dengan status terbuka dan progresnya | ya |
 
@@ -139,6 +140,7 @@ Respons `POST /level/:id/hasil`:
 | `TOKEN_KEDALUWARSA` | 401 | token akses habis. Aplikasi memanggil `/auth/refresh` |
 | `APEL_KURANG` | 409 | `POST /profil/makan` dengan apel yang tidak cukup |
 | `FOTO_TIDAK_VALID` | 400 | `PUT /profil/foto` dengan nilai selain pyt, khai, mira, rin, atau null |
+| `TUTORIAL_TIDAK_VALID` | 400 | `PUT /profil/tutorial` dengan bagian selain beranda atau puzzle |
 | `TARGET_TIDAK_VALID` | 400 | `PUT /profil/target` dengan nilai selain 10, 20, 30, 50 |
 | `LEVEL_TERKUNCI` | 403 | hasil untuk level yang belum terbuka |
 | `LEVEL_TIDAK_ADA` | 404 | level tidak dikenal atau datanya belum diimpor |
@@ -218,3 +220,5 @@ Poin yang dicatat di `xp_log` (latihan, misi, combo, Review, Tantangan, bonus ta
 ### Foto profil (2026-12-06)
 
 Kolom `pengguna.foto_profil` (migrasi 007, CHECK pyt/khai/mira/rin, NULL = lingkaran inisial). `GET /profil` memuat `fotoProfil`, dan setiap peserta `GET /peringkat` memuat `fotoProfil`. `PUT /profil/foto` menjawab `{"fotoProfil"}`. Aplikasi menyimpan pilihan yang belum terkirim (DataStore `foto_tertunda`) dan mengirimnya lagi saat `segarkan` berikutnya, sama seperti target harian.
+
+Kolom `pengguna.tutorial_dilihat` (migrasi 010, `text[]`, bawaan kosong; akun yang sudah ada diisi `{beranda,puzzle}`). `GET /profil` memuat `tutorialDilihat`. Aplikasi menganggap profil tanpa field ini (server lama) sudah melihat semua tur. Tur yang ditutup saat luring disimpan di DataStore `tutorial_tertunda`, berlaku langsung, dan dikirim saat `segarkan`. "Lihat tutorial lagi" di Pengaturan hanya mengisi `tutorial_ulang` di perangkat itu; server tidak diubah.

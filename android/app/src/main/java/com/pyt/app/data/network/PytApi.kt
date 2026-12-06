@@ -7,6 +7,8 @@ import com.pyt.app.data.network.dto.HasilSesiDto
 import com.pyt.app.data.network.dto.KirimReviewDto
 import com.pyt.app.data.network.dto.KirimTantanganDto
 import com.pyt.app.data.network.dto.FotoProfilDto
+import com.pyt.app.data.network.dto.TutorialDilihatDto
+import com.pyt.app.data.network.dto.TutorialDto
 import com.pyt.app.data.network.dto.PeringkatDto
 import com.pyt.app.data.network.dto.ReviewDto
 import com.pyt.app.data.network.dto.TantanganDto
@@ -82,6 +84,9 @@ interface PytApi {
 
     @PUT("profil/foto")
     suspend fun aturFoto(@Body body: FotoProfilDto): FotoProfilDto
+
+    @PUT("profil/tutorial")
+    suspend fun tandaiTutorial(@Body body: TutorialDto): TutorialDilihatDto
 
     @GET("review")
     suspend fun review(@Query("bab") bab: Int?, @Query("konsep") konsep: String?): ReviewDto

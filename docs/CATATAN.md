@@ -880,3 +880,12 @@ Bagian B dari rencana peragaan dan varian soal. Format di docs/05 §Varian soal,
 - Uji perangkat varian (data `e5f7d6e` sudah di-deploy): Tantangan Harian menampilkan varian (L05-S1 varian 3, `"Selamat pagi, " + "Rin"`). Dibuka ulang pada hari yang sama, variannya tetap sama dan urutan pilihannya diacak ulang. Peragaan memakai jejak varian itu (balon `Selamat pagi, Rin`). Mengulang L01 yang sudah selesai menampilkan varian (`print("Cicit")`). Tantangan dan level tidak diselesaikan, jadi kiriman varian ke server produksi belum teruji di perangkat (sudah teruji di test backend).
 - Backend `3383e7c`: test Review dan seed menyesuaikan diri karena semua level kini bervarian. Empat suite data (97 test) lulus, dijalankan berurutan dengan `--testTimeout=600000` karena koneksi lambat.
 
+## 2026-12-06: tutorial awal (K28)
+
+- Permintaan pemilik proyek: tur untuk pengguna baru. Bentuk dan penanda dipilih pemilik: sorotan + Pyt, penanda per akun di server.
+- **Tidak ada desain di `design/screens`.** Tampilan dibuat dari komponen yang ada: tirai #10233A 70 % (`tiraiSorotan`), lubang dengan garis kuning, kepala Pyt bulat, balon putih, `TombolTebal`. Panel Pyt diletakkan di sisi layar yang berseberangan dengan target. Bilah navigasi bawah tidak ikut diredupkan (tur ada di dalam layar Beranda); bila pemain pindah tab, tur berlanjut saat kembali.
+- **Teks Pyt (`tutorial_*` di strings.xml) ditulis Claude dan perlu ditinjau pemilik proyek.** Angka (10 poin per apel, 10 XP per apel, bonus peti) diambil dari `AturanGamifikasi`.
+- Tur misi memakai 4 langkah (rencana: 5); "blok tersedia" dan "papan" digabung karena keduanya satu area di layar. Langkah petunjuk menyorot bilah atas (tombol lampu ada di sana).
+- Akun baru melihat tur Beranda setelah keluar dari L01 (alur Cerita → target → L01 tidak berubah), dan tur misi di puzzle pertama yang dibuka (L01-S7).
+- Bug yang ditemukan test: tur Beranda bisa mulai sebelum pengaturan termuat (nilai bawaan `perluOnboarding` false), sehingga tampil bersamaan dengan Onboarding. Syarat kini dibaca langsung dari `PengaturanRepository`.
+

@@ -105,6 +105,8 @@ object PytWarna {
     val ringkasanBayangan = Color(0xFFB9D7EC)
     /** Lapisan gelap di belakang lembar petunjuk (#10233A 50%). */
     val tirai = Color(0x8010233A)
+    /** Lapisan gelap tutorial sorotan (#10233A 70%); bagian yang dijelaskan dibiarkan terang. */
+    val tiraiSorotan = Color(0xB310233A)
     /** Latar panggung saat petunjuk terbuka (tanpa Pyt). */
     val langitRedup = Color(0xFFC9E8FA)
     /** Bayangan lembut kartu mengambang (rgba 31,79,138). */

@@ -487,4 +487,21 @@
     <string name="peringkat_cd_baris">Peringkat %1$d, %2$s, %3$d poin</string>
     <string name="peringkat_sedikit">Ajak teman belajar bersama Pyt supaya papan ini makin ramai.</string>
     <string name="peringkat_gagal">Peringkat belum bisa dimuat. Periksa internetmu.</string>
+
+    <!-- Tutorial sorotan (2026-12-06). Teks Pyt ditulis Claude, perlu ditinjau pemilik proyek. -->
+    <string name="tutorial_lanjut">Lanjut (%1$d/%2$d)</string>
+    <string name="tutorial_selesai">Siap!</string>
+    <string name="tutorial_lewati">Lewati</string>
+    <string name="tutorial_beranda_sapa">Ini sarang kita! Aku tunjukkan isinya sebentar, ya.</string>
+    <string name="tutorial_beranda_misi">Setiap jawaban benar memberi poin. Penuhi target harianmu, lalu peti terbuka dan kamu dapat +%1$d poin bonus.</string>
+    <string name="tutorial_beranda_apel">Setiap %1$d poin jadi 1 apel. Ketuk apel untuk memberiku makan. Setiap apel yang kumakan menambah %2$d XP.</string>
+    <string name="tutorial_beranda_streak">Ini api semangat. Belajar setiap hari agar apinya terus menyala!</string>
+    <string name="tutorial_beranda_level">Petualangan berikutnya ada di sini. Ketuk Main untuk lanjut belajar.</string>
+    <string name="tutorial_beranda_fitur">Review mengulang soal yang pernah salah, Tantangan Harian berganti setiap hari, Kamus menyimpan konsep yang sudah dipelajari, dan Lencana mencatat prestasimu.</string>
+    <string name="tutorial_puzzle_misi">Ini misimu. Susun kode yang membuat hal ini terjadi.</string>
+    <string name="tutorial_puzzle_blok">Ketuk atau seret blok ke papan. Hati-hati, ada blok pengecoh yang tidak perlu dipakai!</string>
+    <string name="tutorial_puzzle_jalankan">Kalau susunanmu sudah siap, ketuk Jalankan. Aku akan memperagakan kodemu baris demi baris.</string>
+    <string name="tutorial_puzzle_petunjuk">Buntu? Ketuk lampu di pojok kanan atas untuk petunjuk sedikit demi sedikit.</string>
+    <string name="atur_tutorial">Lihat tutorial lagi</string>
+    <string name="atur_tutorial_diulang">Tur tampil lagi saat kamu membuka Beranda dan misi berikutnya.</string>
 </resources>

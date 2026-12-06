@@ -8,6 +8,7 @@ import com.pyt.app.data.network.dto.RincianXpDto
 import com.pyt.app.data.network.dto.StreakDto
 import com.pyt.app.data.network.dto.TargetHarianDto
 import com.pyt.app.data.network.dto.XpHariDto
+import com.pyt.app.domain.model.BagianTutorial
 import com.pyt.app.domain.model.FotoProfil
 import com.pyt.app.domain.model.Lencana
 import com.pyt.app.domain.model.LencanaBaru
@@ -53,4 +54,5 @@ fun ProfilDto.keDomain(diperbarui: LocalDate) = Profil(
     apelDimakan = apelDimakan,
     poinApel = poinApel,
     fotoProfil = FotoProfil.dariKode(fotoProfil),
+    tutorialDilihat = tutorialDilihat?.mapNotNull { BagianTutorial.dariKode(it) }?.toSet() ?: BagianTutorial.entries.toSet(),
 )

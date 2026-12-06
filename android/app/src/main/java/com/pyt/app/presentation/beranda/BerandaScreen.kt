@@ -1,5 +1,11 @@
 package com.pyt.app.presentation.beranda
 
+import com.pyt.app.presentation.component.LangkahSorotan
+import com.pyt.app.presentation.component.LapisanSorotan
+import com.pyt.app.presentation.component.LocalPencatatSorotan
+import com.pyt.app.presentation.component.PencatatSorotan
+import com.pyt.app.presentation.component.targetSorotan
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.text.style.TextOverflow
 import com.pyt.app.presentation.gamifikasi.ketukBersuara
 import androidx.annotation.DrawableRes
@@ -95,7 +101,10 @@ fun BerandaScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.segarkan() }
     LaunchedEffect(state.perluOnboarding) { if (state.perluOnboarding) keOnboarding() }
-    BerandaIsi(state, keLevel, keProfil, keLencana, onBeriMakan = keBeriMakan) { f ->
+    BerandaIsi(
+        state, keLevel, keProfil, keLencana, onBeriMakan = keBeriMakan,
+        onLanjutTutorial = vm::lanjutTutorial, onLewatiTutorial = vm::lewatiTutorial,
+    ) { f ->
         when (f) {
             FiturBeranda.REVIEW -> keReview()
             FiturBeranda.TANTANGAN -> keTantangan()
@@ -114,7 +123,50 @@ fun BerandaIsi(
     onProfil: () -> Unit,
     onLencana: () -> Unit,
     onBeriMakan: () -> Unit = {},
+    onLanjutTutorial: () -> Unit = {},
+    onLewatiTutorial: () -> Unit = {},
     onFitur: (FiturBeranda) -> Unit = {},
+) {
+    val pencatat = remember { PencatatSorotan() }
+    CompositionLocalProvider(LocalPencatatSorotan provides pencatat) {
+        Box(Modifier.fillMaxSize()) {
+            IsiBeranda(state, onMain, onProfil, onLencana, onBeriMakan, onFitur)
+            state.langkahTutorial?.let { i ->
+                val langkah = langkahTutorialBeranda()
+                LapisanSorotan(langkah[i], i + 1, langkah.size, onLanjutTutorial, onLewatiTutorial)
+            }
+        }
+    }
+}
+
+/** Kunci target tur Beranda (2026-12-06). */
+private object TargetBeranda {
+    const val MISI = "misi"
+    const val APEL = "apel"
+    const val STREAK = "streak"
+    const val LEVEL = "level"
+    const val FITUR = "fitur"
+}
+
+/** Langkah tur Beranda, urut. Jumlahnya harus sama dengan [JUMLAH_LANGKAH_BERANDA]. Teks perlu ditinjau pemilik. */
+@Composable
+private fun langkahTutorialBeranda(): List<LangkahSorotan> = listOf(
+    LangkahSorotan(null, stringResource(R.string.tutorial_beranda_sapa)),
+    LangkahSorotan(TargetBeranda.MISI, stringResource(R.string.tutorial_beranda_misi, AturanGamifikasi.BONUS_TARGET)),
+    LangkahSorotan(TargetBeranda.APEL, stringResource(R.string.tutorial_beranda_apel, AturanGamifikasi.XP_PER_APEL, AturanGamifikasi.XP_PER_APEL)),
+    LangkahSorotan(TargetBeranda.STREAK, stringResource(R.string.tutorial_beranda_streak)),
+    LangkahSorotan(TargetBeranda.LEVEL, stringResource(R.string.tutorial_beranda_level)),
+    LangkahSorotan(TargetBeranda.FITUR, stringResource(R.string.tutorial_beranda_fitur)),
+).also { check(it.size == JUMLAH_LANGKAH_BERANDA) }
+
+@Composable
+private fun IsiBeranda(
+    state: BerandaUiState,
+    onMain: (String) -> Unit,
+    onProfil: () -> Unit,
+    onLencana: () -> Unit,
+    onBeriMakan: () -> Unit,
+    onFitur: (FiturBeranda) -> Unit,
 ) {
     var info by remember { mutableStateOf<InfoChip?>(null) }
     when (info) {
@@ -150,9 +202,11 @@ fun BerandaIsi(
                 // Mockup: gap 14 diukur dari tepi kartu; bayangan padat 6 dp di sini ikut memakan ruang.
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                KartuMisiHarian(state.target ?: TargetHarian(PilihanTarget.BAWAAN.xp, 0, false)) { info = InfoChip.TARGET }
-                state.levelAktif?.let { KartuLevel(it, state, onMain) }
-                GridFitur(state, onLencana, onFitur)
+                Box(Modifier.targetSorotan(TargetBeranda.MISI)) {
+                    KartuMisiHarian(state.target ?: TargetHarian(PilihanTarget.BAWAAN.xp, 0, false)) { info = InfoChip.TARGET }
+                }
+                state.levelAktif?.let { Box(Modifier.targetSorotan(TargetBeranda.LEVEL)) { KartuLevel(it, state, onMain) } }
+                Box(Modifier.targetSorotan(TargetBeranda.FITUR)) { GridFitur(state, onLencana, onFitur) }
                 Spacer(Modifier.height(12.dp))
             }
         }
@@ -200,14 +254,14 @@ private fun Kepala(state: BerandaUiState, onProfil: () -> Unit, tinggi: Dp, onCh
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 ChipStatus(R.drawable.ic_streak, "${state.streak}", PytWarna.streakTeks, PytWarna.permukaan, PytWarna.balonBayangan,
-                    stringResource(R.string.beranda_cd_streak, state.streak)) { onChip(InfoChip.STREAK) }
+                    stringResource(R.string.beranda_cd_streak, state.streak), Modifier.targetSorotan(TargetBeranda.STREAK)) { onChip(InfoChip.STREAK) }
                 ChipStatus(R.drawable.ic_xp, "${state.totalXp}", PytWarna.jenisBiruTeks, PytWarna.permukaan, PytWarna.balonBayangan,
                     stringResource(R.string.beranda_cd_xp, state.totalXp)) { onChip(InfoChip.XP) }
                 // Telur diganti apel (2026-12-05): ketuk untuk memberi makan Pyt.
                 ChipStatus(
                     R.drawable.ic_apel, "${state.apel}",
                     PytWarna.jenisOranyeTeks, PytWarna.chipPerintahBaruLatar, PytWarna.kuningLembutBayangan,
-                    stringResource(R.string.beranda_cd_apel, state.apel),
+                    stringResource(R.string.beranda_cd_apel, state.apel), Modifier.targetSorotan(TargetBeranda.APEL),
                 ) { onChip(InfoChip.APEL) }
             }
         }
@@ -216,10 +270,11 @@ private fun Kepala(state: BerandaUiState, onProfil: () -> Unit, tinggi: Dp, onCh
 
 @Composable
 private fun ChipStatus(
-    @DrawableRes ikon: Int, nilai: String, warna: Color, latar: Color, bayangan: Color, cd: String, onKetuk: () -> Unit,
+    @DrawableRes ikon: Int, nilai: String, warna: Color, latar: Color, bayangan: Color, cd: String,
+    modifier: Modifier = Modifier, onKetuk: () -> Unit,
 ) {
     Row(
-        Modifier.bayanganTebal(bayangan, PytBayangan.y4, PytBentuk.pill)
+        modifier.bayanganTebal(bayangan, PytBayangan.y4, PytBentuk.pill)
             .background(latar, PytBentuk.pill)
             .clip(PytBentuk.pill)
             .ketukBersuara(onClick = onKetuk)

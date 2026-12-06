@@ -143,7 +143,17 @@ data class ProfilDto(
     val poinApel: Int = 0,
     /** Foto profil (2026-12-06): pyt, khai, mira, rin, atau null. */
     val fotoProfil: String? = null,
+    /** Tur tutorial yang sudah dilihat (migrasi 010). Null bila server belum mengenalnya: dianggap semua sudah dilihat. */
+    val tutorialDilihat: List<String>? = null,
 )
+
+/** `PUT /profil/tutorial`. */
+@Serializable
+data class TutorialDto(val bagian: String)
+
+/** Jawaban `PUT /profil/tutorial`. */
+@Serializable
+data class TutorialDilihatDto(val tutorialDilihat: List<String>)
 
 /** `POST /profil/makan`. */
 @Serializable

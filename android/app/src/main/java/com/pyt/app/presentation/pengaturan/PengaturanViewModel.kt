@@ -29,6 +29,8 @@ data class PengaturanUiState(
     val targetTertunda: Boolean = false,
     val sedangKeluar: Boolean = false,
     val belumTerkirim: Boolean = false,
+    /** "Lihat tutorial lagi" sudah diketuk: tur tampil lagi di Beranda dan misi berikutnya. */
+    val tutorialDiulang: Boolean = false,
 )
 
 @HiltViewModel
@@ -96,6 +98,13 @@ class PengaturanViewModel @Inject constructor(
 
     fun aturGetaran(aktif: Boolean) {
         viewModelScope.launch { atur.aturGetaran(aktif) }
+    }
+
+    fun ulangiTutorial() {
+        viewModelScope.launch {
+            gamifikasi.ulangiTutorial()
+            _state.update { it.copy(tutorialDiulang = true) }
+        }
     }
 
     /** Berhasil: sesi terhapus, lalu NavGraph membawa pemain ke PilihMasuk. */

@@ -1,5 +1,10 @@
 package com.pyt.app.presentation.puzzle
 
+import com.pyt.app.domain.model.BagianTutorial
+import com.pyt.app.domain.repository.GamifikasiRepository
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -76,6 +81,8 @@ data class PuzzleUiState(
     val petunjukTerbuka: Int = 0,
     val petunjukTampil: Boolean = false,
     val navigasi: NavigasiPuzzle? = null,
+    /** Langkah tur tutorial misi (0-based), null bila tidak tampil (2026-12-06). */
+    val langkahTutorial: Int? = null,
 ) {
     val benar: Boolean get() = umpanBalik?.hasil == Hasil.BENAR
 
@@ -86,6 +93,9 @@ data class PuzzleUiState(
     val progres: Float get() = (if (benar) nomorSoal else nomorSoal - 1).toFloat() / jumlahSoal
 }
 
+/** Jumlah langkah tur misi; isinya disusun di PuzzleScreen (`langkahTutorialPuzzle`). */
+const val JUMLAH_LANGKAH_PUZZLE = 4
+
 @HiltViewModel
 class PuzzleViewModel @Inject constructor(
     simpan: SavedStateHandle,
@@ -94,6 +104,7 @@ class PuzzleViewModel @Inject constructor(
     private val cariJejak: CariJejak,
     private val susunLangkah: SusunLangkahPeragaan,
     private val pilihUmpanBalik: PilihUmpanBalik,
+    private val gamifikasi: GamifikasiRepository,
 ) : ViewModel() {
 
     private val levelId: String = checkNotNull(simpan[Rute.ARG_LEVEL])
@@ -141,10 +152,37 @@ class PuzzleViewModel @Inject constructor(
                 _state.update { it.copy(navigasi = NavigasiPuzzle.KePeta) }
             }
         }
+        viewModelScope.launch {
+            // Tur misi sekali per akun, di puzzle pertama yang dibuka, sebelum pemain menyusun.
+            combine(gamifikasi.tutorialDilihat, _state.map { it.mode == ModePuzzle.MENYUSUN }.distinctUntilChanged(), ::Pair)
+                .collect { (dilihat, siap) ->
+                    // Sudah tercatat: "Lihat tutorial lagi" di Pengaturan boleh memulainya lagi.
+                    if (dilihat != null && BagianTutorial.PUZZLE in dilihat) tutorialDimulai = false
+                    if (!tutorialDimulai && siap && dilihat != null && BagianTutorial.PUZZLE !in dilihat) {
+                        tutorialDimulai = true
+                        _state.update { it.copy(langkahTutorial = 0) }
+                    }
+                }
+        }
         viewModelScope.launch { panggung.ekspresi.collect { e -> _state.update { it.copy(ekspresi = e) } } }
         viewModelScope.launch { panggung.input.collect { i -> _state.update { it.copy(inputPanggung = i) } } }
         viewModelScope.launch { panggung.scene.collect { k -> _state.update { it.copy(scenePanggung = k) } } }
         viewModelScope.launch { panggung.versi.collect { v -> _state.update { it.copy(versiPanggung = v) } } }
+    }
+
+    // ---- Tutorial ----
+
+    private var tutorialDimulai = false
+
+    fun lanjutTutorial() {
+        val sekarang = _state.value.langkahTutorial ?: return
+        if (sekarang + 1 < JUMLAH_LANGKAH_PUZZLE) _state.update { it.copy(langkahTutorial = sekarang + 1) } else lewatiTutorial()
+    }
+
+    fun lewatiTutorial() {
+        if (_state.value.langkahTutorial == null) return
+        _state.update { it.copy(langkahTutorial = null) }
+        viewModelScope.launch { gamifikasi.tandaiTutorial(BagianTutorial.PUZZLE) }
     }
 
     // ---- Menyusun ----

@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.pyt.app.domain.model.FotoProfil
 import com.pyt.app.domain.model.Pengaturan
@@ -51,6 +52,22 @@ class PengaturanDataStore(private val store: DataStore<Preferences>) : Pengatura
     suspend fun fotoTertunda(): FotoProfil? = FotoProfil.dariKode(store.data.first()[FOTO_TERTUNDA])
     suspend fun aturFotoTertunda(foto: FotoProfil?) = ubah { if (foto == null) it.remove(FOTO_TERTUNDA) else it[FOTO_TERTUNDA] = foto.kode }
 
+    /** Tur tutorial yang sudah ditutup tetapi belum sampai ke server (2026-12-06). */
+    val tutorialTertundaFlow: Flow<Set<String>> = store.data.map { it[TUTORIAL_TERTUNDA].orEmpty() }
+    suspend fun tutorialTertunda(): Set<String> = store.data.first()[TUTORIAL_TERTUNDA].orEmpty()
+    suspend fun tambahTutorialTertunda(kode: String) = ubah {
+        it[TUTORIAL_TERTUNDA] = it[TUTORIAL_TERTUNDA].orEmpty() + kode
+        it[TUTORIAL_ULANG] = it[TUTORIAL_ULANG].orEmpty() - kode
+    }
+    suspend fun hapusTutorialTertunda(kode: Set<String>) = ubah { it[TUTORIAL_TERTUNDA] = it[TUTORIAL_TERTUNDA].orEmpty() - kode }
+
+    /** Tur yang diminta tampil lagi di perangkat ini lewat Pengaturan, walau server sudah mencatatnya. */
+    val tutorialUlangFlow: Flow<Set<String>> = store.data.map { it[TUTORIAL_ULANG].orEmpty() }
+    suspend fun aturTutorialUlang(kode: Set<String>) = ubah {
+        it[TUTORIAL_ULANG] = kode
+        it[TUTORIAL_TERTUNDA] = it[TUTORIAL_TERTUNDA].orEmpty() - kode
+    }
+
     private suspend fun ubah(aksi: (androidx.datastore.preferences.core.MutablePreferences) -> Unit) {
         store.edit { aksi(it) }
     }
@@ -65,6 +82,8 @@ class PengaturanDataStore(private val store: DataStore<Preferences>) : Pengatura
         private val KELUARGA_DILIHAT = intPreferencesKey("keluarga_dilihat")
         private val TARGET_TERTUNDA = intPreferencesKey("target_tertunda")
         private val FOTO_TERTUNDA = stringPreferencesKey("foto_tertunda")
+        private val TUTORIAL_TERTUNDA = stringSetPreferencesKey("tutorial_tertunda")
+        private val TUTORIAL_ULANG = stringSetPreferencesKey("tutorial_ulang")
 
         val Context.dataStorePengaturan: DataStore<Preferences> by preferencesDataStore(name = "pengaturan")
     }

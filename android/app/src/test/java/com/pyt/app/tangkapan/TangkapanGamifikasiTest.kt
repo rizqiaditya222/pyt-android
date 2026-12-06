@@ -81,6 +81,18 @@ class TangkapanGamifikasiTest {
 
     @Test fun beranda() = tangkap("Beranda") { DenganNav(Tab.BERANDA) { BerandaIsi(berandaContoh, {}, {}, {}) } }
 
+    /** Tur tutorial Beranda (2026-12-06): satu tangkapan per langkah, lubang sorotan harus tepat di target. */
+    private fun turBeranda(langkah: Int) = tangkap("TutorialBeranda${langkah + 1}") {
+        DenganNav(Tab.BERANDA) { BerandaIsi(berandaContoh.copy(langkahTutorial = langkah), {}, {}, {}) }
+    }
+
+    @Test fun tutorialBeranda1() = turBeranda(0)
+    @Test fun tutorialBeranda2() = turBeranda(1)
+    @Test fun tutorialBeranda3() = turBeranda(2)
+    @Test fun tutorialBeranda4() = turBeranda(3)
+    @Test fun tutorialBeranda5() = turBeranda(4)
+    @Test fun tutorialBeranda6() = turBeranda(5)
+
     // Layar pencapaian dari chip streak dan XP (2026-12-06). Rive tidak dirender Robolectric: ikon cadangan.
     @Test fun pencapaianStreak() = tangkap("PencapaianStreak") {
         IsiPencapaian(Pencapaian.Streak(4, 7), LocalDate.of(2026, 12, 6), "Main sekarang", {}, {})

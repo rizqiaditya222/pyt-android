@@ -37,6 +37,8 @@ data class Profil(
     val poinApel: Int = 0,
     /** Foto profil pilihan (2026-12-06); null = lingkaran inisial. */
     val fotoProfil: FotoProfil? = null,
+    /** Tur tutorial sorotan yang sudah dilihat akun ini (2026-12-06). Bawaan: semua, agar tur tidak muncul tanpa data server. */
+    val tutorialDilihat: Set<BagianTutorial> = BagianTutorial.entries.toSet(),
 )
 
 /** Jawaban `POST /profil/makan`. */
@@ -113,6 +115,15 @@ enum class FotoProfil(val kode: String) {
 
     companion object {
         fun dariKode(kode: String?): FotoProfil? = entries.firstOrNull { it.kode == kode }
+    }
+}
+
+/** Tur tutorial sorotan (keputusan pemilik proyek 2026-12-06). [kode] = nilai di `tutorialDilihat` server. */
+enum class BagianTutorial(val kode: String) {
+    BERANDA("beranda"), PUZZLE("puzzle");
+
+    companion object {
+        fun dariKode(kode: String?): BagianTutorial? = entries.firstOrNull { it.kode == kode }
     }
 }
 

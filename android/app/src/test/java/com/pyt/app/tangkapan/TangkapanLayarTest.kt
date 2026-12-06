@@ -101,6 +101,16 @@ class TangkapanLayarTest {
     /** Misi sebagai S7 setelah 6 soal latihan: bilah 6 segmen biru + bintang misi aktif (K27). */
     @Test fun mainS7() = tangkap("MainS7") { PuzzleIsi(puzzle("b1") { copy(jumlahLatihan = 6) }, AksiPuzzle.KOSONG) }
 
+    /** Tur tutorial misi (2026-12-06), di papan kosong seperti saat pertama dibuka. */
+    private fun turMisi(langkah: Int) = tangkap("TutorialMisi${langkah + 1}") {
+        PuzzleIsi(puzzle { copy(jumlahLatihan = 6, langkahTutorial = langkah) }, AksiPuzzle.KOSONG)
+    }
+
+    @Test fun tutorialMisi1() = turMisi(0)
+    @Test fun tutorialMisi2() = turMisi(1)
+    @Test fun tutorialMisi3() = turMisi(2)
+    @Test fun tutorialMisi4() = turMisi(3)
+
     /** Peragaan.png: baris 2 berjalan, chip nama = Pyt, balon "Pyt". */
     @Test fun peragaan() = tangkap("Peragaan") {
         PuzzleIsi(

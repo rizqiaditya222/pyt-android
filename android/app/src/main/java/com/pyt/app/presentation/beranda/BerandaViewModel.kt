@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.pyt.app.domain.model.FotoProfil
 import com.pyt.app.domain.model.AturanGamifikasi
 import com.pyt.app.domain.model.Bab
+import com.pyt.app.domain.model.BagianTutorial
 import com.pyt.app.domain.model.LevelPeta
 import com.pyt.app.domain.model.TargetHarian
 import com.pyt.app.domain.repository.GamifikasiRepository
@@ -56,7 +57,12 @@ data class BerandaUiState(
     val lencanaTotal: Int = 0,
     /** Pengguna lama yang belum memilih target harian (K24): Onboarding tampil sekali. */
     val perluOnboarding: Boolean = false,
+    /** Langkah tur tutorial Beranda (0-based), null bila tidak tampil (2026-12-06). */
+    val langkahTutorial: Int? = null,
 )
+
+/** Jumlah langkah tur Beranda; isinya disusun di BerandaScreen (`langkahTutorialBeranda`). */
+const val JUMLAH_LANGKAH_BERANDA = 6
 
 /** Animasi `stage N` di `achievement family` 1 detik; diberi jeda sebelum kembali ke pose akhir. */
 private const val ANIMASI_DATANG_MS = 2_000L
@@ -121,6 +127,23 @@ class BerandaViewModel @Inject constructor(
             }.collect {}
         }
         viewModelScope.launch {
+            // Tur sekali per akun: setelah profil termuat, peta tersusun, dan Onboarding target tidak tampil.
+            combine(
+                gamifikasi.tutorialDilihat,
+                // Dibaca langsung, bukan dari state: nilai bawaan perluOnboarding (false) bisa mendahului pengaturan.
+                pengaturan.pengaturan.map { it.onboardingSelesai }.distinctUntilChanged(),
+                _state.map { it.petaDimuat }.distinctUntilChanged(),
+            ) { dilihat, onboardingSelesai, dimuat -> dilihat to (onboardingSelesai && dimuat) }
+                .collect { (dilihat, siap) ->
+                    // Sudah tercatat: "Lihat tutorial lagi" di Pengaturan boleh memulainya lagi.
+                    if (dilihat != null && BagianTutorial.BERANDA in dilihat) tutorialDimulai = false
+                    if (!tutorialDimulai && siap && dilihat != null && BagianTutorial.BERANDA !in dilihat) {
+                        tutorialDimulai = true
+                        _state.update { it.copy(langkahTutorial = 0) }
+                    }
+                }
+        }
+        viewModelScope.launch {
             runCatching {
                 progres.status.collect { status ->
                     // Katalog dibaca ulang setiap status berubah: sinkron pertama setelah cold start bisa membawa
@@ -140,6 +163,20 @@ class BerandaViewModel @Inject constructor(
                 }
             }.onFailure { Log.e(TAG, "Gagal memuat peta", it) }
         }
+    }
+
+    private var tutorialDimulai = false
+
+    fun lanjutTutorial() {
+        val sekarang = _state.value.langkahTutorial ?: return
+        if (sekarang + 1 < JUMLAH_LANGKAH_BERANDA) _state.update { it.copy(langkahTutorial = sekarang + 1) } else lewatiTutorial()
+    }
+
+    /** Lewati atau selesai: tur tidak tampil lagi untuk akun ini. */
+    fun lewatiTutorial() {
+        if (_state.value.langkahTutorial == null) return
+        _state.update { it.copy(langkahTutorial = null) }
+        viewModelScope.launch { gamifikasi.tandaiTutorial(BagianTutorial.BERANDA) }
     }
 
     /** Dipanggil setiap kali Beranda tampil: profil dan lencana dari server, cache bila luring. */
