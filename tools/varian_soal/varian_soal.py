@@ -146,11 +146,14 @@ def buat_varian(asli, param):
             raise SystemExit(f"{asli['id']}: templat cari_bug butuh perbaikan")
         v["perbaikan"] = isi(t["perbaikan"], param)
         v["harapan"] = harapan_dari(asli["harapan"], vs.jalankan(v["perbaikan"]))
-        berubah = vs.baris_berubah(v["kode"], v["perbaikan"])
-        # Perbaikan yang hanya menukar baris: pertahankan pilihan baris soal asli (mis. L18-S5).
-        tukar = sorted(v["kode"].split("\n")) == sorted(v["perbaikan"].split("\n"))
-        if len(berubah) == 1 and not tukar:
-            v["barisSalah"] = next(iter(berubah))
+        a, b = v["kode"].split("\n"), v["perbaikan"].split("\n")
+        if sorted(a) == sorted(b) and len(a) == len(b):
+            # Perbaikan yang hanya menukar baris: semua baris yang berpindah adalah jawaban benar.
+            v["barisSalah"] = [i + 1 for i in range(len(a)) if a[i] != b[i]]
+        else:
+            berubah = vs.baris_berubah(v["kode"], v["perbaikan"])
+            if len(berubah) == 1:
+                v["barisSalah"] = next(iter(berubah))
 
     p = v.get("pilihan")
     if p is not None and (len(p) < 2 or len(set(p)) != len(p)):

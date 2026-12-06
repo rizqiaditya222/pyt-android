@@ -172,6 +172,7 @@
       "jenis": "cari_bug",
       "konsep": "else",
       "bingkai": "Aku tersandung di persimpangan. Baris mana yang salah?",
+      "pertanyaan": "Papannya bilang `kiri`, jadi seharusnya aku belok kiri. Baris mana yang salah?",
       "kode": "papan = \"kiri\"\nif papan == \"kiri\":\n    pyt.ke_kiri()\nelse\n    pyt.ke_kanan()",
       "barisSalah": 4,
       "perbaikan": "papan = \"kiri\"\nif papan == \"kiri\":\n    pyt.ke_kiri()\nelse:\n    pyt.ke_kanan()",
@@ -181,7 +182,7 @@
         "param": [{"p": "kanan", "c1": "", "c2": ":", "ub": "`if` harus diakhiri titik dua: `if papan == \"kiri\":`."}, {"p": "kiri", "c1": "", "c2": ":", "ub": "`if` harus diakhiri titik dua: `if papan == \"kiri\":`."}, {"p": "kanan", "c1": ":", "c2": "", "ub": "`else` juga harus diakhiri titik dua: `else:`."}],
         "kode": "papan = \"{p}\"\nif papan == \"kiri\"{c1}\n    pyt.ke_kiri()\nelse{c2}\n    pyt.ke_kanan()",
         "perbaikan": "papan = \"{p}\"\nif papan == \"kiri\":\n    pyt.ke_kiri()\nelse:\n    pyt.ke_kanan()",
-        "teks": {"umpanBalik": "{ub}"}
+        "teks": {"umpanBalik": "{ub}", "pertanyaan": "Papannya bilang `{p}`, jadi seharusnya aku belok {p}. Baris mana yang salah?"}
       }
     },
     {

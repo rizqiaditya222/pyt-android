@@ -89,18 +89,21 @@ data class TabelLacak(val kolom: List<String>, val baris: List<List<String?>>) {
         get() = baris.withIndex().firstNotNullOf { (i, row) -> row.indexOf(null).takeIf { it >= 0 }?.let { i to it } }
 }
 
-/** Cari bug: ketuk [barisSalah] (mulai dari 1), lalu tampilkan [perbaikan] (kode utuh yang sudah benar). */
+/**
+ * Cari bug: ketuk salah satu [barisSalah] (mulai dari 1), lalu tampilkan [perbaikan] (kode utuh yang sudah benar).
+ * Lebih dari satu baris berarti baris-baris itu tertukar, dan semuanya jawaban benar.
+ */
 data class SoalCariBug(
     override val id: String,
     override val konsep: String,
     override val bingkai: String?,
     val pertanyaan: String?,
     val kode: String,
-    val barisSalah: Int,
+    val barisSalah: Set<Int>,
     val perbaikan: String,
     override val umpanBalik: String,
 ) : SoalLatihan {
-    fun benar(baris: Int): Boolean = baris == barisSalah
+    fun benar(baris: Int): Boolean = baris in barisSalah
 }
 
 /** Susun blok tanpa peragaan. Dinilai lewat jejak precompute di [JejakLevel.latihan]. */

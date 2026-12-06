@@ -119,7 +119,7 @@ class SesiSoalViewModelTest {
         when (val soal = s.soal!!) {
             is SoalPilihan -> vm.pilih(if (benar) soal.jawaban else (soal.jawaban + 1) % soal.pilihan.size)
             is SoalBenarSalah -> vm.pilihBenarSalah(if (benar) soal.jawaban else !soal.jawaban)
-            is SoalCariBug -> vm.ketukBarisKode(if (benar) soal.barisSalah else soal.barisSalah % soal.kode.lines().size + 1)
+            is SoalCariBug -> vm.ketukBarisKode(if (benar) soal.barisSalah.first() else (1..soal.kode.lines().size).first { it !in soal.barisSalah })
             is SoalSusunBlok -> {
                 val urut = if (benar) soal.blok else soal.blok.drop(1) + soal.blok.first()
                 urut.forEach { vm.ketukTersedia(it.id) }

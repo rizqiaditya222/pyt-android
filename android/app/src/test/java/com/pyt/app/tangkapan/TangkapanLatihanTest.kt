@@ -85,7 +85,7 @@ class TangkapanLatihanTest {
                 dipilih = if (benar) s.jawaban else (s.jawaban + 1) % s.pilihan.size,
             )
             is SoalBenarSalah -> st.copy(benarSalah = if (benar) s.jawaban else !s.jawaban)
-            is SoalCariBug -> st.copy(dipilih = if (benar) s.barisSalah else s.barisSalah % s.kode.lines().size + 1)
+            is SoalCariBug -> st.copy(dipilih = if (benar) s.barisSalah.first() else (1..s.kode.lines().size).first { it !in s.barisSalah })
             is SoalSusunBlok -> {
                 var papan = PapanSusun.kosong(s)
                 val urut = when (tahap) {

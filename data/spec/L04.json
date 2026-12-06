@@ -205,6 +205,7 @@
       "jenis": "cari_bug",
       "konsep": "gabung-teks",
       "bingkai": "Namaku keluar menempel!",
+      "pertanyaan": "Seharusnya tampil `Pyt Awan`, pakai spasi di tengah. Baris mana yang salah?",
       "kode": "depan = \"Pyt\"\nbelakang = \"Awan\"\nprint(depan + belakang)",
       "barisSalah": 3,
       "perbaikan": "depan = \"Pyt\"\nbelakang = \"Awan\"\nprint(depan + \" \" + belakang)",
@@ -218,7 +219,7 @@
         "param": [{"d": "Mira", "b": "Awan"}, {"d": "Kai", "b": "Bukit"}, {"d": "Rin", "b": "Tebing"}],
         "kode": "depan = \"{d}\"\nbelakang = \"{b}\"\nprint(depan + belakang)",
         "perbaikan": "depan = \"{d}\"\nbelakang = \"{b}\"\nprint(depan + \" \" + belakang)",
-        "teks": {"bingkai": "Nama temanku keluar menempel!"}
+        "teks": {"bingkai": "Nama temanku keluar menempel!", "pertanyaan": "Seharusnya tampil `{d} {b}`, pakai spasi di tengah. Baris mana yang salah?"}
       }
     },
     {

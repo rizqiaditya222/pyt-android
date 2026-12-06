@@ -13,7 +13,7 @@ Yang diperiksa:
   - lacak_variabel: setiap sel tabel (termasuk yang sudah terisi) sama dengan hasil eksekusi,
     kunci sama dengan nilai sel kosong, dan pengecoh berbeda;
   - cari_bug: kode asli galat atau tidak memenuhi `harapan`, `perbaikan` memenuhinya, baris yang
-    diubah perbaikan adalah `barisSalah`, dan bila kode asli galat, galatnya ada di `barisSalah`;
+    diubah perbaikan adalah `barisSalah` (untuk tukar urutan: semua baris yang berpindah), wajib ada `pertanyaan`, dan bila kode asli galat, galatnya ada di `barisSalah`;
   - susun_blok: blok yang disusun sesuai urutan dan indentasinya menghasilkan `target.keluaran`;
   - kartu Kamus (data/kamus, di samping folder spec): satu kartu per konsep, contoh kodenya berjalan
     tanpa galat dan menghasilkan `keluaran` (dan `aksi` bila ada), dan `level` mengenalkan konsep itu.
@@ -254,30 +254,40 @@ def baris_berubah(asli, perbaikan):
     return berubah
 
 
+def baris_salah(s):
+    """`barisSalah` boleh satu nomor atau daftar nomor (baris yang tertukar); hasilnya himpunan."""
+    b = s["barisSalah"]
+    return set(b) if isinstance(b, list) else {b}
+
+
 def periksa_cari_bug(s, salah):
     n = len(s["kode"].split("\n"))
-    if not 1 <= s["barisSalah"] <= n:
+    target = baris_salah(s)
+    if not target or not all(isinstance(x, int) and 1 <= x <= n for x in target):
         salah(f"barisSalah {s['barisSalah']} di luar 1..{n}")
         return
+    if not s.get("pertanyaan"):
+        # Tanpa tujuan yang tertulis, program yang berjalan normal tidak bisa disebut salah.
+        salah("cari_bug butuh pertanyaan yang menyebut hasil yang seharusnya")
     asli = jalankan(s["kode"])
     harapan = s.get("harapan", {})
     if memenuhi(asli, harapan):
         salah(f"kode asli tidak salah: {ringkas(asli)}")
-    if asli["galat"] and asli["barisGalat"] != s["barisSalah"]:
-        salah(f"kode asli galat di baris {asli['barisGalat']} ({asli['galat']}), bukan baris {s['barisSalah']}")
+    if asli["galat"] and asli["barisGalat"] not in target:
+        salah(f"kode asli galat di baris {asli['barisGalat']} ({asli['galat']}), bukan baris {sorted(target)}")
     baik = jalankan(s["perbaikan"])
     if not memenuhi(baik, harapan):
         salah(f"perbaikan tidak memenuhi harapan: {ringkas(baik)}")
     a, b = s["kode"].split("\n"), s["perbaikan"].split("\n")
     if sorted(a) == sorted(b) and len(a) == len(b):
-        # Perbaikan hanya menukar urutan baris: barisSalah harus salah satu baris yang berpindah.
+        # Perbaikan hanya menukar urutan baris: semua baris yang berpindah sama-sama jawaban benar.
         pindah = {i + 1 for i in range(len(a)) if a[i] != b[i]}
-        if s["barisSalah"] not in pindah:
-            salah(f"perbaikan memindahkan baris {sorted(pindah)}, tidak termasuk baris {s['barisSalah']}")
+        if target != pindah:
+            salah(f"perbaikan memindahkan baris {sorted(pindah)}, barisSalah harus {sorted(pindah)}")
         return
     berubah = baris_berubah(s["kode"], s["perbaikan"])
-    if berubah != {s["barisSalah"]}:
-        salah(f"perbaikan mengubah baris {sorted(berubah)}, bukan hanya baris {s['barisSalah']}")
+    if berubah != target:
+        salah(f"perbaikan mengubah baris {sorted(berubah)}, bukan baris {sorted(target)}")
 
 
 def periksa_susun_blok(s, salah):

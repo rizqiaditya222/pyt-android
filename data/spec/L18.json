@@ -251,8 +251,9 @@
       "jenis": "cari_bug",
       "konsep": "urutan",
       "bingkai": "Aku menyebut 0, padahal sudah terbang!",
+      "pertanyaan": "Seharusnya aku menyebut tinggiku sesudah mengepak: `1`, `2`, `3`. Baris mana yang keliru?",
       "kode": "tinggi = 0\nwhile tinggi < 3:\n    pyt.kepak()\n    print(tinggi)\n    tinggi = tinggi + 1",
-      "barisSalah": 4,
+      "barisSalah": [4, 5],
       "perbaikan": "tinggi = 0\nwhile tinggi < 3:\n    pyt.kepak()\n    tinggi = tinggi + 1\n    print(tinggi)",
       "harapan": {
         "keluaran": [
@@ -265,7 +266,8 @@
       "templat": {
         "param": [{"n": 2}, {"n": 4}, {"n": 5}],
         "kode": "tinggi = 0\nwhile tinggi < {n}:\n    pyt.kepak()\n    print(tinggi)\n    tinggi = tinggi + 1",
-        "perbaikan": "tinggi = 0\nwhile tinggi < {n}:\n    pyt.kepak()\n    tinggi = tinggi + 1\n    print(tinggi)"
+        "perbaikan": "tinggi = 0\nwhile tinggi < {n}:\n    pyt.kepak()\n    tinggi = tinggi + 1\n    print(tinggi)",
+        "teks": {"pertanyaan": "Seharusnya aku menyebut tinggiku sesudah mengepak, mulai dari `1`. Baris mana yang keliru?"}
       }
     },
     {

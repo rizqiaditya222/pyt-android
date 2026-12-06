@@ -337,7 +337,7 @@ fun TabelLacakSoal(tabel: TabelLacak, isian: String?, modifier: Modifier = Modif
 fun KodeBisaDiketuk(
     kode: String,
     dipilih: Int?,
-    barisBenar: Int?,
+    barisBenar: Set<Int>?,
     onKetuk: (Int) -> Unit,
     modifier: Modifier = Modifier,
     aktif: Boolean = true,
@@ -349,7 +349,7 @@ fun KodeBisaDiketuk(
         kode.lines().forEachIndexed { i, baris ->
             val nomor = i + 1
             val keadaan = when {
-                barisBenar != null && nomor == barisBenar -> KeadaanPilihan.BENAR
+                barisBenar != null && nomor in barisBenar -> KeadaanPilihan.BENAR
                 barisBenar != null && nomor == dipilih -> KeadaanPilihan.SALAH
                 nomor == dipilih -> KeadaanPilihan.DIPILIH
                 else -> KeadaanPilihan.BIASA
@@ -505,7 +505,7 @@ private fun KomponenSoalPreview() {
                 KotakKodeSoal("for i in range(__):\n    pyt.lompat()", isian = "4")
                 PilihanIsian(listOf(0 to "3", 1 to "4", 2 to "5"), dipakai = 1, onPilih = {})
                 TabelLacakSoal(TabelLacak(listOf("Putaran", "i", "total"), listOf(listOf("1", "1", "1"), listOf("2", "2", null))), isian = null)
-                KodeBisaDiketuk("suhu = 30\nif suhu > 25\n    print(\"Panas!\")", dipilih = 3, barisBenar = 2, onKetuk = {})
+                KodeBisaDiketuk("suhu = 30\nif suhu > 25\n    print(\"Panas!\")", dipilih = 3, barisBenar = setOf(2), onKetuk = {})
                 KotakTarget(listOf("1", "2", "3", "Selesai"))
             }
             LembarUmpanBalikSoal(false, "`range(3)` dimulai dari 0 dan berhenti sebelum 3.", {})

@@ -236,7 +236,8 @@ private fun LembarHasilSoal(soal: SoalLatihan, h: HasilSoal, state: LatihanUiSta
         val awal = bug.kode.lines()
         val baru = bug.perbaikan.lines()
         // Baris yang sama jumlahnya: tampilkan baris yang diperbaiki saja (CariBug.dc.html).
-        if (awal.size == baru.size && awal.indices.count { awal[it] != baru[it] } == 1) baru[bug.barisSalah - 1] else bug.perbaikan
+        val berubah = if (awal.size == baru.size) awal.indices.filter { awal[it] != baru[it] } else emptyList()
+        if (berubah.size == 1) baru[berubah.single()] else bug.perbaikan
     }
     val tambahan = if (soal is SoalSusunBlok && !h.benar) {
         when {

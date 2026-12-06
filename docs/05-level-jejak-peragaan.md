@@ -184,7 +184,7 @@ Field umum soal latihan: `id` (`Lxx-Sn`, berurutan), `jenis`, `konsep` (§Konsep
 | `benar_salah` | `pernyataan`, `jawaban` | `true`/`false` |
 | `isi_rumpang` | `kode` dengan satu `__`, `pilihan`, `jawaban` | indeks pilihan |
 | `lacak_variabel` | `kode`, `tabel` (opsional), `pilihan`, `jawaban` | indeks pilihan (chip, tanpa keyboard). `tabel` = `{jenis, kolom, baris}` dengan tepat satu sel `null` |
-| `cari_bug` | `kode`, `barisSalah` (mulai 1), `perbaikan` (kode utuh yang sudah benar) | nomor baris |
+| `cari_bug` | `kode`, `barisSalah` (mulai 1; array untuk baris yang tertukar, semuanya diterima), `perbaikan` (kode utuh yang sudah benar), `pertanyaan` wajib menyebut hasil yang seharusnya (2026-12-07) | nomor baris |
 | `susun_blok` | `jumlahBaris`, `indentMaksimal`, `blok`, `pengecoh`, `target.keluaran` | dinilai lewat jejak precompute, sama dengan misi |
 | `misi` | `puzzle` (id puzzle di level itu) | – |
 
@@ -201,7 +201,7 @@ Field khusus alat verifikasi, diabaikan aplikasi:
 - kunci `tebak_output` tidak sama dengan hasil eksekusi, atau ada pengecoh yang sama;
 - kunci `isi_rumpang` tidak memenuhi `harapan`, atau ada pengecoh yang memenuhinya;
 - ada sel tabel `lacak_variabel` (termasuk yang sudah terisi) yang berbeda dari hasil eksekusi, kunci tidak sama dengan nilai sel kosong, atau ada pengecoh yang sama;
-- kode `cari_bug` tidak salah, `perbaikan` tidak memenuhi `harapan`, perbaikan mengubah baris lain selain `barisSalah` (bila perbaikan hanya menukar baris, `barisSalah` harus salah satu baris yang berpindah), atau galat kode asli tidak di `barisSalah`;
+- kode `cari_bug` tidak salah, `perbaikan` tidak memenuhi `harapan`, perbaikan mengubah baris lain selain `barisSalah` (bila perbaikan hanya menukar baris, `barisSalah` harus sama dengan himpunan baris yang berpindah), `cari_bug` tanpa `pertanyaan`, atau galat kode asli tidak di `barisSalah`;
 - blok `susun_blok` yang disusun sesuai urutan data tidak menghasilkan `target.keluaran`;
 - bentuk level salah (bukan 7 soal, id tidak berurutan, misi tidak di S7, konsep tidak dikenal).
 
@@ -268,7 +268,7 @@ Soal berkode boleh punya field `templat`. `tools/varian_soal/varian_soal.py` mem
 | `kode` | semua | Kode soal. Jawaban dihitung dengan menjalankannya. |
 | `pengecoh` | tebak_output, lacak_variabel | Pilihan salah: `{"kode": ...}` (keluaran kode yang mewakili miskonsepsi) atau `{"teks": ...}`. |
 | `pilihan` | isi_rumpang | Token per pilihan, indeks 0 = jawaban. `harapan` dihitung dari pilihan 0 dengan kunci yang sama seperti soal asli. |
-| `perbaikan` | cari_bug | Kode yang diperbaiki. `harapan` dihitung darinya; `barisSalah` dari baris yang berubah. Bila perbaikan hanya menukar urutan baris (mis. L18-S5), `barisSalah` soal asli dipertahankan. |
+| `perbaikan` | cari_bug | Kode yang diperbaiki. `harapan` dihitung darinya; `barisSalah` dari baris yang berubah. Bila perbaikan hanya menukar urutan baris (mis. L18-S5), `barisSalah` berisi semua baris yang berpindah. |
 | `tabel` | lacak_variabel | `{"jenis", "kolom", "baris": [[kolom pertama]], "kosong": [baris, kolom]}`. Semua sel dihitung, lalu satu dikosongkan. |
 | `teks` | semua | Field teks yang ikut berubah (`bingkai`, `pertanyaan`, `umpanBalik`). |
 

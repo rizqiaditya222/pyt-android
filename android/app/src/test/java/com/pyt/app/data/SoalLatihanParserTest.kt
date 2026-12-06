@@ -109,7 +109,7 @@ class SoalLatihanParserTest {
             }
             when (s) {
                 is SoalIsiRumpang -> assertEquals(s.id, 1, s.kode.split(RUMPANG_SOAL).size - 1)
-                is SoalCariBug -> assertTrue(s.id, s.barisSalah in 1..s.kode.lines().size)
+                is SoalCariBug -> assertTrue(s.id, s.barisSalah.isNotEmpty() && s.barisSalah.all { it in 1..s.kode.lines().size })
                 is SoalLacakVariabel -> s.tabel?.let { t ->
                     assertEquals(s.id, 1, t.baris.sumOf { row -> row.count { it == null } })
                     assertTrue(s.id, t.baris.all { it.size == t.kolom.size })
@@ -136,7 +136,7 @@ class SoalLatihanParserTest {
         assertEquals("nama", rumpang.pilihan[rumpang.jawaban])
 
         val bug = l01[5] as SoalCariBug
-        assertEquals(1, bug.barisSalah)
+        assertEquals(setOf(1, 2), bug.barisSalah)
         assertTrue(bug.benar(1))
         assertEquals("nama = \"Pyt\"\nprint(nama)", bug.perbaikan)
 

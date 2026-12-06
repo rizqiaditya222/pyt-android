@@ -265,6 +265,7 @@
       "jenis": "cari_bug",
       "konsep": "akumulator",
       "bingkai": "Kerikilku cuma tiga!",
+      "pertanyaan": "Seharusnya nomor setiap batu dijumlahkan: 1 + 2 + 3 = `6`. Baris mana yang salah?",
       "kode": "total = 0\nfor i in range(1, 4):\n    total = total + 1\nprint(total)",
       "barisSalah": 3,
       "perbaikan": "total = 0\nfor i in range(1, 4):\n    total = total + i\nprint(total)",
@@ -278,7 +279,7 @@
         "param": [{"b": 3, "kata": "dua"}, {"b": 5, "kata": "empat"}, {"b": 6, "kata": "lima"}],
         "kode": "total = 0\nfor i in range(1, {b}):\n    total = total + 1\nprint(total)",
         "perbaikan": "total = 0\nfor i in range(1, {b}):\n    total = total + i\nprint(total)",
-        "teks": {"bingkai": "Kerikilku cuma {kata}!"}
+        "teks": {"bingkai": "Kerikilku cuma {kata}!", "pertanyaan": "Seharusnya nomor setiap batu dijumlahkan, bukan dihitung satu per satu. Baris mana yang salah?"}
       }
     },
     {

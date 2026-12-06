@@ -175,6 +175,7 @@
       "jenis": "cari_bug",
       "konsep": "huruf-besar-kecil",
       "bingkai": "Kenapa salamku tidak keluar?",
+      "pertanyaan": "Seharusnya tampil `Halo, aku Pyt`. Baris mana yang salah?",
       "kode": "nama = \"Pyt\"\nsalam = \"Halo, aku \" + nama\nprint(Salam)",
       "barisSalah": 3,
       "perbaikan": "nama = \"Pyt\"\nsalam = \"Halo, aku \" + nama\nprint(salam)",

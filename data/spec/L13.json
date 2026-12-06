@@ -273,6 +273,7 @@
       "jenis": "cari_bug",
       "konsep": "indentasi",
       "bingkai": "Aku menyebut tiga terus!",
+      "pertanyaan": "Seharusnya aku menghitung mundur: `3`, `2`, `1`. Baris mana yang salah?",
       "kode": "sisa = 3\nfor i in range(3):\n    print(sisa)\nsisa = sisa - 1",
       "barisSalah": 4,
       "perbaikan": "sisa = 3\nfor i in range(3):\n    print(sisa)\n    sisa = sisa - 1",
@@ -288,7 +289,7 @@
         "param": [{"n": 2, "kata": "dua"}, {"n": 4, "kata": "empat"}, {"n": 5, "kata": "lima"}],
         "kode": "sisa = {n}\nfor i in range({n}):\n    print(sisa)\nsisa = sisa - 1",
         "perbaikan": "sisa = {n}\nfor i in range({n}):\n    print(sisa)\n    sisa = sisa - 1",
-        "teks": {"bingkai": "Aku menyebut {kata} terus!"}
+        "teks": {"bingkai": "Aku menyebut {kata} terus!", "pertanyaan": "Seharusnya aku menghitung mundur dari `{n}` sampai `1`. Baris mana yang salah?"}
       }
     },
     {

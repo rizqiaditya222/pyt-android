@@ -1,5 +1,6 @@
 package com.pyt.app.data.asset
 
+import kotlinx.serialization.json.jsonPrimitive
 import com.pyt.app.domain.model.Adegan
 import com.pyt.app.domain.model.Blok
 import com.pyt.app.domain.model.Hasil
@@ -155,7 +156,8 @@ private data class SoalCariBugDto(
     val bingkai: String? = null,
     val pertanyaan: String? = null,
     val kode: String,
-    val barisSalah: Int,
+    /** Satu nomor baris, atau daftar nomor untuk baris yang tertukar (semuanya jawaban benar). */
+    val barisSalah: JsonElement,
     val perbaikan: String,
     val umpanBalik: String,
 ) : SoalDto
@@ -334,7 +336,7 @@ private fun SoalDto.keDomain(): Soal = when (this) {
     is SoalLacakVariabelDto -> SoalLacakVariabel(
         id, konsep, bingkai, pertanyaan, kode, tabel?.let { TabelLacak(it.kolom, it.baris) }, pilihan, jawaban, umpanBalik,
     )
-    is SoalCariBugDto -> SoalCariBug(id, konsep, bingkai, pertanyaan, kode, barisSalah, perbaikan, umpanBalik)
+    is SoalCariBugDto -> SoalCariBug(id, konsep, bingkai, pertanyaan, kode, nomorBaris(barisSalah), perbaikan, umpanBalik)
     is SoalSusunBlokDto -> SoalSusunBlok(
         id = id,
         konsep = konsep,
@@ -421,3 +423,9 @@ private fun JejakDto.keDomain(id: String) = Jejak(
     barisPenyebab = barisPenyebab,
     umpanBalik = umpanBalik,
 )
+
+/** `barisSalah` berupa angka atau array angka (docs/05 §Soal latihan). */
+private fun nomorBaris(e: JsonElement): Set<Int> = when (e) {
+    is JsonArray -> e.map { it.jsonPrimitive.int }.toSet()
+    else -> setOf(e.jsonPrimitive.int)
+}

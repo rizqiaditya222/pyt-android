@@ -44,7 +44,7 @@ class NilaiJawabanTest {
                     }
                     is SoalCariBug -> (1..s.kode.lines().size).forEach { b ->
                         val p = nilai(s, Jawaban.Baris(b))
-                        assertEquals(s.id, b == s.barisSalah, p.benar)
+                        assertEquals(s.id, b in s.barisSalah, p.benar)
                         assertEquals(b.toString(), p.teksJawaban)
                     }
                     is SoalSusunBlok -> return@forEach

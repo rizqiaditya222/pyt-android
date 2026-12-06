@@ -229,20 +229,22 @@
       "id": "L09-S5",
       "jenis": "cari_bug",
       "konsep": "perbandingan",
-      "bingkai": "Aku malah masuk semak!",
-      "kode": "semak = \"berduri\"\nif semak == \"aman\":\n    pyt.ke_kiri()\nelse:\n    pyt.ke_kanan()",
+      "bingkai": "Semaknya berduri, tapi aku diam saja!",
+      "pertanyaan": "Aturanku: kalau semaknya tidak `aman`, aku belok kiri. Baris mana yang salah?",
+      "kode": "semak = \"berduri\"\nif semak == \"aman\":\n    pyt.ke_kiri()",
       "barisSalah": 2,
-      "perbaikan": "semak = \"berduri\"\nif semak != \"aman\":\n    pyt.ke_kiri()\nelse:\n    pyt.ke_kanan()",
+      "perbaikan": "semak = \"berduri\"\nif semak != \"aman\":\n    pyt.ke_kiri()",
       "harapan": {
         "aksi": [
           "ke_kiri"
         ]
       },
-      "umpanBalik": "Pyt harus belok kiri kalau semaknya tidak aman. Pakai `!=`.",
+      "umpanBalik": "`==` berarti \"sama dengan\". Aku harus menghindar kalau semaknya tidak aman, jadi pakai `!=`.",
       "templat": {
         "param": [{"s": "lebat"}, {"s": "gelap"}, {"s": "licin"}],
-        "kode": "semak = \"{s}\"\nif semak == \"aman\":\n    pyt.ke_kiri()\nelse:\n    pyt.ke_kanan()",
-        "perbaikan": "semak = \"{s}\"\nif semak != \"aman\":\n    pyt.ke_kiri()\nelse:\n    pyt.ke_kanan()"
+        "kode": "semak = \"{s}\"\nif semak == \"aman\":\n    pyt.ke_kiri()",
+        "perbaikan": "semak = \"{s}\"\nif semak != \"aman\":\n    pyt.ke_kiri()",
+        "teks": {"bingkai": "Semaknya {s}, tapi aku diam saja!"}
       }
     },
     {

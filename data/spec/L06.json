@@ -147,6 +147,7 @@
       "jenis": "cari_bug",
       "konsep": "indentasi",
       "bingkai": "Aku tidak jalan sama sekali. Ada yang salah?",
+      "pertanyaan": "Lampunya menyala, jadi seharusnya tampil `Jalan!`. Baris mana yang salah?",
       "kode": "menyala = True\nif menyala:\nprint(\"Jalan!\")",
       "barisSalah": 3,
       "perbaikan": "menyala = True\nif menyala:\n    print(\"Jalan!\")",
@@ -155,7 +156,8 @@
       "templat": {
         "param": [{"v": "terang", "s": "Maju!"}, {"v": "siap", "s": "Ayo!"}, {"v": "aman", "s": "Lewat!"}],
         "kode": "{v} = True\nif {v}:\nprint(\"{s}\")",
-        "perbaikan": "{v} = True\nif {v}:\n    print(\"{s}\")"
+        "perbaikan": "{v} = True\nif {v}:\n    print(\"{s}\")",
+        "teks": {"pertanyaan": "Seharusnya tampil `{s}`. Baris mana yang salah?"}
       }
     },
     {
@@ -163,6 +165,7 @@
       "jenis": "cari_bug",
       "konsep": "if",
       "bingkai": "Jamurnya menyala, tapi aku diam saja. Kenapa?",
+      "pertanyaan": "Jamurnya menyala, jadi seharusnya aku jalan. Baris mana yang salah?",
       "kode": "menyala = True\nif menyala = True:\n    pyt.jalan()",
       "barisSalah": 2,
       "perbaikan": "menyala = True\nif menyala:\n    pyt.jalan()",

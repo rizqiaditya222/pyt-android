@@ -216,6 +216,7 @@
       "jenis": "cari_bug",
       "konsep": "indentasi",
       "bingkai": "Kodenya ditolak. Barisnya kenapa?",
+      "pertanyaan": "Lampu menyala dan aku siap, jadi seharusnya aku jalan. Baris mana yang salah?",
       "kode": "menyala = True\nsiap = True\nif menyala:\n    if siap:\n    pyt.jalan()",
       "barisSalah": 5,
       "perbaikan": "menyala = True\nsiap = True\nif menyala:\n    if siap:\n        pyt.jalan()",
@@ -229,7 +230,7 @@
         "param": [{"a": "terang", "b": "berani"}, {"a": "cerah", "b": "kuat"}, {"a": "aman", "b": "bangun"}],
         "kode": "{a} = True\n{b} = True\nif {a}:\n    if {b}:\n    pyt.jalan()",
         "perbaikan": "{a} = True\n{b} = True\nif {a}:\n    if {b}:\n        pyt.jalan()",
-        "teks": {"umpanBalik": "Isi `if {b}:` harus digeser satu langkah lagi, jadi 8 spasi."}
+        "teks": {"umpanBalik": "Isi `if {b}:` harus digeser satu langkah lagi, jadi 8 spasi.", "pertanyaan": "Dua-duanya `True`, jadi seharusnya aku jalan. Baris mana yang salah?"}
       }
     },
     {

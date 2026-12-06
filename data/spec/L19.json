@@ -242,6 +242,7 @@
       "jenis": "cari_bug",
       "konsep": "indentasi",
       "bingkai": "Kodenya ditolak!",
+      "pertanyaan": "Seharusnya tampil `Puncak!` saat aku sampai di atas. Baris mana yang salah?",
       "kode": "n = 0\nwhile n < 3:\n    n = n + 1\n    if n == 3:\n    print(\"Puncak!\")",
       "barisSalah": 5,
       "perbaikan": "n = 0\nwhile n < 3:\n    n = n + 1\n    if n == 3:\n        print(\"Puncak!\")",
