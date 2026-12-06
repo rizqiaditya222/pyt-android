@@ -19,12 +19,12 @@ class PilihUmpanBalikTest {
         "L01-P1/j4" to ("Pyt menyebut kata \"nama\"" to "Menulis `\"nama\"` dengan tanda kutip"),
         "L01-P1/j5" to ("Pyt berhenti di baris 2" to "Menyebut variabel sebelum diisi"),
         "L02-P1/j1" to ("Berhasil!" to null),
-        "L02-P1/j2" to ("Pyt bercicit dua kali" to "Mengganti nilai setelah nilainya dipakai"),
-        "L02-P1/j3" to ("Cicitnya tidak terdengar" to "Menganggap variabel menyimpan isi lama dan baru sekaligus"),
+        "L02-P1/j2" to ("Pyt bercicit dua kali" to "Mengganti isi setelah isinya dipakai"),
+        "L02-P1/j3" to ("Cicitnya tidak terdengar" to "Mengira variabel menyimpan isi lama dan baru sekaligus"),
         "L02-P1/j4" to ("Pyt berhenti di baris 1" to "Menyebut variabel sebelum diisi"),
-        "L02-P1/j5" to ("Pyt bercicit dua kali" to "Mengganti nilai setelah nilainya dipakai"),
-        "L02-P1/j6" to ("Urutannya terbalik" to "Menganggap urutan baris tidak berpengaruh"),
-        "L02-P1/j7" to ("Cicitnya tidak terdengar" to "Menganggap variabel menyimpan isi lama dan baru sekaligus"),
+        "L02-P1/j5" to ("Pyt bercicit dua kali" to "Mengganti isi setelah isinya dipakai"),
+        "L02-P1/j6" to ("Urutannya terbalik" to "Mengira urutan baris tidak berpengaruh"),
+        "L02-P1/j7" to ("Cicitnya tidak terdengar" to "Mengira variabel menyimpan isi lama dan baru sekaligus"),
     )
 
     @Test

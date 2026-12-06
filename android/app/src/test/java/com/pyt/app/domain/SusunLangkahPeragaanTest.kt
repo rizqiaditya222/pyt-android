@@ -24,21 +24,21 @@ class SusunLangkahPeragaanTest {
 
     private val l01 = mapOf(
         "b1:0|b2:0" to "S1, N1 nama=Pyt, S2, B2 Pyt, A excited|Namaku Pyt!|-",
-        "b1:0|d1:0" to "S1, N1 nama=Pyt, S2, B2 nama, A surprised|nama? Itu bukan namaku!|2 PENYEBAB",
+        "b1:0|d1:0" to "S1, N1 nama=Pyt, S2, B2 nama, A surprised|\"nama\"? Itu bukan namaku!|2 PENYEBAB",
         "b2:0|b1:0" to "S1, X1 NameError, A confused|Hmm… nama itu apa?|1 BERHENTI",
         "b2:0|d1:0" to "S1, X1 NameError, A confused|Hmm… nama itu apa?|1 BERHENTI",
-        "d1:0|b1:0" to "S1, B1 nama, S2, N2 nama=Pyt, A surprised|nama? Itu bukan namaku!|1 PENYEBAB",
+        "d1:0|b1:0" to "S1, B1 nama, S2, N2 nama=Pyt, A surprised|\"nama\"? Itu bukan namaku!|1 PENYEBAB",
         "d1:0|b2:0" to "S1, B1 nama, S2, X2 NameError, A confused|Hmm… nama itu apa?|2 BERHENTI",
     )
 
     private val l02Jejak = mapOf(
         "j1" to "S1, N1 suara=cicit, S2, B2 cicit, S3, N3 suara=raung, S4, B4 raung, A roar|RAUNG!|-",
         "j2" to "S1, N1 suara=cicit, S2, B2 cicit, S3, B3 cicit, S4, N4 suara=raung, A surprised|Cicit… cicit?|3 PENYEBAB",
-        "j3" to "S1, N1 suara=cicit, S2, N2 suara=raung, S3, B3 raung, S4, B4 raung, A surprised|Raung… raung?|3 PENYEBAB",
-        "j4" to "S1, X1 NameError, A confused|Suara apa?|1 BERHENTI",
+        "j3" to "S1, N1 suara=cicit, S2, N2 suara=raung, S3, B3 raung, S4, B4 raung, A surprised|Raung… raung? Cicitku mana?|3 PENYEBAB",
+        "j4" to "S1, X1 NameError, A confused|Suara apa, ya?|1 BERHENTI",
         "j5" to "S1, N1 suara=raung, S2, N2 suara=cicit, S3, B3 cicit, S4, B4 cicit, A surprised|Cicit… cicit?|4 PENYEBAB",
         "j6" to "S1, N1 suara=raung, S2, B2 raung, S3, N3 suara=cicit, S4, B4 cicit, A surprised|Raung… lalu cicit?|2 PENYEBAB",
-        "j7" to "S1, N1 suara=raung, S2, B2 raung, S3, B3 raung, S4, N4 suara=cicit, A surprised|Raung… raung?|2 PENYEBAB",
+        "j7" to "S1, N1 suara=raung, S2, B2 raung, S3, B3 raung, S4, N4 suara=cicit, A surprised|Raung… raung? Cicitku mana?|2 PENYEBAB",
     )
 
     private val l02 = mapOf(

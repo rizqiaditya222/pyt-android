@@ -3,7 +3,7 @@
   "level": "L19",
   "judul": "for + if",
   "ringkas": "Memeriksa di setiap putaran",
-  "penjelasan": "if di dalam perulangan memeriksa kondisi di setiap putaran, jadi tiap putaran bisa menjalankan hal yang berbeda.",
+  "penjelasan": "if di dalam perulangan memeriksa syaratnya lagi di setiap putaran, jadi tiap putaran bisa melakukan hal yang berbeda.",
   "contoh": "for i in range(4):\n    if i == 2:\n        print(\"Telur!\")\n    else:\n        print(\"Batu\")",
   "keluaran": [
     "Batu",
@@ -11,5 +11,5 @@
     "Telur!",
     "Batu"
   ],
-  "ingat": "Isi if menjorok dua kali: sekali karena for, sekali lagi karena if."
+  "ingat": "Isi if digeser dua kali: sekali karena for atau while, sekali lagi karena if."
 }

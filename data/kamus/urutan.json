@@ -2,8 +2,8 @@
   "konsep": "urutan",
   "level": "L01",
   "judul": "baris 1, 2, 3",
-  "ringkas": "Dijalankan dari atas ke bawah",
-  "penjelasan": "Komputer menjalankan kode satu baris demi satu baris, dari atas ke bawah. Urutan baris menentukan hasilnya.",
+  "ringkas": "Jalan dari atas ke bawah",
+  "penjelasan": "Kode dijalankan baris demi baris, dari atas ke bawah. Urutan baris menentukan hasilnya.",
   "contoh": "print(\"Bangun\")\nprint(\"Makan\")\nprint(\"Terbang\")",
   "keluaran": [
     "Bangun",

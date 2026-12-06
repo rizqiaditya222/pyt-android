@@ -148,7 +148,7 @@ class SoalLatihanParserTest {
 
         val tanpaTabel = level.getValue("L05").soal[3] as SoalLacakVariabel
         assertNull(tanpaTabel.tabel)
-        assertEquals("Nilai `salam` di akhir:", tanpaTabel.pertanyaan)
+        assertEquals("Isi `salam` di akhir:", tanpaTabel.pertanyaan)
 
         val susun = level.getValue("L12").soal[5] as SoalSusunBlok
         assertEquals(3, susun.jumlahBaris)
@@ -157,7 +157,7 @@ class SoalLatihanParserTest {
         assertEquals("M-08", susun.pengecoh.single().miskonsepsi)
         assertEquals(listOf("1", "2", "3", "Selesai"), susun.target.keluaran)
         assertEquals(1, susun.petunjuk.size)
-        assertEquals("Batunya kuberi nomor mulai dari 1. Apa ini betul?", (level.getValue("L12").soal[2] as SoalLatihan).bingkai)
+        assertEquals("Batunya kuberi nomor mulai dari 1. Ini benar, nggak?", (level.getValue("L12").soal[2] as SoalLatihan).bingkai)
     }
 
     @Test

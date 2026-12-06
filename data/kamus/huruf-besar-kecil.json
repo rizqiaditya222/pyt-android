@@ -2,12 +2,12 @@
   "konsep": "huruf-besar-kecil",
   "level": "L05",
   "judul": "Pyt ≠ pyt",
-  "ringkas": "Huruf besar dan kecil dibedakan",
-  "penjelasan": "Bagi Python, huruf besar dan huruf kecil berbeda. nama dan Nama adalah dua variabel yang berbeda.",
+  "ringkas": "Huruf besar dan kecil itu beda",
+  "penjelasan": "Bagi Python, huruf besar dan huruf kecil itu berbeda. nama dan Nama adalah dua variabel yang lain.",
   "contoh": "nama = \"Pyt\"\nNama = \"Rin\"\nprint(nama)\nprint(Nama)",
   "keluaran": [
     "Pyt",
     "Rin"
   ],
-  "ingat": "print ditulis dengan huruf kecil semua. Print() akan galat."
+  "ingat": "print ditulis huruf kecil semua. Print() akan membuat galat."
 }

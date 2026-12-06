@@ -3,10 +3,10 @@
   "level": "L04",
   "judul": "\"a\" + \"b\"",
   "ringkas": "Menyambung teks",
-  "penjelasan": "Tanda + menyambung dua teks menjadi satu. Spasi tidak ditambahkan sendiri.",
+  "penjelasan": "Tanda + menyambung dua teks jadi satu. Spasinya tidak ditambah otomatis.",
   "contoh": "nama = \"Mira\"\nprint(\"Hai, \" + nama + \"!\")",
   "keluaran": [
     "Hai, Mira!"
   ],
-  "ingat": "Spasi harus ditulis di dalam kutip, misalnya \"Hai, \"."
+  "ingat": "Spasi harus ditulis sendiri di dalam tanda kutip, misalnya \"Hai, \"."
 }

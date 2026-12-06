@@ -7,11 +7,11 @@
   "adeganPembuka": [
     {
       "pembicara": "Narator",
-      "teks": "Di Hutan Jamur, Pyt baru melangkah kalau dua hal benar: jamurnya menyala dan ia sudah siap."
+      "teks": "Di Hutan Jamur, Pyt baru mau melangkah kalau dua hal benar: jamurnya menyala dan ia sudah siap."
     },
     {
       "pembicara": "Pyt",
-      "teks": "Dua syarat sekaligus? Bantu aku berlatih dulu, ya!"
+      "teks": "Dua syarat sekaligus? Kita periksa satu-satu, ya!"
     }
   ],
   "adeganPenutup": [
@@ -25,11 +25,11 @@
       "id": "L08-P1",
       "misi": {
         "judul": "Dua Syarat",
-        "teks": "Jamur menyala dan Pyt sudah siap. Suruh Pyt berjalan hanya kalau kedua syarat itu benar.",
+        "teks": "Jamur menyala dan Pyt sudah siap. Suruh Pyt berjalan hanya kalau dua syarat itu benar.",
         "perintahBaru": [
           {
             "kode": "if a:\n    if b:",
-            "arti": "if di dalam if: baris terdalam jalan kalau keduanya True"
+            "arti": "`if` di dalam `if`: baris terdalam jalan kalau dua-duanya `True`"
           }
         ]
       },
@@ -75,8 +75,8 @@
         ]
       },
       "petunjuk": [
-        "Pyt berjalan hanya kalau jamurnya menyala dan ia sudah siap.",
-        "1. Isi kedua variabel lebih dulu.\n2. Periksa jamur, lalu di dalamnya periksa Pyt.\n3. Perintah jalan digeser paling dalam.",
+        "Pyt berjalan hanya kalau jamurnya menyala dan dia sudah siap.",
+        "1. Isi kedua variabel dulu.\n2. Periksa jamur, lalu di dalamnya periksa Pyt.\n3. Perintah jalan digeser paling dalam.",
         "lapar = True\nada_apel = True\nif lapar:\n    if ada_apel:\n        print(\"Makan!\")"
       ],
       "umpanBalik": [
@@ -85,9 +85,9 @@
             "hasil": "BENAR"
           },
           "ekspresi": "excited",
-          "ucapan": "Aku jalan!",
+          "ucapan": "Dua-duanya oke, aku jalan!",
           "judul": "Berhasil!",
-          "isi": "Kedua kondisi `True`, jadi Python masuk ke `if` pertama, lalu ke `if` kedua, dan Pyt berjalan."
+          "isi": "Kedua syarat `True`, jadi Python masuk ke `if` pertama, lalu ke `if` kedua, dan Pyt berjalan."
         },
         {
           "cocok": {
@@ -95,10 +95,10 @@
             "aksi": []
           },
           "ekspresi": "surprised",
-          "ucapan": "Kok aku diam?",
+          "ucapan": "Lho, kok aku diam?",
           "judul": "Pyt tidak berjalan",
-          "isi": "Ada kondisi yang bernilai `False`, jadi baris terdalam dilewati. Pyt sudah siap, jadi `pyt_siap` harus `True`.",
-          "kesalahan": "Salah satu syarat bernilai False"
+          "isi": "Ada syarat yang `False`, jadi baris terdalam dilewati. Pyt sudah siap, jadi `pyt_siap` harus `True`.",
+          "kesalahan": "Salah satu syarat berisi `False`"
         },
         {
           "cocok": {
@@ -106,9 +106,9 @@
             "galat": "NameError"
           },
           "ekspresi": "confused",
-          "ucapan": "Yang mana?",
+          "ucapan": "Yang mana, nih?",
           "judul": "Pyt berhenti di baris {baris}",
-          "isi": "Variabel diperiksa sebelum diisi (`NameError`). Isi `jamur_menyala` dan `pyt_siap` dulu, baru periksa.",
+          "isi": "Variabelnya diperiksa sebelum diisi (`NameError`). Isi `jamur_menyala` dan `pyt_siap` dulu, baru periksa.",
           "kesalahan": "Memeriksa variabel sebelum diisi"
         },
         {
@@ -117,19 +117,19 @@
             "galat": "IndentationError"
           },
           "ekspresi": "confused",
-          "ucapan": "Barisnya berantakan…",
+          "ucapan": "Eh, geseran barisnya kacau…",
           "judul": "Geseran baris {baris} belum pas",
-          "isi": "Baris sesudah `if` digeser satu langkah lebih dalam. `pyt.jalan()` ada di dalam dua `if`, jadi digeser dua langkah.",
-          "kesalahan": "Geseran baris tidak pas"
+          "isi": "Setiap `if` membuat baris di bawahnya geser satu langkah lagi. `pyt.jalan()` ada di dalam dua `if`, jadi geser dua langkah.",
+          "kesalahan": "Geseran baris belum pas"
         },
         {
           "cocok": {
             "hasil": "SALAH"
           },
           "ekspresi": "surprised",
-          "ucapan": "Hmm…",
+          "ucapan": "Hmm, aku belum jalan…",
           "judul": "Pyt belum berjalan sesuai misi",
-          "isi": "Pyt harus berjalan tepat satu kali, setelah kedua syarat diperiksa.",
+          "isi": "Pyt harus berjalan tepat sekali, setelah kedua syarat diperiksa.",
           "kesalahan": "Urutan atau geseran belum pas"
         }
       ]
@@ -148,20 +148,20 @@
         "Jalan"
       ],
       "jawaban": 0,
-      "umpanBalik": "`if siap:` bernilai False, jadi `print(\"Jalan\")` dilewati. `print(\"Selesai\")` tidak menjorok, jadi tetap berjalan.",
+      "umpanBalik": "`if siap:` hasilnya `False`, jadi `print(\"Jalan\")` dilewati. `print(\"Selesai\")` rata kiri, jadi tetap jalan.",
       "templat": {
         "param": [{"x": "Lari", "y": "Diam"}, {"x": "Terbang", "y": "Hinggap"}, {"x": "Maju", "y": "Berhenti"}],
         "kode": "menyala = True\nsiap = False\nif menyala:\n    if siap:\n        print(\"{x}\")\nprint(\"{y}\")",
         "pengecoh": [{"teks": "{x}\n{y}"}, {"teks": "{x}"}],
-        "teks": {"umpanBalik": "`if siap:` bernilai False, jadi `print(\"{x}\")` dilewati. `print(\"{y}\")` tidak menjorok, jadi tetap berjalan."}
+        "teks": {"umpanBalik": "`if siap:` hasilnya `False`, jadi `print(\"{x}\")` dilewati. `print(\"{y}\")` rata kiri, jadi tetap jalan."}
       }
     },
     {
       "id": "L08-S2",
       "jenis": "benar_salah",
       "konsep": "indentasi",
-      "bingkai": "Barisnya menjorok makin dalam.",
-      "pernyataan": "Baris di dalam dua `if` bertingkat digeser dua langkah ke kanan.",
+      "bingkai": "Barisnya geser makin ke kanan.",
+      "pernyataan": "Baris di dalam `if` yang ada di dalam `if` lain digeser dua langkah ke kanan.",
       "jawaban": true,
       "umpanBalik": "Setiap `if` menambah satu langkah geseran untuk baris di dalamnya."
     },
@@ -169,8 +169,8 @@
       "id": "L08-S3",
       "jenis": "isi_rumpang",
       "konsep": "boolean",
-      "bingkai": "Aku hanya jalan kalau siap.",
-      "pertanyaan": "Agar Pyt berjalan, isi dengan:",
+      "bingkai": "Aku cuma jalan kalau sudah siap.",
+      "pertanyaan": "Supaya Pyt berjalan, isi dengan:",
       "kode": "menyala = True\nsiap = __\nif menyala:\n    if siap:\n        pyt.jalan()",
       "pilihan": [
         "True",
@@ -183,19 +183,19 @@
           "jalan"
         ]
       },
-      "umpanBalik": "Kedua kondisi harus `True`. `true` dengan huruf kecil dianggap nama variabel.",
+      "umpanBalik": "Kedua syarat harus `True`. `true` dengan huruf kecil dianggap nama variabel.",
       "templat": {
         "param": [{"a": "terang", "b": "berani"}, {"a": "cerah", "b": "kuat"}, {"a": "aman", "b": "bangun"}],
         "kode": "{a} = True\n{b} = __\nif {a}:\n    if {b}:\n        pyt.jalan()",
         "pilihan": ["True", "False", "true"],
-        "teks": {"bingkai": "Aku hanya jalan kalau `{a}` dan `{b}` sama-sama True."}
+        "teks": {"bingkai": "Aku cuma jalan kalau `{a}` dan `{b}` sama-sama `True`."}
       }
     },
     {
       "id": "L08-S4",
       "jenis": "tebak_output",
       "konsep": "if",
-      "bingkai": "Aku belum siap. Apa yang terjadi?",
+      "bingkai": "Aku belum siap. Terus gimana?",
       "kode": "siap = False\nif siap:\n    print(\"Jalan\")",
       "pilihan": [
         "(tidak ada output)",
@@ -203,12 +203,12 @@
         "False"
       ],
       "jawaban": 0,
-      "umpanBalik": "Kondisinya False, jadi isi `if` dilewati dan tidak ada yang tampil.",
+      "umpanBalik": "Syaratnya `False`, jadi isi `if` dilewati dan tidak ada yang muncul.",
       "templat": {
         "param": [{"v": "berani", "s": "Maju"}, {"v": "cerah", "s": "Terbang"}, {"v": "lapar", "s": "Makan"}],
         "kode": "{v} = False\nif {v}:\n    print(\"{s}\")",
         "pengecoh": [{"teks": "{s}"}, {"teks": "False"}],
-        "teks": {"bingkai": "Isi `{v}` False. Apa yang terjadi?"}
+        "teks": {"bingkai": "`{v}` berisi `False`. Terus gimana?"}
       }
     },
     {
@@ -216,7 +216,7 @@
       "jenis": "cari_bug",
       "konsep": "indentasi",
       "bingkai": "Kodenya ditolak. Barisnya kenapa?",
-      "pertanyaan": "Lampu menyala dan aku siap, jadi seharusnya aku jalan. Baris mana yang salah?",
+      "pertanyaan": "Jamurnya menyala dan aku siap, jadi seharusnya aku jalan. Baris mana yang salah?",
       "kode": "menyala = True\nsiap = True\nif menyala:\n    if siap:\n    pyt.jalan()",
       "barisSalah": 5,
       "perbaikan": "menyala = True\nsiap = True\nif menyala:\n    if siap:\n        pyt.jalan()",
@@ -225,19 +225,19 @@
           "jalan"
         ]
       },
-      "umpanBalik": "Isi `if siap:` harus digeser satu langkah lagi, jadi 8 spasi.",
+      "umpanBalik": "Isi `if siap:` harus geser satu langkah lagi, jadi 8 spasi.",
       "templat": {
         "param": [{"a": "terang", "b": "berani"}, {"a": "cerah", "b": "kuat"}, {"a": "aman", "b": "bangun"}],
         "kode": "{a} = True\n{b} = True\nif {a}:\n    if {b}:\n    pyt.jalan()",
         "perbaikan": "{a} = True\n{b} = True\nif {a}:\n    if {b}:\n        pyt.jalan()",
-        "teks": {"umpanBalik": "Isi `if {b}:` harus digeser satu langkah lagi, jadi 8 spasi.", "pertanyaan": "Dua-duanya `True`, jadi seharusnya aku jalan. Baris mana yang salah?"}
+        "teks": {"umpanBalik": "Isi `if {b}:` harus geser satu langkah lagi, jadi 8 spasi.", "pertanyaan": "Dua-duanya `True`, jadi seharusnya aku jalan. Baris mana yang salah?"}
       }
     },
     {
       "id": "L08-S6",
       "jenis": "tebak_output",
       "konsep": "indentasi",
-      "bingkai": "Jamurnya padam. Tebak yang kuucapkan.",
+      "bingkai": "Jamurnya padam. Coba tebak aku bilang apa.",
       "kode": "menyala = False\nsiap = True\nif menyala:\n    if siap:\n        print(\"A\")\n    print(\"B\")\nprint(\"C\")",
       "pilihan": [
         "C",
@@ -245,12 +245,12 @@
         "A\nB\nC"
       ],
       "jawaban": 0,
-      "umpanBalik": "`if menyala:` False, jadi semua baris di dalamnya (A dan B) dilewati. Hanya C yang tampil.",
+      "umpanBalik": "`if menyala:` hasilnya `False`, jadi semua baris di dalamnya (A dan B) dilewati. Cuma C yang muncul.",
       "templat": {
         "param": [{"x": "P", "y": "Q", "z": "R"}, {"x": "Satu", "y": "Dua", "z": "Tiga"}, {"x": "X", "y": "Y", "z": "Z"}],
         "kode": "menyala = False\nsiap = True\nif menyala:\n    if siap:\n        print(\"{x}\")\n    print(\"{y}\")\nprint(\"{z}\")",
         "pengecoh": [{"teks": "{y}\n{z}"}, {"teks": "{x}\n{y}\n{z}"}],
-        "teks": {"umpanBalik": "`if menyala:` False, jadi semua baris di dalamnya ({x} dan {y}) dilewati. Hanya {z} yang tampil."}
+        "teks": {"umpanBalik": "`if menyala:` hasilnya `False`, jadi semua baris di dalamnya ({x} dan {y}) dilewati. Cuma {z} yang muncul."}
       }
     },
     {

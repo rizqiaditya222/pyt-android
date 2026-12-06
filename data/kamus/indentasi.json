@@ -2,11 +2,11 @@
   "konsep": "indentasi",
   "level": "L06",
   "judul": "    menjorok",
-  "ringkas": "Isi blok ditulis menjorok",
-  "penjelasan": "Baris yang menjorok 4 spasi adalah isi blok di atasnya. Baris yang tidak menjorok berada di luar blok dan selalu dijalankan.",
+  "ringkas": "Geser ke kanan untuk masuk ke dalam",
+  "penjelasan": "Baris yang digeser 4 spasi ke kanan adalah isi dari baris di atasnya. Baris yang rata kiri ada di luar, dan selalu dijalankan.",
   "contoh": "menyala = False\nif menyala:\n    print(\"Terang\")\nprint(\"Lanjut jalan\")",
   "keluaran": [
     "Lanjut jalan"
   ],
-  "ingat": "Baris setelah titik dua wajib menjorok. Tanpa menjorok, terjadi IndentationError."
+  "ingat": "Baris setelah titik dua wajib digeser. Kalau tidak, muncul IndentationError."
 }

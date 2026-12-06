@@ -3,10 +3,10 @@
   "level": "L07",
   "judul": "if / else",
   "ringkas": "Memilih satu dari dua jalan",
-  "penjelasan": "else dijalankan saat kondisi if bernilai False. Hanya SATU dari dua blok yang dijalankan.",
+  "penjelasan": "else jalan kalau syarat if hasilnya False. Dari dua bagian itu, hanya satu yang dijalankan.",
   "contoh": "arah = \"kanan\"\nif arah == \"kiri\":\n    print(\"Belok kiri\")\nelse:\n    print(\"Belok kanan\")",
   "keluaran": [
     "Belok kanan"
   ],
-  "ingat": "else tidak punya kondisi, langsung diikuti titik dua."
+  "ingat": "else tidak punya syarat. Langsung tulis titik dua: else:"
 }

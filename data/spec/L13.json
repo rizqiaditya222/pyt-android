@@ -7,11 +7,11 @@
   "adeganPembuka": [
     {
       "pembicara": "Narator",
-      "teks": "Masih ada tiga lompatan lagi ke seberang sungai. Pyt ingin menyebut sisa lompatannya sebelum melompat."
+      "teks": "Tinggal tiga lompatan lagi ke seberang sungai. Pyt ingin menyebut sisa lompatannya sebelum melompat."
     },
     {
       "pembicara": "Pyt",
-      "teks": "Tiga, dua, satu… Bantu aku berlatih dulu, ya!"
+      "teks": "Tiga, dua, satu… Yuk, kita hitung mundur bareng!"
     }
   ],
   "adeganPenutup": [
@@ -29,11 +29,11 @@
         "perintahBaru": [
           {
             "kode": "sisa = sisa - 1",
-            "arti": "isi sisa berkurang 1"
+            "arti": "isi `sisa` berkurang 1"
           }
         ]
       },
-      "instruksi": "Susun isi perulangan dan geser ke kanan",
+      "instruksi": "Susun isi perulangan, lalu geser ke kanan",
       "jumlahBaris": 5,
       "indentMaksimal": 1,
       "blok": [
@@ -90,7 +90,7 @@
             "hasil": "BENAR"
           },
           "ekspresi": "excited",
-          "ucapan": "Sampai!",
+          "ucapan": "Sampai di seberang!",
           "judul": "Berhasil!",
           "isi": "`sisa` mulai dari 3. Di setiap putaran Pyt menyebutnya, melompat, lalu `sisa = sisa - 1` menguranginya."
         },
@@ -100,10 +100,10 @@
             "keluaranMemuat": "4"
           },
           "ekspresi": "surprised",
-          "ucapan": "Kok makin banyak?",
+          "ucapan": "Lho, kok makin banyak?",
           "judul": "Hitungan Pyt naik",
-          "isi": "`sisa = sisa + 1` menambah, bukan mengurangi. Untuk hitung mundur, pakai `sisa = sisa - 1`.",
-          "kesalahan": "Menambah padahal seharusnya mengurangi"
+          "isi": "`sisa = sisa + 1` itu menambah, bukan mengurangi. Untuk hitung mundur, pakai `sisa = sisa - 1`.",
+          "kesalahan": "Menambah, padahal harusnya mengurangi"
         },
         {
           "cocok": {
@@ -115,9 +115,9 @@
             ]
           },
           "ekspresi": "surprised",
-          "ucapan": "Tiga terus?",
+          "ucapan": "Tiga… tiga… tiga terus?",
           "judul": "Sisa lompatan tidak berkurang",
-          "isi": "`sisa` tidak berubah di dalam perulangan. Geser `sisa = sisa - 1` ke dalam perulangan.",
+          "isi": "`sisa` tidak berubah di dalam perulangan. Geser `sisa = sisa - 1` masuk ke perulangan.",
           "kesalahan": "Pengurangan tidak ikut diulang"
         },
         {
@@ -130,7 +130,7 @@
             ]
           },
           "ekspresi": "surprised",
-          "ucapan": "Kurang satu!",
+          "ucapan": "Kok hitunganku kurang satu?",
           "judul": "Pyt menyebut 2, 1, 0",
           "isi": "`sisa` dikurangi sebelum disebut. Sebut dulu, baru kurangi.",
           "kesalahan": "Urutan isi perulangan tertukar"
@@ -141,7 +141,7 @@
             "galat": "NameError"
           },
           "ekspresi": "confused",
-          "ucapan": "sisa itu apa?",
+          "ucapan": "`sisa` itu apa?",
           "judul": "Pyt berhenti di baris {baris}",
           "isi": "`sisa` dipakai sebelum diisi (`NameError`). Taruh `sisa = 3` paling atas, sebelum `for`.",
           "kesalahan": "Variabel dipakai sebelum diisi"
@@ -152,17 +152,17 @@
             "galat": "IndentationError"
           },
           "ekspresi": "confused",
-          "ucapan": "Barisnya berantakan…",
+          "ucapan": "Eh, geseran barisnya kacau…",
           "judul": "Geseran baris {baris} belum pas",
           "isi": "Baris yang diulang digeser ke kanan satu langkah di bawah `for`.",
-          "kesalahan": "Geseran baris tidak pas"
+          "kesalahan": "Geseran baris belum pas"
         },
         {
           "cocok": {
             "hasil": "SALAH"
           },
           "ekspresi": "surprised",
-          "ucapan": "Hmm…",
+          "ucapan": "Hmm, hitungannya belum pas…",
           "judul": "Urutannya belum pas",
           "isi": "Di setiap putaran: sebut sisa, lompat, lalu kurangi sisanya.",
           "kesalahan": "Urutan atau geseran belum pas"
@@ -175,7 +175,7 @@
       "id": "L13-S1",
       "jenis": "tebak_output",
       "konsep": "for-range",
-      "bingkai": "Aku menghitung mundur.",
+      "bingkai": "Aku menghitung mundur, nih.",
       "kode": "n = 3\nfor i in range(3):\n    print(n)\n    n = n - 1",
       "pilihan": [
         "3\n2\n1",
@@ -195,7 +195,7 @@
       "id": "L13-S2",
       "jenis": "lacak_variabel",
       "konsep": "akumulator",
-      "bingkai": "Ikuti sisa kerikilku.",
+      "bingkai": "Ikuti sisa kerikilku, ya.",
       "kode": "sisa = 5\nfor i in range(3):\n    sisa = sisa - 1",
       "tabel": {
         "jenis": "putaran",
@@ -224,13 +224,13 @@
         "1"
       ],
       "jawaban": 0,
-      "umpanBalik": "Setiap putaran `sisa` berkurang 1: 4, 3, lalu 2.",
+      "umpanBalik": "Tiap putaran `sisa` berkurang 1: 4, 3, lalu 2.",
       "templat": {
         "param": [{"s": 6, "d1": 5, "d2": 4, "d3": 3, "p1": "4", "p2": "2"}, {"s": 7, "d1": 6, "d2": 5, "d3": 4, "p1": "5", "p2": "3"}, {"s": 9, "d1": 8, "d2": 7, "d3": 6, "p1": "7", "p2": "5"}],
         "kode": "sisa = {s}\nfor i in range(3):\n    sisa = sisa - 1",
         "tabel": {"jenis": "putaran", "kolom": ["Putaran", "sisa"], "baris": [["1"], ["2"], ["3"]], "kosong": [2, 1]},
         "pengecoh": [{"teks": "{p1}"}, {"teks": "{p2}"}],
-        "teks": {"umpanBalik": "Setiap putaran `sisa` berkurang 1: {d1}, {d2}, lalu {d3}."}
+        "teks": {"umpanBalik": "Tiap putaran `sisa` berkurang 1: {d1}, {d2}, lalu {d3}."}
       }
     },
     {
@@ -247,7 +247,7 @@
       "jenis": "isi_rumpang",
       "konsep": "akumulator",
       "bingkai": "Lompatanku harus habis.",
-      "pertanyaan": "Agar yang tampil 0, isi dengan:",
+      "pertanyaan": "Supaya yang muncul 0, isi dengan:",
       "kode": "sisa = 3\nfor i in range(3):\n    sisa = sisa __ 1\nprint(sisa)",
       "pilihan": [
         "-",
@@ -272,7 +272,7 @@
       "id": "L13-S5",
       "jenis": "cari_bug",
       "konsep": "indentasi",
-      "bingkai": "Aku menyebut tiga terus!",
+      "bingkai": "Kok aku bilang tiga terus?",
       "pertanyaan": "Seharusnya aku menghitung mundur: `3`, `2`, `1`. Baris mana yang salah?",
       "kode": "sisa = 3\nfor i in range(3):\n    print(sisa)\nsisa = sisa - 1",
       "barisSalah": 4,
@@ -284,19 +284,19 @@
           "1"
         ]
       },
-      "umpanBalik": "Baris 4 tidak menjorok, jadi baru berjalan setelah perulangan selesai.",
+      "umpanBalik": "Baris 4 tidak digeser, jadi baru jalan setelah perulangan selesai.",
       "templat": {
         "param": [{"n": 2, "kata": "dua"}, {"n": 4, "kata": "empat"}, {"n": 5, "kata": "lima"}],
         "kode": "sisa = {n}\nfor i in range({n}):\n    print(sisa)\nsisa = sisa - 1",
         "perbaikan": "sisa = {n}\nfor i in range({n}):\n    print(sisa)\n    sisa = sisa - 1",
-        "teks": {"bingkai": "Aku menyebut {kata} terus!", "pertanyaan": "Seharusnya aku menghitung mundur dari `{n}` sampai `1`. Baris mana yang salah?"}
+        "teks": {"bingkai": "Kok aku bilang {kata} terus?", "pertanyaan": "Seharusnya aku menghitung mundur dari `{n}` sampai `1`. Baris mana yang salah?"}
       }
     },
     {
       "id": "L13-S6",
       "jenis": "tebak_output",
       "konsep": "for-range",
-      "bingkai": "Berapa sisanya di akhir?",
+      "bingkai": "Di akhir sisanya berapa?",
       "kode": "sisa = 2\nfor i in range(2):\n    sisa = sisa - 1\nprint(sisa)",
       "pilihan": [
         "0",
@@ -304,12 +304,12 @@
         "2"
       ],
       "jawaban": 0,
-      "umpanBalik": "Dua putaran, masing-masing mengurangi 1: 2, 1, 0.",
+      "umpanBalik": "Dua putaran, tiap putaran dikurangi 1: 2, 1, 0.",
       "templat": {
         "param": [{"n": 5, "k": 2, "k1": 1, "kali": "Dua", "urut": "5, 4, 3"}, {"n": 4, "k": 3, "k1": 2, "kali": "Tiga", "urut": "4, 3, 2, 1"}, {"n": 6, "k": 4, "k1": 3, "kali": "Empat", "urut": "6, 5, 4, 3, 2"}],
         "kode": "sisa = {n}\nfor i in range({k}):\n    sisa = sisa - 1\nprint(sisa)",
         "pengecoh": [{"kode": "sisa = {n}\nfor i in range({k1}):\n    sisa = sisa - 1\nprint(sisa)"}, {"kode": "print({n})"}],
-        "teks": {"umpanBalik": "{kali} putaran, masing-masing mengurangi 1: {urut}."}
+        "teks": {"umpanBalik": "{kali} putaran, tiap putaran dikurangi 1: {urut}."}
       }
     },
     {

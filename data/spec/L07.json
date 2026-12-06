@@ -5,11 +5,11 @@
   "judul": "Kiri atau Kanan",
   "konsep": "Percabangan if dan else",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Di persimpangan ada papan penunjuk. Pyt harus berbelok sesuai papan."},
-    {"pembicara": "Pyt", "teks": "Kiri atau kanan, ya? Bantu aku berlatih dulu!"}
+    {"pembicara": "Narator", "teks": "Di persimpangan ada papan penunjuk jalan. Pyt harus berbelok sesuai papan itu."},
+    {"pembicara": "Pyt", "teks": "Kiri atau kanan, ya? Bantu aku membaca papannya!"}
   ],
   "adeganPenutup": [
-    {"pembicara": "Pyt", "teks": "Papannya benar, aku tidak tersesat!"}
+    {"pembicara": "Pyt", "teks": "Aku ikut papannya, dan aku tidak tersesat!"}
   ],
   "puzzle": [
     {
@@ -18,12 +18,12 @@
         "judul": "Ikuti Papan",
         "teks": "Papan menunjuk ke kiri. Kalau papannya \"kiri\", Pyt belok kiri. Kalau bukan, Pyt belok kanan.",
         "perintahBaru": [
-          {"kode": "else:", "arti": "jalankan baris di bawahnya kalau kondisi if tidak benar"},
-          {"kode": "==", "arti": "sama dengan"},
+          {"kode": "else:", "arti": "kalau syarat `if` tidak benar, jalankan baris di bawahnya"},
+          {"kode": "==", "arti": "sama dengan (untuk memeriksa)"},
           {"kode": "pyt.ke_kiri()", "arti": "Pyt belok kiri"}
         ]
       },
-      "instruksi": "Pilih tanda yang tepat, lalu susun if dan else",
+      "instruksi": "Pilih tanda yang tepat, lalu susun `if` dan `else`",
       "jumlahBaris": 5,
       "indentMaksimal": 1,
       "blok": [
@@ -39,7 +39,7 @@
       "target": {"urutan": ["aksi:ke_kiri"]},
       "petunjuk": [
         "Pyt belok kiri hanya kalau papan bertuliskan \"kiri\". Selain itu, Pyt belok kanan.",
-        "1. Isi `papan` dulu.\n2. Pilih tanda yang berarti \"sama dengan\".\n3. Geser perintah di bawah `if` dan di bawah `else` ke kanan.",
+        "1. Isi `papan` dulu.\n2. Pilih tanda yang artinya \"sama dengan\".\n3. Geser perintah di bawah `if` dan di bawah `else` ke kanan.",
         "cuaca = \"hujan\"\nif cuaca == \"hujan\":\n    print(\"Bawa payung\")\nelse:\n    print(\"Main di luar\")"
       ],
       "umpanBalik": [
@@ -55,29 +55,29 @@
           "ekspresi": "surprised",
           "ucapan": "Aduh, semak berduri!",
           "judul": "Pyt belok kanan ke semak",
-          "isi": "`!=` berarti tidak sama. Karena papan berisi \"kiri\", kondisinya tidak benar, jadi yang dijalankan bagian `else`. Pakai `==` untuk \"sama dengan\".",
-          "kesalahan": "Tertukar antara `==` dan `!=`"
+          "isi": "`!=` artinya \"tidak sama dengan\". Papannya \"kiri\", jadi syaratnya tidak benar dan yang jalan bagian `else`. Pakai `==` untuk \"sama dengan\".",
+          "kesalahan": "Tertukar `==` dan `!=`"
         },
         {
           "cocok": {"hasil": "GALAT_AWAL", "galat": "SyntaxError"},
           "ekspresi": "confused",
-          "ucapan": "Kodenya tidak bisa dibaca…",
+          "ucapan": "Kodenya tidak bisa kubaca…",
           "judul": "Kode ditolak di baris {baris}",
-          "isi": "Tanda `=` dipakai untuk mengisi nilai. Untuk memeriksa apakah sama, pakai `==`. Lalu, `else:` harus tepat di bawah bagian `if`.",
-          "kesalahan": "Memakai `=` untuk memeriksa nilai"
+          "isi": "`=` itu untuk mengisi. Untuk memeriksa apakah sama, pakai `==`. Lalu `else:` harus tepat di bawah bagian `if`.",
+          "kesalahan": "Memakai `=` untuk memeriksa"
         },
         {
           "cocok": {"hasil": "GALAT_AWAL", "galat": "IndentationError"},
           "ekspresi": "confused",
-          "ucapan": "Barisnya berantakan…",
+          "ucapan": "Eh, geseran barisnya kacau…",
           "judul": "Geseran baris {baris} belum pas",
           "isi": "Baris di dalam `if` dan `else` digeser ke kanan satu langkah. `if` dan `else` sendiri tetap rata kiri.",
-          "kesalahan": "Geseran baris tidak pas"
+          "kesalahan": "Geseran baris belum pas"
         },
         {
           "cocok": {"hasil": "GALAT", "galat": "NameError"},
           "ekspresi": "confused",
-          "ucapan": "Papannya bilang apa?",
+          "ucapan": "Papannya tulisannya apa?",
           "judul": "Pyt berhenti di baris {baris}",
           "isi": "`papan` dipakai sebelum diisi (`NameError`). Isi `papan` dulu di baris paling atas.",
           "kesalahan": "Memeriksa variabel sebelum diisi"
@@ -87,7 +87,7 @@
           "ekspresi": "surprised",
           "ucapan": "Aku harus ke mana?",
           "judul": "Pyt tidak belok kiri",
-          "isi": "Pyt harus belok kiri tepat satu kali, sesuai isi papan.",
+          "isi": "Pyt harus belok kiri tepat sekali, sesuai isi papan.",
           "kesalahan": "Pyt tidak bergerak sesuai misi"
         }
       ]
@@ -102,7 +102,7 @@
       "kode": "print(\"kiri\" == \"kiri\")",
       "pilihan": ["True", "False", "kiri", "Galat"],
       "jawaban": 0,
-      "umpanBalik": "`==` membandingkan dua nilai dan menghasilkan `True` atau `False`.",
+      "umpanBalik": "`==` membandingkan dua isi, hasilnya `True` atau `False`.",
       "templat": {
         "param": [{"a": "kanan"}, {"a": "lurus"}, {"a": "atas"}],
         "kode": "print(\"{a}\" == \"{a}\")",
@@ -113,11 +113,11 @@
       "id": "L07-S2",
       "jenis": "tebak_output",
       "konsep": "huruf-besar-kecil",
-      "bingkai": "Tulisan di papan ini berhuruf besar. Sama tidak, ya?",
+      "bingkai": "Tulisan di papan ini pakai huruf besar. Sama, nggak?",
       "kode": "print(\"Kiri\" == \"kiri\")",
       "pilihan": ["False", "True", "Galat"],
       "jawaban": 0,
-      "umpanBalik": "Huruf besar dan kecil dibedakan, jadi kedua teks tidak sama.",
+      "umpanBalik": "Huruf besar dan kecil dibedakan, jadi kedua teks itu tidak sama.",
       "templat": {
         "param": [{"A": "Kanan", "a": "kanan"}, {"A": "Lurus", "a": "lurus"}, {"A": "KIRI", "a": "kiri"}],
         "kode": "print(\"{A}\" == \"{a}\")",
@@ -128,33 +128,33 @@
       "id": "L07-S3",
       "jenis": "benar_salah",
       "konsep": "perbandingan",
-      "bingkai": "Aku sering tertukar dua tanda ini. Apa ini betul?",
-      "pernyataan": "`=` dipakai untuk memberi nilai, sedangkan `==` dipakai untuk membandingkan.",
+      "bingkai": "Aku sering tertukar dua tanda ini. Ini benar, nggak?",
+      "pernyataan": "`=` dipakai untuk mengisi, sedangkan `==` dipakai untuk membandingkan.",
       "jawaban": true,
-      "umpanBalik": "Tertukar antara keduanya adalah salah satu kesalahan paling umum."
+      "umpanBalik": "Benar. Tertukar `=` dan `==` itu salah satu kesalahan yang paling sering terjadi."
     },
     {
       "id": "L07-S4",
       "jenis": "tebak_output",
       "konsep": "else",
-      "bingkai": "Papannya menunjuk ke kanan. Ke mana aku belok?",
+      "bingkai": "Papannya menunjuk ke kanan. Aku belok ke mana?",
       "kode": "papan = \"kanan\"\nif papan == \"kiri\":\n    print(\"belok kiri\")\nelse:\n    print(\"belok kanan\")",
       "pilihan": ["belok kanan", "belok kiri", "belok kiri\nbelok kanan"],
       "jawaban": 0,
-      "umpanBalik": "Kondisi `if` bernilai `False`, jadi yang berjalan bagian `else`.",
+      "umpanBalik": "Syarat `if` hasilnya `False`, jadi yang jalan bagian `else`.",
       "templat": {
         "param": [{"p": "kiri", "q": "kanan", "r": "kiri", "salah": "belok kanan", "ub": "Kondisi `if` bernilai `False`, jadi yang berjalan bagian `else`."}, {"p": "kiri", "q": "kiri", "r": "kanan", "salah": "belok kanan", "ub": "Kondisi `if` bernilai `True`, jadi bagian `else` dilewati."}, {"p": "kanan", "q": "kanan", "r": "kiri", "salah": "belok kiri", "ub": "Kondisi `if` bernilai `True`, jadi bagian `else` dilewati."}],
         "kode": "papan = \"{p}\"\nif papan == \"{q}\":\n    print(\"belok {q}\")\nelse:\n    print(\"belok {r}\")",
         "pengecoh": [{"teks": "{salah}"}, {"teks": "belok {q}\nbelok {r}"}],
-        "teks": {"bingkai": "Papannya menunjuk ke {p}. Ke mana aku belok?", "umpanBalik": "{ub}"}
+        "teks": {"bingkai": "Papannya menunjuk ke {p}. Aku belok ke mana?", "umpanBalik": "{ub}"}
       }
     },
     {
       "id": "L07-S5",
       "jenis": "isi_rumpang",
       "konsep": "perbandingan",
-      "bingkai": "Papannya bukan kiri. Bagaimana aku tahu jalannya aman?",
-      "pertanyaan": "Agar tampil `aman`, isi dengan:",
+      "bingkai": "Papannya bukan kiri. Gimana aku tahu jalannya aman?",
+      "pertanyaan": "Supaya muncul `aman`, isi dengan:",
       "kode": "papan = \"kanan\"\nif papan __ \"kiri\":\n    print(\"aman\")",
       "pilihan": ["!=", "==", "="],
       "jawaban": 0,
@@ -164,14 +164,14 @@
         "param": [{"p": "kiri", "q": "kanan"}, {"p": "lurus", "q": "kiri"}, {"p": "kanan", "q": "lurus"}],
         "kode": "papan = \"{p}\"\nif papan __ \"{q}\":\n    print(\"aman\")",
         "pilihan": ["!=", "==", "="],
-        "teks": {"bingkai": "Papannya bukan {q}. Bagaimana aku tahu jalannya aman?", "umpanBalik": "`!=` artinya \"tidak sama dengan\". `{p}` memang tidak sama dengan `{q}`."}
+        "teks": {"bingkai": "Papannya bukan {q}. Gimana aku tahu jalannya aman?", "umpanBalik": "`!=` artinya \"tidak sama dengan\". `{p}` memang tidak sama dengan `{q}`."}
       }
     },
     {
       "id": "L07-S6",
       "jenis": "cari_bug",
       "konsep": "else",
-      "bingkai": "Aku tersandung di persimpangan. Baris mana yang salah?",
+      "bingkai": "Aku tersandung di persimpangan!",
       "pertanyaan": "Papannya bilang `kiri`, jadi seharusnya aku belok kiri. Baris mana yang salah?",
       "kode": "papan = \"kiri\"\nif papan == \"kiri\":\n    pyt.ke_kiri()\nelse\n    pyt.ke_kanan()",
       "barisSalah": 4,

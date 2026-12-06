@@ -2,7 +2,7 @@
   "konsep": "range-awal-akhir",
   "level": "L12",
   "judul": "range(1, 4)",
-  "ringkas": "Mulai dan berhenti",
+  "ringkas": "Mulai di sini, berhenti sebelum itu",
   "penjelasan": "range(awal, akhir) mulai dari angka awal dan berhenti sebelum angka akhir.",
   "contoh": "for batu in range(1, 4):\n    print(batu)",
   "keluaran": [
@@ -10,5 +10,5 @@
     "2",
     "3"
   ],
-  "ingat": "Angka akhir tidak ikut. range(1, 4) berisi 1, 2, 3."
+  "ingat": "Angka akhirnya tidak ikut. range(1, 4) berisi 1, 2, 3."
 }

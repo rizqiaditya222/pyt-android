@@ -130,7 +130,7 @@ class PuzzleViewModelTest {
         assertEquals(RiveKontrak.Ekspresi.KAGET, s.ekspresi)
         assertEquals(listOf(StatusBaris.BIASA, StatusBaris.PENYEBAB), s.keadaan!!.statusBaris)
         assertEquals(mapOf(2 to "\"nama\""), s.tokenSorot)
-        assertEquals("nama? Itu bukan namaku!", s.keadaan!!.balon)
+        assertEquals("\"nama\"? Itu bukan namaku!", s.keadaan!!.balon)
 
         // Coba lagi: susunan tetap, ekspresi kembali netral.
         vm.cobaLagi()

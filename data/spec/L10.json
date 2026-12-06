@@ -5,8 +5,8 @@
   "judul": "Tiga Jalan",
   "konsep": "Percabangan if, elif, else",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Ada tiga jalan di tebing dan angka 7 di papan. Hanya satu jalan yang menuju Mira."},
-    {"pembicara": "Pyt", "teks": "Tiga jalan, satu papan. Bantu aku berlatih dulu, ya!"}
+    {"pembicara": "Narator", "teks": "Di tebing ada tiga jalan, dan papan di sana bertuliskan angka 7. Hanya satu jalan yang menuju Mira."},
+    {"pembicara": "Pyt", "teks": "Tiga jalan, satu papan. Yang mana jalan ke Mira, ya?"}
   ],
   "adeganPenutup": [
     {"pembicara": "Pyt", "teks": "Mira! Akhirnya ketemu!"}
@@ -16,13 +16,13 @@
       "id": "L10-P1",
       "misi": {
         "judul": "Jalan ke Mira",
-        "teks": "Angka di papan adalah 7. Kalau angkanya kurang dari 5, Pyt belok kiri. Kalau lebih dari 5, Pyt jalan lurus ke Mira. Selain itu, Pyt belok kanan.",
+        "teks": "Angka di papan 7. Kalau kurang dari 5, Pyt belok kiri. Kalau lebih dari 5, Pyt jalan lurus ke Mira. Selain itu, Pyt belok kanan.",
         "perintahBaru": [
-          {"kode": "elif kondisi:", "arti": "kondisi berikutnya, diperiksa kalau kondisi sebelumnya tidak benar"},
+          {"kode": "elif kondisi:", "arti": "syarat berikutnya, diperiksa kalau syarat sebelumnya tidak benar"},
           {"kode": "< >", "arti": "kurang dari, lebih dari"}
         ]
       },
-      "instruksi": "Baris angka = 7 sudah ada. Susun if, elif, dan else di bawahnya",
+      "instruksi": "Baris `angka = 7` sudah ada. Susun `if`, `elif`, dan `else` di bawahnya",
       "kodeAwal": ["angka = 7"],
       "jumlahBaris": 6,
       "indentMaksimal": 1,
@@ -40,8 +40,8 @@
       ],
       "target": {"urutan": ["aksi:jalan"]},
       "petunjuk": [
-        "Angkanya 7. Python memeriksa kondisi dari atas dan hanya menjalankan yang pertama benar.",
-        "1. Urutkan `if`, lalu `elif`, lalu `else`.\n2. Setiap kondisi punya satu perintah yang digeser ke kanan.\n3. Untuk `elif`, pilih tanda yang benar untuk angka 7.",
+        "Angkanya 7. Python memeriksa syarat dari atas, dan hanya menjalankan yang pertama benar.",
+        "1. Urutkan `if`, lalu `elif`, lalu `else`.\n2. Setiap syarat punya satu perintah yang digeser ke kanan.\n3. Untuk `elif`, pilih tanda yang benar untuk angka 7.",
         "nilai = 80\nif nilai < 60:\n    print(\"Belajar lagi\")\nelif nilai > 60:\n    print(\"Lulus\")\nelse:\n    print(\"Pas sekali\")"
       ],
       "umpanBalik": [
@@ -50,55 +50,55 @@
           "ekspresi": "excited",
           "ucapan": "Halo, Mira!",
           "judul": "Berhasil!",
-          "isi": "`angka < 5` tidak benar, jadi Python memeriksa `elif angka > 5`. Itu benar untuk 7, jadi Pyt jalan lurus ke Mira dan bagian `else` dilewati."
+          "isi": "`angka < 5` tidak benar, jadi Python lanjut memeriksa `elif angka > 5`. Untuk 7 itu benar, jadi Pyt jalan lurus ke Mira dan `else` dilewati."
         },
         {
           "cocok": {"hasil": "SALAH", "aksi": ["ke_kiri"]},
           "ekspresi": "surprised",
-          "ucapan": "Mira tidak di sini…",
+          "ucapan": "Mira nggak ada di sini…",
           "judul": "Pyt belok kiri",
-          "isi": "Untuk angka 7, kondisi yang benar adalah \"lebih dari 5\". Periksa tanda di `elif` dan perintah mana yang ada di bawah setiap kondisi.",
-          "kesalahan": "Tertukar antara `<` dan `>`"
+          "isi": "Untuk angka 7, yang benar itu \"lebih dari 5\". Cek tanda di `elif` dan perintah di bawah tiap syarat.",
+          "kesalahan": "Tertukar `<` dan `>`"
         },
         {
           "cocok": {"hasil": "SALAH", "aksi": ["ke_kanan"]},
           "ekspresi": "surprised",
-          "ucapan": "Bukan jalan ini…",
+          "ucapan": "Bukan jalan ini, deh…",
           "judul": "Pyt belok kanan",
-          "isi": "`else` hanya dijalankan kalau semua kondisi di atasnya tidak benar. Untuk angka 7, `elif angka > 5` sudah benar.",
-          "kesalahan": "Salah memilih kondisi yang benar"
+          "isi": "`else` cuma jalan kalau semua syarat di atasnya tidak benar. Untuk angka 7, `elif angka > 5` sudah benar.",
+          "kesalahan": "Salah memilih syarat yang benar"
         },
         {
           "cocok": {"hasil": "SALAH", "aksi": []},
           "ekspresi": "surprised",
-          "ucapan": "Aku harus ke mana?",
+          "ucapan": "Aku harus lewat mana?",
           "judul": "Pyt tidak bergerak",
-          "isi": "Tidak ada perintah gerak yang dijalankan. Pastikan setiap kondisi punya satu perintah yang digeser ke kanan di bawahnya.",
-          "kesalahan": "Perintah tidak masuk ke dalam kondisi"
+          "isi": "Tidak ada perintah gerak yang jalan. Pastikan tiap syarat punya satu perintah yang digeser ke kanan di bawahnya.",
+          "kesalahan": "Perintah tidak masuk ke dalam syarat"
         },
         {
           "cocok": {"hasil": "GALAT_AWAL", "galat": "SyntaxError"},
           "ekspresi": "confused",
-          "ucapan": "Kodenya tidak bisa dibaca…",
+          "ucapan": "Kodenya tidak bisa kubaca…",
           "judul": "Kode ditolak di baris {baris}",
-          "isi": "`elif` dan `else` hanya boleh muncul tepat setelah bagian `if`. Untuk memeriksa nilai pakai `<`, `>`, atau `==`, bukan `=`.",
-          "kesalahan": "Susunan if, elif, else tidak sesuai aturan"
+          "isi": "`elif` dan `else` harus tepat setelah bagian `if`. Untuk membandingkan pakai `<`, `>`, atau `==`, bukan `=`.",
+          "kesalahan": "Susunan `if`, `elif`, `else` belum sesuai aturan"
         },
         {
           "cocok": {"hasil": "GALAT_AWAL", "galat": "IndentationError"},
           "ekspresi": "confused",
-          "ucapan": "Barisnya berantakan…",
+          "ucapan": "Eh, geseran barisnya kacau…",
           "judul": "Geseran baris {baris} belum pas",
-          "isi": "Perintah di bawah `if`, `elif`, dan `else` digeser ke kanan satu langkah. Kondisinya sendiri tetap rata kiri.",
-          "kesalahan": "Geseran baris tidak pas"
+          "isi": "Perintah di bawah `if`, `elif`, dan `else` digeser ke kanan satu langkah. Syaratnya sendiri tetap rata kiri.",
+          "kesalahan": "Geseran baris belum pas"
         },
         {
           "cocok": {"hasil": "SALAH"},
           "ekspresi": "surprised",
-          "ucapan": "Aku jadi bingung arah…",
+          "ucapan": "Aduh, aku jadi bingung arah…",
           "judul": "Pyt bergerak lebih dari sekali",
-          "isi": "Pyt cukup menjalankan satu perintah gerak, yaitu yang ada di bawah kondisi yang benar.",
-          "kesalahan": "Perintah gerak ada di luar kondisi"
+          "isi": "Pyt cukup menjalankan satu perintah gerak, yaitu yang ada di bawah syarat yang benar.",
+          "kesalahan": "Perintah gerak ada di luar syarat"
         }
       ]
     }
@@ -108,7 +108,7 @@
       "id": "L10-S1",
       "jenis": "tebak_output",
       "konsep": "perbandingan",
-      "bingkai": "Di tebing ada angka di papan. Aku bandingkan dulu.",
+      "bingkai": "Ada angka di papan. Aku bandingkan dulu, ya.",
       "kode": "print(7 > 5)",
       "pilihan": ["True", "False", "7"],
       "jawaban": 0,
@@ -124,75 +124,75 @@
       "id": "L10-S2",
       "jenis": "benar_salah",
       "konsep": "elif",
-      "bingkai": "Ada tiga jalan. Bisakah aku lewat lebih dari satu?",
-      "pernyataan": "Pada `if`–`elif`–`else`, Python bisa menjalankan lebih dari satu cabang.",
+      "bingkai": "Ada tiga jalan. Aku bisa lewat lebih dari satu, nggak?",
+      "pernyataan": "Pada `if`–`elif`–`else`, Python bisa menjalankan lebih dari satu bagian.",
       "jawaban": false,
-      "umpanBalik": "Python memeriksa dari atas dan hanya menjalankan cabang pertama yang kondisinya `True`."
+      "umpanBalik": "Python memeriksa dari atas dan cuma menjalankan bagian pertama yang syaratnya `True`."
     },
     {
       "id": "L10-S3",
       "jenis": "tebak_output",
       "konsep": "elif",
-      "bingkai": "Papannya bertuliskan 3. Jalan mana yang kupilih?",
+      "bingkai": "Papannya bertuliskan 3. Aku lewat jalan mana?",
       "kode": "angka = 3\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
       "pilihan": ["kiri", "kanan", "lurus"],
       "jawaban": 0,
-      "umpanBalik": "`3 < 5` bernilai `True`, jadi cabang pertama yang berjalan.",
+      "umpanBalik": "`3 < 5` hasilnya `True`, jadi bagian pertama yang jalan.",
       "templat": {
         "param": [{"a": 2, "p1": "kanan", "p2": "lurus", "ub": "`2 < 5` bernilai `True`, jadi cabang pertama yang berjalan."}, {"a": 8, "p1": "kiri", "p2": "lurus", "ub": "`8 < 5` bernilai `False`, lalu `8 > 5` bernilai `True`, jadi cabang `elif` yang berjalan."}, {"a": 4, "p1": "kanan", "p2": "lurus", "ub": "`4 < 5` bernilai `True`, jadi cabang pertama yang berjalan."}],
         "kode": "angka = {a}\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
         "pengecoh": [{"teks": "{p1}"}, {"teks": "{p2}"}],
-        "teks": {"bingkai": "Papannya bertuliskan {a}. Jalan mana yang kupilih?", "umpanBalik": "{ub}"}
+        "teks": {"bingkai": "Papannya bertuliskan {a}. Aku lewat jalan mana?", "umpanBalik": "{ub}"}
       }
     },
     {
       "id": "L10-S4",
       "jenis": "tebak_output",
       "konsep": "elif",
-      "bingkai": "Sekarang papannya 5. Jalan mana yang kupilih?",
+      "bingkai": "Sekarang papannya 5. Aku lewat jalan mana?",
       "kode": "angka = 5\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
       "pilihan": ["lurus", "kiri", "kanan"],
       "jawaban": 0,
-      "umpanBalik": "5 tidak lebih kecil dan tidak lebih besar dari 5, jadi yang berjalan `else`.",
+      "umpanBalik": "5 tidak lebih kecil dan tidak lebih besar dari 5, jadi yang jalan `else`.",
       "templat": {
         "param": [{"a": 7}, {"a": 3}, {"a": 9}],
         "kode": "angka = {a}\nif angka < {a}:\n    print(\"kiri\")\nelif angka > {a}:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
         "pengecoh": [{"teks": "kiri"}, {"teks": "kanan"}],
-        "teks": {"bingkai": "Sekarang papannya {a}. Jalan mana yang kupilih?", "umpanBalik": "{a} tidak lebih kecil dan tidak lebih besar dari {a}, jadi yang berjalan `else`."}
+        "teks": {"bingkai": "Sekarang papannya {a}. Aku lewat jalan mana?", "umpanBalik": "{a} tidak lebih kecil dan tidak lebih besar dari {a}, jadi yang jalan `else`."}
       }
     },
     {
       "id": "L10-S5",
       "jenis": "lacak_variabel",
       "konsep": "perbandingan",
-      "bingkai": "Papannya 7. Ayo periksa satu per satu.",
+      "bingkai": "Papannya 7. Yuk, periksa satu per satu.",
       "kode": "angka = 7\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
       "tabel": {"jenis": "kondisi", "kolom": ["Kondisi", "Hasil"], "baris": [["angka < 5", "False"], ["angka > 5", null]]},
       "pilihan": ["True", "False"],
       "jawaban": 0,
-      "umpanBalik": "Cabang `elif` berjalan, jadi Pyt belok kanan.",
+      "umpanBalik": "Bagian `elif` yang jalan, jadi Pyt belok kanan.",
       "templat": {
         "param": [{"a": 6}, {"a": 8}, {"a": 9}],
         "kode": "angka = {a}\nif angka < 5:\n    print(\"kiri\")\nelif angka > 5:\n    print(\"kanan\")\nelse:\n    print(\"lurus\")",
         "tabel": {"jenis": "kondisi", "kolom": ["Kondisi", "Hasil"], "baris": [["angka < 5"], ["angka > 5"]], "kosong": [1, 1]},
         "pengecoh": [{"teks": "False"}],
-        "teks": {"bingkai": "Papannya {a}. Ayo periksa satu per satu."}
+        "teks": {"bingkai": "Papannya {a}. Yuk, periksa satu per satu."}
       }
     },
     {
       "id": "L10-S6",
       "jenis": "tebak_output",
       "konsep": "elif",
-      "bingkai": "Angka 9 cocok untuk dua jalan. Mana yang kupilih?",
+      "bingkai": "Angka 9 cocok untuk dua jalan. Aku pilih yang mana?",
       "kode": "angka = 9\nif angka > 5:\n    print(\"besar\")\nelif angka > 8:\n    print(\"sangat besar\")",
       "pilihan": ["besar", "sangat besar", "besar\nsangat besar"],
       "jawaban": 0,
-      "umpanBalik": "Kedua kondisi `True`, tetapi setelah cabang pertama berjalan, sisanya dilewati.",
+      "umpanBalik": "Dua syaratnya `True`, tapi begitu bagian pertama jalan, sisanya dilewati.",
       "templat": {
         "param": [{"a": 10, "b": 5, "c": 8}, {"a": 9, "b": 3, "c": 7}, {"a": 12, "b": 6, "c": 10}],
         "kode": "angka = {a}\nif angka > {b}:\n    print(\"besar\")\nelif angka > {c}:\n    print(\"sangat besar\")",
         "pengecoh": [{"teks": "sangat besar"}, {"teks": "besar\nsangat besar"}],
-        "teks": {"bingkai": "Angka {a} cocok untuk dua jalan. Mana yang kupilih?"}
+        "teks": {"bingkai": "Angka {a} cocok untuk dua jalan. Aku pilih yang mana?"}
       }
     },
     {

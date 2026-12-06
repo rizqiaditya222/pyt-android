@@ -899,3 +899,16 @@ Permintaan pemilik proyek.
 - **Beri Makan:** panel petunjuk ("Seret apel...", "Apel berikutnya", bilah progres) dihapus. Galat dan "apel habis" tampil sebagai pesan singkat yang hilang setelah 3 detik.
 - Layar Peti dan Apel memakai kerangka sendiri (`LayarHadiah.kt`, `DialogLayarPenuh`), tidak mengubah `LayarPencapaian.kt`.
 
+
+## 2026-12-07: evaluasi soal, papan L10, balon, sapa tebing, teks
+
+Lima masalah yang ditemukan saat bermain, sudah diperbaiki:
+
+1. **Papan angka L10 (bertemu Mira).** Cerita menyebut angka 7 di papan, tetapi panggung `level 6` tidak menampilkannya. Sekarang ada papan Compose (`PapanNilai`) di titik artboard (300, 330), di Pembuka dan Puzzle. `level 6` juga dimasukkan ke `Scene.ARTBOARD`, karena sebelumnya ekspresi Pyt di L07/L09/L10 tidak pernah berubah.
+   - *Menyimpang dari rencana:* papan **tidak** ditampilkan di Latihan, karena soal latihan L10 memakai variabel lain (mis. papan 3, 5, 9). Papan yang selalu bertuliskan 7 justru menyesatkan.
+2. **Soal `cari_bug` ambigu.** Semua soal `cari_bug` kini wajib punya `pertanyaan` yang menyebut hasil seharusnya (dicek `verifikasi_soal.py`). Bila perbaikannya menukar baris, `barisSalah` berupa array dan semua baris yang tertukar diterima (L01-S6, L03-S5, L18-S5). L09-S5 dirancang ulang supaya hanya satu baris yang salah. Untuk `isi_rumpang` dan `tebak_output` sudah ada pemeriksaan otomatis bahwa tepat satu pilihan benar. `benar_salah` ditinjau manual dan tidak ada yang bermakna ganda, hanya kaku.
+3. **Teks kaku.** 689 teks di `data/spec` L01–L20 dan `data/kamus` ditulis ulang mengikuti docs/05 §Gaya teks. Daftar sebelum → sesudah ada di `docs/Tinjauan_Teks.md`. **[cek] Semua teks itu ditulis Claude dan perlu ditinjau pemilik.** Misi, `arti`, dan instruksi puzzle sekarang juga menampilkan kode bertanda backtick (`teksBerkode`).
+4. **Balon salah posisi.** Balon sekarang menempel di kepala Pyt (`TataPanggung.kepala`), mengikuti batu, pohon, ketinggian, dan saat hinggap, lalu dijepit di dalam panggung yang terlihat.
+   - *Batasan:* di artboard yang digerakkan input (`level3`, `level4`, `level 5`, `level 6`), balon tetap di posisi awal Pyt, karena posisi Pyt saat berjalan tidak dibaca dari Rive.
+5. **Sapa di tebing bolak-balik.** Timeline `sapa kosong` (level 9 dan level 12) tidak lagi membalik badan (`sx`). Gantinya Pyt bergoyang miring ±6°. Soal latihan L20 yang menyapa di dalam perulangan sekarang memanggil `pyt.kepak()`, jadi Pyt benar-benar naik dan menyapa Rin di tinggi 2.
+   - **[cek] Simpan `pyt.riv` di editor Rive.** Perubahan sudah diekspor ke `res/raw/pyt.riv`.

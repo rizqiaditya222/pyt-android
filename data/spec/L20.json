@@ -7,11 +7,11 @@
   "adeganPembuka": [
     {
       "pembicara": "Narator",
-      "teks": "Rin, saudara Pyt yang terakhir, menunggu di puncak Tebing Angin. Dari tinggi 2, Pyt sudah bisa melihatnya."
+      "teks": "Rin, saudara Pyt yang terakhir, menunggu di puncak tebing. Dari tinggi 2, Pyt sudah bisa melihatnya."
     },
     {
       "pembicara": "Pyt",
-      "teks": "Aku mau menyapa Rin saat tinggiku 2, lalu terus terbang ke puncak. Kita berlatih dulu, ya!"
+      "teks": "Aku mau menyapa Rin waktu tinggiku 2, lalu terus terbang ke puncak. Ini latihan terakhir!"
     }
   ],
   "adeganPenutup": [
@@ -25,15 +25,15 @@
       "id": "L20-P1",
       "misi": {
         "judul": "Sapa Rin di Jalan",
-        "teks": "Suruh Pyt mengepak sampai tinggi 3. Di setiap kepakan, periksa tingginya: saat tinggi 2, Pyt menyapa Rin. Setelah itu, Pyt hinggap di puncak.",
+        "teks": "Suruh Pyt mengepak sampai tinggi 3. Di setiap kepakan, periksa tingginya: waktu tingginya 2, Pyt menyapa Rin. Setelah itu, Pyt hinggap di puncak.",
         "perintahBaru": [
           {
             "kode": "if tinggi == 2:",
-            "arti": "diperiksa di setiap putaran, baris di bawahnya digeser dua langkah"
+            "arti": "diperiksa di setiap putaran; baris di bawahnya digeser dua langkah"
           }
         ]
       },
-      "instruksi": "Pilih tanda perbandingan, lalu atur geseran dua tingkat",
+      "instruksi": "Pilih tanda pembanding, lalu atur geseran dua tingkat",
       "jumlahBaris": 7,
       "indentMaksimal": 2,
       "blok": [
@@ -97,7 +97,7 @@
         ]
       },
       "petunjuk": [
-        "`if` di dalam perulangan diperiksa di setiap putaran. Baris di bawah `if` digeser dua langkah, jadi hanya berjalan saat kondisinya True.",
+        "`if` di dalam perulangan diperiksa di setiap putaran. Baris di bawah `if` digeser dua langkah, jadi cuma jalan waktu syaratnya `True`.",
         "1. Di dalam perulangan, Pyt mengepak lalu `tinggi` bertambah.\n2. Masih di dalam perulangan, periksa apakah `tinggi` sudah 2.\n3. Sapa Rin di dalam `if`, lalu hinggap setelah perulangan.",
         "hitung = 0\nwhile hitung < 4:\n    hitung = hitung + 1\n    if hitung == 3:\n        print(\"tiga!\")\nprint(\"selesai\")"
       ],
@@ -109,7 +109,7 @@
           "ekspresi": "excited",
           "ucapan": "Hai, Rin!",
           "judul": "Berhasil!",
-          "isi": "`if` diperiksa di setiap putaran, tetapi hanya True saat `tinggi` bernilai 2. Pyt menyapa Rin sekali, terus naik ke tinggi 3, lalu hinggap di puncak."
+          "isi": "`if` diperiksa di setiap putaran, tapi cuma `True` waktu `tinggi` berisi 2. Pyt menyapa Rin sekali, naik lagi ke tinggi 3, lalu hinggap di puncak."
         },
         {
           "cocok": {
@@ -126,8 +126,8 @@
           "ekspresi": "surprised",
           "ucapan": "Hai… hai lagi?",
           "judul": "Pyt menyapa dua kali",
-          "isi": "`>=` juga True saat `tinggi` bernilai 3, jadi Pyt menyapa lagi di atas Rin. Pakai `==` supaya hanya tinggi 2.",
-          "kesalahan": "Tanda perbandingan kurang tepat"
+          "isi": "`>=` juga `True` waktu `tinggi` berisi 3, jadi Pyt menyapa lagi padahal sudah lewat Rin. Pakai `==` supaya cuma di tinggi 2.",
+          "kesalahan": "Tanda pembanding kurang tepat"
         },
         {
           "cocok": {
@@ -140,10 +140,10 @@
             ]
           },
           "ekspresi": "surprised",
-          "ucapan": "Rin terlewat!",
+          "ucapan": "Yah, Rin kelewatan!",
           "judul": "Pyt tidak menyapa Rin",
-          "isi": "`if` diperiksa sesudah perulangan selesai, saat `tinggi` sudah 3. Geser `if` ke dalam perulangan supaya diperiksa di setiap putaran.",
-          "kesalahan": "if di luar perulangan"
+          "isi": "`if` baru diperiksa setelah perulangan selesai, waktu `tinggi` sudah 3. Geser `if` ke dalam perulangan supaya diperiksa di setiap putaran.",
+          "kesalahan": "`if` ada di luar perulangan"
         },
         {
           "cocok": {
@@ -161,8 +161,8 @@
           "ekspresi": "surprised",
           "ucapan": "Hai, hai, hai!",
           "judul": "Pyt menyapa di setiap putaran",
-          "isi": "`pyt.sapa()` hanya digeser satu langkah, jadi ikut berjalan di setiap putaran. Geser dua langkah supaya masuk ke dalam `if`.",
-          "kesalahan": "Baris di bawah if kurang digeser"
+          "isi": "`pyt.sapa()` cuma digeser satu langkah, jadi ikut jalan di setiap putaran. Geser dua langkah supaya masuk ke dalam `if`.",
+          "kesalahan": "Baris di bawah `if` kurang digeser"
         },
         {
           "cocok": {
@@ -170,7 +170,7 @@
             "galat": "NameError"
           },
           "ekspresi": "confused",
-          "ucapan": "tinggi itu apa?",
+          "ucapan": "`tinggi` itu apa?",
           "judul": "Pyt berhenti di baris {baris}",
           "isi": "`tinggi` dipakai sebelum diisi (`NameError`). Taruh `tinggi = 0` paling atas, sebelum `while`.",
           "kesalahan": "Variabel dipakai sebelum diisi"
@@ -180,9 +180,9 @@
             "hasil": "BATAS_LANGKAH"
           },
           "ekspresi": "confused",
-          "ucapan": "Kapan berhentinya?",
+          "ucapan": "Aku terbang terus… kapan berhentinya?",
           "judul": "Perulangan tidak berhenti",
-          "isi": "Kondisi `while` tidak pernah menjadi False, jadi Pyt terus mengulang sampai dihentikan. Pastikan `tinggi = tinggi + 1` ada di dalam perulangan, bukan di dalam `if`.",
+          "isi": "Syarat `while` tidak pernah jadi `False`, jadi Pyt terus mengulang sampai dihentikan. Pastikan `tinggi = tinggi + 1` ada di dalam perulangan, bukan di dalam `if`.",
           "kesalahan": "Perulangan tidak berhenti"
         },
         {
@@ -191,10 +191,10 @@
             "galat": "SyntaxError"
           },
           "ekspresi": "confused",
-          "ucapan": "Isi atau bandingkan?",
+          "ucapan": "Mengisi atau membandingkan?",
           "judul": "Python menolak baris {baris}",
-          "isi": "`=` mengisi nilai, bukan membandingkan, jadi `if tinggi = 2:` ditolak sebelum berjalan (`SyntaxError`). Untuk membandingkan, pakai `==`.",
-          "kesalahan": "= dipakai untuk membandingkan"
+          "isi": "`=` itu untuk mengisi, bukan membandingkan, jadi `if tinggi = 2:` ditolak sebelum jalan (`SyntaxError`). Untuk membandingkan, pakai `==`.",
+          "kesalahan": "`=` dipakai untuk membandingkan"
         },
         {
           "cocok": {
@@ -202,10 +202,10 @@
             "galat": "IndentationError"
           },
           "ekspresi": "confused",
-          "ucapan": "Barisnya berantakan…",
+          "ucapan": "Eh, geseran barisnya kacau…",
           "judul": "Geseran baris {baris} belum pas",
           "isi": "Baris di bawah `while` digeser satu langkah, dan baris di bawah `if` digeser satu langkah lagi.",
-          "kesalahan": "Geseran baris tidak pas"
+          "kesalahan": "Geseran baris belum pas"
         },
         {
           "cocok": {
@@ -213,17 +213,17 @@
             "aksi": []
           },
           "ekspresi": "surprised",
-          "ucapan": "Aku kok diam saja?",
+          "ucapan": "Lho, kok aku diam saja?",
           "judul": "Pyt tidak bergerak",
-          "isi": "Tidak ada perintah Pyt yang berjalan. Biasanya perintahnya ikut masuk ke dalam `if`, padahal kondisinya belum pernah True. Geser `pyt.kepak()` satu langkah saja, di dalam perulangan.",
-          "kesalahan": "Perintah terkurung di dalam if"
+          "isi": "Tidak ada perintah Pyt yang jalan. Biasanya perintahnya ikut masuk ke dalam `if`, padahal syaratnya belum pernah `True`. Geser `pyt.kepak()` satu langkah saja, di dalam perulangan.",
+          "kesalahan": "Perintah terkurung di dalam `if`"
         },
         {
           "cocok": {
             "hasil": "SALAH"
           },
           "ekspresi": "surprised",
-          "ucapan": "Aku belum sampai…",
+          "ucapan": "Puncaknya masih di atas…",
           "judul": "Pyt belum menyapa Rin dan hinggap di puncak",
           "isi": "Di setiap putaran, Pyt mengepak, `tinggi` bertambah, lalu `if` memeriksa apakah tingginya 2. Pyt hinggap setelah perulangan selesai.",
           "kesalahan": "Urutan atau geseran belum pas"
@@ -236,7 +236,7 @@
       "id": "L20-S1",
       "jenis": "tebak_output",
       "konsep": "if-dalam-perulangan",
-      "bingkai": "Dari tiga tingkat, Rin hanya ada di satu.",
+      "bingkai": "Dari tiga tingkat, Rin cuma ada di satu.",
       "kode": "for i in range(1, 4):\n    if i == 2:\n        print(\"Rin!\")",
       "pilihan": [
         "Rin!",
@@ -244,19 +244,19 @@
         "(tidak ada output)"
       ],
       "jawaban": 0,
-      "umpanBalik": "Perulangan berjalan 3 kali, tetapi kondisi `if` hanya True saat `i` bernilai 2.",
+      "umpanBalik": "Perulangannya jalan 3 kali, tapi syarat `if` cuma `True` waktu `i` berisi 2.",
       "templat": {
         "param": [{"b": 5, "k": 3, "b0": 4, "kata": "empat"}, {"b": 4, "k": 1, "b0": 3, "kata": "tiga"}, {"b": 6, "k": 5, "b0": 5, "kata": "lima"}],
         "kode": "for i in range(1, {b}):\n    if i == {k}:\n        print(\"Rin!\")",
         "pengecoh": [{"kode": "for i in range(1, {b}):\n    print(\"Rin!\")"}, {"teks": "(tidak ada output)"}],
-        "teks": {"bingkai": "Dari {kata} tingkat, Rin hanya ada di satu.", "umpanBalik": "Perulangan berjalan {b0} kali, tetapi kondisi `if` hanya True saat `i` bernilai {k}."}
+        "teks": {"bingkai": "Dari {kata} tingkat, Rin cuma ada di satu.", "umpanBalik": "Perulangannya jalan {b0} kali, tapi syarat `if` cuma `True` waktu `i` berisi {k}."}
       }
     },
     {
       "id": "L20-S2",
       "jenis": "tebak_output",
       "konsep": "if-dalam-perulangan",
-      "bingkai": "Aku menyebut tinggiku di setiap kepakan.",
+      "bingkai": "Aku menyebut tinggiku tiap kepakan.",
       "kode": "tinggi = 0\nwhile tinggi < 3:\n    tinggi = tinggi + 1\n    if tinggi == 2:\n        print(\"sapa\")\n    print(tinggi)",
       "pilihan": [
         "1\nsapa\n2\n3",
@@ -264,12 +264,12 @@
         "sapa\n1\n2\n3"
       ],
       "jawaban": 0,
-      "umpanBalik": "Di putaran kedua, `tinggi` sudah 2 sebelum `if` diperiksa, jadi `sapa` tampil sebelum angka 2.",
+      "umpanBalik": "Di putaran kedua, `tinggi` sudah 2 sebelum `if` diperiksa, jadi `sapa` muncul sebelum angka 2.",
       "templat": {
         "param": [{"b": 4, "k": 3, "ke": "ketiga"}, {"b": 4, "k": 2, "ke": "kedua"}, {"b": 5, "k": 4, "ke": "keempat"}],
         "kode": "tinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + 1\n    if tinggi == {k}:\n        print(\"sapa\")\n    print(tinggi)",
         "pengecoh": [{"kode": "tinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + 1\n    print(tinggi)\n    if tinggi == {k}:\n        print(\"sapa\")"}, {"kode": "print(\"sapa\")\ntinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + 1\n    print(tinggi)"}],
-        "teks": {"umpanBalik": "Di putaran {ke}, `tinggi` sudah {k} sebelum `if` diperiksa, jadi `sapa` tampil sebelum angka {k}."}
+        "teks": {"umpanBalik": "Di putaran {ke}, `tinggi` sudah {k} sebelum `if` diperiksa, jadi `sapa` muncul sebelum angka {k}."}
       }
     },
     {
@@ -277,16 +277,16 @@
       "jenis": "benar_salah",
       "konsep": "indentasi",
       "bingkai": "Geseran dua langkah itu penting!",
-      "pernyataan": "Baris yang menjorok di bawah `if` (di dalam `while`) hanya berjalan saat kondisi `if` itu True.",
+      "pernyataan": "Baris yang digeser di bawah `if` (di dalam `while`) cuma jalan waktu syarat `if` itu `True`.",
       "jawaban": true,
-      "umpanBalik": "Baris yang menjorok satu tingkat berjalan setiap putaran, sedangkan baris dua tingkat hanya saat `if` True."
+      "umpanBalik": "Baris yang digeser satu langkah jalan di setiap putaran, sedangkan yang digeser dua langkah cuma jalan waktu `if`-nya `True`."
     },
     {
       "id": "L20-S4",
       "jenis": "isi_rumpang",
       "konsep": "if-dalam-perulangan",
       "bingkai": "Aku mau menyapa tepat di tinggi 2.",
-      "pertanyaan": "Agar Pyt menyapa tepat di tinggi 2, isi dengan:",
+      "pertanyaan": "Supaya Pyt menyapa tepat di tinggi 2, isi dengan:",
       "kode": "tinggi = 0\nwhile tinggi < 3:\n    tinggi = tinggi + 1\n    pyt.kepak()\n    if tinggi __ 2:\n        pyt.sapa()",
       "pilihan": [
         "==",
@@ -300,14 +300,14 @@
         "param": [{"b": 4, "k": 3, "ge": "3 dan 4", "ne": "1, 2, dan 4"}, {"b": 4, "k": 2, "ge": "2, 3, dan 4", "ne": "1, 3, dan 4"}, {"b": 5, "k": 4, "ge": "4 dan 5", "ne": "1, 2, 3, dan 5"}],
         "kode": "tinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + 1\n    pyt.kepak()\n    if tinggi __ {k}:\n        pyt.sapa()",
         "pilihan": ["==", ">=", "!="],
-        "teks": {"bingkai": "Aku mau menyapa tepat di tinggi {k}.", "pertanyaan": "Agar Pyt menyapa tepat di tinggi {k}, isi dengan:", "umpanBalik": "`>=` menyapa di tinggi {ge}, sedangkan `!=` menyapa di tinggi {ne}."}
+        "teks": {"bingkai": "Aku mau menyapa tepat di tinggi {k}.", "pertanyaan": "Supaya Pyt menyapa tepat di tinggi {k}, isi dengan:", "umpanBalik": "`>=` menyapa di tinggi {ge}, sedangkan `!=` menyapa di tinggi {ne}."}
       }
     },
     {
       "id": "L20-S5",
       "jenis": "lacak_variabel",
       "konsep": "if-dalam-perulangan",
-      "bingkai": "Di putaran mana kondisinya True?",
+      "bingkai": "Di putaran mana syaratnya `True`?",
       "kode": "tinggi = 0\nwhile tinggi < 3:\n    tinggi = tinggi + 1\n    pyt.kepak()\n    if tinggi == 2:\n        pyt.sapa()",
       "tabel": {
         "jenis": "putaran",
@@ -339,19 +339,19 @@
         "True"
       ],
       "jawaban": 0,
-      "umpanBalik": "Pyt hanya menyapa sekali, yaitu di putaran 2."
+      "umpanBalik": "Pyt cuma menyapa sekali, yaitu di putaran 2."
     },
     {
       "id": "L20-S6",
       "jenis": "cari_bug",
       "konsep": "if-dalam-perulangan",
       "bingkai": "Aku menyapa terus, padahal Rin cuma di satu tempat.",
-      "pertanyaan": "Pyt seharusnya menyapa sekali, tetapi menyapa di setiap putaran.",
+      "pertanyaan": "Seharusnya aku menyapa sekali, tapi aku menyapa di setiap putaran. Baris mana yang salah?",
       "kode": "tinggi = 0\nwhile tinggi < 3:\n    tinggi = tinggi + 1\n    pyt.kepak()\n    if tinggi == 2:\n        print(\"Rin terlihat\")\n    pyt.sapa()",
       "barisSalah": 7,
       "perbaikan": "tinggi = 0\nwhile tinggi < 3:\n    tinggi = tinggi + 1\n    pyt.kepak()\n    if tinggi == 2:\n        print(\"Rin terlihat\")\n        pyt.sapa()",
       "harapan": {"aksi": ["kepak", "kepak", "sapa", "kepak"]},
-      "umpanBalik": "`pyt.sapa()` harus menjorok dua tingkat supaya masuk ke dalam `if`.",
+      "umpanBalik": "`pyt.sapa()` harus digeser dua langkah supaya masuk ke dalam `if`.",
       "templat": {
         "param": [{"b": 4, "k": 3}, {"b": 4, "k": 2}, {"b": 5, "k": 4}],
         "kode": "tinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + 1\n    pyt.kepak()\n    if tinggi == {k}:\n        print(\"Rin terlihat\")\n    pyt.sapa()",

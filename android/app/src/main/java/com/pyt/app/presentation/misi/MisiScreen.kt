@@ -48,6 +48,7 @@ import com.pyt.app.presentation.component.TombolBulat
 import com.pyt.app.presentation.component.TombolTebal
 import com.pyt.app.presentation.component.apakahPenugasan
 import com.pyt.app.presentation.component.kodeBerwarna
+import com.pyt.app.presentation.component.teksBerkode
 import com.pyt.app.ui.theme.PytBayangan
 import com.pyt.app.ui.theme.PytBentuk
 import com.pyt.app.ui.theme.PytTeks
@@ -126,7 +127,7 @@ fun MisiIsi(state: MisiUiState, onMulai: () -> Unit, onTutup: () -> Unit) {
                 ) {
                     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         Text(misi.judul, style = PytTeks.judulLayar, color = PytWarna.teks)
-                        Text(misi.teks, style = PytTeks.isiLembar.copy(fontSize = 18.sp, lineHeight = 1.45.em), color = PytWarna.teks)
+                        Text(teksBerkode(misi.teks), style = PytTeks.isiLembar.copy(fontSize = 18.sp, lineHeight = 1.45.em), color = PytWarna.teks)
                         if (misi.perintahBaru.isNotEmpty()) PerintahBaruKartu(misi.perintahBaru)
                     }
                     TombolTebal(stringResource(R.string.misi_mulai), onMulai, Modifier.fillMaxWidth())
@@ -168,7 +169,7 @@ private fun PerintahBaruKartu(perintah: List<PerintahBaru>) {
                         .padding(horizontal = 12.dp, vertical = 6.dp),
                     style = PytTeks.kode.copy(fontSize = 14.sp),
                 )
-                Text(p.arti, style = PytTeks.label.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold), color = PytWarna.teksSekunder)
+                Text(teksBerkode(p.arti), style = PytTeks.label.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold), color = PytWarna.teksSekunder)
             }
         }
     }

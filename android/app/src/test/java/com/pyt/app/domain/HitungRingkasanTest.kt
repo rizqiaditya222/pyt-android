@@ -40,7 +40,7 @@ class HitungRingkasanTest {
             r.kesalahanDiatasi,
         )
         assertEquals(
-            listOf(PerintahBaru("nama = nilai", "simpan nilai ke variabel"), PerintahBaru("print()", "Pyt menyebutkan")),
+            listOf(PerintahBaru("nama = nilai", "simpan sesuatu ke dalam variabel"), PerintahBaru("print()", "Pyt mengucapkan isinya")),
             r.perintahDipelajari,
         )
         assertEquals("Variabel dan print", r.konsep)
@@ -62,7 +62,7 @@ class HitungRingkasanTest {
             percobaan("L02", "b3:0|b2:0|b1:0|b2:0", "b1:0|b2:0|b3:0|b2:0", "b2:0|b1:0|b3:0|b2:0"),
         )
         assertEquals(3, r.jumlahPercobaan)
-        assertEquals(listOf("Menganggap urutan baris tidak berpengaruh"), r.kesalahanDiatasi)
+        assertEquals(listOf("Mengira urutan baris tidak berpengaruh"), r.kesalahanDiatasi)
 
         val belumBenar = hitung(DataUji.level("L02"), percobaan("L02", "b3:0|b2:0|b1:0|b2:0"))
         assertEquals(emptyList<String>(), belumBenar.kesalahanDiatasi)

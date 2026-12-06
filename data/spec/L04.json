@@ -7,11 +7,11 @@
   "adeganPembuka": [
     {
       "pembicara": "Narator",
-      "teks": "Pyt menetas di Kepulauan Awan. Ia ingin punya nama lengkap seperti naga-naga dewasa."
+      "teks": "Pyt berasal dari Kepulauan Awan. Ia ingin punya nama lengkap seperti naga-naga dewasa."
     },
     {
       "pembicara": "Pyt",
-      "teks": "Namaku Pyt, dan aku dari Awan! Bantu aku berlatih dulu, ya!"
+      "teks": "Namaku Pyt, dan aku dari Awan. Bantu aku menyusun nama lengkapku, ya!"
     }
   ],
   "adeganPenutup": [
@@ -29,7 +29,7 @@
         "perintahBaru": [
           {
             "kode": "depan + \" \" + belakang",
-            "arti": "menyambung teks, dengan spasi di tengah"
+            "arti": "menyambung teks, spasi di tengahnya"
           }
         ]
       },
@@ -71,7 +71,7 @@
       },
       "petunjuk": [
         "Pyt harus menyebut \"Pyt Awan\", dengan spasi di antara dua nama.",
-        "1. Isi nama depan dan nama belakang lebih dulu.\n2. Sambung keduanya dengan `+`, jangan lupa spasinya.\n3. Sebut hasil sambungannya.",
+        "1. Isi nama depan dan nama belakang dulu.\n2. Sambung keduanya dengan `+`, jangan lupa spasinya.\n3. Sebut hasil sambungannya.",
         "kota = \"Batu\"\nnegeri = \"Awan\"\nalamat = kota + \" \" + negeri\nprint(alamat)"
       ],
       "umpanBalik": [
@@ -82,7 +82,7 @@
           "ekspresi": "excited",
           "ucapan": "Pyt Awan!",
           "judul": "Berhasil!",
-          "isi": "`+` menyambung tiga teks: `\"Pyt\"`, spasi `\" \"`, dan `\"Awan\"`. Hasilnya \"Pyt Awan\"."
+          "isi": "`+` menyambung tiga teks: `\"Pyt\"`, spasi `\" \"`, dan `\"Awan\"`. Jadinya \"Pyt Awan\"."
         },
         {
           "cocok": {
@@ -92,9 +92,9 @@
             ]
           },
           "ekspresi": "surprised",
-          "ucapan": "PytAwan? Dempet!",
+          "ucapan": "PytAwan? Kok nempel?",
           "judul": "Namanya menempel",
-          "isi": "`+` menyambung teks persis apa adanya, tanpa spasi. Spasinya harus ditambahkan sendiri: `depan + \" \" + belakang`.",
+          "isi": "`+` menyambung teks persis apa adanya, tanpa spasi. Spasinya harus ditambah sendiri: `depan + \" \" + belakang`.",
           "kesalahan": "Lupa menambahkan spasi"
         },
         {
@@ -103,9 +103,9 @@
             "galat": "NameError"
           },
           "ekspresi": "confused",
-          "ucapan": "Itu siapa?",
+          "ucapan": "Itu nama siapa?",
           "judul": "Pyt berhenti di baris {baris}",
-          "isi": "Variabel dipakai sebelum diisi (`NameError`). Isi `depan` dan `belakang` dulu, baru sambung dan sebut.",
+          "isi": "Variabelnya dipakai sebelum diisi (`NameError`). Isi `depan` dan `belakang` dulu, baru sambung dan sebut.",
           "kesalahan": "Variabel dipakai sebelum diisi"
         },
         {
@@ -113,7 +113,7 @@
             "hasil": "SALAH"
           },
           "ekspresi": "surprised",
-          "ucapan": "Hmm…",
+          "ucapan": "Hmm, nama lengkapku mana?",
           "judul": "Pyt belum menyebut nama lengkapnya",
           "isi": "Isi kedua nama, sambung dengan spasi, lalu sebut `nama`.",
           "kesalahan": "Urutan baris belum pas"
@@ -134,7 +134,7 @@
         "a + b"
       ],
       "jawaban": 0,
-      "umpanBalik": "`+` tidak menambah spasi. Teksnya langsung menempel.",
+      "umpanBalik": "`+` tidak menambah spasi, jadi teksnya langsung menempel.",
       "templat": {
         "param": [{"x": "Hai", "y": "Mira"}, {"x": "Halo", "y": "Kai"}, {"x": "Ayo", "y": "Terbang"}],
         "kode": "a = \"{x}\"\nb = \"{y}\"\nprint(a + b)",
@@ -146,7 +146,7 @@
       "jenis": "benar_salah",
       "konsep": "gabung-teks",
       "bingkai": "Teks bisa disambung, ya?",
-      "pernyataan": "Tanda `+` di antara dua teks menyambungnya menjadi satu teks.",
+      "pernyataan": "Tanda `+` di antara dua teks menyambung keduanya jadi satu teks.",
       "jawaban": true,
       "umpanBalik": "`\"Pyt\" + \"Awan\"` menjadi `\"PytAwan\"`."
     },
@@ -155,7 +155,7 @@
       "jenis": "isi_rumpang",
       "konsep": "gabung-teks",
       "bingkai": "Aku mau memperkenalkan diri.",
-      "pertanyaan": "Agar yang tampil `Aku Pyt`, isi dengan:",
+      "pertanyaan": "Supaya yang muncul `Aku Pyt`, isi dengan:",
       "kode": "nama = \"Pyt\"\nprint(\"Aku \" + __)",
       "pilihan": [
         "nama",
@@ -168,12 +168,12 @@
           "Aku Pyt"
         ]
       },
-      "umpanBalik": "Tanpa tanda kutip, `nama` diganti isinya. `Nama` dengan huruf besar adalah variabel lain.",
+      "umpanBalik": "Tanpa tanda kutip, `nama` diganti isinya. `Nama` dengan huruf besar itu variabel lain.",
       "templat": {
         "param": [{"sapa": "Hai", "n": "Mira"}, {"sapa": "Halo", "n": "Kai"}, {"sapa": "Hai", "n": "Rin"}],
         "kode": "nama = \"{n}\"\nprint(\"{sapa} \" + __)",
         "pilihan": ["nama", "\"nama\"", "Nama"],
-        "teks": {"bingkai": "Aku mau menyapa {n}.", "pertanyaan": "Agar yang tampil `{sapa} {n}`, isi dengan:"}
+        "teks": {"bingkai": "Aku mau menyapa {n}.", "pertanyaan": "Supaya yang muncul `{sapa} {n}`, isi dengan:"}
       }
     },
     {
@@ -204,7 +204,7 @@
       "id": "L04-S5",
       "jenis": "cari_bug",
       "konsep": "gabung-teks",
-      "bingkai": "Namaku keluar menempel!",
+      "bingkai": "Lho, namaku muncul menempel!",
       "pertanyaan": "Seharusnya tampil `Pyt Awan`, pakai spasi di tengah. Baris mana yang salah?",
       "kode": "depan = \"Pyt\"\nbelakang = \"Awan\"\nprint(depan + belakang)",
       "barisSalah": 3,
@@ -214,19 +214,19 @@
           "Pyt Awan"
         ]
       },
-      "umpanBalik": "Tambahkan `\" \"` di antara kedua nama agar ada spasinya.",
+      "umpanBalik": "Tambahkan `\" \"` di antara kedua nama supaya ada spasinya.",
       "templat": {
         "param": [{"d": "Mira", "b": "Awan"}, {"d": "Kai", "b": "Bukit"}, {"d": "Rin", "b": "Tebing"}],
         "kode": "depan = \"{d}\"\nbelakang = \"{b}\"\nprint(depan + belakang)",
         "perbaikan": "depan = \"{d}\"\nbelakang = \"{b}\"\nprint(depan + \" \" + belakang)",
-        "teks": {"bingkai": "Nama temanku keluar menempel!", "pertanyaan": "Seharusnya tampil `{d} {b}`, pakai spasi di tengah. Baris mana yang salah?"}
+        "teks": {"bingkai": "Lho, nama temanku muncul menempel!", "pertanyaan": "Seharusnya tampil `{d} {b}`, pakai spasi di tengah. Baris mana yang salah?"}
       }
     },
     {
       "id": "L04-S6",
       "jenis": "tebak_output",
       "konsep": "urutan",
-      "bingkai": "Aku menyiapkan sapaan, lalu namanya berubah.",
+      "bingkai": "Aku menyiapkan sapaan, lalu namanya kuganti.",
       "kode": "nama = \"Pyt\"\nsapa = \"Hai \" + nama\nnama = \"Mira\"\nprint(sapa)",
       "pilihan": [
         "Hai Pyt",
@@ -234,12 +234,12 @@
         "Hai nama"
       ],
       "jawaban": 0,
-      "umpanBalik": "`sapa` dibuat saat `nama` masih \"Pyt\". Mengganti `nama` sesudahnya tidak mengubah `sapa`.",
+      "umpanBalik": "`sapa` dibuat waktu `nama` masih \"Pyt\". Mengganti `nama` sesudahnya tidak mengubah `sapa`.",
       "templat": {
         "param": [{"a": "Mira", "b": "Kai"}, {"a": "Kai", "b": "Rin"}, {"a": "Rin", "b": "Pyt"}],
         "kode": "nama = \"{a}\"\nsapa = \"Hai \" + nama\nnama = \"{b}\"\nprint(sapa)",
         "pengecoh": [{"teks": "Hai {b}"}, {"teks": "Hai nama"}],
-        "teks": {"umpanBalik": "`sapa` dibuat saat `nama` masih \"{a}\". Mengganti `nama` sesudahnya tidak mengubah `sapa`."}
+        "teks": {"umpanBalik": "`sapa` dibuat waktu `nama` masih \"{a}\". Mengganti `nama` sesudahnya tidak mengubah `sapa`."}
       }
     },
     {

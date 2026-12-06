@@ -2,8 +2,8 @@
   "konsep": "if",
   "level": "L06",
   "judul": "if",
-  "ringkas": "Jalankan bila kondisi benar",
-  "penjelasan": "if memeriksa satu kondisi. Baris menjorok di bawahnya hanya dijalankan bila kondisinya True.",
+  "ringkas": "Jalankan kalau syaratnya benar",
+  "penjelasan": "if memeriksa satu syarat. Baris yang digeser di bawahnya hanya jalan kalau syaratnya True.",
   "contoh": "menyala = True\nif menyala:\n    print(\"Jamur menyala!\")\nprint(\"Selesai\")",
   "keluaran": [
     "Jamur menyala!",

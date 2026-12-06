@@ -5,8 +5,8 @@
   "judul": "Jamur yang Menyala",
   "konsep": "Percabangan if",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Jalan di Hutan Jamur gelap. Pyt hanya berani melangkah kalau jamurnya menyala."},
-    {"pembicara": "Pyt", "teks": "Hutannya gelap sekali. Bantu aku berlatih dulu, ya!"}
+    {"pembicara": "Narator", "teks": "Jalan di Hutan Jamur gelap sekali. Pyt hanya berani melangkah kalau jamurnya menyala."},
+    {"pembicara": "Pyt", "teks": "Gelap banget di sini… Kita cek jamurnya dulu, yuk!"}
   ],
   "adeganPenutup": [
     {"pembicara": "Pyt", "teks": "Jamurnya menyala, aku bisa lewat!"}
@@ -18,11 +18,11 @@
         "judul": "Jamur yang Menyala",
         "teks": "Jamur di depan Pyt menyala. Suruh Pyt berjalan hanya kalau jamurnya menyala.",
         "perintahBaru": [
-          {"kode": "if kondisi:", "arti": "jalankan baris di bawahnya kalau kondisinya benar"},
-          {"kode": "True", "arti": "benar"}
+          {"kode": "if kondisi:", "arti": "jalankan baris di bawahnya kalau syaratnya benar"},
+          {"kode": "True", "arti": "benar (lawannya `False`)"}
         ]
       },
-      "instruksi": "Geser baris ke kanan agar masuk ke dalam if",
+      "instruksi": "Geser baris ke kanan supaya masuk ke dalam `if`",
       "jumlahBaris": 3,
       "indentMaksimal": 1,
       "blok": [
@@ -36,7 +36,7 @@
       "target": {"urutan": ["aksi:jalan"]},
       "petunjuk": [
         "Pyt hanya boleh berjalan kalau jamurnya menyala.",
-        "1. Isi `jamur_menyala` lebih dulu.\n2. Periksa dengan `if`.\n3. Geser perintah yang mau dijalankan ke kanan agar masuk ke dalam `if`.",
+        "1. Isi `jamur_menyala` dulu.\n2. Periksa dengan `if`.\n3. Geser perintah yang mau dijalankan ke kanan supaya masuk ke dalam `if`.",
         "lapar = True\nif lapar:\n    print(\"Makan!\")"
       ],
       "umpanBalik": [
@@ -50,33 +50,33 @@
         {
           "cocok": {"hasil": "GALAT_AWAL", "galat": "SyntaxError"},
           "ekspresi": "confused",
-          "ucapan": "Kodenya tidak bisa dibaca…",
+          "ucapan": "Kodenya tidak bisa kubaca…",
           "judul": "Kode ditolak di baris {baris}",
-          "isi": "Tanda `=` dipakai untuk mengisi nilai, bukan untuk memeriksa. Di dalam `if` cukup tulis `if jamur_menyala:`.",
-          "kesalahan": "Memakai `=` untuk memeriksa nilai"
+          "isi": "`=` itu untuk mengisi, bukan memeriksa. Di `if` cukup tulis `if jamur_menyala:`.",
+          "kesalahan": "Memakai `=` untuk memeriksa"
         },
         {
           "cocok": {"hasil": "GALAT_AWAL", "galat": "IndentationError"},
           "ekspresi": "confused",
-          "ucapan": "Barisnya berantakan…",
+          "ucapan": "Eh, barisnya miring-miring…",
           "judul": "Geseran baris {baris} belum pas",
           "isi": "Baris yang mau dijalankan di dalam `if` harus digeser ke kanan satu langkah. Baris lain tetap rata kiri.",
-          "kesalahan": "Geseran baris tidak pas"
+          "kesalahan": "Geseran baris belum pas"
         },
         {
           "cocok": {"hasil": "GALAT", "galat": "NameError"},
           "ekspresi": "confused",
           "ucapan": "Jamurnya yang mana?",
           "judul": "Pyt berhenti di baris {baris}",
-          "isi": "`jamur_menyala` dipakai sebelum diisi, jadi Python tidak mengenalnya (`NameError`). Isi dulu, baru periksa.",
+          "isi": "`jamur_menyala` dipakai sebelum diisi, jadi Python belum kenal (`NameError`). Isi dulu, baru periksa.",
           "kesalahan": "Memeriksa variabel sebelum diisi"
         },
         {
           "cocok": {"hasil": "SALAH"},
           "ekspresi": "surprised",
-          "ucapan": "Kok aku diam saja?",
+          "ucapan": "Lho, kok aku diam saja?",
           "judul": "Pyt tidak melewati jamur",
-          "isi": "Pyt harus berjalan tepat satu kali, setelah jamurnya diperiksa menyala.",
+          "isi": "Pyt harus berjalan tepat sekali, setelah jamurnya ketahuan menyala.",
           "kesalahan": "Pyt tidak berjalan sesuai misi"
         }
       ]
@@ -87,20 +87,20 @@
       "id": "L06-S1",
       "jenis": "benar_salah",
       "konsep": "boolean",
-      "bingkai": "Hutannya gelap. Aku perlu tahu jamurnya menyala atau tidak.",
+      "bingkai": "Hutannya gelap. Jamurnya menyala atau tidak, ya?",
       "pernyataan": "`True` dan `False` ditulis tanpa tanda kutip dan diawali huruf besar.",
       "jawaban": true,
-      "umpanBalik": "`true` (huruf kecil) dianggap nama variabel dan menghasilkan `NameError`."
+      "umpanBalik": "`true` (huruf kecil) dianggap nama variabel, jadi muncul `NameError`."
     },
     {
       "id": "L06-S2",
       "jenis": "tebak_output",
       "konsep": "if",
-      "bingkai": "Jamurnya menyala! Apa yang kukatakan?",
+      "bingkai": "Jamurnya menyala! Aku bilang apa?",
       "kode": "menyala = True\nif menyala:\n    print(\"Jalan!\")",
       "pilihan": ["Jalan!", "(tidak ada output)", "True"],
       "jawaban": 0,
-      "umpanBalik": "Kondisinya `True`, jadi baris yang menjorok di bawah `if` dijalankan.",
+      "umpanBalik": "Syaratnya `True`, jadi baris yang digeser di bawah `if` dijalankan.",
       "templat": {
         "param": [{"v": "terang", "s": "Maju!", "b": "Jalannya terang! Apa yang kukatakan?"}, {"v": "siap", "s": "Ayo!", "b": "Aku sudah siap! Apa yang kukatakan?"}, {"v": "aman", "s": "Lewat!", "b": "Jalannya aman! Apa yang kukatakan?"}],
         "kode": "{v} = True\nif {v}:\n    print(\"{s}\")",
@@ -112,11 +112,11 @@
       "id": "L06-S3",
       "jenis": "tebak_output",
       "konsep": "indentasi",
-      "bingkai": "Jamurnya padam. Apa yang terjadi?",
+      "bingkai": "Jamurnya padam. Terus gimana?",
       "kode": "menyala = False\nif menyala:\n    print(\"Jalan!\")\nprint(\"Selesai\")",
       "pilihan": ["Selesai", "Jalan!\nSelesai", "Jalan!", "(tidak ada output)"],
       "jawaban": 0,
-      "umpanBalik": "Baris yang menjorok dilewati karena kondisinya `False`. Baris yang tidak menjorok tetap berjalan.",
+      "umpanBalik": "Baris yang digeser dilewati karena syaratnya `False`. Baris yang rata kiri tetap jalan.",
       "templat": {
         "param": [{"v": "terang", "s": "Maju!", "t": "Diam", "b": "Jalannya gelap. Apa yang terjadi?"}, {"v": "siap", "s": "Ayo!", "t": "Tunggu", "b": "Aku belum siap. Apa yang terjadi?"}, {"v": "aman", "s": "Lewat!", "t": "Berhenti", "b": "Jalannya belum aman. Apa yang terjadi?"}],
         "kode": "{v} = False\nif {v}:\n    print(\"{s}\")\nprint(\"{t}\")",
@@ -128,18 +128,18 @@
       "id": "L06-S4",
       "jenis": "isi_rumpang",
       "konsep": "if",
-      "bingkai": "Aku hanya berani jalan kalau jamurnya menyala.",
-      "pertanyaan": "Agar Pyt berjalan, isi dengan:",
+      "bingkai": "Aku cuma berani jalan kalau jamurnya menyala.",
+      "pertanyaan": "Supaya Pyt berjalan, isi dengan:",
       "kode": "jamur_menyala = __\nif jamur_menyala:\n    pyt.jalan()",
       "pilihan": ["True", "False", "true"],
       "jawaban": 0,
       "harapan": {"aksi": ["jalan"]},
-      "umpanBalik": "`if` hanya menjalankan isinya bila kondisinya `True`.",
+      "umpanBalik": "`if` hanya menjalankan isinya kalau syaratnya `True`.",
       "templat": {
         "param": [{"v": "jalan_aman"}, {"v": "sudah_siap"}, {"v": "lampu_hijau"}],
         "kode": "{v} = __\nif {v}:\n    pyt.jalan()",
         "pilihan": ["True", "False", "true"],
-        "teks": {"bingkai": "Aku hanya berani jalan kalau `{v}` bernilai True."}
+        "teks": {"bingkai": "Aku cuma berani jalan kalau `{v}` berisi `True`."}
       }
     },
     {
@@ -147,17 +147,17 @@
       "jenis": "cari_bug",
       "konsep": "indentasi",
       "bingkai": "Aku tidak jalan sama sekali. Ada yang salah?",
-      "pertanyaan": "Lampunya menyala, jadi seharusnya tampil `Jalan!`. Baris mana yang salah?",
+      "pertanyaan": "Jamurnya menyala, jadi seharusnya muncul `Jalan!`. Baris mana yang salah?",
       "kode": "menyala = True\nif menyala:\nprint(\"Jalan!\")",
       "barisSalah": 3,
       "perbaikan": "menyala = True\nif menyala:\n    print(\"Jalan!\")",
       "harapan": {"keluaran": ["Jalan!"]},
-      "umpanBalik": "Isi `if` harus menjorok 4 spasi. Tanpa itu muncul `IndentationError`.",
+      "umpanBalik": "Isi `if` harus digeser 4 spasi ke kanan. Kalau tidak, muncul `IndentationError`.",
       "templat": {
         "param": [{"v": "terang", "s": "Maju!"}, {"v": "siap", "s": "Ayo!"}, {"v": "aman", "s": "Lewat!"}],
         "kode": "{v} = True\nif {v}:\nprint(\"{s}\")",
         "perbaikan": "{v} = True\nif {v}:\n    print(\"{s}\")",
-        "teks": {"pertanyaan": "Seharusnya tampil `{s}`. Baris mana yang salah?"}
+        "teks": {"pertanyaan": "Seharusnya muncul `{s}`. Baris mana yang salah?"}
       }
     },
     {
@@ -170,12 +170,12 @@
       "barisSalah": 2,
       "perbaikan": "menyala = True\nif menyala:\n    pyt.jalan()",
       "harapan": {"aksi": ["jalan"]},
-      "umpanBalik": "`=` hanya untuk memberi nilai, bukan di dalam `if`. Cukup tulis `if menyala:`.",
+      "umpanBalik": "`=` itu untuk mengisi, bukan untuk `if`. Cukup tulis `if menyala:`.",
       "templat": {
         "param": [{"v": "terang"}, {"v": "siap"}, {"v": "aman"}],
         "kode": "{v} = True\nif {v} = True:\n    pyt.jalan()",
         "perbaikan": "{v} = True\nif {v}:\n    pyt.jalan()",
-        "teks": {"bingkai": "Kondisinya True, tapi aku diam saja. Kenapa?", "umpanBalik": "`=` hanya untuk memberi nilai, bukan di dalam `if`. Cukup tulis `if {v}:`."}
+        "teks": {"bingkai": "Syaratnya `True`, tapi aku diam saja. Kenapa?", "umpanBalik": "`=` itu untuk mengisi, bukan untuk `if`. Cukup tulis `if {v}:`."}
       }
     },
     {

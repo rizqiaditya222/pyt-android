@@ -3,11 +3,11 @@
   "level": "L01",
   "judul": "\"teks\"",
   "ringkas": "Teks diapit tanda kutip",
-  "penjelasan": "Teks ditulis di antara tanda kutip. Tanpa kutip, Python mengira kata itu nama variabel.",
+  "penjelasan": "Teks ditulis di antara tanda kutip. Tanpa tanda kutip, Python mengira kata itu nama variabel.",
   "contoh": "print(\"nama\")\nnama = \"Pyt\"\nprint(nama)",
   "keluaran": [
     "nama",
     "Pyt"
   ],
-  "ingat": "Kutip pembuka dan penutup harus sama: \"Pyt\", bukan \"Pyt'."
+  "ingat": "Tanda kutip pembuka dan penutup harus sama: \"Pyt\", bukan \"Pyt'."
 }

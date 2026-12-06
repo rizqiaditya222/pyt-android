@@ -11,7 +11,7 @@
     },
     {
       "pembicara": "Pyt",
-      "teks": "Aku mau menghitung hariku sendiri. Bantu aku berlatih dulu, ya!"
+      "teks": "Aku mau menghitung hariku sendiri. Kamu bantu, ya!"
     }
   ],
   "adeganPenutup": [
@@ -25,11 +25,11 @@
       "id": "L03-P1",
       "misi": {
         "judul": "Hitung Hari",
-        "teks": "Kemarin hari pertama Pyt. Tambah harinya satu, lalu suruh Pyt menyebut hari ini hari ke berapa.",
+        "teks": "Kemarin hari pertama Pyt. Tambahkan satu hari, lalu suruh Pyt menyebut sekarang hari ke berapa.",
         "perintahBaru": [
           {
             "kode": "hari = hari + 1",
-            "arti": "isi hari bertambah 1"
+            "arti": "isi `hari` bertambah 1"
           }
         ]
       },
@@ -67,7 +67,7 @@
       },
       "petunjuk": [
         "Pyt harus menyebut angka 2, yaitu isi `hari` setelah ditambah.",
-        "1. Isi `hari` dengan 1 lebih dulu.\n2. Tambah isinya satu.\n3. Baru sebut isi `hari`.",
+        "1. Isi `hari` dengan 1 dulu.\n2. Tambah isinya satu.\n3. Baru sebut isi `hari`.",
         "kue = 5\nkue = kue + 1\nprint(kue)"
       ],
       "umpanBalik": [
@@ -78,7 +78,7 @@
           "ekspresi": "excited",
           "ucapan": "Hari kedua!",
           "judul": "Berhasil!",
-          "isi": "`hari` mula-mula 1. Baris `hari = hari + 1` mengambil isi lama, menambah 1, lalu menyimpannya lagi. Isinya sekarang 2."
+          "isi": "`hari` mula-mula 1. `hari = hari + 1` mengambil isi lama, menambah 1, lalu menyimpannya lagi. Sekarang isinya 2."
         },
         {
           "cocok": {
@@ -86,10 +86,10 @@
             "keluaranMemuat": "hari"
           },
           "ekspresi": "surprised",
-          "ucapan": "Kok kata hari?",
+          "ucapan": "Kok aku bilang \"hari\"?",
           "judul": "Pyt menyebut kata \"hari\"",
-          "isi": "`print(\"hari\")` menampilkan teks *hari* apa adanya. Untuk menyebut isinya, tulis nama variabel tanpa tanda kutip.",
-          "kesalahan": "Memakai tanda kutip pada nama variabel"
+          "isi": "`print(\"hari\")` memunculkan tulisan hari apa adanya. Untuk menyebut isinya, tulis nama variabel tanpa tanda kutip.",
+          "kesalahan": "Memberi tanda kutip pada nama variabel"
         },
         {
           "cocok": {
@@ -101,8 +101,8 @@
           "ekspresi": "surprised",
           "ucapan": "Masih hari pertama?",
           "judul": "Pyt menyebut 1",
-          "isi": "Pyt menyebut `hari` sebelum ditambah. Taruh `print(hari)` setelah `hari = hari + 1`.",
-          "kesalahan": "Menampilkan sebelum nilainya diubah"
+          "isi": "Pyt menyebut `hari` sebelum ditambah. Pindahkan `print(hari)` ke bawah `hari = hari + 1`.",
+          "kesalahan": "Menyebut isi sebelum isinya diubah"
         },
         {
           "cocok": {
@@ -110,7 +110,7 @@
             "galat": "NameError"
           },
           "ekspresi": "confused",
-          "ucapan": "hari itu apa?",
+          "ucapan": "\"hari\" itu apa?",
           "judul": "Pyt berhenti di baris {baris}",
           "isi": "`hari` dipakai sebelum diisi (`NameError`). Taruh `hari = 1` paling atas.",
           "kesalahan": "Variabel dipakai sebelum diisi"
@@ -120,7 +120,7 @@
             "hasil": "SALAH"
           },
           "ekspresi": "surprised",
-          "ucapan": "Hmm…",
+          "ucapan": "Hmm, belum hari kedua…",
           "judul": "Pyt belum menyebut 2",
           "isi": "Isi `hari`, tambah satu, lalu sebut isinya.",
           "kesalahan": "Urutan baris belum pas"
@@ -153,16 +153,16 @@
       "id": "L03-S2",
       "jenis": "benar_salah",
       "konsep": "teks",
-      "bingkai": "Angka juga bisa kusebut, lho.",
-      "pernyataan": "`5` tanpa tanda kutip adalah angka, sedangkan `\"5\"` adalah teks.",
+      "bingkai": "Aku juga bisa menyebut angka, lho!",
+      "pernyataan": "`5` tanpa tanda kutip itu angka, sedangkan `\"5\"` itu teks.",
       "jawaban": true,
-      "umpanBalik": "Angka ditulis tanpa tanda kutip, jadi bisa dijumlahkan. `\"5\"` hanya teks."
+      "umpanBalik": "Angka ditulis tanpa tanda kutip, jadi bisa dijumlahkan. `\"5\"` cuma teks."
     },
     {
       "id": "L03-S3",
       "jenis": "lacak_variabel",
       "konsep": "ganti-nilai",
-      "bingkai": "Ayo ikuti isi `hari` baris demi baris.",
+      "bingkai": "Yuk, ikuti isi `hari` baris demi baris.",
       "kode": "hari = 1\nhari = hari + 1\nhari = hari + 1",
       "tabel": {
         "jenis": "setelahBaris",
@@ -204,8 +204,8 @@
       "id": "L03-S4",
       "jenis": "isi_rumpang",
       "konsep": "ganti-nilai",
-      "bingkai": "Aku ingin langsung melompat ke hari ketiga.",
-      "pertanyaan": "Agar yang tampil 3, isi dengan:",
+      "bingkai": "Aku mau langsung loncat ke hari ketiga!",
+      "pertanyaan": "Supaya yang muncul 3, isi dengan:",
       "kode": "hari = 1\nhari = hari + __\nprint(hari)",
       "pilihan": [
         "2",
@@ -223,7 +223,7 @@
         "param": [{"h": 2, "k": 3, "k0": 2, "k1": 4, "t": 5, "ke": "kelima"}, {"h": 1, "k": 3, "k0": 2, "k1": 4, "t": 4, "ke": "keempat"}, {"h": 3, "k": 2, "k0": 1, "k1": 3, "t": 5, "ke": "kelima"}],
         "kode": "hari = {h}\nhari = hari + __\nprint(hari)",
         "pilihan": ["{k}", "{k0}", "{k1}"],
-        "teks": {"bingkai": "Aku ingin langsung melompat ke hari {ke}.", "pertanyaan": "Agar yang tampil {t}, isi dengan:", "umpanBalik": "{h} + {k} = {t}, jadi `hari` berisi {t}."}
+        "teks": {"bingkai": "Aku mau langsung loncat ke hari {ke}!", "pertanyaan": "Supaya yang muncul {t}, isi dengan:", "umpanBalik": "{h} + {k} = {t}, jadi `hari` berisi {t}."}
       }
     },
     {
@@ -240,7 +240,7 @@
           "2"
         ]
       },
-      "umpanBalik": "`print(hari)` berjalan sebelum `hari` ditambah. Tukar baris 2 dan 3.",
+      "umpanBalik": "`print(hari)` jalan sebelum `hari` ditambah. Tukar baris 2 dan 3.",
       "templat": {
         "param": [{"h": 2, "ke": "ketiga", "b": 3}, {"h": 3, "ke": "keempat", "b": 4}, {"h": 4, "ke": "kelima", "b": 5}],
         "kode": "hari = {h}\nprint(hari)\nhari = hari + 1",
@@ -252,7 +252,7 @@
       "id": "L03-S6",
       "jenis": "tebak_output",
       "konsep": "teks",
-      "bingkai": "Coba tebak apa yang kuucapkan.",
+      "bingkai": "Coba tebak, aku bilang apa?",
       "kode": "umur = 2\numur = umur + 1\nprint(\"umur\")",
       "pilihan": [
         "umur",
@@ -260,12 +260,12 @@
         "2"
       ],
       "jawaban": 0,
-      "umpanBalik": "`\"umur\"` bertanda kutip, jadi yang tampil teksnya, bukan isi variabelnya.",
+      "umpanBalik": "`\"umur\"` pakai tanda kutip, jadi yang muncul tulisannya, bukan isi variabelnya.",
       "templat": {
         "param": [{"v": "tinggi", "a": 4, "a1": 5}, {"v": "telur", "a": 3, "a1": 4}, {"v": "hari", "a": 1, "a1": 2}],
         "kode": "{v} = {a}\n{v} = {v} + 1\nprint(\"{v}\")",
         "pengecoh": [{"teks": "{a1}"}, {"teks": "{a}"}],
-        "teks": {"umpanBalik": "`\"{v}\"` bertanda kutip, jadi yang tampil teksnya, bukan isi variabelnya."}
+        "teks": {"umpanBalik": "`\"{v}\"` pakai tanda kutip, jadi yang muncul tulisannya, bukan isi variabelnya."}
       }
     },
     {

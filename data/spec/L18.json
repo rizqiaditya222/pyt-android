@@ -7,11 +7,11 @@
   "adeganPembuka": [
     {
       "pembicara": "Narator",
-      "teks": "Angin Tebing makin kencang. Pyt ingin tahu sudah setinggi apa ia terbang."
+      "teks": "Angin di tebing makin kencang. Pyt ingin tahu sudah setinggi apa dia terbang."
     },
     {
       "pembicara": "Pyt",
-      "teks": "Aku akan menyebut tinggiku setiap mengepak. Bantu aku berlatih dulu, ya!"
+      "teks": "Aku akan menyebut tinggiku setiap kali mengepak. Dengarkan, ya!"
     }
   ],
   "adeganPenutup": [
@@ -33,7 +33,7 @@
           }
         ]
       },
-      "instruksi": "Susun isi perulangan dan geser ke kanan",
+      "instruksi": "Susun isi perulangan, lalu geser ke kanan",
       "jumlahBaris": 5,
       "indentMaksimal": 1,
       "kodeAwal": [
@@ -90,7 +90,7 @@
           "ekspresi": "excited",
           "ucapan": "Tiga, hinggap!",
           "judul": "Berhasil!",
-          "isi": "Di setiap putaran Pyt mengepak, `tinggi` bertambah 1, lalu disebut. Saat `tinggi` 3, perulangan berhenti dan Pyt hinggap."
+          "isi": "Tiap putaran Pyt mengepak, `tinggi` bertambah 1, lalu disebut. Waktu `tinggi` sudah 3, perulangan berhenti dan Pyt hinggap."
         },
         {
           "cocok": {
@@ -102,10 +102,10 @@
             ]
           },
           "ekspresi": "surprised",
-          "ucapan": "Kurang satu!",
+          "ucapan": "Kok hitunganku kurang satu?",
           "judul": "Pyt menyebut 0, 1, 2",
-          "isi": "Pyt menyebut tinggi sebelum ditambah. Taruh `print(tinggi)` setelah `tinggi = tinggi + 1`.",
-          "kesalahan": "Menampilkan sebelum nilainya diubah"
+          "isi": "Pyt menyebut tinggi sebelum ditambah. Pindahkan `print(tinggi)` ke bawah `tinggi = tinggi + 1`.",
+          "kesalahan": "Menyebut isi sebelum isinya diubah"
         },
         {
           "cocok": {
@@ -115,19 +115,19 @@
             ]
           },
           "ekspresi": "surprised",
-          "ucapan": "Cuma sekali?",
-          "judul": "Pyt hanya menyebut 3",
-          "isi": "`print(tinggi)` berada di luar perulangan, jadi hanya berjalan sekali. Geser ke dalam perulangan.",
-          "kesalahan": "Baris yang diulang berada di luar perulangan"
+          "ucapan": "Aku cuma bilang sekali?",
+          "judul": "Pyt cuma menyebut 3",
+          "isi": "`print(tinggi)` ada di luar perulangan, jadi cuma jalan sekali. Geser ke dalam perulangan.",
+          "kesalahan": "Baris yang harus diulang ada di luar perulangan"
         },
         {
           "cocok": {
             "hasil": "BATAS_LANGKAH"
           },
           "ekspresi": "confused",
-          "ucapan": "Kapan berhentinya?",
+          "ucapan": "Aku terbang terus… kapan berhentinya?",
           "judul": "Perulangan tidak berhenti",
-          "isi": "Kondisi `while` tidak pernah menjadi False. Pastikan `tinggi = tinggi + 1` ada di dalam perulangan.",
+          "isi": "Syarat `while` tidak pernah jadi `False`. Pastikan `tinggi = tinggi + 1` ada di dalam perulangan.",
           "kesalahan": "Perulangan tidak berhenti"
         },
         {
@@ -136,17 +136,17 @@
             "galat": "IndentationError"
           },
           "ekspresi": "confused",
-          "ucapan": "Barisnya berantakan…",
+          "ucapan": "Eh, geseran barisnya kacau…",
           "judul": "Geseran baris {baris} belum pas",
-          "isi": "Baris yang diulang digeser ke kanan satu langkah di bawah `while`. `pyt.hinggap()` rata kiri.",
-          "kesalahan": "Geseran baris tidak pas"
+          "isi": "Baris yang diulang digeser ke kanan satu langkah di bawah `while`. `pyt.hinggap()` tetap rata kiri.",
+          "kesalahan": "Geseran baris belum pas"
         },
         {
           "cocok": {
             "hasil": "SALAH"
           },
           "ekspresi": "surprised",
-          "ucapan": "Hmm…",
+          "ucapan": "Hmm, terbangku belum pas…",
           "judul": "Pyt belum terbang sesuai misi",
           "isi": "Di setiap putaran: kepak, tambah tinggi, sebut tinggi. Setelah itu, hinggap.",
           "kesalahan": "Urutan atau geseran belum pas"
@@ -199,10 +199,10 @@
       "id": "L18-S3",
       "jenis": "benar_salah",
       "konsep": "while",
-      "bingkai": "Di mana `print` harus kutaruh?",
-      "pernyataan": "`print` yang ditaruh setelah perulangan `while` (rata kiri) hanya berjalan sekali.",
+      "bingkai": "`print`-nya harus kutaruh di mana?",
+      "pernyataan": "`print` yang ditaruh setelah perulangan `while` (rata kiri) cuma jalan sekali.",
       "jawaban": true,
-      "umpanBalik": "Baris rata kiri berada di luar perulangan, jadi berjalan sekali setelah perulangan selesai."
+      "umpanBalik": "Baris rata kiri ada di luar perulangan, jadi jalan sekali setelah perulangan selesai."
     },
     {
       "id": "L18-S4",
@@ -237,20 +237,20 @@
         "8"
       ],
       "jawaban": 0,
-      "umpanBalik": "Setiap putaran menambah 2. Saat `tinggi` 6, kondisi `6 < 6` False dan perulangan berhenti.",
+      "umpanBalik": "Tiap putaran menambah 2. Waktu `tinggi` sudah 6, `6 < 6` hasilnya `False` dan perulangannya berhenti.",
       "templat": {
         "param": [{"k": 3, "b": 9, "naik": "tiga-tiga", "p1": "8", "p2": "12"}, {"k": 1, "b": 3, "naik": "satu-satu", "p1": "2", "p2": "4"}, {"k": 4, "b": 12, "naik": "empat-empat", "p1": "11", "p2": "16"}],
         "kode": "tinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + {k}",
         "tabel": {"jenis": "putaran", "kolom": ["Putaran", "tinggi"], "baris": [["1"], ["2"], ["3"]], "kosong": [2, 1]},
         "pengecoh": [{"teks": "{p1}"}, {"teks": "{p2}"}],
-        "teks": {"bingkai": "Kali ini aku naik {naik}.", "umpanBalik": "Setiap putaran menambah {k}. Saat `tinggi` {b}, kondisi `{b} < {b}` False dan perulangan berhenti."}
+        "teks": {"bingkai": "Kali ini aku naik {naik}.", "umpanBalik": "Tiap putaran menambah {k}. Waktu `tinggi` sudah {b}, `{b} < {b}` hasilnya `False` dan perulangannya berhenti."}
       }
     },
     {
       "id": "L18-S5",
       "jenis": "cari_bug",
       "konsep": "urutan",
-      "bingkai": "Aku menyebut 0, padahal sudah terbang!",
+      "bingkai": "Aku bilang 0, padahal sudah terbang!",
       "pertanyaan": "Seharusnya aku menyebut tinggiku sesudah mengepak: `1`, `2`, `3`. Baris mana yang keliru?",
       "kode": "tinggi = 0\nwhile tinggi < 3:\n    pyt.kepak()\n    print(tinggi)\n    tinggi = tinggi + 1",
       "barisSalah": [4, 5],
@@ -262,7 +262,7 @@
           "3"
         ]
       },
-      "umpanBalik": "`print(tinggi)` berjalan sebelum `tinggi` ditambah. Tukar baris 4 dan 5.",
+      "umpanBalik": "`print(tinggi)` jalan sebelum `tinggi` ditambah. Tukar baris 4 dan 5.",
       "templat": {
         "param": [{"n": 2}, {"n": 4}, {"n": 5}],
         "kode": "tinggi = 0\nwhile tinggi < {n}:\n    pyt.kepak()\n    print(tinggi)\n    tinggi = tinggi + 1",
@@ -274,8 +274,8 @@
       "id": "L18-S6",
       "jenis": "isi_rumpang",
       "konsep": "while",
-      "bingkai": "Aku hanya mau naik dua kali.",
-      "pertanyaan": "Agar yang tampil 1 lalu 2, isi dengan:",
+      "bingkai": "Aku cuma mau naik dua kali.",
+      "pertanyaan": "Supaya yang muncul 1 lalu 2, isi dengan:",
       "kode": "n = 0\nwhile n __ 2:\n    n = n + 1\n    print(n)",
       "pilihan": [
         "<",
@@ -289,12 +289,12 @@
           "2"
         ]
       },
-      "umpanBalik": "`<=` membuat tiga putaran, dan `>` membuat perulangan tidak berjalan.",
+      "umpanBalik": "`<=` membuat tiga putaran, sedangkan `>` membuat perulangannya tidak jalan.",
       "templat": {
         "param": [{"n": 3, "n1": 4, "kata": "tiga", "urut": "1, 2, lalu 3"}, {"n": 4, "n1": 5, "kata": "empat", "urut": "1 sampai 4"}, {"n": 1, "n1": 2, "kata": "satu", "urut": "hanya 1"}],
         "kode": "n = 0\nwhile n __ {n}:\n    n = n + 1\n    print(n)",
         "pilihan": ["<", "<=", ">"],
-        "teks": {"bingkai": "Aku hanya mau naik {kata} kali.", "pertanyaan": "Agar yang tampil {urut}, isi dengan:", "umpanBalik": "`<=` membuat {n1} putaran, dan `>` membuat perulangan tidak berjalan."}
+        "teks": {"bingkai": "Aku cuma mau naik {kata} kali.", "pertanyaan": "Supaya yang muncul {urut}, isi dengan:", "umpanBalik": "`<=` membuat {n1} putaran, sedangkan `>` membuat perulangannya tidak jalan."}
       }
     },
     {

@@ -11,7 +11,7 @@
     },
     {
       "pembicara": "Pyt",
-      "teks": "Tenagaku harus pas, jangan kurang dan jangan lebih. Kita berlatih dulu, ya!"
+      "teks": "Tenagaku harus pas: jangan kurang, jangan lebih. Kamu yang hitung, ya!"
     }
   ],
   "adeganPenutup": [
@@ -25,11 +25,11 @@
       "id": "L17-P1",
       "misi": {
         "judul": "Tenaga yang Pas",
-        "teks": "Langkan atas berjarak tiga kepakan. Setiap kepakan memakai satu tenaga. Isi tenaga awal yang pas, suruh Pyt mengepak selama tenaganya masih ada, lalu hinggap.",
+        "teks": "Langkan atas berjarak tiga kepakan, dan tiap kepakan memakai satu tenaga. Isi tenaga awal yang pas, suruh Pyt mengepak selama tenaganya masih ada, lalu hinggap.",
         "perintahBaru": [
           {
             "kode": "tenaga = tenaga - 1",
-            "arti": "kurangi satu dari isi tenaga"
+            "arti": "kurangi satu dari isi `tenaga`"
           },
           {
             "kode": "while tenaga > 0:",
@@ -90,8 +90,8 @@
         ]
       },
       "petunjuk": [
-        "Setiap putaran, Pyt mengepak dan tenaganya berkurang satu. Saat tenaga habis, perulangan berhenti.",
-        "1. Isi `tenaga` sebanyak kepakan yang dibutuhkan untuk sampai ke langkan.\n2. Di dalam perulangan, Pyt mengepak lalu tenaga berkurang.\n3. Setelah perulangan selesai, Pyt hinggap.",
+        "Tiap putaran, Pyt mengepak dan tenaganya berkurang satu. Begitu tenaganya habis, perulangan berhenti.",
+        "1. Isi `tenaga` sebanyak kepakan yang dibutuhkan sampai ke langkan.\n2. Di dalam perulangan, Pyt mengepak lalu tenaganya berkurang.\n3. Setelah perulangan selesai, Pyt hinggap.",
         "air = 2\nwhile air > 0:\n    print(\"siram\")\n    air = air - 1\nprint(\"selesai\")"
       ],
       "umpanBalik": [
@@ -102,7 +102,7 @@
           "ekspresi": "excited",
           "ucapan": "Tenaganya pas!",
           "judul": "Berhasil!",
-          "isi": "`tenaga` dimulai dari 3 dan berkurang 1 di setiap kepakan. Setelah tiga kepakan, `0 > 0` False, perulangan berhenti, lalu Pyt hinggap di langkan atas."
+          "isi": "`tenaga` mulai dari 3 dan berkurang 1 tiap kepakan. Setelah tiga kepakan, `0 > 0` hasilnya `False`, perulangan berhenti, dan Pyt hinggap di langkan atas."
         },
         {
           "cocok": {
@@ -115,9 +115,9 @@
           },
           "ekspresi": "surprised",
           "ucapan": "Tenagaku habis duluan!",
-          "judul": "Pyt hanya mengepak dua kali",
-          "isi": "Tenaga 2 hanya cukup untuk dua kepakan, jadi Pyt belum sampai langkan atas. Langkan berjarak tiga kepakan.",
-          "kesalahan": "Nilai awal kurang"
+          "judul": "Pyt cuma mengepak dua kali",
+          "isi": "Tenaga 2 cuma cukup untuk dua kepakan, jadi Pyt belum sampai. Langkannya berjarak tiga kepakan.",
+          "kesalahan": "Tenaga awalnya kurang"
         },
         {
           "cocok": {
@@ -131,10 +131,10 @@
             ]
           },
           "ekspresi": "surprised",
-          "ucapan": "Kelewatan!",
+          "ucapan": "Wah, kelewatan!",
           "judul": "Pyt mengepak empat kali",
-          "isi": "Tenaga 4 membuat Pyt mengepak empat kali, melewati langkan. Langkan berjarak tiga kepakan.",
-          "kesalahan": "Nilai awal berlebih"
+          "isi": "Tenaga 4 membuat Pyt mengepak empat kali, melewati langkan. Langkannya berjarak tiga kepakan.",
+          "kesalahan": "Tenaga awalnya kelebihan"
         },
         {
           "cocok": {
@@ -149,7 +149,7 @@
             ]
           },
           "ekspresi": "surprised",
-          "ucapan": "Aduh, terpental lagi!",
+          "ucapan": "Aduh, aku terpental lagi!",
           "judul": "Pyt mencoba hinggap di setiap putaran",
           "isi": "`pyt.hinggap()` ikut digeser ke dalam perulangan, jadi Pyt mencoba hinggap sebelum sampai. Taruh di luar, setelah perulangan.",
           "kesalahan": "Baris sesudah perulangan ikut diulang"
@@ -164,10 +164,10 @@
             ]
           },
           "ekspresi": "surprised",
-          "ucapan": "Lalu aku hinggap di mana?",
+          "ucapan": "Terus aku hinggap di mana?",
           "judul": "Pyt tidak hinggap",
-          "isi": "Pyt sudah sampai di depan langkan, tetapi `pyt.hinggap()` tidak ada setelah perulangan.",
-          "kesalahan": "Aksi terakhir terlewat"
+          "isi": "Pyt sudah sampai di depan langkan, tapi `pyt.hinggap()` tidak ada setelah perulangan.",
+          "kesalahan": "Gerakan terakhir terlewat"
         },
         {
           "cocok": {
@@ -178,10 +178,10 @@
             ]
           },
           "ekspresi": "surprised",
-          "ucapan": "Kok cuma sekali?",
-          "judul": "Pyt hanya mengepak sekali",
-          "isi": "Yang diulang hanya pengurangan tenaga, jadi tenaga habis tetapi Pyt baru mengepak sekali. Geser `pyt.kepak()` ke dalam perulangan.",
-          "kesalahan": "Aksi tidak ikut diulang"
+          "ucapan": "Lho, cuma sekali?",
+          "judul": "Pyt cuma mengepak sekali",
+          "isi": "Yang diulang cuma pengurangan tenaga, jadi tenaganya habis padahal Pyt baru mengepak sekali. Geser `pyt.kepak()` ke dalam perulangan.",
+          "kesalahan": "Gerakannya tidak ikut diulang"
         },
         {
           "cocok": {
@@ -189,7 +189,7 @@
             "galat": "NameError"
           },
           "ekspresi": "confused",
-          "ucapan": "tenaga itu apa?",
+          "ucapan": "`tenaga` itu apa?",
           "judul": "Pyt berhenti di baris {baris}",
           "isi": "`tenaga` dipakai sebelum diisi (`NameError`). Taruh `tenaga = 3` paling atas, sebelum `while`.",
           "kesalahan": "Variabel dipakai sebelum diisi"
@@ -201,7 +201,7 @@
           "ekspresi": "confused",
           "ucapan": "Tenagaku tidak habis-habis!",
           "judul": "Perulangan tidak berhenti",
-          "isi": "`tenaga` tidak pernah turun sampai 0 di dalam perulangan, jadi `tenaga > 0` selalu True. Kurangi tenaga di dalam perulangan dengan `tenaga = tenaga - 1`.",
+          "isi": "`tenaga` tidak pernah turun sampai 0 di dalam perulangan, jadi `tenaga > 0` selalu `True`. Kurangi tenaganya di dalam perulangan dengan `tenaga = tenaga - 1`.",
           "kesalahan": "Perulangan tidak berhenti"
         },
         {
@@ -210,17 +210,17 @@
             "galat": "IndentationError"
           },
           "ekspresi": "confused",
-          "ucapan": "Barisnya berantakan…",
+          "ucapan": "Eh, geseran barisnya kacau…",
           "judul": "Geseran baris {baris} belum pas",
           "isi": "Baris yang diulang digeser ke kanan satu langkah di bawah `while`.",
-          "kesalahan": "Geseran baris tidak pas"
+          "kesalahan": "Geseran baris belum pas"
         },
         {
           "cocok": {
             "hasil": "SALAH"
           },
           "ekspresi": "surprised",
-          "ucapan": "Aku belum sampai…",
+          "ucapan": "Langkan atasnya masih jauh…",
           "judul": "Pyt belum hinggap di langkan atas",
           "isi": "Pyt harus mengepak tiga kali, lalu hinggap. Di dalam perulangan, Pyt mengepak dan tenaganya berkurang 1.",
           "kesalahan": "Urutan atau geseran belum pas"
@@ -241,19 +241,19 @@
         "tenaga - 1"
       ],
       "jawaban": 0,
-      "umpanBalik": "3 dikurangi 1, lalu hasilnya disimpan kembali ke `tenaga`.",
+      "umpanBalik": "3 dikurangi 1, lalu hasilnya disimpan lagi ke `tenaga`.",
       "templat": {
         "param": [{"t": 5, "k": 1, "kata": "satu"}, {"t": 4, "k": 2, "kata": "dua"}, {"t": 6, "k": 3, "kata": "tiga"}],
         "kode": "tenaga = {t}\ntenaga = tenaga - {k}\nprint(tenaga)",
         "pengecoh": [{"kode": "print({t})"}, {"teks": "tenaga - {k}"}],
-        "teks": {"bingkai": "Satu kepakan memakai {kata} tenaga.", "umpanBalik": "{t} dikurangi {k}, lalu hasilnya disimpan kembali ke `tenaga`."}
+        "teks": {"bingkai": "Satu kepakan memakai {kata} tenaga.", "umpanBalik": "{t} dikurangi {k}, lalu hasilnya disimpan lagi ke `tenaga`."}
       }
     },
     {
       "id": "L17-S2",
       "jenis": "lacak_variabel",
       "konsep": "while",
-      "bingkai": "Tenagaku berkurang di setiap putaran.",
+      "bingkai": "Tenagaku berkurang tiap putaran.",
       "kode": "tenaga = 3\nwhile tenaga > 0:\n    tenaga = tenaga - 1",
       "tabel": {
         "jenis": "putaran",
@@ -282,13 +282,13 @@
         "-1"
       ],
       "jawaban": 0,
-      "umpanBalik": "Saat `tenaga` 0, kondisi `0 > 0` bernilai False dan perulangan berhenti.",
+      "umpanBalik": "Waktu `tenaga` sudah 0, `0 > 0` hasilnya `False` dan perulangannya berhenti.",
       "templat": {
         "param": [{"t": 6, "k": 2, "akhir": "0", "p1": "2", "p2": "-2"}, {"t": 9, "k": 3, "akhir": "0", "p1": "3", "p2": "-3"}, {"t": 5, "k": 2, "akhir": "-1", "p1": "1", "p2": "0"}],
         "kode": "tenaga = {t}\nwhile tenaga > 0:\n    tenaga = tenaga - {k}",
         "tabel": {"jenis": "putaran", "kolom": ["Putaran", "tenaga"], "baris": [["1"], ["2"], ["3"]], "kosong": [2, 1]},
         "pengecoh": [{"teks": "{p1}"}, {"teks": "{p2}"}],
-        "teks": {"umpanBalik": "Saat `tenaga` {akhir}, kondisi `{akhir} > 0` bernilai False dan perulangan berhenti."}
+        "teks": {"umpanBalik": "Waktu `tenaga` sudah {akhir}, `{akhir} > 0` hasilnya `False` dan perulangannya berhenti."}
       }
     },
     {
@@ -303,7 +303,7 @@
         "kepak\nkepak"
       ],
       "jawaban": 0,
-      "umpanBalik": "`print(\"hinggap\")` di luar perulangan, jadi berjalan sekali di akhir.",
+      "umpanBalik": "`print(\"hinggap\")` ada di luar perulangan, jadi jalan sekali di akhir.",
       "templat": {
         "param": [{"n": 3}, {"n": 4}, {"n": 5}],
         "kode": "tenaga = {n}\nwhile tenaga > 0:\n    print(\"kepak\")\n    tenaga = tenaga - 1\nprint(\"hinggap\")",
@@ -315,7 +315,7 @@
       "jenis": "tebak_output",
       "konsep": "while",
       "bingkai": "Aku berhenti sebelum tenagaku benar-benar habis.",
-      "pertanyaan": "Berapa kali Pyt mengepak?",
+      "pertanyaan": "Pyt mengepak berapa kali?",
       "kode": "tenaga = 4\nwhile tenaga > 1:\n    pyt.kepak()\n    tenaga = tenaga - 1",
       "pilihan": [
         "3",
@@ -327,20 +327,20 @@
       "verifikasi": {
         "jumlahAksi": 3
       },
-      "umpanBalik": "`tenaga` bernilai 4, 3, 2 saat diperiksa. Saat 1, kondisi `1 > 1` False.",
+      "umpanBalik": "Waktu diperiksa, `tenaga` berisi 4, 3, lalu 2. Begitu jadi 1, `1 > 1` hasilnya `False`.",
       "templat": {
         "param": [{"t": 5, "b": 1, "urut": "5, 4, 3, 2"}, {"t": 5, "b": 2, "urut": "5, 4, 3"}, {"t": 6, "b": 2, "urut": "6, 5, 4, 3"}],
         "kode": "tenaga = {t}\nwhile tenaga > {b}:\n    pyt.kepak()\n    tenaga = tenaga - 1",
         "pengecoh": [{"teks": "{t}"}, {"teks": "{b}"}, {"teks": "Tidak berhenti"}],
-        "teks": {"umpanBalik": "`tenaga` bernilai {urut} saat diperiksa. Saat {b}, kondisi `{b} > {b}` False."}
+        "teks": {"umpanBalik": "Waktu diperiksa, `tenaga` berisi {urut}. Begitu jadi {b}, `{b} > {b}` hasilnya `False`."}
       }
     },
     {
       "id": "L17-S5",
       "jenis": "cari_bug",
       "konsep": "while",
-      "bingkai": "Aneh, tenagaku malah bertambah!",
-      "pertanyaan": "Kode ini tidak pernah berhenti.",
+      "bingkai": "Aneh, tenagaku malah nambah!",
+      "pertanyaan": "Seharusnya tenagaku habis lalu aku berhenti, tapi aku mengepak terus. Baris mana yang salah?",
       "kode": "tenaga = 3\nwhile tenaga > 0:\n    pyt.kepak()\n    tenaga = tenaga + 1",
       "barisSalah": 4,
       "perbaikan": "tenaga = 3\nwhile tenaga > 0:\n    pyt.kepak()\n    tenaga = tenaga - 1",
@@ -351,7 +351,7 @@
           "kepak"
         ]
       },
-      "umpanBalik": "`tenaga` justru bertambah, jadi selalu lebih dari 0. Seharusnya `tenaga = tenaga - 1`.",
+      "umpanBalik": "`tenaga` malah bertambah, jadi selalu lebih dari 0. Seharusnya `tenaga = tenaga - 1`.",
       "templat": {
         "param": [{"n": 2}, {"n": 4}, {"n": 5}],
         "kode": "tenaga = {n}\nwhile tenaga > 0:\n    pyt.kepak()\n    tenaga = tenaga + 1",
@@ -407,9 +407,9 @@
         ]
       },
       "petunjuk": [
-        "Di setiap putaran, tampilkan tenaga dulu, baru kurangi. `print(\"Habis\")` berjalan sekali, setelah perulangan."
+        "Tiap putaran, sebut tenaganya dulu, baru kurangi. `print(\"Habis\")` jalan sekali, setelah perulangan."
       ],
-      "umpanBalik": "Tampilkan nilai dulu, baru kurangi. Kalau dibalik, outputnya menjadi 2 / 1 / 0."
+      "umpanBalik": "Sebut isinya dulu, baru kurangi. Kalau dibalik, yang muncul jadi 2 / 1 / 0."
     },
     {
       "id": "L17-S7",

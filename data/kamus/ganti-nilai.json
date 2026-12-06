@@ -3,10 +3,10 @@
   "level": "L02",
   "judul": "x = nilai baru",
   "ringkas": "Mengganti isi variabel",
-  "penjelasan": "Mengisi variabel yang sudah ada akan mengganti nilai lamanya. Yang dipakai adalah nilai terakhir.",
+  "penjelasan": "Mengisi lagi variabel yang sudah ada berarti mengganti isi lamanya. Yang dipakai selalu isi terakhir.",
   "contoh": "suara = \"cicit\"\nsuara = \"raung\"\nprint(suara)",
   "keluaran": [
     "raung"
   ],
-  "ingat": "Nilai lama hilang setelah diganti."
+  "ingat": "Isi lama hilang setelah diganti."
 }

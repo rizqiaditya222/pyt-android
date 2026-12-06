@@ -54,6 +54,17 @@ Catatan field:
 - `{baris}` di `judul` atau `isi` diganti dengan `barisPenyebab` dari jejak.
 - Bagian kode di dalam `isi`, `petunjuk`, dan `kesalahan` ditandai eksplisit dengan backtick di data, mis. "`nama` dipakai sebelum diisi (`NameError`)", lalu ditampilkan dengan font mono (`pecahTeksBerkode`). Diputuskan di M0: deteksi token dari blok tidak cukup karena `NameError` tidak ada di blok mana pun. Petunjuk tingkat 3 seluruhnya kode, jadi tidak perlu backtick.
 
+### Gaya teks (2026-12-07)
+
+Semua teks dari data level (adegan, misi, petunjuk, umpan balik, soal, kartu kamus) mengikuti aturan ini:
+
+- **Suara Pyt:** Pyt bicara sebagai "aku" kepada pemain ("kamu"), hangat dan santai, seperti teman. Narator memakai "Pyt" sebagai orang ketiga. `bingkai`, `ucapan`, dan baris `Pyt` di adegan selalu suara Pyt.
+- **Pendek:** `ucapan` dan `bingkai` maksimal sekitar 60 karakter dan satu ide. `isi` umpan balik paling banyak dua kalimat: apa yang terjadi, lalu cara membetulkannya.
+- **Kata sehari-hari dulu:** istilah Python dipakai seperlunya dan selalu dengan arti sehari-harinya, mis. "syarat" untuk kondisi, "geser ke kanan" untuk indentasi, "putaran" untuk iterasi, "isi" untuk nilai variabel. Hindari "bernilai", "cabang", "menjorok", dan kalimat pasif yang panjang.
+- **Kode dalam backtick:** nama variabel, potongan kode, `True`/`False`, dan nama galat (`NameError`) selalu di dalam backtick. Teks biasa tidak memakai markdown lain.
+- **Tidak berulang:** kalimat yang sama persis tidak dipakai di banyak level (mis. penutup "Bantu aku berlatih dulu, ya!").
+- **Tujuan selalu tertulis:** soal yang meminta pemain menemukan kesalahan menyebut hasil yang seharusnya.
+
 ## Jejak (`data/generated`)
 
 ```jsonc

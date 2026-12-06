@@ -5,11 +5,11 @@
   "judul": "Batu Bernomor",
   "konsep": "Variabel perulangan",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Batu di sungai kini bernomor 1, 2, dan 3. Pyt ingin menyebut nomor setiap batu yang diinjaknya."},
-    {"pembicara": "Pyt", "teks": "Batunya sekarang bernomor! Bantu aku berlatih dulu, ya!"}
+    {"pembicara": "Narator", "teks": "Batu-batu di sungai kini bernomor 1, 2, dan 3. Pyt ingin menyebut nomor setiap batu yang diinjaknya."},
+    {"pembicara": "Pyt", "teks": "Batunya ada nomornya! Aku mau menyebut nomornya sambil lompat."}
   ],
   "adeganPenutup": [
-    {"pembicara": "Pyt", "teks": "Satu, dua, tiga!"}
+    {"pembicara": "Pyt", "teks": "Satu, dua, tiga! Hore!"}
   ],
   "puzzle": [
     {
@@ -18,11 +18,11 @@
         "judul": "Hitung Sambil Melompat",
         "teks": "Suruh Pyt melompat ke batu 1, 2, dan 3. Setiap mendarat, Pyt menyebut nomor batunya.",
         "perintahBaru": [
-          {"kode": "range(1, 4)", "arti": "angka 1 sampai 3"},
-          {"kode": "print(i)", "arti": "menyebut isi i pada putaran itu"}
+          {"kode": "range(1, 4)", "arti": "angka 1 sampai 3 (4 tidak ikut)"},
+          {"kode": "print(i)", "arti": "menyebut isi `i` di putaran itu"}
         ]
       },
-      "instruksi": "Pilih batas range, lalu susun isi perulangannya",
+      "instruksi": "Pilih batas `range`, lalu susun isi perulangannya",
       "jumlahBaris": 3,
       "indentMaksimal": 1,
       "blok": [
@@ -45,46 +45,46 @@
           "ekspresi": "excited",
           "ucapan": "Satu, dua, tiga!",
           "judul": "Berhasil!",
-          "isi": "`range(1, 4)` memberi `i` nilai 1, 2, lalu 3. Di setiap putaran Pyt melompat, lalu menyebut isi `i`."
+          "isi": "`range(1, 4)` memberi `i` angka 1, 2, lalu 3. Di setiap putaran Pyt melompat, lalu menyebut isi `i`."
         },
         {
           "cocok": {"hasil": "SALAH", "keluaran": ["1", "2"]},
           "ekspresi": "surprised",
-          "ucapan": "Batu ketiga terlewat!",
-          "judul": "Pyt hanya sampai batu 2",
-          "isi": "`range` berhenti sebelum angka batasnya. `range(1, 3)` hanya memberi 1 dan 2. Pakai batas 4.",
-          "kesalahan": "Mengira range ikut menyertakan angka batas"
+          "ucapan": "Batu ketiga kelewatan!",
+          "judul": "Pyt cuma sampai batu 2",
+          "isi": "`range` berhenti sebelum angka batasnya, jadi `range(1, 3)` cuma memberi 1 dan 2. Pakai batas 4.",
+          "kesalahan": "Mengira `range` ikut menyertakan angka batas"
         },
         {
           "cocok": {"hasil": "SALAH", "keluaranMemuat": "0"},
           "ekspresi": "surprised",
-          "ucapan": "Batu nol?",
+          "ucapan": "Batu nol? Nggak ada batu nol!",
           "judul": "Pyt menyebut 0",
           "isi": "`range(3)` mulai dari 0. Nomor batunya mulai dari 1, jadi pakai `range(1, 4)`.",
-          "kesalahan": "Mengira range selalu mulai dari 1"
+          "kesalahan": "Mengira `range` selalu mulai dari 1"
         },
         {
           "cocok": {"hasil": "GALAT", "galat": "NameError"},
           "ekspresi": "confused",
-          "ucapan": "i itu apa?",
+          "ucapan": "`i` itu apa?",
           "judul": "Pyt berhenti di baris {baris}",
-          "isi": "`i` baru ada di dalam perulangan `for`. `print(i)` di atas perulangan belum mengenalnya (`NameError`).",
+          "isi": "`i` baru ada di dalam perulangan `for`. `print(i)` di atas perulangan belum kenal `i` (`NameError`).",
           "kesalahan": "Memakai variabel perulangan di luar perulangan"
         },
         {
           "cocok": {"hasil": "GALAT_AWAL", "galat": "IndentationError"},
           "ekspresi": "confused",
-          "ucapan": "Barisnya berantakan…",
+          "ucapan": "Eh, geseran barisnya kacau…",
           "judul": "Geseran baris {baris} belum pas",
           "isi": "Baris yang diulang digeser ke kanan satu langkah di bawah `for`.",
-          "kesalahan": "Geseran baris tidak pas"
+          "kesalahan": "Geseran baris belum pas"
         },
         {
           "cocok": {"hasil": "SALAH"},
           "ekspresi": "surprised",
-          "ucapan": "Urutannya aneh…",
+          "ucapan": "Urutannya kok aneh…",
           "judul": "Lompat dan sebut belum berurutan",
-          "isi": "Di setiap putaran, Pyt melompat dulu, baru menyebut nomor batu. Keduanya harus digeser masuk ke dalam `for`.",
+          "isi": "Di setiap putaran, Pyt lompat dulu, baru menyebut nomor batunya. Dua-duanya harus digeser masuk ke dalam `for`.",
           "kesalahan": "Urutan atau geseran isi perulangan belum pas"
         }
       ]
@@ -127,27 +127,27 @@
       "id": "L12-S3",
       "jenis": "benar_salah",
       "konsep": "range-awal-akhir",
-      "bingkai": "Batunya kuberi nomor mulai dari 1. Apa ini betul?",
+      "bingkai": "Batunya kuberi nomor mulai dari 1. Ini benar, nggak?",
       "pernyataan": "`range(1, 4)` menghasilkan 1, 2, 3, 4.",
       "jawaban": false,
-      "umpanBalik": "Batas akhir tidak ikut. Hasilnya 1, 2, 3."
+      "umpanBalik": "Batas akhirnya tidak ikut, jadi hasilnya 1, 2, 3."
     },
     {
       "id": "L12-S4",
       "jenis": "lacak_variabel",
       "konsep": "variabel-perulangan",
-      "bingkai": "Ayo ikuti isi `i` di setiap putaran.",
+      "bingkai": "Yuk, ikuti isi `i` di setiap putaran.",
       "kode": "for i in range(2, 5):\n    print(i)",
       "tabel": {"jenis": "putaran", "kolom": ["Putaran", "i"], "baris": [["1", "2"], ["2", "3"], ["3", null]]},
       "pilihan": ["4", "5", "3"],
       "jawaban": 0,
-      "umpanBalik": "Nilai `i` naik satu setiap putaran dan berhenti sebelum 5.",
+      "umpanBalik": "Isi `i` naik satu tiap putaran dan berhenti sebelum 5.",
       "templat": {
         "param": [{"a": 1, "a1": 2, "b": 4}, {"a": 3, "a1": 4, "b": 6}, {"a": 5, "a1": 6, "b": 8}],
         "kode": "for i in range({a}, {b}):\n    print(i)",
         "tabel": {"jenis": "putaran", "kolom": ["Putaran", "i"], "baris": [["1"], ["2"], ["3"]], "kosong": [2, 1]},
         "pengecoh": [{"teks": "{b}"}, {"teks": "{a1}"}],
-        "teks": {"umpanBalik": "Nilai `i` naik satu setiap putaran dan berhenti sebelum {b}."}
+        "teks": {"umpanBalik": "Isi `i` naik satu tiap putaran dan berhenti sebelum {b}."}
       }
     },
     {
@@ -155,17 +155,17 @@
       "jenis": "isi_rumpang",
       "konsep": "range-awal-akhir",
       "bingkai": "Aku mau menyebut angka 1 sampai 5.",
-      "pertanyaan": "Agar tampil 1 sampai 5, isi dengan:",
+      "pertanyaan": "Supaya muncul 1 sampai 5, isi dengan:",
       "kode": "for i in range(1, __):\n    print(i)",
       "pilihan": ["6", "5", "4"],
       "jawaban": 0,
       "harapan": {"keluaran": ["1", "2", "3", "4", "5"]},
-      "umpanBalik": "Batas akhir harus satu lebih besar dari angka terakhir yang ingin ditampilkan.",
+      "umpanBalik": "Batas akhirnya harus satu lebih besar dari angka terakhir yang mau dimunculkan.",
       "templat": {
         "param": [{"n": 3, "n0": 2, "n1": 4}, {"n": 4, "n0": 3, "n1": 5}, {"n": 6, "n0": 5, "n1": 7}],
         "kode": "for i in range(1, __):\n    print(i)",
         "pilihan": ["{n1}", "{n}", "{n0}"],
-        "teks": {"bingkai": "Aku mau menyebut angka 1 sampai {n}.", "pertanyaan": "Agar tampil 1 sampai {n}, isi dengan:"}
+        "teks": {"bingkai": "Aku mau menyebut angka 1 sampai {n}.", "pertanyaan": "Supaya muncul 1 sampai {n}, isi dengan:"}
       }
     },
     {
@@ -184,8 +184,8 @@
         {"id": "d1", "kode": "for i in range(3):", "miskonsepsi": "M-08"}
       ],
       "target": {"keluaran": ["1", "2", "3", "Selesai"]},
-      "petunjuk": ["Angka 1 sampai 3 datang dari `range` yang dimulai dari 1. `print(\"Selesai\")` berjalan sekali, setelah perulangan."],
-      "umpanBalik": "`range(3)` dimulai dari 0, jadi tidak cocok untuk menghitung 1, 2, 3."
+      "petunjuk": ["Angka 1 sampai 3 datang dari `range` yang mulai dari 1. `print(\"Selesai\")` jalan sekali, setelah perulangan."],
+      "umpanBalik": "`range(3)` mulai dari 0, jadi tidak cocok untuk menghitung 1, 2, 3."
     },
     {
       "id": "L12-S7",

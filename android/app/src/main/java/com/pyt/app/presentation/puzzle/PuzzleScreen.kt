@@ -326,7 +326,7 @@ private fun AreaSusun(state: PuzzleUiState, aksi: AksiPuzzle, seret: KeadaanSere
             if (state.teksMisi.isNotEmpty()) Box(Modifier.targetSorotan(TargetPuzzle.MISI)) { KartuTujuanMisi(state.teksMisi) }
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(stringResource(R.string.puzzle_judul), style = PytTeks.label.copy(fontSize = 18.sp, fontWeight = FontWeight.Black), color = PytWarna.teks)
-                Text(state.instruksi, style = PytTeks.label.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold), color = PytWarna.teksSekunder)
+                Text(teksBerkode(state.instruksi), style = PytTeks.label.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold), color = PytWarna.teksSekunder)
             }
             if (papan != null) Box(Modifier.targetSorotan(TargetPuzzle.PAPAN)) { PapanSusunBlok(papan, aksi, seret, kodeAwal = state.kodeAwal) }
         }
@@ -349,7 +349,7 @@ private fun KartuTujuanMisi(teks: String) {
             IkonGaris(PytIkon.target, null, PytWarna.teks, ukuran = 16.dp)
             Text(stringResource(R.string.misi_label), style = PytTeks.label.copy(fontWeight = FontWeight.Black), color = PytWarna.teks)
         }
-        Text(teks, style = PytTeks.label.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold), color = PytWarna.teks)
+        Text(teksBerkode(teks), style = PytTeks.label.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold), color = PytWarna.teks)
     }
 }
 

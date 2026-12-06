@@ -6,23 +6,23 @@
   "konsep": "Perulangan for",
   "adeganPembuka": [
     {"pembicara": "Narator", "teks": "Ada tiga batu di sungai. Pyt harus melompat empat kali untuk sampai di seberang."},
-    {"pembicara": "Pyt", "teks": "Sungainya deras! Ada tiga batu dan tepi seberang. Bantu aku berlatih dulu, ya!"}
+    {"pembicara": "Pyt", "teks": "Sungainya deras! Tiga batu, lalu tepi seberang. Hitung lompatanku, ya!"}
   ],
   "adeganPenutup": [
-    {"pembicara": "Pyt", "teks": "Sampai!"}
+    {"pembicara": "Pyt", "teks": "Sampai juga!"}
   ],
   "puzzle": [
     {
       "id": "L11-P1",
       "misi": {
         "judul": "Lompat ke Seberang",
-        "teks": "Suruh Pyt melompat empat kali, melewati tiga batu sampai ke seberang. Setelah sampai, Pyt berseru \"Sampai!\".",
+        "teks": "Suruh Pyt melompat empat kali, lewat tiga batu sampai ke seberang. Setelah sampai, Pyt berseru \"Sampai!\".",
         "perintahBaru": [
           {"kode": "for i in range(n):", "arti": "ulangi baris di bawahnya sebanyak n kali"},
           {"kode": "pyt.lompat()", "arti": "Pyt melompat satu kali"}
         ]
       },
-      "instruksi": "Pilih jumlah ulangan, lalu geser baris yang diulang",
+      "instruksi": "Pilih jumlah ulangan, lalu geser baris yang mau diulang",
       "jumlahBaris": 3,
       "indentMaksimal": 1,
       "blok": [
@@ -36,7 +36,7 @@
       "target": {"urutan": ["aksi:lompat", "aksi:lompat", "aksi:lompat", "aksi:lompat", "bicara:Sampai!"]},
       "petunjuk": [
         "Pyt melompat ke batu 1, batu 2, batu 3, lalu ke seberang. Hitung lompatannya.",
-        "1. Isi `range` dengan jumlah lompatan.\n2. Geser `pyt.lompat()` ke kanan agar diulang.\n3. Baris yang cukup dijalankan sekali tidak digeser.",
+        "1. Isi `range` dengan jumlah lompatan.\n2. Geser `pyt.lompat()` ke kanan supaya diulang.\n3. Baris yang cukup jalan sekali tidak digeser.",
         "for i in range(2):\n    print(\"Hop!\")\nprint(\"Selesai\")"
       ],
       "umpanBalik": [
@@ -52,37 +52,37 @@
           "ekspresi": "surprised",
           "ucapan": "Sampai… sampai… sampai…",
           "judul": "Pyt berseru di setiap lompatan",
-          "isi": "`print(\"Sampai!\")` ikut digeser, jadi ikut diulang. Ratakan ke kiri agar diucapkan sekali setelah perulangan.",
+          "isi": "`print(\"Sampai!\")` ikut digeser, jadi ikut diulang. Ratakan ke kiri supaya diucapkan sekali di akhir.",
           "kesalahan": "Menggeser baris yang tidak perlu diulang"
         },
         {
           "cocok": {"hasil": "SALAH", "keluaran": ["Sampai!"]},
           "ekspresi": "surprised",
-          "ucapan": "Belum sampai…",
+          "ucapan": "Belum sampai, nih…",
           "judul": "Jumlah lompatannya belum pas",
-          "isi": "Pyt perlu empat lompatan: batu 1, batu 2, batu 3, lalu seberang. Periksa angka di dalam `range` dan urutan barisnya.",
+          "isi": "Pyt perlu empat lompatan: batu 1, batu 2, batu 3, lalu seberang. Cek angka di `range` dan urutan barisnya.",
           "kesalahan": "Salah menghitung jumlah ulangan"
         },
         {
           "cocok": {"hasil": "GALAT", "galat": "TypeError"},
           "ekspresi": "confused",
-          "ucapan": "Lompat tiga kali sekaligus?",
+          "ucapan": "Lompat tiga kali sekaligus? Nggak bisa!",
           "judul": "Pyt berhenti di baris {baris}",
-          "isi": "`pyt.lompat()` tidak menerima angka di dalam kurung (`TypeError`). Untuk melompat beberapa kali, ulangi dengan `for`.",
+          "isi": "`pyt.lompat()` tidak menerima angka di dalam kurung (`TypeError`). Untuk melompat berkali-kali, ulangi dengan `for`.",
           "kesalahan": "Memberi angka ke perintah yang tidak menerimanya"
         },
         {
           "cocok": {"hasil": "GALAT_AWAL", "galat": "IndentationError"},
           "ekspresi": "confused",
-          "ucapan": "Barisnya berantakan…",
+          "ucapan": "Eh, geseran barisnya kacau…",
           "judul": "Geseran baris {baris} belum pas",
           "isi": "Baris yang diulang digeser ke kanan satu langkah di bawah `for`. Baris lain rata kiri.",
-          "kesalahan": "Geseran baris tidak pas"
+          "kesalahan": "Geseran baris belum pas"
         },
         {
           "cocok": {"hasil": "SALAH"},
           "ekspresi": "surprised",
-          "ucapan": "Hmm, ada yang kurang pas…",
+          "ucapan": "Hmm, kok rasanya kurang pas…",
           "judul": "Lompatan dan seruannya belum pas",
           "isi": "Pyt harus melompat empat kali dulu, baru berseru \"Sampai!\" sekali.",
           "kesalahan": "Urutan lompat dan seruan belum pas"
@@ -99,22 +99,22 @@
       "kode": "for i in range(3):\n    print(\"lompat\")",
       "pilihan": ["lompat\nlompat\nlompat", "lompat", "lompat\nlompat"],
       "jawaban": 0,
-      "umpanBalik": "`range(3)` membuat isi perulangan berjalan 3 kali.",
+      "umpanBalik": "`range(3)` membuat isi perulangan jalan 3 kali.",
       "templat": {
         "param": [{"n": 4, "n1": 3}, {"n": 5, "n1": 4}, {"n": 6, "n1": 5}],
         "kode": "for i in range({n}):\n    print(\"lompat\")",
         "pengecoh": [{"kode": "print(\"lompat\")"}, {"kode": "for i in range({n1}):\n    print(\"lompat\")"}],
-        "teks": {"umpanBalik": "`range({n})` membuat isi perulangan berjalan {n} kali."}
+        "teks": {"umpanBalik": "`range({n})` membuat isi perulangan jalan {n} kali."}
       }
     },
     {
       "id": "L11-S2",
       "jenis": "benar_salah",
       "konsep": "for-range",
-      "bingkai": "Berapa kali aku melompat dengan angka ini?",
-      "pernyataan": "`range(4)` membuat perulangan berjalan 4 kali.",
+      "bingkai": "Dengan angka ini, aku melompat berapa kali?",
+      "pernyataan": "`range(4)` membuat perulangan jalan 4 kali.",
       "jawaban": true,
-      "umpanBalik": "Angka di `range()` adalah jumlah putaran."
+      "umpanBalik": "Angka di `range()` itu jumlah putarannya."
     },
     {
       "id": "L11-S3",
@@ -124,7 +124,7 @@
       "kode": "for i in range(2):\n    print(\"lompat\")\nprint(\"Sampai!\")",
       "pilihan": ["lompat\nlompat\nSampai!", "lompat\nSampai!\nlompat\nSampai!", "lompat\nlompat"],
       "jawaban": 0,
-      "umpanBalik": "`print(\"Sampai!\")` tidak menjorok, jadi hanya berjalan sekali setelah perulangan selesai.",
+      "umpanBalik": "`print(\"Sampai!\")` rata kiri, jadi cuma jalan sekali setelah perulangan selesai.",
       "templat": {
         "param": [{"n": 3, "kata": "lompat"}, {"n": 2, "kata": "loncat"}, {"n": 3, "kata": "loncat"}],
         "kode": "for i in range({n}):\n    print(\"{kata}\")\nprint(\"Sampai!\")",
@@ -135,11 +135,11 @@
       "id": "L11-S4",
       "jenis": "tebak_output",
       "konsep": "indentasi",
-      "bingkai": "Eh, seruanku ikut menjorok. Apa yang terjadi?",
+      "bingkai": "Eh, seruanku ikut digeser. Terus gimana?",
       "kode": "for i in range(2):\n    print(\"lompat\")\n    print(\"Sampai!\")",
       "pilihan": ["lompat\nSampai!\nlompat\nSampai!", "lompat\nlompat\nSampai!", "lompat\nSampai!"],
       "jawaban": 0,
-      "umpanBalik": "Kedua baris menjorok, jadi keduanya ikut diulang.",
+      "umpanBalik": "Dua baris itu sama-sama digeser, jadi dua-duanya ikut diulang.",
       "templat": {
         "param": [{"n": 3, "kata": "lompat"}, {"n": 2, "kata": "loncat"}, {"n": 3, "kata": "loncat"}],
         "kode": "for i in range({n}):\n    print(\"{kata}\")\n    print(\"Sampai!\")",
@@ -150,36 +150,36 @@
       "id": "L11-S5",
       "jenis": "isi_rumpang",
       "konsep": "for-range",
-      "bingkai": "Tiga batu ditambah tepi seberang. Berapa kali aku harus melompat?",
-      "pertanyaan": "Agar `lompat` tampil 4 kali, isi dengan:",
+      "bingkai": "Tiga batu, lalu tepi seberang. Aku harus lompat berapa kali?",
+      "pertanyaan": "Supaya `lompat` muncul 4 kali, isi dengan:",
       "kode": "for i in range(__):\n    print(\"lompat\")",
       "pilihan": ["4", "3", "5"],
       "jawaban": 0,
       "harapan": {"keluaran": ["lompat", "lompat", "lompat", "lompat"]},
-      "umpanBalik": "`range(4)` berarti 4 putaran.",
+      "umpanBalik": "`range(4)` artinya 4 putaran.",
       "templat": {
         "param": [{"n": 3, "n0": 2, "n2": 4, "batu": "Dua"}, {"n": 5, "n0": 4, "n2": 6, "batu": "Empat"}, {"n": 6, "n0": 5, "n2": 7, "batu": "Lima"}],
         "kode": "for i in range(__):\n    print(\"lompat\")",
         "pilihan": ["{n}", "{n0}", "{n2}"],
-        "teks": {"bingkai": "{batu} batu ditambah tepi seberang. Berapa kali aku harus melompat?", "pertanyaan": "Agar `lompat` tampil {n} kali, isi dengan:", "umpanBalik": "`range({n})` berarti {n} putaran."}
+        "teks": {"bingkai": "{batu} batu, lalu tepi seberang. Aku harus lompat berapa kali?", "pertanyaan": "Supaya `lompat` muncul {n} kali, isi dengan:", "umpanBalik": "`range({n})` artinya {n} putaran."}
       }
     },
     {
       "id": "L11-S6",
       "jenis": "cari_bug",
       "konsep": "indentasi",
-      "bingkai": "Aku cuma melompat sekali. Ada yang salah?",
-      "pertanyaan": "Kode ini seharusnya membuat Pyt lompat 3 kali, tetapi Pyt hanya lompat sekali.",
+      "bingkai": "Lho, aku cuma lompat sekali?",
+      "pertanyaan": "Seharusnya aku lompat 3 kali, tapi cuma sekali. Baris mana yang salah?",
       "kode": "for i in range(3):\n    print(\"siap\")\npyt.lompat()",
       "barisSalah": 3,
       "perbaikan": "for i in range(3):\n    print(\"siap\")\n    pyt.lompat()",
       "harapan": {"aksi": ["lompat", "lompat", "lompat"]},
-      "umpanBalik": "`pyt.lompat()` harus menjorok supaya masuk ke dalam perulangan.",
+      "umpanBalik": "`pyt.lompat()` harus digeser ke kanan supaya masuk ke dalam perulangan.",
       "templat": {
         "param": [{"n": 2}, {"n": 4}, {"n": 5}],
         "kode": "for i in range({n}):\n    print(\"siap\")\npyt.lompat()",
         "perbaikan": "for i in range({n}):\n    print(\"siap\")\n    pyt.lompat()",
-        "teks": {"pertanyaan": "Kode ini seharusnya membuat Pyt lompat {n} kali, tetapi Pyt hanya lompat sekali."}
+        "teks": {"pertanyaan": "Seharusnya aku lompat {n} kali, tapi cuma sekali. Baris mana yang salah?"}
       }
     },
     {

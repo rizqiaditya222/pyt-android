@@ -5,8 +5,8 @@
   "judul": "Salam",
   "konsep": "Menyambung teks",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Pyt ingin naik ke puncak bukit, lalu menyapa sambil memperkenalkan diri."},
-    {"pembicara": "Pyt", "teks": "Puncak bukitnya tinggi! Bantu aku berlatih dulu, ya!"}
+    {"pembicara": "Narator", "teks": "Pyt ingin naik ke puncak bukit, lalu menyapa semua sambil memperkenalkan diri."},
+    {"pembicara": "Pyt", "teks": "Puncaknya tinggi sekali! Ayo, temani aku ke atas."}
   ],
   "adeganPenutup": [
     {"pembicara": "Pyt", "teks": "Halo, aku Pyt!"}
@@ -15,7 +15,7 @@
     {
       "id": "L05-P1",
       "misi": {
-        "judul": "Halo, aku Pyt",
+        "judul": "Halo, Aku Pyt",
         "teks": "Bantu Pyt berjalan ke puncak bukit, lalu menyapa \"Halo, aku Pyt\".",
         "perintahBaru": [
           {"kode": "\"teks\" + nama", "arti": "menyambung teks"},
@@ -36,8 +36,8 @@
       ],
       "target": {"urutan": ["aksi:jalan", "bicara:Halo, aku Pyt"]},
       "petunjuk": [
-        "Pyt berjalan ke puncak dulu, baru menyapa dengan kalimat yang memuat namanya.",
-        "1. Isi `nama` sebelum dipakai.\n2. Sambung teks salam dengan isi `nama`. Variabel ditulis tanpa tanda kutip.\n3. Suruh Pyt berjalan sebelum salamnya disebut.",
+        "Pyt jalan ke puncak dulu, baru menyapa dengan kalimat yang ada namanya.",
+        "1. Isi `nama` sebelum dipakai.\n2. Sambung teks salam dengan `nama`, tanpa tanda kutip.\n3. Suruh Pyt berjalan sebelum salamnya disebut.",
         "warna = \"biru\"\npesan = \"Sisikku \" + warna\nprint(pesan)"
       ],
       "umpanBalik": [
@@ -46,20 +46,20 @@
           "ekspresi": "excited",
           "ucapan": "Halo, aku Pyt!",
           "judul": "Berhasil!",
-          "isi": "Pyt berjalan ke puncak bukit dulu, lalu menyapa. `salam` dibentuk dari \"Halo, aku \" ditambah isi `nama`."
+          "isi": "Pyt jalan ke puncak dulu, lalu menyapa. `salam` dibentuk dari \"Halo, aku \" ditambah isi `nama`."
         },
         {
           "cocok": {"hasil": "SALAH", "keluaranMemuat": "Halo, aku nama"},
           "ekspresi": "surprised",
           "ucapan": "Halo, aku… nama?",
           "judul": "Pyt berkata \"Halo, aku nama\"",
-          "isi": "Teks di dalam tanda kutip dibaca apa adanya. Sambung dengan `nama` tanpa tanda kutip agar isinya yang ikut disebut.",
+          "isi": "Yang di dalam tanda kutip dibaca apa adanya. Sambung dengan `nama` tanpa tanda kutip supaya isinya yang disebut.",
           "kesalahan": "Menyambung `\"nama\"` dengan tanda kutip"
         },
         {
           "cocok": {"hasil": "SALAH", "keluaran": []},
           "ekspresi": "surprised",
-          "ucapan": "Eh, aku belum menyapa.",
+          "ucapan": "Eh, aku lupa menyapa.",
           "judul": "Pyt tidak menyapa",
           "isi": "Salam baru terdengar kalau disebut dengan `print(salam)`.",
           "kesalahan": "Lupa menyebut salam"
@@ -67,25 +67,25 @@
         {
           "cocok": {"hasil": "SALAH", "aksi": []},
           "ekspresi": "surprised",
-          "ucapan": "Lalu aku ke mana?",
+          "ucapan": "Aku harus ke mana?",
           "judul": "Pyt tidak berjalan",
-          "isi": "Pyt perlu `pyt.jalan()` untuk naik ke puncak bukit sebelum menyapa.",
+          "isi": "Pyt butuh `pyt.jalan()` untuk naik ke puncak sebelum menyapa.",
           "kesalahan": "Lupa menyuruh Pyt berjalan"
         },
         {
           "cocok": {"hasil": "SALAH"},
           "ekspresi": "surprised",
-          "ucapan": "Kok aku menyapa di bawah?",
+          "ucapan": "Lho, aku menyapa dari bawah?",
           "judul": "Urutannya tertukar",
-          "isi": "Kode dijalankan dari atas ke bawah. Taruh `pyt.jalan()` sebelum `print(salam)` agar Pyt sampai di puncak dulu.",
-          "kesalahan": "Menganggap urutan baris tidak berpengaruh"
+          "isi": "Kode jalan dari atas ke bawah. Taruh `pyt.jalan()` sebelum `print(salam)` supaya Pyt sampai di puncak dulu.",
+          "kesalahan": "Mengira urutan baris tidak berpengaruh"
         },
         {
           "cocok": {"hasil": "GALAT", "galat": "NameError"},
           "ekspresi": "confused",
-          "ucapan": "Hmm… itu apa?",
+          "ucapan": "Hmm… itu siapa?",
           "judul": "Pyt berhenti di baris {baris}",
-          "isi": "Ada variabel yang dipakai sebelum diisi, jadi Python tidak mengenalnya (`NameError`). Isi `nama` dulu, lalu `salam`, baru sebutkan.",
+          "isi": "Ada variabel yang dipakai sebelum diisi (`NameError`). Isi `nama` dulu, lalu `salam`, baru sebutkan.",
           "kesalahan": "Menyebut variabel sebelum diisi"
         }
       ]
@@ -96,7 +96,7 @@
       "id": "L05-S1",
       "jenis": "tebak_output",
       "konsep": "gabung-teks",
-      "bingkai": "Aku berlatih menyapa sebelum naik bukit.",
+      "bingkai": "Aku latihan menyapa sebelum naik bukit.",
       "kode": "print(\"Halo, \" + \"Pyt\")",
       "pilihan": ["Halo, Pyt", "Halo,Pyt", "\"Halo, \" + \"Pyt\"", "Galat"],
       "jawaban": 0,
@@ -111,47 +111,47 @@
       "id": "L05-S2",
       "jenis": "tebak_output",
       "konsep": "gabung-teks",
-      "bingkai": "Kali ini aku menyapa sambil menyebut namaku.",
+      "bingkai": "Sekarang aku menyapa sambil menyebut namaku.",
       "kode": "nama = \"Pyt\"\nprint(\"Halo, aku \" + nama)",
       "pilihan": ["Halo, aku Pyt", "Halo, aku nama", "Halo, akuPyt"],
       "jawaban": 0,
-      "umpanBalik": "`nama` tanpa tanda kutip diganti dengan isinya, yaitu Pyt.",
+      "umpanBalik": "`nama` tanpa tanda kutip diganti isinya, yaitu Pyt.",
       "templat": {
         "param": [{"s": "Hai,", "n": "Mira"}, {"s": "Halo,", "n": "Kai"}, {"s": "Selamat pagi,", "n": "Rin"}],
         "kode": "nama = \"{n}\"\nprint(\"{s} \" + nama)",
         "pengecoh": [{"teks": "{s} nama"}, {"teks": "{s}{n}"}],
-        "teks": {"bingkai": "Kali ini aku menyapa temanku.", "umpanBalik": "`nama` tanpa tanda kutip diganti dengan isinya, yaitu {n}."}
+        "teks": {"bingkai": "Sekarang aku menyapa temanku.", "umpanBalik": "`nama` tanpa tanda kutip diganti isinya, yaitu {n}."}
       }
     },
     {
       "id": "L05-S3",
       "jenis": "isi_rumpang",
       "konsep": "gabung-teks",
-      "bingkai": "Salamku harus tersambung. Tanda apa yang dipakai?",
-      "pertanyaan": "Agar `salam` berisi `Halo, Pyt`, isi dengan:",
+      "bingkai": "Salamku harus tersambung. Pakai tanda apa, ya?",
+      "pertanyaan": "Supaya `salam` berisi `Halo, Pyt`, isi dengan:",
       "kode": "nama = \"Pyt\"\nsalam = \"Halo, \" __ nama",
       "pilihan": ["+", "-", "*"],
       "jawaban": 0,
       "harapan": {"variabel": {"salam": "Halo, Pyt"}},
-      "umpanBalik": "Teks hanya bisa disambung dengan `+`. Tanda `-` dan `*` di antara dua teks menghasilkan `TypeError`.",
+      "umpanBalik": "Teks cuma bisa disambung dengan `+`. Tanda `-` atau `*` di antara dua teks membuat `TypeError`.",
       "templat": {
         "param": [{"s": "Hai,", "n": "Mira"}, {"s": "Halo,", "n": "Kai"}, {"s": "Selamat pagi,", "n": "Rin"}],
         "kode": "nama = \"{n}\"\nsalam = \"{s} \" __ nama",
         "pilihan": ["+", "-", "*"],
-        "teks": {"pertanyaan": "Agar `salam` berisi `{s} {n}`, isi dengan:"}
+        "teks": {"pertanyaan": "Supaya `salam` berisi `{s} {n}`, isi dengan:"}
       }
     },
     {
       "id": "L05-S4",
       "jenis": "lacak_variabel",
       "konsep": "variabel",
-      "bingkai": "Isi nama berganti setelah salamku dibuat. Salamku ikut berubah?",
-      "pertanyaan": "Nilai `salam` di akhir:",
+      "bingkai": "Namaku diganti setelah salamnya jadi. Salamku ikut berubah?",
+      "pertanyaan": "Isi `salam` di akhir:",
       "kode": "nama = \"Pyt\"\nsalam = \"Hai \" + nama\nnama = \"Mira\"",
       "pilihan": ["Hai Pyt", "Hai Mira", "Hai nama"],
       "jawaban": 0,
       "verifikasi": {"ekspresi": "salam"},
-      "umpanBalik": "`salam` dibuat saat baris 2 berjalan. Mengganti `nama` sesudahnya tidak mengubah `salam`.",
+      "umpanBalik": "`salam` dibuat waktu baris 2 jalan. Mengganti `nama` sesudahnya tidak mengubah `salam`.",
       "templat": {
         "param": [{"s": "Hai", "a": "Mira", "b": "Kai"}, {"s": "Halo", "a": "Kai", "b": "Rin"}, {"s": "Hai", "a": "Rin", "b": "Pyt"}],
         "kode": "nama = \"{a}\"\nsalam = \"{s} \" + nama\nnama = \"{b}\"",
@@ -162,30 +162,30 @@
       "id": "L05-S5",
       "jenis": "tebak_output",
       "konsep": "perintah-pyt",
-      "bingkai": "Aku jalan dulu atau menyapa dulu?",
+      "bingkai": "Aku jalan dulu, atau menyapa dulu?",
       "pertanyaan": "Apa yang terjadi?",
       "kode": "pyt.jalan()\nprint(\"Halo\")",
       "pilihan": ["Pyt berjalan, lalu berkata Halo", "Pyt berkata Halo, lalu berjalan", "Keduanya bersamaan"],
       "jawaban": 0,
       "verifikasi": {"urutan": ["aksi:jalan", "bicara:Halo"]},
-      "umpanBalik": "Perintah dijalankan satu per satu dari atas ke bawah."
+      "umpanBalik": "Perintah dijalankan satu per satu, dari atas ke bawah."
     },
     {
       "id": "L05-S6",
       "jenis": "cari_bug",
       "konsep": "huruf-besar-kecil",
-      "bingkai": "Kenapa salamku tidak keluar?",
+      "bingkai": "Kenapa salamku tidak muncul?",
       "pertanyaan": "Seharusnya tampil `Halo, aku Pyt`. Baris mana yang salah?",
       "kode": "nama = \"Pyt\"\nsalam = \"Halo, aku \" + nama\nprint(Salam)",
       "barisSalah": 3,
       "perbaikan": "nama = \"Pyt\"\nsalam = \"Halo, aku \" + nama\nprint(salam)",
       "harapan": {"keluaran": ["Halo, aku Pyt"]},
-      "umpanBalik": "`Salam` tidak sama dengan `salam`. Huruf besar dan kecil dibedakan, jadi muncul `NameError`.",
+      "umpanBalik": "`Salam` beda dengan `salam`. Huruf besar dan kecil dibedakan, jadi muncul `NameError`.",
       "templat": {
         "param": [{"v": "sapaan", "V": "Sapaan"}, {"v": "pesan", "V": "Pesan"}, {"v": "ucapan", "V": "Ucapan"}],
         "kode": "nama = \"Pyt\"\n{v} = \"Halo, aku \" + nama\nprint({V})",
         "perbaikan": "nama = \"Pyt\"\n{v} = \"Halo, aku \" + nama\nprint({v})",
-        "teks": {"umpanBalik": "`{V}` tidak sama dengan `{v}`. Huruf besar dan kecil dibedakan, jadi muncul `NameError`."}
+        "teks": {"umpanBalik": "`{V}` beda dengan `{v}`. Huruf besar dan kecil dibedakan, jadi muncul `NameError`."}
       }
     },
     {

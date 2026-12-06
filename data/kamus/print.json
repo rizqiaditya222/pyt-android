@@ -2,12 +2,12 @@
   "konsep": "print",
   "level": "L01",
   "judul": "print()",
-  "ringkas": "Menampilkan teks ke layar",
-  "penjelasan": "print() menampilkan isi di dalam kurung ke layar. Setiap print() membuat satu baris keluaran baru.",
+  "ringkas": "Memunculkan tulisan di layar",
+  "penjelasan": "print() memunculkan isi di dalam kurung ke layar. Setiap print() membuat satu baris baru.",
   "contoh": "print(\"Halo\")\nprint(\"Aku Pyt\")",
   "keluaran": [
     "Halo",
     "Aku Pyt"
   ],
-  "ingat": "Tanda kurung harus berpasangan: buka ( lalu tutup )."
+  "ingat": "Tanda kurungnya harus berpasangan: buka ( lalu tutup )."
 }

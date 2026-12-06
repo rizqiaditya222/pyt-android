@@ -5,8 +5,8 @@
   "judul": "Menetas",
   "konsep": "Variabel dan print",
   "adeganPembuka": [
-    {"pembicara": "Narator", "teks": "Seekor naga kecil menetas. Ia belum punya nama."},
-    {"pembicara": "Pyt", "teks": "Aku baru menetas! Bantu aku berlatih dulu, ya!"}
+    {"pembicara": "Narator", "teks": "Seekor naga kecil baru saja menetas. Ia belum punya nama."},
+    {"pembicara": "Pyt", "teks": "Halo! Aku baru menetas dan belum punya nama. Mau bantu aku?"}
   ],
   "adeganPenutup": [
     {"pembicara": "Pyt", "teks": "Namaku Pyt!"}
@@ -15,14 +15,14 @@
     {
       "id": "L01-P1",
       "misi": {
-        "judul": "Namaku",
-        "teks": "Beri naga kecil ini nama Pyt, lalu minta ia menyebutkan namanya.",
+        "judul": "Beri Aku Nama",
+        "teks": "Beri naga kecil ini nama Pyt, lalu minta dia menyebutkan namanya.",
         "perintahBaru": [
-          {"kode": "nama = nilai", "arti": "simpan nilai ke variabel"},
-          {"kode": "print()", "arti": "Pyt menyebutkan"}
+          {"kode": "nama = nilai", "arti": "simpan sesuatu ke dalam variabel"},
+          {"kode": "print()", "arti": "Pyt mengucapkan isinya"}
         ]
       },
-      "instruksi": "Beri Pyt nama, lalu suruh ia menyebutkannya",
+      "instruksi": "Beri Pyt nama, lalu suruh dia menyebutkannya",
       "jumlahBaris": 2,
       "indentMaksimal": 0,
       "blok": [
@@ -35,8 +35,8 @@
       "ketergantungan": [["b1", "b2"]],
       "target": {"keluaran": ["Pyt"]},
       "petunjuk": [
-        "Pyt harus menyebut isi variabel `nama`, bukan kata \"nama\".",
-        "1. Isi variabel `nama` dulu.\n2. Setelah itu, sebutkan isinya dengan `print`.\n3. Nama variabel ditulis tanpa tanda kutip.",
+        "Pyt harus menyebut isi `nama`, bukan kata \"nama\".",
+        "1. Simpan dulu namanya ke `nama`.\n2. Baru sebutkan dengan `print`.\n3. Nama variabel ditulis tanpa tanda kutip.",
         "warna = \"biru\"\nprint(warna)"
       ],
       "umpanBalik": [
@@ -45,14 +45,14 @@
           "ekspresi": "excited",
           "ucapan": "Namaku Pyt!",
           "judul": "Berhasil!",
-          "isi": "Baris 1 mengisi `nama` dengan \"Pyt\", lalu `print(nama)` membuat Pyt menyebut isinya."
+          "isi": "Baris 1 menyimpan \"Pyt\" ke `nama`, lalu `print(nama)` membuat Pyt menyebutkannya."
         },
         {
           "cocok": {"hasil": "SALAH", "keluaranMemuat": "nama"},
           "ekspresi": "surprised",
-          "ucapan": "nama? Itu bukan namaku!",
+          "ucapan": "\"nama\"? Itu bukan namaku!",
           "judul": "Pyt menyebut kata \"nama\"",
-          "isi": "Teks di dalam tanda kutip dibaca apa adanya. Untuk menyebut isi variabel, tulis `nama` tanpa tanda kutip.",
+          "isi": "Yang ada di dalam tanda kutip dibaca apa adanya. Tulis `nama` tanpa tanda kutip supaya yang disebut isinya.",
           "kesalahan": "Menulis `\"nama\"` dengan tanda kutip"
         },
         {
@@ -60,7 +60,7 @@
           "ekspresi": "confused",
           "ucapan": "Hmm… nama itu apa?",
           "judul": "Pyt berhenti di baris {baris}",
-          "isi": "`nama` dipakai sebelum diisi, jadi Python tidak mengenalnya (`NameError`). Isi variabel dulu, baru sebutkan.",
+          "isi": "`nama` dipakai sebelum diisi, jadi Python belum kenal (`NameError`). Isi dulu, baru sebutkan.",
           "kesalahan": "Menyebut variabel sebelum diisi"
         }
       ]
@@ -71,11 +71,11 @@
       "id": "L01-S1",
       "jenis": "tebak_output",
       "konsep": "print",
-      "bingkai": "Aku baru menetas. Kata pertama apa yang akan kuucapkan?",
+      "bingkai": "Aku baru menetas. Kira-kira kata pertamaku apa, ya?",
       "kode": "print(\"Halo\")",
       "pilihan": ["Halo", "\"Halo\"", "print Halo", "Galat"],
       "jawaban": 0,
-      "umpanBalik": "Tanda kutip hanya penanda teks, jadi tidak ikut tampil.",
+      "umpanBalik": "Tanda kutip cuma penanda teks, jadi tidak ikut muncul.",
       "templat": {
         "param": [{"kata": "Hai"}, {"kata": "Cicit"}, {"kata": "Apa kabar"}],
         "kode": "print(\"{kata}\")",
@@ -86,41 +86,41 @@
       "id": "L01-S2",
       "jenis": "benar_salah",
       "konsep": "variabel",
-      "bingkai": "Aku mau menyimpan namaku. Apa begini caranya?",
-      "pernyataan": "`nama = \"Pyt\"` menyimpan teks Pyt ke dalam variabel bernama `nama`.",
+      "bingkai": "Aku mau menyimpan namaku. Begini caranya?",
+      "pernyataan": "`nama = \"Pyt\"` menyimpan teks `Pyt` ke dalam variabel `nama`.",
       "jawaban": true,
-      "umpanBalik": "Tanda `=` memberi nilai. Sisi kanan disimpan ke nama di sisi kiri."
+      "umpanBalik": "Tanda `=` artinya \"simpan\": yang di kanan disimpan ke nama di kiri."
     },
     {
       "id": "L01-S3",
       "jenis": "tebak_output",
       "konsep": "variabel",
-      "bingkai": "Namaku sudah disimpan. Sekarang apa yang kusebut?",
+      "bingkai": "Namaku sudah tersimpan. Sekarang aku menyebut apa?",
       "kode": "nama = \"Pyt\"\nprint(nama)",
       "pilihan": ["Pyt", "nama", "\"Pyt\"", "NameError"],
       "jawaban": 0,
-      "umpanBalik": "Tanpa tanda kutip, `nama` dibaca sebagai variabel, jadi yang tampil isinya.",
+      "umpanBalik": "Tanpa tanda kutip, `nama` dianggap variabel, jadi yang muncul isinya.",
       "templat": {
         "param": [{"n": "Mira"}, {"n": "Kai"}, {"n": "Rin"}],
         "kode": "nama = \"{n}\"\nprint(nama)",
         "pengecoh": [{"teks": "nama"}, {"teks": "\"{n}\""}, {"teks": "NameError"}],
-        "teks": {"bingkai": "Nama temanku sudah disimpan. Sekarang apa yang kusebut?"}
+        "teks": {"bingkai": "Nama temanku sudah tersimpan. Sekarang aku menyebut apa?"}
       }
     },
     {
       "id": "L01-S4",
       "jenis": "tebak_output",
       "konsep": "teks",
-      "bingkai": "Eh, kali ini ada tanda kutipnya. Apa yang kusebut?",
+      "bingkai": "Eh, kali ini pakai tanda kutip. Aku menyebut apa?",
       "kode": "nama = \"Pyt\"\nprint(\"nama\")",
       "pilihan": ["nama", "Pyt", "\"nama\"", "NameError"],
       "jawaban": 0,
-      "umpanBalik": "Dengan tanda kutip, `\"nama\"` adalah teks biasa, bukan variabel.",
+      "umpanBalik": "Dengan tanda kutip, `\"nama\"` cuma teks biasa, bukan variabel.",
       "templat": {
         "param": [{"v": "teman", "V": "Teman", "n": "Mira", "apa": "nama temanku"}, {"v": "warna", "V": "Warna", "n": "biru", "apa": "warna kesukaanku"}, {"v": "makanan", "V": "Makanan", "n": "apel", "apa": "makanan kesukaanku"}],
         "kode": "{v} = \"{n}\"\nprint(\"{v}\")",
         "pengecoh": [{"teks": "{n}"}, {"teks": "\"{v}\""}, {"teks": "NameError"}],
-        "teks": {"umpanBalik": "Dengan tanda kutip, `\"{v}\"` adalah teks biasa, bukan variabel."}
+        "teks": {"umpanBalik": "Dengan tanda kutip, `\"{v}\"` cuma teks biasa, bukan variabel."}
       }
     },
     {
@@ -128,35 +128,35 @@
       "jenis": "isi_rumpang",
       "konsep": "variabel",
       "bingkai": "Bantu aku menyebut namaku sendiri!",
-      "pertanyaan": "Agar yang tampil `Pyt`, isi dengan:",
+      "pertanyaan": "Supaya yang muncul `Pyt`, isi dengan:",
       "kode": "nama = \"Pyt\"\nprint(__)",
       "pilihan": ["nama", "\"nama\"", "Nama"],
       "jawaban": 0,
       "harapan": {"keluaran": ["Pyt"]},
-      "umpanBalik": "`Nama` dan `nama` berbeda bagi Python, jadi `Nama` menghasilkan `NameError`.",
+      "umpanBalik": "Bagi Python, `Nama` dan `nama` itu beda. Jadi `Nama` membuat `NameError`.",
       "templat": {
         "param": [{"v": "teman", "V": "Teman", "n": "Mira", "apa": "nama temanku"}, {"v": "warna", "V": "Warna", "n": "biru", "apa": "warna kesukaanku"}, {"v": "makanan", "V": "Makanan", "n": "apel", "apa": "makanan kesukaanku"}],
         "kode": "{v} = \"{n}\"\nprint(__)",
         "pilihan": ["{v}", "\"{v}\"", "{V}"],
-        "teks": {"bingkai": "Bantu aku menyebut {apa}!", "pertanyaan": "Agar yang tampil `{n}`, isi dengan:", "umpanBalik": "`{V}` dan `{v}` berbeda bagi Python, jadi `{V}` menghasilkan `NameError`."}
+        "teks": {"bingkai": "Bantu aku menyebut {apa}!", "pertanyaan": "Supaya yang muncul `{n}`, isi dengan:", "umpanBalik": "Bagi Python, `{V}` dan `{v}` itu beda. Jadi `{V}` membuat `NameError`."}
       }
     },
     {
       "id": "L01-S6",
       "jenis": "cari_bug",
       "konsep": "urutan",
-      "bingkai": "Aku bingung, kenapa namaku tidak keluar?",
+      "bingkai": "Lho, kenapa namaku tidak muncul?",
       "pertanyaan": "Seharusnya muncul `Pyt`. Baris mana yang bikin aku bingung?",
       "kode": "print(nama)\nnama = \"Pyt\"",
       "barisSalah": [1, 2],
       "perbaikan": "nama = \"Pyt\"\nprint(nama)",
       "harapan": {"keluaran": ["Pyt"]},
-      "umpanBalik": "Python membaca dari atas. Variabel dipakai sebelum dibuat, jadi muncul `NameError`. Tukar urutan kedua baris.",
+      "umpanBalik": "Python membaca dari atas. Variabelnya dipakai sebelum diisi, jadi muncul `NameError`. Tukar kedua baris itu.",
       "templat": {
         "param": [{"v": "teman", "V": "Teman", "n": "Mira", "apa": "nama temanku"}, {"v": "warna", "V": "Warna", "n": "biru", "apa": "warna kesukaanku"}, {"v": "makanan", "V": "Makanan", "n": "apel", "apa": "makanan kesukaanku"}],
         "kode": "print({v})\n{v} = \"{n}\"",
         "perbaikan": "{v} = \"{n}\"\nprint({v})",
-        "teks": {"bingkai": "Aku bingung, kenapa {apa} tidak keluar?", "pertanyaan": "Seharusnya muncul `{n}`. Baris mana yang bikin aku bingung?"}
+        "teks": {"bingkai": "Lho, kenapa {apa} tidak muncul?", "pertanyaan": "Seharusnya muncul `{n}`. Baris mana yang bikin aku bingung?"}
       }
     },
     {

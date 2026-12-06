@@ -11,13 +11,13 @@
     },
     {
       "pembicara": "Pyt",
-      "teks": "Kalau semaknya tidak aman, aku belok kiri. Bantu aku berlatih dulu, ya!"
+      "teks": "Kalau semaknya tidak aman, aku lewat kiri saja. Kita periksa, yuk!"
     }
   ],
   "adeganPenutup": [
     {
       "pembicara": "Pyt",
-      "teks": "Aku tidak tertusuk duri!"
+      "teks": "Fiuh, aku tidak kena duri!"
     }
   ],
   "puzzle": [
@@ -25,7 +25,7 @@
       "id": "L09-P1",
       "misi": {
         "judul": "Hindari Duri",
-        "teks": "Semak di kanan berduri. Kalau semaknya tidak aman, Pyt belok kiri. Selain itu, Pyt belok kanan.",
+        "teks": "Semak di kanan berduri. Kalau semaknya tidak aman, Pyt belok kiri. Kalau aman, Pyt belok kanan.",
         "perintahBaru": [
           {
             "kode": "!=",
@@ -33,7 +33,7 @@
           }
         ]
       },
-      "instruksi": "Pilih tanda perbandingan, lalu susun cabangnya",
+      "instruksi": "Pilih tanda pembanding, lalu susun `if` dan `else`",
       "jumlahBaris": 5,
       "indentMaksimal": 1,
       "blok": [
@@ -76,8 +76,8 @@
         ]
       },
       "petunjuk": [
-        "Pyt belok kiri kalau semaknya *tidak sama dengan* aman.",
-        "1. Isi `semak` lebih dulu.\n2. Pilih tanda yang berarti tidak sama dengan.\n3. Belok kiri di dalam `if`, belok kanan di dalam `else`.",
+        "Pyt belok kiri kalau isi `semak` tidak sama dengan \"aman\".",
+        "1. Isi `semak` dulu.\n2. Pilih tanda yang artinya \"tidak sama dengan\".\n3. Belok kiri di dalam `if`, belok kanan di dalam `else`.",
         "cuaca = \"hujan\"\nif cuaca != \"cerah\":\n    print(\"Bawa payung\")\nelse:\n    print(\"Main di luar\")"
       ],
       "umpanBalik": [
@@ -88,7 +88,7 @@
           "ekspresi": "excited",
           "ucapan": "Lewat kiri, aman!",
           "judul": "Berhasil!",
-          "isi": "`semak` berisi \"berduri\", jadi `semak != \"aman\"` bernilai True dan Pyt belok kiri."
+          "isi": "`semak` berisi \"berduri\", jadi `semak != \"aman\"` hasilnya `True` dan Pyt belok kiri."
         },
         {
           "cocok": {
@@ -98,10 +98,10 @@
             ]
           },
           "ekspresi": "surprised",
-          "ucapan": "Aduh, berduri!",
+          "ucapan": "Aduh, durinya tajam!",
           "judul": "Pyt masuk semak berduri",
-          "isi": "Kondisinya bernilai False, jadi `else` yang berjalan. `==` berarti sama dengan; untuk memeriksa *tidak aman*, pakai `!=`. ",
-          "kesalahan": "Tanda perbandingan tertukar"
+          "isi": "Syaratnya `False`, jadi yang jalan bagian `else`. `==` artinya \"sama dengan\". Untuk memeriksa \"tidak aman\", pakai `!=`.",
+          "kesalahan": "Tanda pembanding tertukar"
         },
         {
           "cocok": {
@@ -109,9 +109,9 @@
             "galat": "SyntaxError"
           },
           "ekspresi": "confused",
-          "ucapan": "Kodenya tidak bisa dibaca…",
+          "ucapan": "Kodenya tidak bisa kubaca…",
           "judul": "Kode ditolak di baris {baris}",
-          "isi": "`else:` harus berada tepat setelah isi `if`, sejajar dengan `if`-nya.",
+          "isi": "`else:` harus tepat setelah isi `if`, sejajar dengan `if`-nya.",
           "kesalahan": "`else` tidak di tempatnya"
         },
         {
@@ -120,10 +120,10 @@
             "galat": "IndentationError"
           },
           "ekspresi": "confused",
-          "ucapan": "Barisnya berantakan…",
+          "ucapan": "Eh, geseran barisnya kacau…",
           "judul": "Geseran baris {baris} belum pas",
           "isi": "Baris di dalam `if` dan `else` digeser ke kanan satu langkah. `if` dan `else` sejajar di kiri.",
-          "kesalahan": "Geseran baris tidak pas"
+          "kesalahan": "Geseran baris belum pas"
         },
         {
           "cocok": {
@@ -131,7 +131,7 @@
             "galat": "NameError"
           },
           "ekspresi": "confused",
-          "ucapan": "semak itu apa?",
+          "ucapan": "Semaknya kenapa?",
           "judul": "Pyt berhenti di baris {baris}",
           "isi": "`semak` diperiksa sebelum diisi (`NameError`). Isi `semak` dulu, baru periksa.",
           "kesalahan": "Memeriksa variabel sebelum diisi"
@@ -141,9 +141,9 @@
             "hasil": "SALAH"
           },
           "ekspresi": "surprised",
-          "ucapan": "Hmm…",
+          "ucapan": "Hmm, aku belum menghindar…",
           "judul": "Pyt belum belok kiri",
-          "isi": "Pyt harus belok tepat satu kali: ke kiri, karena semaknya berduri.",
+          "isi": "Pyt harus belok tepat sekali: ke kiri, karena semaknya berduri.",
           "kesalahan": "Urutan atau geseran belum pas"
         }
       ]
@@ -154,7 +154,7 @@
       "id": "L09-S1",
       "jenis": "tebak_output",
       "konsep": "perbandingan",
-      "bingkai": "Cuacanya cerah. Apa kata Pyt?",
+      "bingkai": "Cuacanya cerah. Aku bilang apa?",
       "kode": "cuaca = \"cerah\"\nif cuaca != \"hujan\":\n    print(\"Terbang\")\nelse:\n    print(\"Berteduh\")",
       "pilihan": [
         "Terbang",
@@ -162,29 +162,29 @@
         "Terbang\nBerteduh"
       ],
       "jawaban": 0,
-      "umpanBalik": "\"cerah\" tidak sama dengan \"hujan\", jadi kondisinya True.",
+      "umpanBalik": "\"cerah\" tidak sama dengan \"hujan\", jadi syaratnya `True`.",
       "templat": {
         "param": [{"c": "berawan", "lain": "Berteduh", "ub": "\"berawan\" tidak sama dengan \"hujan\", jadi kondisinya True."}, {"c": "hujan", "lain": "Terbang", "ub": "\"hujan\" sama dengan \"hujan\", jadi kondisinya False dan `else` yang berjalan."}, {"c": "berangin", "lain": "Berteduh", "ub": "\"berangin\" tidak sama dengan \"hujan\", jadi kondisinya True."}],
         "kode": "cuaca = \"{c}\"\nif cuaca != \"hujan\":\n    print(\"Terbang\")\nelse:\n    print(\"Berteduh\")",
         "pengecoh": [{"teks": "{lain}"}, {"teks": "Terbang\nBerteduh"}],
-        "teks": {"bingkai": "Cuacanya {c}. Apa kata Pyt?", "umpanBalik": "{ub}"}
+        "teks": {"bingkai": "Cuacanya {c}. Aku bilang apa?", "umpanBalik": "{ub}"}
       }
     },
     {
       "id": "L09-S2",
       "jenis": "benar_salah",
       "konsep": "perbandingan",
-      "bingkai": "Ada tanda baru!",
-      "pernyataan": "`!=` artinya tidak sama dengan.",
+      "bingkai": "Ada tanda baru, nih!",
+      "pernyataan": "`!=` artinya \"tidak sama dengan\".",
       "jawaban": true,
-      "umpanBalik": "`a != b` bernilai True kalau isi `a` dan `b` berbeda."
+      "umpanBalik": "`a != b` hasilnya `True` kalau isi `a` dan `b` berbeda."
     },
     {
       "id": "L09-S3",
       "jenis": "isi_rumpang",
       "konsep": "perbandingan",
-      "bingkai": "Jalannya licin, aku harus pelan.",
-      "pertanyaan": "Agar yang tampil `Pelan-pelan`, isi dengan:",
+      "bingkai": "Jalannya licin, aku harus pelan-pelan.",
+      "pertanyaan": "Supaya muncul `Pelan-pelan`, isi dengan:",
       "kode": "jalan = \"licin\"\nif jalan __ \"aman\":\n    print(\"Pelan-pelan\")",
       "pilihan": [
         "!=",
@@ -202,7 +202,7 @@
         "param": [{"j": "berlumpur"}, {"j": "gelap"}, {"j": "curam"}],
         "kode": "jalan = \"{j}\"\nif jalan __ \"aman\":\n    print(\"Pelan-pelan\")",
         "pilihan": ["!=", "==", "="],
-        "teks": {"bingkai": "Jalannya {j}, aku harus pelan.", "umpanBalik": "\"{j}\" tidak sama dengan \"aman\", jadi pakai `!=`. `=` di dalam `if` membuat galat."}
+        "teks": {"bingkai": "Jalannya {j}, aku harus pelan-pelan.", "umpanBalik": "\"{j}\" tidak sama dengan \"aman\", jadi pakai `!=`. `=` di dalam `if` membuat galat."}
       }
     },
     {
@@ -217,7 +217,7 @@
         "Kiri\nKanan"
       ],
       "jawaban": 0,
-      "umpanBalik": "Isinya sama, jadi `!=` bernilai False dan `else` yang berjalan.",
+      "umpanBalik": "Isinya sama, jadi `!=` hasilnya `False` dan yang jalan bagian `else`.",
       "templat": {
         "param": [{"s": "berduri", "lain": "Kanan", "b": "Semak ini berduri.", "ub": "Isinya berbeda, jadi `!=` bernilai True dan `if` yang berjalan."}, {"s": "lebat", "lain": "Kanan", "b": "Semak ini lebat.", "ub": "Isinya berbeda, jadi `!=` bernilai True dan `if` yang berjalan."}, {"s": "Aman", "lain": "Kanan", "b": "Papan semaknya bertuliskan Aman.", "ub": "\"Aman\" dan \"aman\" berbeda karena huruf besar, jadi `!=` bernilai True."}],
         "kode": "semak = \"{s}\"\nif semak != \"aman\":\n    print(\"Kiri\")\nelse:\n    print(\"Kanan\")",
@@ -229,7 +229,7 @@
       "id": "L09-S5",
       "jenis": "cari_bug",
       "konsep": "perbandingan",
-      "bingkai": "Semaknya berduri, tapi aku diam saja!",
+      "bingkai": "Semaknya berduri, tapi aku tidak menghindar!",
       "pertanyaan": "Aturanku: kalau semaknya tidak `aman`, aku belok kiri. Baris mana yang salah?",
       "kode": "semak = \"berduri\"\nif semak == \"aman\":\n    pyt.ke_kiri()",
       "barisSalah": 2,
@@ -239,19 +239,19 @@
           "ke_kiri"
         ]
       },
-      "umpanBalik": "`==` berarti \"sama dengan\". Aku harus menghindar kalau semaknya tidak aman, jadi pakai `!=`.",
+      "umpanBalik": "`==` artinya \"sama dengan\". Aku harus menghindar kalau semaknya tidak aman, jadi pakai `!=`.",
       "templat": {
         "param": [{"s": "lebat"}, {"s": "gelap"}, {"s": "licin"}],
         "kode": "semak = \"{s}\"\nif semak == \"aman\":\n    pyt.ke_kiri()",
         "perbaikan": "semak = \"{s}\"\nif semak != \"aman\":\n    pyt.ke_kiri()",
-        "teks": {"bingkai": "Semaknya {s}, tapi aku diam saja!"}
+        "teks": {"bingkai": "Semaknya {s}, tapi aku tidak menghindar!"}
       }
     },
     {
       "id": "L09-S6",
       "jenis": "tebak_output",
       "konsep": "perbandingan",
-      "bingkai": "Angka juga bisa dibandingkan.",
+      "bingkai": "Angka juga bisa dibandingkan, lho.",
       "kode": "angka = 5\nif angka != 5:\n    print(\"Beda\")\nelse:\n    print(\"Sama\")",
       "pilihan": [
         "Sama",
@@ -259,7 +259,7 @@
         "(tidak ada output)"
       ],
       "jawaban": 0,
-      "umpanBalik": "5 sama dengan 5, jadi `angka != 5` bernilai False.",
+      "umpanBalik": "5 sama dengan 5, jadi `angka != 5` hasilnya `False`.",
       "templat": {
         "param": [{"a": 3, "b": 3, "lain": "Beda", "ub": "3 sama dengan 3, jadi `angka != 3` bernilai False."}, {"a": 4, "b": 7, "lain": "Sama", "ub": "4 tidak sama dengan 7, jadi `angka != 7` bernilai True."}, {"a": 8, "b": 2, "lain": "Sama", "ub": "8 tidak sama dengan 2, jadi `angka != 2` bernilai True."}],
         "kode": "angka = {a}\nif angka != {b}:\n    print(\"Beda\")\nelse:\n    print(\"Sama\")",
