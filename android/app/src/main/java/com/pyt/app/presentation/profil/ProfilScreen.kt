@@ -63,6 +63,9 @@ import com.pyt.app.domain.model.Profil
 import com.pyt.app.domain.model.Streak
 import com.pyt.app.domain.model.TargetHarian
 import com.pyt.app.domain.model.XpHari
+import com.pyt.app.presentation.beranda.InfoChip
+import com.pyt.app.presentation.beranda.LayarPencapaian
+import com.pyt.app.presentation.beranda.Pencapaian
 import com.pyt.app.presentation.component.IkonGaris
 import com.pyt.app.presentation.component.PytIkon
 import com.pyt.app.presentation.component.TombolBulat
@@ -87,18 +90,48 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 @Composable
-fun ProfilScreen(kePengaturan: () -> Unit, vm: ProfilViewModel = hiltViewModel()) {
+fun ProfilScreen(
+    kePengaturan: () -> Unit,
+    keMain: () -> Unit = {},
+    keBeriMakan: () -> Unit = {},
+    vm: ProfilViewModel = hiltViewModel(),
+) {
     val state by vm.state.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.segarkan() }
-    ProfilIsi(state, kePengaturan, vm::pilihFoto)
+    ProfilIsi(state, kePengaturan, vm::pilihFoto, onMain = keMain, onBeriMakan = keBeriMakan)
 }
 
 /** Tinggi kepala Pyt di Profil. 140 dp terlalu pendek (uji pemilik proyek 2026-12-05), Pyt terpotong. */
 private val TINGGI_KEPALA_PROFIL = 280.dp
 
 @Composable
-fun ProfilIsi(state: ProfilUiState, onPengaturan: () -> Unit, onPilihFoto: (FotoProfil) -> Unit = {}) {
+fun ProfilIsi(
+    state: ProfilUiState,
+    onPengaturan: () -> Unit,
+    onPilihFoto: (FotoProfil) -> Unit = {},
+    onMain: () -> Unit = {},
+    onBeriMakan: () -> Unit = {},
+) {
     var pilihFoto by remember { mutableStateOf(false) }
+    // Kartu XP dan streak membuka layar pencapaian yang sama dengan chip Beranda (permintaan pemilik proyek 2026-12-06).
+    var info by remember { mutableStateOf<InfoChip?>(null) }
+    val p0 = state.profil
+    val hariIniInfo = if (state.hariIni == LocalDate.MIN) LocalDate.now() else state.hariIni
+    if (p0 != null) when (info) {
+        InfoChip.STREAK -> LayarPencapaian(
+            Pencapaian.Streak(state.streak, p0.streak.terbaik), hariIniInfo,
+            tombol = stringResource(R.string.beranda_target_main),
+            onTombol = { info = null; onMain() },
+            onTutup = { info = null },
+        )
+        InfoChip.XP -> LayarPencapaian(
+            Pencapaian.Xp(p0.totalXp), hariIniInfo,
+            tombol = stringResource(R.string.beranda_xp_apel),
+            onTombol = { info = null; onBeriMakan() },
+            onTutup = { info = null },
+        )
+        else -> Unit
+    }
     if (pilihFoto) {
         val konteks = LocalContext.current
         val diganti = stringResource(R.string.profil_foto_diganti)
@@ -138,7 +171,7 @@ fun ProfilIsi(state: ProfilUiState, onPengaturan: () -> Unit, onPilihFoto: (Foto
                 }
                 return@Column
             }
-            GridStatistik(p, state)
+            GridStatistik(p, state) { info = it }
             GrafikMinggu(p, state.hariIni)
             KartuPenguasaan(p.penguasaan)
         }
@@ -192,14 +225,14 @@ private fun Identitas(state: ProfilUiState, onUbahFoto: () -> Unit) {
 }
 
 @Composable
-private fun GridStatistik(p: Profil, state: ProfilUiState) {
+private fun GridStatistik(p: Profil, state: ProfilUiState, onKetuk: (InfoChip) -> Unit) {
     val kosong = stringResource(R.string.profil_kosong)
     Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             KartuStat(R.drawable.ic_xp, PytWarna.chipPerintahBaruLatar, "%,d".format(Locale.forLanguageTag("id"), p.totalXp),
-                stringResource(R.string.profil_total_xp), Modifier.weight(1f))
+                stringResource(R.string.profil_total_xp), Modifier.weight(1f)) { onKetuk(InfoChip.XP) }
             KartuStat(R.drawable.ic_streak, PytWarna.fiturReviewLatar, stringResource(R.string.profil_streak_nilai, state.streak),
-                stringResource(R.string.profil_streak, p.streak.terbaik), Modifier.weight(1f))
+                stringResource(R.string.profil_streak, p.streak.terbaik), Modifier.weight(1f)) { onKetuk(InfoChip.STREAK) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             KartuStat(R.drawable.ic_bendera, PytWarna.fiturKamusLatar, stringResource(R.string.profil_level_nilai, p.levelSelesai, state.levelTotal),
@@ -212,9 +245,17 @@ private fun GridStatistik(p: Profil, state: ProfilUiState) {
 }
 
 @Composable
-private fun KartuStat(@DrawableRes ikon: Int, latarIkon: Color, nilai: String, label: String, modifier: Modifier) {
+private fun KartuStat(
+    @DrawableRes ikon: Int,
+    latarIkon: Color,
+    nilai: String,
+    label: String,
+    modifier: Modifier,
+    onKetuk: (() -> Unit)? = null,
+) {
+    val ketuk = if (onKetuk != null) Modifier.ketukBersuara(onClick = onKetuk) else Modifier
     Row(
-        modifier.kartuPutih(20.dp, PytBayangan.y5).padding(horizontal = 12.dp, vertical = 10.dp)
+        modifier.kartuPutih(20.dp, PytBayangan.y5).then(ketuk).padding(horizontal = 12.dp, vertical = 10.dp)
             .clearAndSetSemantics { contentDescription = "$label: $nilai" },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),

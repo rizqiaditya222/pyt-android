@@ -127,7 +127,11 @@ fun NavGraph(sesi: SesiViewModel = hiltViewModel(), tampilanVm: TampilanViewMode
                     }
                     composable<Rute.Peringkat> { PeringkatScreen() }
                     composable<Rute.Profil> {
-                        ProfilScreen(kePengaturan = { nav.navigate(Rute.Pengaturan) })
+                        ProfilScreen(
+                            kePengaturan = { nav.navigate(Rute.Pengaturan) },
+                            keMain = { nav.keTab(Tab.PETA) },
+                            keBeriMakan = { nav.navigate(Rute.BeriMakan) },
+                        )
                     }
                     composable<Rute.Lencana> { LencanaScreen(kembali = { nav.popBackStack() }) }
                     composable<Rute.Pengaturan> { PengaturanScreen(kembali = { nav.popBackStack() }) }

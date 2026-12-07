@@ -912,3 +912,9 @@ Lima masalah yang ditemukan saat bermain, sudah diperbaiki:
    - *Batasan:* di artboard yang digerakkan input (`level3`, `level4`, `level 5`, `level 6`), balon tetap di posisi awal Pyt, karena posisi Pyt saat berjalan tidak dibaca dari Rive.
 5. **Sapa di tebing bolak-balik.** Timeline `sapa kosong` (level 9 dan level 12) tidak lagi membalik badan (`sx`). Gantinya Pyt bergoyang miring ±6°. Soal latihan L20 yang menyapa di dalam perulangan sekarang memanggil `pyt.kepak()`, jadi Pyt benar-benar naik dan menyapa Rin di tinggi 2.
    - **[cek] Simpan `pyt.riv` di editor Rive.** Perubahan sudah diekspor ke `res/raw/pyt.riv`.
+
+## 2026-12-07: kartu XP dan streak di Profil, layar pencapaian putih penuh
+
+- Kartu Total XP dan Streak di Profil kini bisa diketuk dan membuka `LayarPencapaian` yang sama dengan chip Beranda. Tombol XP menuju Beri Makan, tombol Streak menuju Peta.
+- `LayarPencapaian`: latar window dan bilah status/navigasi diisi `PytWarna.permukaan` tanpa redup bawaan dialog, sehingga tepi layar tidak keabu-abuan.
+- Uji: `assembleDebug`, `testDebugUnitTest`, `lint` (0 galat). Di perangkat (Infinix X6880): kedua kartu membuka layarnya dengan latar putih penuh, "Beri makan Pyt" membuka Beri Makan, "Main sekarang" membuka Peta.

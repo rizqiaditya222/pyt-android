@@ -1,6 +1,9 @@
 package com.pyt.app.presentation.beranda
 
+import androidx.core.graphics.drawable.toDrawable
+import android.view.WindowManager
 import androidx.activity.compose.BackHandler
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -94,6 +97,16 @@ fun LayarPencapaian(
         val view = LocalView.current
         LaunchedEffect(view) {
             (view.parent as? DialogWindowProvider)?.window?.let { w ->
+                // Latar window dan bilah sistem diisi putih aplikasi ([PytWarna.permukaan]) tanpa redup bawaan dialog,
+                // agar tepi layar dan area status/navigasi tidak tampak keabu-abuan (permintaan pemilik proyek 2026-12-06).
+                val putih = PytWarna.permukaan.toArgb()
+                w.setBackgroundDrawable(putih.toDrawable())
+                w.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+                w.setDimAmount(0f)
+                @Suppress("DEPRECATION")
+                w.statusBarColor = putih
+                @Suppress("DEPRECATION")
+                w.navigationBarColor = putih
                 WindowCompat.getInsetsController(w, view).isAppearanceLightStatusBars = true
                 WindowCompat.getInsetsController(w, view).isAppearanceLightNavigationBars = true
             }
