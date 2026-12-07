@@ -5,6 +5,7 @@ import com.pyt.app.data.network.dto.MakanApelDto
 import com.pyt.app.data.network.dto.HasilDiterimaDto
 import com.pyt.app.data.network.dto.HasilSesiDto
 import com.pyt.app.data.network.dto.KirimReviewDto
+import com.pyt.app.data.network.dto.LogDiterimaDto
 import com.pyt.app.data.network.dto.KirimTantanganDto
 import com.pyt.app.data.network.dto.FotoProfilDto
 import com.pyt.app.data.network.dto.HasilPetiDto
@@ -106,6 +107,10 @@ interface PytApi {
 
     @GET("peringkat")
     suspend fun peringkat(): PeringkatDto
+
+    /** Log aktivitas (maks. 100 kejadian). [body] = `{"kejadian":[...]}` apa adanya, agar `idKlien` tetap saat dikirim ulang. */
+    @POST("log")
+    suspend fun kirimLog(@Body body: RequestBody): LogDiterimaDto
 }
 
 /** Dipakai [TokenAuthenticator] secara sinkron, lewat klien tanpa authenticator. */

@@ -19,6 +19,8 @@ import com.pyt.app.domain.model.SoalPilihan
 import com.pyt.app.domain.model.SoalSusunBlok
 import com.pyt.app.domain.model.SoalTebakOutput
 import com.pyt.app.domain.model.StatusSoal
+import com.pyt.app.domain.log.JenisLog
+import com.pyt.app.domain.log.PencatatLog
 import com.pyt.app.domain.peragaan.DurasiPeragaan
 import com.pyt.app.domain.peragaan.PemutarPeragaan
 import com.pyt.app.domain.usecase.AcakPilihan
@@ -26,6 +28,8 @@ import com.pyt.app.domain.usecase.Jawaban
 import com.pyt.app.domain.usecase.NilaiJawaban
 import com.pyt.app.domain.usecase.SusunLangkahPeragaan
 import com.pyt.app.presentation.component.AksiSusun
+import com.pyt.app.presentation.component.LogSusun
+import com.pyt.app.presentation.component.WaktuAksiPertama
 import com.pyt.app.presentation.component.StatusSegmen
 import com.pyt.app.presentation.component.SumberSeret
 import com.pyt.app.presentation.peragaan.KendaliScene
@@ -116,6 +120,7 @@ data class LatihanUiState(
 abstract class PemutarSoalViewModel(
     private val nilai: NilaiJawaban,
     awal: LatihanUiState,
+    protected val pencatat: PencatatLog = PencatatLog.Kosong,
 ) : ViewModel(), AksiSusun {
 
     /** Bisa diganti test agar urutan pilihan dan waktu tetap. */
@@ -133,6 +138,13 @@ abstract class PemutarSoalViewModel(
     private var jobPeragaan: Job? = null
     private var mulaiSoalMs = 0L
     private var ulangSudahTampil = false
+
+    // Log aktivitas: percobaan per soal, petunjuk dan penggantian jawaban pada soal yang sedang tampil.
+    private val percobaanPerSoal = mutableMapOf<String, Int>()
+    private var petunjukSoal = 0
+    private var gantiJawaban = 0
+    private val logSusun = LogSusun(pencatat, { _state.value.soal?.let(::levelAsal).orEmpty() }, { _state.value.papan })
+    private val aksiPertama = WaktuAksiPertama(pencatat) { jam() }
 
     protected val _state = MutableStateFlow(awal)
     val state: StateFlow<LatihanUiState> = _state.asStateFlow()
@@ -173,6 +185,9 @@ abstract class PemutarSoalViewModel(
             return
         }
         mulaiSoalMs = jam()
+        petunjukSoal = 0
+        gantiJawaban = 0
+        aksiPertama.soalTampil(soal.id)
         hentikanPeragaan()
         _state.update {
             it.copy(
@@ -194,17 +209,43 @@ abstract class PemutarSoalViewModel(
     }
 
     /** Pilih kartu atau chip (indeks data). Chip yang sedang dipakai dikembalikan bila diketuk lagi. */
-    fun pilih(indeks: Int) = ubah {
-        val chip = it.soal is SoalIsiRumpang || it.soal is SoalLacakVariabel
-        it.copy(dipilih = if (chip && it.dipilih == indeks) null else indeks)
+    fun pilih(indeks: Int) {
+        aksiPertama.aksi()
+        val sebelum = _state.value.dipilih
+        ubah {
+            val chip = it.soal is SoalIsiRumpang || it.soal is SoalLacakVariabel
+            it.copy(dipilih = if (chip && it.dipilih == indeks) null else indeks)
+        }
+        if (sebelum != null && _state.value.dipilih != sebelum && _state.value.hasil == null) gantiJawaban++
     }
 
-    fun pilihBenarSalah(nilai: Boolean) = ubah { it.copy(benarSalah = nilai) }
+    fun pilihBenarSalah(nilai: Boolean) {
+        aksiPertama.aksi()
+        val sebelum = _state.value.benarSalah
+        ubah { it.copy(benarSalah = nilai) }
+        if (sebelum != null && sebelum != nilai && _state.value.hasil == null) gantiJawaban++
+    }
 
     /** Cari bug: ketuk baris kode (mulai dari 1). */
-    fun ketukBarisKode(nomor: Int) = ubah { it.copy(dipilih = nomor) }
+    fun ketukBarisKode(nomor: Int) {
+        aksiPertama.aksi()
+        val sebelum = _state.value.dipilih
+        ubah { it.copy(dipilih = nomor) }
+        if (sebelum != null && sebelum != nomor && _state.value.hasil == null) gantiJawaban++
+    }
 
-    open fun bukaPetunjuk() = ubah { it.copy(petunjukTerbuka = !it.petunjukTerbuka) }
+    open fun bukaPetunjuk() {
+        aksiPertama.aksi()
+        val st = _state.value
+        if (!st.petunjukTerbuka && st.hasil == null) {
+            petunjukSoal++
+            pencatat.catat(
+                JenisLog.BUKA_PETUNJUK,
+                mapOf("id_level" to st.soal?.let(::levelAsal).orEmpty(), "id_soal" to st.soal?.id, "tingkat" to 1),
+            )
+        }
+        ubah { it.copy(petunjukTerbuka = !it.petunjukTerbuka) }
+    }
 
     private inline fun ubah(f: (LatihanUiState) -> LatihanUiState) {
         if (_state.value.hasil != null) return
@@ -213,18 +254,55 @@ abstract class PemutarSoalViewModel(
 
     private fun ubahPapan(f: (PapanSusun) -> PapanSusun) = ubah { s -> s.papan?.let { s.copy(papan = f(it)) } ?: s }
 
-    override fun ketukTersedia(blokId: String) = ubahPapan { it.taruh(blokId) }
-    override fun ketukBaris(indeks: Int) = ubahPapan { it.keluarkan(indeks) }
-    override fun geser(indeks: Int, arah: Int) = ubahPapan { it.geser(indeks, arah) }
-    override fun pilihToken(blokId: String, nilai: String) = ubahPapan { it.pilihToken(blokId, nilai) }
-    override fun lepasDiBaris(sumber: SumberSeret, indeks: Int) = ubahPapan { papan ->
-        when (sumber) {
-            is SumberSeret.Tersedia -> papan.taruhDi(sumber.blokId, indeks)
-            is SumberSeret.Baris -> papan.tukar(sumber.indeks, indeks)
-        }
+    override fun ketukTersedia(blokId: String) {
+        aksiPertama.aksi()
+        val sebelum = _state.value.papan
+        ubahPapan { it.taruh(blokId) }
+        if (_state.value.hasil == null) logSusun.diketuk(blokId, sebelum)
     }
+
+    override fun ketukBaris(indeks: Int) {
+        aksiPertama.aksi()
+        val sebelum = _state.value.papan
+        ubahPapan { it.keluarkan(indeks) }
+        if (_state.value.hasil == null) logSusun.dihapus(indeks, sebelum)
+    }
+
+    override fun geser(indeks: Int, arah: Int) {
+        aksiPertama.aksi()
+        ubahPapan { it.geser(indeks, arah) }
+    }
+
+    override fun pilihToken(blokId: String, nilai: String) {
+        aksiPertama.aksi()
+        ubahPapan { it.pilihToken(blokId, nilai) }
+    }
+
+    override fun lepasDiBaris(sumber: SumberSeret, indeks: Int) {
+        val sebelum = _state.value.papan
+        ubahPapan { papan ->
+            when (sumber) {
+                is SumberSeret.Tersedia -> papan.taruhDi(sumber.blokId, indeks)
+                is SumberSeret.Baris -> papan.tukar(sumber.indeks, indeks)
+            }
+        }
+        if (_state.value.hasil == null) logSusun.dijatuhkan(sumber, indeks, sebelum)
+    }
+
     override fun lepasDiTersedia(sumber: SumberSeret) {
-        if (sumber is SumberSeret.Baris) ubahPapan { it.keluarkan(sumber.indeks) }
+        if (sumber !is SumberSeret.Baris) return
+        val sebelum = _state.value.papan
+        ubahPapan { it.keluarkan(sumber.indeks) }
+        if (_state.value.hasil == null) logSusun.dihapus(sumber.indeks, sebelum)
+    }
+
+    override fun seretMulai(sumber: SumberSeret) {
+        aksiPertama.aksi()
+        if (_state.value.hasil == null) logSusun.seretMulai(sumber)
+    }
+
+    override fun lepasMeleset(sumber: SumberSeret) {
+        if (_state.value.hasil == null) logSusun.meleset(sumber)
     }
 
     fun periksa() {
@@ -254,6 +332,22 @@ abstract class PemutarSoalViewModel(
             )
         }
         catat(soal, PercobaanSoal(soal.id, p.teksJawaban, p.benar, sekarang, sekarang - mulaiSoalMs, varianSoal[soal.id] ?: 0))
+        val ke = (percobaanPerSoal[soal.id] ?: 0) + 1
+        percobaanPerSoal[soal.id] = ke
+        pencatat.catat(
+            JenisLog.JAWAB_SOAL,
+            mapOf(
+                "id_level" to levelAsal(soal),
+                "id_soal" to soal.id,
+                "jenis_soal" to jenisSoal(soal),
+                "percobaan_ke" to ke,
+                "benar" to p.benar,
+                "durasi_ms" to sekarang - mulaiSoalMs,
+                "jumlah_petunjuk" to petunjukSoal,
+                "mode" to if (ke > 1 && modeLog == MODE_NORMAL) MODE_ANTREAN_ULANG else modeLog,
+            ),
+        )
+        if (gantiJawaban > 0) pencatat.catat(JenisLog.JAWAB_DIGANTI, mapOf("id_soal" to soal.id, "jumlah_ganti" to gantiJawaban))
     }
 
     /** Lanjut dari lembar umpan balik. Saat masuk putaran ulang pertama kali, tampilkan layar soal ulang. */
@@ -317,10 +411,27 @@ abstract class PemutarSoalViewModel(
                 launch { panggung.input.collect { i -> _state.update { it.copy(inputPanggung = i) } } },
                 launch { panggung.scene.collect { k -> _state.update { it.copy(scenePanggung = k) } } },
             )
+            val mulaiMs = jam()
+            var langkahKe = 0
+            var tuntas = false
             try {
-                pemutar.putar(langkah, kode.size) { k -> _state.update { it.copy(peragaan = k) } }
+                pemutar.putar(langkah, kode.size) { k ->
+                    langkahKe++
+                    _state.update { it.copy(peragaan = k) }
+                }
+                tuntas = true
             } finally {
                 pengamat.forEach { it.cancel() }
+                pencatat.catat(
+                    JenisLog.PERAGAAN_SELESAI,
+                    mapOf("id_level" to levelAsal(soal), "ditonton_penuh" to tuntas, "durasi_ms" to jam() - mulaiMs),
+                )
+                if (!tuntas) {
+                    pencatat.catat(
+                        JenisLog.PERAGAAN_DILEWATI,
+                        mapOf("id_level" to levelAsal(soal), "langkah_ke" to langkahKe, "dari_total" to langkah.size),
+                    )
+                }
             }
             _state.update { it.copy(memeragakan = false) }
         }
@@ -384,6 +495,32 @@ abstract class PemutarSoalViewModel(
     protected open fun levelAsal(soal: SoalLatihan): String = _state.value.levelId
 
 
+    /** Mode soal untuk log `jawab_soal` (normal, review, latih, tantangan); `antrean_ulang` ditentukan dari percobaan. */
+    protected open val modeLog: String get() = MODE_NORMAL
+
+    private fun jenisSoal(soal: SoalLatihan): String = when (soal) {
+        is SoalTebakOutput -> "tebak_output"
+        is SoalIsiRumpang -> "isi_rumpang"
+        is SoalLacakVariabel -> "lacak_variabel"
+        is SoalPilihan -> "pilihan"
+        is SoalBenarSalah -> "benar_salah"
+        is SoalCariBug -> "cari_bug"
+        is SoalSusunBlok -> "susun_blok"
+    }
+
+    /** Layar ditutup saat soal belum dijawab: soal ditinggalkan. */
+    override fun onCleared() {
+        val st = _state.value
+        val soal = st.soal
+        if (soal != null && st.hasil == null) {
+            pencatat.catat(
+                JenisLog.SOAL_DITINGGALKAN,
+                mapOf("id_soal" to soal.id, "tahap" to if (st.bisaPeriksa) "siap_periksa" else "menjawab"),
+            )
+        }
+        super.onCleared()
+    }
+
     /** Jawaban yang baru diperiksa, untuk dicatat (antrean level atau kiriman sesi). */
     protected abstract fun catat(soal: SoalLatihan, percobaan: PercobaanSoal)
 
@@ -395,4 +532,9 @@ abstract class PemutarSoalViewModel(
 
     /** Tampilkan layar "Satu lagi sebelum misi!" saat putaran ulang pertama (hanya soal level). */
     protected open val layarUlang: Boolean = true
+
+    protected companion object {
+        const val MODE_NORMAL = "normal"
+        const val MODE_ANTREAN_ULANG = "antrean_ulang"
+    }
 }

@@ -370,6 +370,13 @@
     <string name="atur_target_gagal">Target tersimpan di perangkat dan dikirim saat online.</string>
     <string name="atur_pilih_target">Pilih target harian</string>
     <string name="atur_batal">Batal</string>
+    <string name="atur_penelitian">PENELITIAN</string>
+    <string name="atur_penelitian_catatan">Aktivitas belajarmu di aplikasi ini dicatat untuk penelitian, memakai kode pseudonim, bukan namamu. Isi jawaban ketikan dan data pribadi tidak dicatat.</string>
+    <string name="atur_masukan">Kirim masukan singkat</string>
+    <string name="atur_masukan_judul">Masukan untuk peneliti</string>
+    <string name="atur_masukan_hint">Tulis singkat saja, tanpa data pribadi</string>
+    <string name="atur_masukan_kirim">Kirim</string>
+    <string name="atur_masukan_terkirim">Terima kasih, masukanmu tercatat.</string>
 
     <!-- Onboarding target harian (Onboarding.dc.html) -->
     <string name="onboarding_tanya">Mau belajar berapa lama tiap hari? Aku akan mengingatkanmu!</string>

@@ -304,3 +304,7 @@ data class KartuKamusDto(
     val keluaran: List<String> = emptyList(),
     val ingat: String,
 )
+
+/** Respons `POST /log`. */
+@Serializable
+data class LogDiterimaDto(val diterima: Int, val duplikat: Int)

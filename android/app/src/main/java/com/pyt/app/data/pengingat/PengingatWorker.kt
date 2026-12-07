@@ -47,13 +47,16 @@ class PengingatWorker @AssistedInject constructor(
     private val gamifikasi: GamifikasiRepository,
     private val sesi: SesiRepository,
     private val jam: Clock,
+    private val pencatat: com.pyt.app.domain.log.PencatatLog,
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
         if (!sesi.sudahMasuk.first()) return Result.success()
         gamifikasi.segarkan() // Gagal (luring) tidak apa-apa: profil cache yang dipakai.
         val perlu = AturanGamifikasi.perluPengingat(pengaturan.pengaturan.first(), gamifikasi.profil.first(), LocalDate.now(jam))
-        if (perlu) tampilkan(applicationContext)
+        if (perlu && tampilkan(applicationContext)) {
+            pencatat.catat(com.pyt.app.domain.log.JenisLog.NOTIFIKASI_DITERIMA, mapOf("jenis" to "pengingat_harian"))
+        }
         return Result.success()
     }
 
@@ -68,14 +71,17 @@ class PengingatWorker @AssistedInject constructor(
             context.getSystemService(NotificationManager::class.java).createNotificationChannel(kanal)
         }
 
-        private fun tampilkan(context: Context) {
+        /** True bila notifikasi benar-benar ditampilkan (izin ada). */
+        private fun tampilkan(context: Context): Boolean {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                 ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-            ) return
+            ) return false
             buatKanal(context)
             val buka = PendingIntent.getActivity(
                 context, 0,
-                Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+                Intent(context, MainActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                    .putExtra(com.pyt.app.PytApp.EXTRA_DARI_NOTIFIKASI, true),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
             val notifikasi = NotificationCompat.Builder(context, KANAL)
@@ -86,6 +92,7 @@ class PengingatWorker @AssistedInject constructor(
                 .setAutoCancel(true)
                 .build()
             NotificationManagerCompat.from(context).notify(ID_NOTIFIKASI, notifikasi)
+            return true
         }
     }
 }

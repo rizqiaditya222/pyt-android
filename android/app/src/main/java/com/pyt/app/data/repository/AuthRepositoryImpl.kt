@@ -43,6 +43,7 @@ class AuthRepositoryImpl @Inject constructor(
     private val progres: ProgresRepositoryImpl,
     private val penjadwal: PenjadwalKirim,
     private val json: Json,
+    private val pencatat: com.pyt.app.domain.log.PencatatLog = com.pyt.app.domain.log.PencatatLog.Kosong,
 ) : AuthRepository {
 
     override suspend fun masukEmail(email: String, kataSandi: String): HasilMasuk =
@@ -109,6 +110,7 @@ class AuthRepositoryImpl @Inject constructor(
         } catch (e: Exception) {
             Log.w(TAG, "Token tidak dicabut di server: ${e.javaClass.simpleName}")
         }
+        pencatat.akhiriSesi("normal")
         sesi.hapusSesi()
         petaDao.hapus()
         antreanDao.hapusSemua()

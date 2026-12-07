@@ -3,6 +3,8 @@ package com.pyt.app.presentation.sesisoal
 import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.pyt.app.domain.log.JenisLog
+import com.pyt.app.domain.log.catatPerolehan
 import com.pyt.app.domain.model.HasilSesi
 import com.pyt.app.domain.model.JejakLatihan
 import com.pyt.app.domain.model.PeragaanSoal
@@ -67,7 +69,8 @@ class SesiSoalViewModel @Inject constructor(
     private val latihanRepo: LatihanRepository,
     private val levelRepo: LevelRepository,
     nilai: NilaiJawaban,
-) : PemutarSoalViewModel(nilai, LatihanUiState(adaMisi = false)) {
+    pencatat: com.pyt.app.domain.log.PencatatLog = com.pyt.app.domain.log.PencatatLog.Kosong,
+) : PemutarSoalViewModel(nilai, LatihanUiState(adaMisi = false), pencatat) {
 
     private val jenis = JenisSesi.valueOf(checkNotNull(simpan[Rute.ARG_JENIS]))
     private val saring = SaringReview(
@@ -126,6 +129,7 @@ class SesiSoalViewModel @Inject constructor(
                 throw e
             } catch (e: Exception) {
                 Log.w(TAG, "Sesi $jenis tidak bisa dimuat: ${e.javaClass.simpleName}")
+                pencatat.catat(JenisLog.GALAT_APLIKASI, mapOf("kode" to "gagal_muat_sesi", "layar" to "sesi_soal", "pesan_singkat" to e.javaClass.simpleName))
                 _sesi.update { it.copy(tahap = TahapSesi.GAGAL_MUAT) }
             }
         }
@@ -137,6 +141,14 @@ class SesiSoalViewModel @Inject constructor(
     override fun levelAsal(soal: SoalLatihan): String = levelSoal[soal.id].orEmpty()
 
     override val layarUlang: Boolean = false
+
+    /** `review`, `latih` (dari kartu Kamus, ada saringan konsep), atau `tantangan`. */
+    override val modeLog: String
+        get() = when {
+            jenis == JenisSesi.TANTANGAN -> "tantangan"
+            saring.konsep != null -> "latih"
+            else -> "review"
+        }
 
     override fun bukaPetunjuk() {
         if (!state.value.petunjukTerbuka && state.value.hasil == null) petunjukDipakai += 1
@@ -158,11 +170,15 @@ class SesiSoalViewModel @Inject constructor(
                     JenisSesi.REVIEW -> latihanRepo.kirimReview(idKlien, jawaban.toList())
                     JenisSesi.TANTANGAN -> latihanRepo.kirimTantangan(idKlien, checkNotNull(tanggalTantangan), jawaban.toList(), petunjukDipakai)
                 }
+                hasil.xp?.let { x ->
+                    pencatat.catatPerolehan(jenis.name.lowercase(), x.xpDidapat, x.streak.sekarang, x.lencanaBaru.map { it.kode })
+                }
                 _sesi.update { it.copy(tahap = TahapSesi.SELESAI, hasil = hasil) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Log.w(TAG, "Hasil $jenis tidak terkirim: ${e.javaClass.simpleName}")
+                pencatat.catat(JenisLog.GALAT_APLIKASI, mapOf("kode" to "gagal_kirim_sesi", "layar" to "sesi_soal", "pesan_singkat" to e.javaClass.simpleName))
                 _sesi.update { it.copy(tahap = TahapSesi.GAGAL_KIRIM) }
             }
         }

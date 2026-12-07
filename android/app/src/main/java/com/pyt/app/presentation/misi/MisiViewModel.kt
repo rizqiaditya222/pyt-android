@@ -37,6 +37,7 @@ class MisiViewModel @Inject constructor(
     simpan: SavedStateHandle,
     private val levelRepo: LevelRepository,
     private val progres: ProgresRepository,
+    private val pencatat: com.pyt.app.domain.log.PencatatLog = com.pyt.app.domain.log.PencatatLog.Kosong,
 ) : ViewModel() {
 
     private val levelId: String = checkNotNull(simpan[Rute.ARG_LEVEL])
@@ -63,6 +64,7 @@ class MisiViewModel @Inject constructor(
                 }
                 .onFailure { e ->
                     Log.e(TAG, "Gagal memuat $levelId", e)
+                    pencatat.catat(com.pyt.app.domain.log.JenisLog.GALAT_APLIKASI, mapOf("kode" to "gagal_muat_level", "layar" to "misi", "pesan_singkat" to e.javaClass.simpleName))
                     _state.update { it.copy(gagal = true) }
                 }
         }

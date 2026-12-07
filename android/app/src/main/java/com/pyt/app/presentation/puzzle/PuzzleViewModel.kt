@@ -26,7 +26,11 @@ import com.pyt.app.domain.usecase.HasilCari
 import com.pyt.app.domain.usecase.PilihUmpanBalik
 import com.pyt.app.domain.usecase.SusunLangkahPeragaan
 import com.pyt.app.domain.usecase.UmpanBalikTampil
+import com.pyt.app.presentation.component.LogSusun
 import com.pyt.app.presentation.component.SumberSeret
+import com.pyt.app.presentation.component.WaktuAksiPertama
+import com.pyt.app.domain.log.JenisLog
+import com.pyt.app.domain.log.PencatatLog
 import com.pyt.app.presentation.navigation.Rute
 import com.pyt.app.presentation.peragaan.KendaliScene
 import com.pyt.app.presentation.peragaan.MeterTenaga
@@ -111,6 +115,7 @@ class PuzzleViewModel @Inject constructor(
     private val susunLangkah: SusunLangkahPeragaan,
     private val pilihUmpanBalik: PilihUmpanBalik,
     private val gamifikasi: GamifikasiRepository,
+    private val pencatat: PencatatLog = PencatatLog.Kosong,
 ) : ViewModel() {
 
     private val levelId: String = checkNotNull(simpan[Rute.ARG_LEVEL])
@@ -133,6 +138,9 @@ class PuzzleViewModel @Inject constructor(
     private var puzzle: Puzzle? = null
     private var jejakPuzzle: JejakPuzzle? = null
     private var peragaan: Job? = null
+    private var percobaanKe = 0
+    private val aksiPertama = WaktuAksiPertama(pencatat)
+    private val logSusun = LogSusun(pencatat, { levelId }, { _state.value.papan })
 
     init {
         viewModelScope.launch {
@@ -140,6 +148,7 @@ class PuzzleViewModel @Inject constructor(
                 val level = levelRepo.level(levelId)
                 val p = level.puzzle[soal]
                 puzzle = p
+                aksiPertama.soalTampil(p.id)
                 jejakPuzzle = levelRepo.jejak(levelId).puzzle.getValue(p.id)
                 _state.update {
                     it.copy(
@@ -156,6 +165,7 @@ class PuzzleViewModel @Inject constructor(
                 }
             }.onFailure { e ->
                 Log.e(TAG, "Gagal memuat $levelId soal $soal", e)
+                pencatat.catat(JenisLog.GALAT_APLIKASI, mapOf("kode" to "gagal_muat_jejak", "layar" to "puzzle", "pesan_singkat" to e.javaClass.simpleName))
                 _state.update { it.copy(navigasi = NavigasiPuzzle.KePeta) }
             }
         }
@@ -171,7 +181,17 @@ class PuzzleViewModel @Inject constructor(
                     }
                 }
         }
-        viewModelScope.launch { panggung.ekspresi.collect { e -> _state.update { it.copy(ekspresi = e) } } }
+        viewModelScope.launch {
+            panggung.ekspresi.collect { e ->
+                _state.update { it.copy(ekspresi = e) }
+                if (e != RiveKontrak.Ekspresi.NETRAL) {
+                    pencatat.catat(
+                        JenisLog.EKSPRESI_PYT_DITAMPILKAN,
+                        mapOf("id_level" to levelId, "ekspresi" to e, "setelah_hasil" to (_state.value.mode == ModePuzzle.HASIL)),
+                    )
+                }
+            }
+        }
         viewModelScope.launch { panggung.input.collect { i -> _state.update { it.copy(inputPanggung = i) } } }
         viewModelScope.launch { panggung.scene.collect { k -> _state.update { it.copy(scenePanggung = k) } } }
         viewModelScope.launch { panggung.versi.collect { v -> _state.update { it.copy(versiPanggung = v) } } }
@@ -194,23 +214,52 @@ class PuzzleViewModel @Inject constructor(
 
     // ---- Menyusun ----
 
-    fun ketukTersedia(blokId: String) = ubahPapan { it.taruh(blokId) }
-    fun ketukBaris(indeks: Int) = ubahPapan { it.keluarkan(indeks) }
-
-    /** Geser baris ke kanan (+1) atau kiri (-1). Tombol tampil hanya bila indentMaksimal > 0 (docs/03). */
-    fun geser(indeks: Int, arah: Int) = ubahPapan { it.geser(indeks, arah) }
-
-    fun pilihToken(blokId: String, nilai: String) = ubahPapan { it.pilihToken(blokId, nilai) }
-
-    fun lepasDiBaris(sumber: SumberSeret, indeks: Int) = ubahPapan { papan ->
-        when (sumber) {
-            is SumberSeret.Tersedia -> papan.taruhDi(sumber.blokId, indeks)
-            is SumberSeret.Baris -> papan.tukar(sumber.indeks, indeks)
-        }
+    fun ketukTersedia(blokId: String) {
+        aksiPertama.aksi()
+        val sebelum = _state.value.papan
+        ubahPapan { it.taruh(blokId) }
+        if (_state.value.mode == ModePuzzle.MENYUSUN) logSusun.diketuk(blokId, sebelum)
     }
 
-    fun lepasDiTersedia(sumber: SumberSeret) = ubahPapan { papan ->
-        if (sumber is SumberSeret.Baris) papan.keluarkan(sumber.indeks) else papan
+    fun ketukBaris(indeks: Int) {
+        aksiPertama.aksi()
+        val sebelum = _state.value.papan
+        ubahPapan { it.keluarkan(indeks) }
+        if (_state.value.mode == ModePuzzle.MENYUSUN) logSusun.dihapus(indeks, sebelum)
+    }
+
+    fun seretMulai(sumber: SumberSeret) {
+        aksiPertama.aksi()
+        logSusun.seretMulai(sumber)
+    }
+    fun lepasMeleset(sumber: SumberSeret) = logSusun.meleset(sumber)
+
+    /** Geser baris ke kanan (+1) atau kiri (-1). Tombol tampil hanya bila indentMaksimal > 0 (docs/03). */
+    fun geser(indeks: Int, arah: Int) {
+        aksiPertama.aksi()
+        ubahPapan { it.geser(indeks, arah) }
+    }
+
+    fun pilihToken(blokId: String, nilai: String) {
+        aksiPertama.aksi()
+        ubahPapan { it.pilihToken(blokId, nilai) }
+    }
+
+    fun lepasDiBaris(sumber: SumberSeret, indeks: Int) {
+        val sebelum = _state.value.papan
+        ubahPapan { papan ->
+            when (sumber) {
+                is SumberSeret.Tersedia -> papan.taruhDi(sumber.blokId, indeks)
+                is SumberSeret.Baris -> papan.tukar(sumber.indeks, indeks)
+            }
+        }
+        if (_state.value.mode == ModePuzzle.MENYUSUN) logSusun.dijatuhkan(sumber, indeks, sebelum)
+    }
+
+    fun lepasDiTersedia(sumber: SumberSeret) {
+        val sebelum = _state.value.papan
+        ubahPapan { papan -> if (sumber is SumberSeret.Baris) papan.keluarkan(sumber.indeks) else papan }
+        if (sumber is SumberSeret.Baris && _state.value.mode == ModePuzzle.MENYUSUN) logSusun.dihapus(sumber.indeks, sebelum)
     }
 
     private fun ubahPapan(ubah: (PapanSusun) -> PapanSusun) {
@@ -237,6 +286,17 @@ class PuzzleViewModel @Inject constructor(
                 val jejak = hasil.jejak
                 val ub = pilihUmpanBalik(p, jejak)
                 val langkah = susunLangkah(jejak, p)
+                pencatat.catat(
+                    JenisLog.JALANKAN_MISI,
+                    mapOf(
+                        "id_level" to levelId,
+                        "percobaan_ke" to ++percobaanKe,
+                        "kunci_susunan" to hasil.kunci,
+                        "jumlah_blok" to susunan.baris.size,
+                        "hasil_jejak" to jejak.hasil.name,
+                        "jumlah_langkah" to langkah.size,
+                    ),
+                )
                 val sorot = ub.barisPenyebab?.let { b ->
                     susunan.baris.getOrNull(b - 1)?.let { tokenPenyebab(it.blok, jejak.hasil, jejak.galat) }?.let { b to it }
                 }
@@ -250,7 +310,12 @@ class PuzzleViewModel @Inject constructor(
                         it.copy(mode = ModePuzzle.MEMERAGAKAN, keadaan = KeadaanPeragaan.awal(p.jumlahBaris), petunjukTampil = false)
                     }
                     var terukur = false
+                    val mulaiPeragaanMs = System.currentTimeMillis()
+                    var langkahKe = 0
+                    var tuntas = false
+                    try {
                     pemutar.putar(langkah, p.jumlahBaris) { k ->
+                        langkahKe++
                         if (!terukur) {
                             terukur = true
                             // KNF-03: Jalankan diketuk sampai langkah peragaan pertama tampil.
@@ -258,12 +323,24 @@ class PuzzleViewModel @Inject constructor(
                         }
                         _state.update { it.copy(keadaan = k) }
                     }
+                    tuntas = true
+                    } finally {
+                        catatPeragaan(tuntas, langkahKe, langkah.size, System.currentTimeMillis() - mulaiPeragaanMs)
+                    }
                     if (jejak.hasil == Hasil.BENAR) panggung.benar()
                     _state.update {
                         it.copy(mode = ModePuzzle.HASIL, umpanBalik = ub, tokenSorot = listOfNotNull(sorot).toMap())
                     }
                 }
             }
+        }
+    }
+
+    /** Peragaan selesai atau dipotong (kembali, tutup, atau pindah layar). */
+    private fun catatPeragaan(tuntas: Boolean, langkahKe: Int, total: Int, durasiMs: Long) {
+        pencatat.catat(JenisLog.PERAGAAN_SELESAI, mapOf("id_level" to levelId, "ditonton_penuh" to tuntas, "durasi_ms" to durasiMs))
+        if (!tuntas) {
+            pencatat.catat(JenisLog.PERAGAAN_DILEWATI, mapOf("id_level" to levelId, "langkah_ke" to langkahKe, "dari_total" to total))
         }
     }
 
@@ -301,15 +378,37 @@ class PuzzleViewModel @Inject constructor(
 
     fun navigasiSelesai() = _state.update { it.copy(navigasi = null) }
 
+    /** Layar ditutup sebelum misi benar: soal ditinggalkan (tahap = mode terakhir). */
+    override fun onCleared() {
+        val s = _state.value
+        val id = puzzle?.id
+        if (id != null && !s.benar && s.mode != ModePuzzle.MEMUAT) {
+            pencatat.catat(JenisLog.SOAL_DITINGGALKAN, mapOf("id_soal" to id, "tahap" to s.mode.name.lowercase()))
+        }
+        super.onCleared()
+    }
+
     // ---- Petunjuk (docs/05 §Petunjuk) ----
 
     /** Membuka lembar petunjuk. Tingkat 1 langsung terbuka saat pertama kali diminta. */
-    fun bukaPetunjuk() = _state.update {
-        it.copy(petunjukTampil = true, petunjukTerbuka = maxOf(it.petunjukTerbuka, minOf(1, it.petunjuk.size)))
+    fun bukaPetunjuk() {
+        aksiPertama.aksi()
+        _state.update { it.copy(petunjukTampil = true, petunjukTerbuka = maxOf(it.petunjukTerbuka, minOf(1, it.petunjuk.size))) }
+        catatPetunjuk()
     }
 
-    fun bukaTingkatBerikut() = _state.update {
-        it.copy(petunjukTerbuka = minOf(it.petunjukTerbuka + 1, it.petunjuk.size))
+    fun bukaTingkatBerikut() {
+        val sebelum = _state.value.petunjukTerbuka
+        _state.update { it.copy(petunjukTerbuka = minOf(it.petunjukTerbuka + 1, it.petunjuk.size)) }
+        if (_state.value.petunjukTerbuka > sebelum) catatPetunjuk()
+    }
+
+    private fun catatPetunjuk() {
+        val soalId = puzzle?.id
+        pencatat.catat(
+            JenisLog.BUKA_PETUNJUK,
+            mapOf("id_level" to levelId, "id_soal" to soalId, "tingkat" to _state.value.petunjukTerbuka),
+        )
     }
 
     fun tutupPetunjuk() = _state.update { it.copy(petunjukTampil = false) }

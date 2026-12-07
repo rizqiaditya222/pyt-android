@@ -18,7 +18,10 @@ data class PeringkatUiState(val memuat: Boolean = true, val gagal: Boolean = fal
 
 /** Peringkat pekan ini (Peringkat.dc.html, docs/08 M13, K23). */
 @HiltViewModel
-class PeringkatViewModel @Inject constructor(private val latihan: LatihanRepository) : ViewModel() {
+class PeringkatViewModel @Inject constructor(
+    private val latihan: LatihanRepository,
+    private val pencatat: com.pyt.app.domain.log.PencatatLog = com.pyt.app.domain.log.PencatatLog.Kosong,
+) : ViewModel() {
     private val _state = MutableStateFlow(PeringkatUiState())
     val state: StateFlow<PeringkatUiState> = _state.asStateFlow()
 
@@ -28,6 +31,7 @@ class PeringkatViewModel @Inject constructor(private val latihan: LatihanReposit
             try {
                 val p = latihan.peringkat()
                 _state.update { PeringkatUiState(memuat = false, peringkat = p) }
+                pencatat.catat(com.pyt.app.domain.log.JenisLog.PERINGKAT_DILIHAT, mapOf("id" to p.mulai.toString()))
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

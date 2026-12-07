@@ -68,8 +68,13 @@ data class KartuKamusUiState(val kartu: KartuKamus? = null)
 class KartuKamusViewModel @Inject constructor(
     simpan: SavedStateHandle,
     latihan: LatihanRepository,
+    pencatat: com.pyt.app.domain.log.PencatatLog = com.pyt.app.domain.log.PencatatLog.Kosong,
 ) : ViewModel() {
     private val konsep: String = checkNotNull(simpan[Rute.ARG_KONSEP])
+
+    init {
+        pencatat.catat(com.pyt.app.domain.log.JenisLog.KARTU_KAMUS_DIBUKA, mapOf("id" to konsep))
+    }
 
     val state: StateFlow<KartuKamusUiState> = latihan.kamus
         .map { daftar -> KartuKamusUiState(daftar.firstOrNull { it.konsep == konsep }) }

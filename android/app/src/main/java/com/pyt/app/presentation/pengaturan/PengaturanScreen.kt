@@ -17,6 +17,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -74,6 +78,9 @@ fun PengaturanScreen(kembali: () -> Unit, vm: PengaturanViewModel = hiltViewMode
             getaran = vm::aturGetaran,
             efekSuara = vm::aturEfekSuara,
             tutorial = vm::ulangiTutorial,
+            bukaMasukan = vm::bukaMasukan,
+            tutupMasukan = vm::tutupMasukan,
+            kirimMasukan = vm::kirimMasukan,
             keluar = vm::keluar,
         ),
     )
@@ -89,6 +96,9 @@ class AksiPengaturan(
     val getaran: (Boolean) -> Unit = {},
     val efekSuara: (Boolean) -> Unit = {},
     val tutorial: () -> Unit = {},
+    val bukaMasukan: () -> Unit = {},
+    val tutupMasukan: () -> Unit = {},
+    val kirimMasukan: (String) -> Unit = {},
     val keluar: () -> Unit = {},
 )
 
@@ -133,6 +143,19 @@ fun PengaturanIsi(state: PengaturanUiState, onKembali: () -> Unit, aksi: AksiPen
             Kelompok {
                 BarisNilai(stringResource(R.string.atur_email), state.email, onClick = null)
             }
+            JudulBagian(stringResource(R.string.atur_penelitian))
+            Kelompok {
+                Text(
+                    stringResource(R.string.atur_penelitian_catatan),
+                    Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                    style = teks(13.sp, FontWeight.Bold), color = PytWarna.teksAbu,
+                )
+                Garis()
+                BarisNilai(
+                    stringResource(R.string.atur_masukan), "", onClick = aksi.bukaMasukan,
+                    catatan = if (state.masukanTerkirim) stringResource(R.string.atur_masukan_terkirim) else null,
+                )
+            }
             if (state.belumTerkirim) {
                 Text(stringResource(R.string.akun_belum_terkirim), style = teks(13.sp, FontWeight.Bold), color = PytWarna.pilihanSalahTeks)
             }
@@ -149,6 +172,33 @@ fun PengaturanIsi(state: PengaturanUiState, onKembali: () -> Unit, aksi: AksiPen
         )
     }
     if (state.pilihTarget) DialogTarget(state.target, aksi.pilihTarget, aksi.tutupTarget)
+    if (state.masukanTampil) DialogMasukan(aksi.kirimMasukan, aksi.tutupMasukan)
+}
+
+@Composable
+private fun DialogMasukan(onKirim: (String) -> Unit, onTutup: () -> Unit) {
+    var isi by rememberSaveable { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = onTutup,
+        containerColor = PytWarna.permukaan,
+        title = { Text(stringResource(R.string.atur_masukan_judul), style = teks(20.sp, FontWeight.Black), color = PytWarna.teks) },
+        text = {
+            OutlinedTextField(
+                value = isi,
+                onValueChange = { isi = it.take(200) },
+                placeholder = { Text(stringResource(R.string.atur_masukan_hint)) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        },
+        confirmButton = {
+            TextButton({ onKirim(isi) }, enabled = isi.isNotBlank()) {
+                Text(stringResource(R.string.atur_masukan_kirim), style = teks(15.sp, FontWeight.Black), color = PytWarna.primer)
+            }
+        },
+        dismissButton = {
+            TextButton(onTutup) { Text(stringResource(R.string.atur_batal), style = teks(15.sp, FontWeight.Black), color = PytWarna.primer) }
+        },
+    )
 }
 
 @Composable

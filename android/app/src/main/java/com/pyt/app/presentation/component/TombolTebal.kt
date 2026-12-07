@@ -3,6 +3,11 @@ package com.pyt.app.presentation.component
 import com.pyt.app.presentation.gamifikasi.ketukBersuara
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.semantics
+import com.pyt.app.domain.log.JenisLog
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -85,14 +90,25 @@ fun TombolTebal(
 ) {
     val interaksi = remember { MutableInteractionSource() }
     val ditekan by interaksi.collectIsPressedAsState()
+    val pencatat = LocalPencatatLog.current
     Row(
         modifier = modifier
             .bayanganTebal(varian.bayangan, bayangan, bentuk, ditekan = ditekan || !aktif)
             .background(if (aktif) varian.isi else varian.isi.copy(alpha = 0.5f), bentuk)
-            .ketukBersuara(
-                interactionSource = interaksi,
-                enabled = aktif,
-                onClick = onClick,
+            .then(
+                if (aktif) {
+                    Modifier.ketukBersuara(interactionSource = interaksi, onClick = onClick)
+                } else {
+                    // Tombol belum aktif: ketukan dicatat (`tombol_nonaktif_diketuk`), bukan salah ketuk biasa.
+                    Modifier
+                        .clickable(interactionSource = interaksi, indication = null, role = Role.Button) {
+                            pencatat.catat(
+                                JenisLog.TOMBOL_NONAKTIF_DIKETUK,
+                                mapOf("layar" to pencatat.layarSaatIni, "tombol" to teks.take(30)),
+                            )
+                        }
+                        .semantics { disabled() }
+                },
             )
             .heightIn(min = maxOf(tinggi, 48.dp))
             .padding(padding),

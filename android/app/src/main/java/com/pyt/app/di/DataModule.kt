@@ -6,6 +6,7 @@ import com.pyt.app.BuildConfig
 import com.pyt.app.data.local.AntreanHasilDao
 import com.pyt.app.data.local.CacheJsonDao
 import com.pyt.app.data.local.LevelDao
+import com.pyt.app.data.local.LogAktivitasDao
 import com.pyt.app.data.local.PengaturanDataStore
 import com.pyt.app.data.local.PengaturanDataStore.Companion.dataStorePengaturan
 import com.pyt.app.data.local.PetaDao
@@ -71,6 +72,9 @@ object DataModule {
 
     @Provides
     fun cacheJsonDao(db: PytDatabase): CacheJsonDao = db.cacheJsonDao()
+
+    @Provides
+    fun logAktivitasDao(db: PytDatabase): LogAktivitasDao = db.logAktivitasDao()
 
     /** Klien dasar tanpa token. Dipakai langsung hanya untuk refresh token. */
     @Provides

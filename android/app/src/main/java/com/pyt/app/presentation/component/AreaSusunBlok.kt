@@ -69,6 +69,12 @@ interface AksiSusun {
     fun pilihToken(blokId: String, nilai: String)
     fun lepasDiBaris(sumber: SumberSeret, indeks: Int)
     fun lepasDiTersedia(sumber: SumberSeret)
+
+    /** Seretan dimulai (log). Bawaan: tidak melakukan apa-apa. */
+    fun seretMulai(sumber: SumberSeret) = Unit
+
+    /** Blok dilepas di luar baris dan area tersedia (log `drop_meleset`). */
+    fun lepasMeleset(sumber: SumberSeret) = Unit
 }
 
 /**
@@ -161,6 +167,7 @@ private fun Modifier.bisaDiseret(
             detectDragGestures(
                 onDragStart = { titik ->
                     val k = koordinat ?: return@detectDragGestures
+                    aksi.seretMulai(sumber)
                     seret.sumber = sumber
                     seret.kode = kode
                     seret.lebarPenuh = lebarPenuh
@@ -176,6 +183,7 @@ private fun Modifier.bisaDiseret(
                     when {
                         sasaran != null -> aksi.lepasDiBaris(sumber, sasaran)
                         seret.tersedia?.contains(seret.jari) == true -> aksi.lepasDiTersedia(sumber)
+                        else -> aksi.lepasMeleset(sumber)
                     }
                     seret.sumber = null
                 },

@@ -13,6 +13,9 @@ import com.pyt.app.data.network.kodeGalat
 import com.pyt.app.data.repository.KunciCache
 import com.pyt.app.data.repository.PetaTersimpan
 import com.pyt.app.data.repository.denganStatus
+import com.pyt.app.domain.log.JenisLog
+import com.pyt.app.domain.log.PencatatLog
+import com.pyt.app.domain.log.catatPerolehan
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -48,6 +51,7 @@ class PengirimAntrean @Inject constructor(
     private val petaTersimpan: PetaTersimpan,
     private val sesi: SesiDataStore,
     private val json: Json,
+    private val pencatat: PencatatLog = PencatatLog.Kosong,
 ) {
     suspend fun kirimSemua(): HasilPengiriman {
         val s = sesi.sesiSekarang() ?: return HasilPengiriman.BERHENTI
@@ -63,6 +67,9 @@ class PengirimAntrean @Inject constructor(
                     ),
                 )
                 antreanDao.hapus(item.idKlien)
+                if (!diterima.duplikat) {
+                    pencatat.catatPerolehan("level", diterima.xpDidapat, diterima.streak?.sekarang, diterima.lencanaBaru.map { it.kode })
+                }
             } catch (e: IOException) {
                 return HasilPengiriman.ULANGI
             } catch (e: HttpException) {
@@ -74,6 +81,7 @@ class PengirimAntrean @Inject constructor(
                     kode == HTTP_TOO_MANY || kode >= HTTP_SERVER_ERROR -> return HasilPengiriman.ULANGI
                     else -> {
                         Log.w(TAG, "Hasil ${item.levelId} ditolak server ($kode ${e.kodeGalat(json)}), dibuang dari antrean")
+                        pencatat.catat(JenisLog.GALAT_APLIKASI, mapOf("kode" to "hasil_ditolak_$kode", "layar" to pencatat.layarSaatIni, "pesan_singkat" to "kirim_hasil"))
                         antreanDao.hapus(item.idKlien)
                     }
                 }

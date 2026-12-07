@@ -17,16 +17,18 @@ import kotlinx.coroutines.flow.Flow
  * dan antrean hasil yang belum terkirim.
  */
 @Database(
-    entities = [LevelCache::class, JejakCache::class, PetaCache::class, AntreanHasil::class, CacheJson::class],
-    version = 2,
+    entities = [LevelCache::class, JejakCache::class, PetaCache::class, AntreanHasil::class, CacheJson::class, LogLokal::class],
+    version = 3,
     // v2 (M11): cache_json untuk profil, lencana, dan XP resmi per kiriman.
-    autoMigrations = [AutoMigration(from = 1, to = 2)],
+    // v3 (2026-12-07): log_lokal, antrean log aktivitas uji pengguna.
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
 )
 abstract class PytDatabase : RoomDatabase() {
     abstract fun levelDao(): LevelDao
     abstract fun petaDao(): PetaDao
     abstract fun antreanHasilDao(): AntreanHasilDao
     abstract fun cacheJsonDao(): CacheJsonDao
+    abstract fun logAktivitasDao(): LogAktivitasDao
 
     companion object {
         const val NAMA = "pyt.db"
@@ -130,4 +132,37 @@ interface CacheJsonDao {
 
     @Query("DELETE FROM cache_json")
     suspend fun hapusSemua()
+}
+
+/**
+ * Satu kejadian log aktivitas yang belum terkirim. [isi] = JSON kejadian utuh (bentuk `POST /log`, id_pengguna
+ * diisi server dari token), jadi pengiriman ulang membawa `idKlien` yang sama dan server membuang duplikat.
+ */
+@Entity(tableName = "log_lokal")
+data class LogLokal(
+    @PrimaryKey val idKlien: String,
+    val penggunaId: String,
+    val isi: String,
+    val dibuatMs: Long,
+)
+
+@Dao
+interface LogAktivitasDao {
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun tambah(item: LogLokal)
+
+    @Query("SELECT * FROM log_lokal WHERE penggunaId = :penggunaId ORDER BY dibuatMs, idKlien LIMIT :batas")
+    suspend fun tertunda(penggunaId: String, batas: Int): List<LogLokal>
+
+    @Query("SELECT COUNT(*) FROM log_lokal WHERE penggunaId = :penggunaId")
+    suspend fun jumlah(penggunaId: String): Int
+
+    @Query("SELECT COUNT(*) FROM log_lokal")
+    suspend fun jumlahSemua(): Int
+
+    @Query("DELETE FROM log_lokal WHERE idKlien IN (:idKlien)")
+    suspend fun hapus(idKlien: List<String>)
+
+    @Query("DELETE FROM log_lokal WHERE idKlien IN (SELECT idKlien FROM log_lokal ORDER BY dibuatMs LIMIT :jumlah)")
+    suspend fun hapusTerlama(jumlah: Int)
 }

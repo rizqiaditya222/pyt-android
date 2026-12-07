@@ -76,6 +76,7 @@ class JaringanUji : AutoCloseable {
         api, sesi, db.petaDao(), db.antreanHasilDao(), db.cacheJsonDao(), pengirim, progres, { jumlahJadwal++ }, json,
     )
     val pengaturan = PengaturanDataStore(PreferenceDataStoreFactory.create { File(folder, "pengaturan.preferences_pb") })
+    val pengirimLog = com.pyt.app.data.log.PengirimLog(api, db.logAktivitasDao(), sesi) { com.pyt.app.domain.log.PencatatLog.Kosong }
     val gamifikasi = GamifikasiRepositoryImpl(api, db.cacheJsonDao(), sesi, pengaturan, json)
     val level = LevelRepositoryImpl(LevelAssetSource(context, parser), db.levelDao(), api, parser)
 

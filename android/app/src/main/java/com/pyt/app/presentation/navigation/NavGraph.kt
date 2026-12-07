@@ -8,6 +8,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.pyt.app.presentation.component.LocalPencatatLog
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -78,8 +83,29 @@ fun NavGraph(sesi: SesiViewModel = hiltViewModel(), tampilanVm: TampilanViewMode
     val entri by nav.currentBackStackEntryAsState()
     val tab = Tab.dari(entri?.destination)
 
-    CompositionLocalProvider(LocalTampilan provides tampilan) { PenyediaSuara(tampilan.efekSuara) {
-        Column(Modifier.fillMaxSize()) {
+    // Log aktivitas: satu titik untuk semua perubahan layar.
+    val pelacak = remember(sesi.pencatat) { PelacakLayar(sesi.pencatat) }
+    val sentuhan = remember(sesi.pencatat) { DeteksiSentuhan(sesi.pencatat) }
+    LaunchedEffect(entri) {
+        val e = entri ?: return@LaunchedEffect
+        pelacak.tujuanBerubah(e.id, e.destination.route, nav.currentBackStack.value.map { it.id }.toSet(), tab != null)
+        sentuhan.mulaiUlang()
+    }
+    val pemilikSiklus = LocalLifecycleOwner.current
+    DisposableEffect(pemilikSiklus, sentuhan) {
+        val pengamat = LifecycleEventObserver { _, e ->
+            when (e) {
+                Lifecycle.Event.ON_STOP -> sentuhan.keLatar()
+                Lifecycle.Event.ON_START -> sentuhan.kembaliKeDepan()
+                else -> Unit
+            }
+        }
+        pemilikSiklus.lifecycle.addObserver(pengamat)
+        onDispose { pemilikSiklus.lifecycle.removeObserver(pengamat) }
+    }
+
+    CompositionLocalProvider(LocalTampilan provides tampilan, LocalPencatatLog provides sesi.pencatat) { PenyediaSuara(tampilan.efekSuara) {
+        Column(Modifier.fillMaxSize().deteksiSentuhan(sentuhan)) {
             // Saat bilah bawah tampil, bilah itu yang memakai inset navigasi; layar di atasnya tidak.
             Box(Modifier.weight(1f).then(if (tab != null) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)) {
                 NavHost(navController = nav, startDestination = Rute.Loading) {

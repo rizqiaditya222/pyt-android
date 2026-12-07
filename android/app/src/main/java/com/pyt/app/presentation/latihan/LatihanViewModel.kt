@@ -27,12 +27,14 @@ class LatihanViewModel @Inject constructor(
     private val levelRepo: LevelRepository,
     private val progres: ProgresRepository,
     nilai: NilaiJawaban,
+    pencatat: com.pyt.app.domain.log.PencatatLog = com.pyt.app.domain.log.PencatatLog.Kosong,
 ) : PemutarSoalViewModel(
     nilai,
     LatihanUiState(
         levelId = checkNotNull(simpan[Rute.ARG_LEVEL]),
         artboard = RiveKontrak.Artboard.PANGGUNG[simpan[Rute.ARG_LEVEL]] ?: RiveKontrak.Artboard.PANGGUNG_LEVEL1,
     ),
+    pencatat,
 ) {
 
     private val levelId: String = checkNotNull(simpan[Rute.ARG_LEVEL])
@@ -61,6 +63,7 @@ class LatihanViewModel @Inject constructor(
                 }
             }.onFailure { e ->
                 Log.e(TAG, "Gagal memuat $levelId", e)
+                pencatat.catat(com.pyt.app.domain.log.JenisLog.GALAT_APLIKASI, mapOf("kode" to "gagal_muat_level", "layar" to "latihan", "pesan_singkat" to e.javaClass.simpleName))
                 _state.update { it.copy(gagal = true) }
             }
         }

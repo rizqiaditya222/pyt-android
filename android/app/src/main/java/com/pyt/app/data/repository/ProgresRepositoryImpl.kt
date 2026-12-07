@@ -11,6 +11,8 @@ import com.pyt.app.data.mapper.keDto
 import com.pyt.app.data.mapper.statusLevel
 import com.pyt.app.data.network.PytApi
 import com.pyt.app.data.network.dto.KirimHasilDto
+import com.pyt.app.domain.log.JenisLog
+import com.pyt.app.domain.log.PencatatLog
 import com.pyt.app.domain.model.Percobaan
 import com.pyt.app.domain.model.PercobaanSoal
 import com.pyt.app.domain.model.StatusLevel
@@ -52,6 +54,7 @@ class ProgresRepositoryImpl @Inject constructor(
     private val statusDenganAntrean: StatusDenganAntrean,
     private val penjadwal: PenjadwalKirim,
     private val json: Json,
+    private val pencatat: PencatatLog = PencatatLog.Kosong,
 ) : ProgresRepository {
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -85,6 +88,7 @@ class ProgresRepositoryImpl @Inject constructor(
         percobaanPerLevel.update { it + (levelId to emptyList()) }
         percobaanSoalPerLevel.update { it + (levelId to emptyList()) }
         waktuPerLevel.update { it + (levelId to WaktuSesi(mulaiMs = System.currentTimeMillis())) }
+        pencatat.catat(JenisLog.LEVEL_MULAI, mapOf("id_level" to levelId))
     }
 
     override suspend fun catatPercobaanSoal(levelId: String, percobaan: PercobaanSoal) {
@@ -106,6 +110,15 @@ class ProgresRepositoryImpl @Inject constructor(
     override suspend fun selesaikanLevel(levelId: String) {
         _baruSelesai.value = levelId
         waktuPerLevel.update { it + (levelId to (it[levelId] ?: WaktuSesi()).copy(selesaiMs = System.currentTimeMillis())) }
+        val waktu = waktuPerLevel.value[levelId]
+        pencatat.catat(
+            JenisLog.LEVEL_SELESAI,
+            mapOf(
+                "id_level" to levelId,
+                "total_percobaan" to percobaan(levelId).size + percobaanSoal(levelId).size,
+                "durasi_ms" to if (waktu?.mulaiMs != null && waktu.selesaiMs != null) waktu.selesaiMs - waktu.mulaiMs else null,
+            ),
+        )
         val s = sesi.sesiSekarang()
         if (s == null) {
             Log.w(TAG, "Level selesai tanpa sesi, hasil tidak dikirim")
