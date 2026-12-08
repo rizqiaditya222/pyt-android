@@ -160,7 +160,7 @@
       "jenis": "tebak_output",
       "konsep": "while",
       "bingkai": "Aku menyebut angka setelah menambahnya.",
-      "kode": "n = 0\nwhile n < 3:\n    n = n + 1\n    print(n)",
+      "kode": "n = 0\nwhile n < 3:\n    pyt.kepak()\n    n = n + 1\n    print(n)",
       "pilihan": [
         "1\n2\n3",
         "0\n1\n2",
@@ -170,7 +170,7 @@
       "umpanBalik": "`n` ditambah dulu, baru disebut, jadi 1, 2, 3.",
       "templat": {
         "param": [{"k": 2, "k0": 1, "urut": "1, 2"}, {"k": 4, "k0": 3, "urut": "1, 2, 3, 4"}, {"k": 5, "k0": 4, "urut": "1, 2, 3, 4, 5"}],
-        "kode": "n = 0\nwhile n < {k}:\n    n = n + 1\n    print(n)",
+        "kode": "n = 0\nwhile n < {k}:\n    pyt.kepak()\n    n = n + 1\n    print(n)",
         "pengecoh": [{"kode": "n = 0\nwhile n < {k}:\n    print(n)\n    n = n + 1"}, {"kode": "n = 0\nwhile n < {k0}:\n    n = n + 1\n    print(n)"}],
         "teks": {"umpanBalik": "`n` ditambah dulu, baru disebut, jadi {urut}."}
       }
@@ -180,7 +180,7 @@
       "jenis": "tebak_output",
       "konsep": "while",
       "bingkai": "Sekarang aku menyebut sebelum menambah.",
-      "kode": "n = 0\nwhile n < 3:\n    print(n)\n    n = n + 1",
+      "kode": "n = 0\nwhile n < 3:\n    pyt.kepak()\n    print(n)\n    n = n + 1",
       "pilihan": [
         "0\n1\n2",
         "1\n2\n3",
@@ -190,7 +190,7 @@
       "umpanBalik": "`n` disebut sebelum ditambah, jadi 0, 1, 2.",
       "templat": {
         "param": [{"k": 2, "urut": "0, 1"}, {"k": 4, "urut": "0, 1, 2, 3"}, {"k": 5, "urut": "0, 1, 2, 3, 4"}],
-        "kode": "n = 0\nwhile n < {k}:\n    print(n)\n    n = n + 1",
+        "kode": "n = 0\nwhile n < {k}:\n    pyt.kepak()\n    print(n)\n    n = n + 1",
         "pengecoh": [{"kode": "n = 0\nwhile n < {k}:\n    n = n + 1\n    print(n)"}, {"kode": "n = 0\nwhile n <= {k}:\n    print(n)\n    n = n + 1"}],
         "teks": {"umpanBalik": "`n` disebut sebelum ditambah, jadi {urut}."}
       }
@@ -209,7 +209,7 @@
       "jenis": "lacak_variabel",
       "konsep": "while",
       "bingkai": "Kali ini aku naik dua-dua.",
-      "kode": "tinggi = 0\nwhile tinggi < 6:\n    tinggi = tinggi + 2",
+      "kode": "tinggi = 0\nwhile tinggi < 6:\n    pyt.kepak()\n    tinggi = tinggi + 2",
       "tabel": {
         "jenis": "putaran",
         "kolom": [
@@ -240,7 +240,7 @@
       "umpanBalik": "Tiap putaran menambah 2. Waktu `tinggi` sudah 6, `6 < 6` hasilnya `False` dan perulangannya berhenti.",
       "templat": {
         "param": [{"k": 3, "b": 9, "naik": "tiga-tiga", "p1": "8", "p2": "12"}, {"k": 1, "b": 3, "naik": "satu-satu", "p1": "2", "p2": "4"}, {"k": 4, "b": 12, "naik": "empat-empat", "p1": "11", "p2": "16"}],
-        "kode": "tinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + {k}",
+        "kode": "tinggi = 0\nwhile tinggi < {b}:\n    pyt.kepak()\n    tinggi = tinggi + {k}",
         "tabel": {"jenis": "putaran", "kolom": ["Putaran", "tinggi"], "baris": [["1"], ["2"], ["3"]], "kosong": [2, 1]},
         "pengecoh": [{"teks": "{p1}"}, {"teks": "{p2}"}],
         "teks": {"bingkai": "Kali ini aku naik {naik}.", "umpanBalik": "Tiap putaran menambah {k}. Waktu `tinggi` sudah {b}, `{b} < {b}` hasilnya `False` dan perulangannya berhenti."}
@@ -251,9 +251,9 @@
       "jenis": "cari_bug",
       "konsep": "urutan",
       "bingkai": "Aku bilang 0, padahal sudah terbang!",
-      "pertanyaan": "Seharusnya aku menyebut tinggiku sesudah mengepak: `1`, `2`, `3`. Baris mana yang keliru?",
+      "pertanyaan": "Seharusnya aku menyebut tinggiku sesudah mengepak: `1`, `2`, `3`. Baris mana yang dijalankan terlalu cepat?",
       "kode": "tinggi = 0\nwhile tinggi < 3:\n    pyt.kepak()\n    print(tinggi)\n    tinggi = tinggi + 1",
-      "barisSalah": [4, 5],
+      "barisSalah": 4,
       "perbaikan": "tinggi = 0\nwhile tinggi < 3:\n    pyt.kepak()\n    tinggi = tinggi + 1\n    print(tinggi)",
       "harapan": {
         "keluaran": [
@@ -267,7 +267,7 @@
         "param": [{"n": 2}, {"n": 4}, {"n": 5}],
         "kode": "tinggi = 0\nwhile tinggi < {n}:\n    pyt.kepak()\n    print(tinggi)\n    tinggi = tinggi + 1",
         "perbaikan": "tinggi = 0\nwhile tinggi < {n}:\n    pyt.kepak()\n    tinggi = tinggi + 1\n    print(tinggi)",
-        "teks": {"pertanyaan": "Seharusnya aku menyebut tinggiku sesudah mengepak, mulai dari `1`. Baris mana yang keliru?"}
+        "teks": {"pertanyaan": "Seharusnya aku menyebut tinggiku sesudah mengepak, mulai dari `1`. Baris mana yang dijalankan terlalu cepat?"}
       }
     },
     {
@@ -276,7 +276,7 @@
       "konsep": "while",
       "bingkai": "Aku cuma mau naik dua kali.",
       "pertanyaan": "Supaya yang muncul 1 lalu 2, isi dengan:",
-      "kode": "n = 0\nwhile n __ 2:\n    n = n + 1\n    print(n)",
+      "kode": "n = 0\nwhile n __ 2:\n    pyt.kepak()\n    n = n + 1\n    print(n)",
       "pilihan": [
         "<",
         "<=",
@@ -292,7 +292,7 @@
       "umpanBalik": "`<=` membuat tiga putaran, sedangkan `>` membuat perulangannya tidak jalan.",
       "templat": {
         "param": [{"n": 3, "n1": 4, "kata": "tiga", "urut": "1, 2, lalu 3"}, {"n": 4, "n1": 5, "kata": "empat", "urut": "1 sampai 4"}, {"n": 1, "n1": 2, "kata": "satu", "urut": "hanya 1"}],
-        "kode": "n = 0\nwhile n __ {n}:\n    n = n + 1\n    print(n)",
+        "kode": "n = 0\nwhile n __ {n}:\n    pyt.kepak()\n    n = n + 1\n    print(n)",
         "pilihan": ["<", "<=", ">"],
         "teks": {"bingkai": "Aku cuma mau naik {kata} kali.", "pertanyaan": "Supaya yang muncul {urut}, isi dengan:", "umpanBalik": "`<=` membuat {n1} putaran, sedangkan `>` membuat perulangannya tidak jalan."}
       }

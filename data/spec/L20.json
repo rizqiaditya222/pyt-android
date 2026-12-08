@@ -237,7 +237,7 @@
       "jenis": "tebak_output",
       "konsep": "if-dalam-perulangan",
       "bingkai": "Dari tiga tingkat, Rin cuma ada di satu.",
-      "kode": "for i in range(1, 4):\n    if i == 2:\n        print(\"Rin!\")",
+      "kode": "for i in range(1, 4):\n    pyt.kepak()\n    if i == 2:\n        print(\"Rin!\")",
       "pilihan": [
         "Rin!",
         "Rin!\nRin!\nRin!",
@@ -247,7 +247,7 @@
       "umpanBalik": "Perulangannya jalan 3 kali, tapi syarat `if` cuma `True` waktu `i` berisi 2.",
       "templat": {
         "param": [{"b": 5, "k": 3, "b0": 4, "kata": "empat"}, {"b": 4, "k": 1, "b0": 3, "kata": "tiga"}, {"b": 6, "k": 5, "b0": 5, "kata": "lima"}],
-        "kode": "for i in range(1, {b}):\n    if i == {k}:\n        print(\"Rin!\")",
+        "kode": "for i in range(1, {b}):\n    pyt.kepak()\n    if i == {k}:\n        print(\"Rin!\")",
         "pengecoh": [{"kode": "for i in range(1, {b}):\n    print(\"Rin!\")"}, {"teks": "(tidak ada output)"}],
         "teks": {"bingkai": "Dari {kata} tingkat, Rin cuma ada di satu.", "umpanBalik": "Perulangannya jalan {b0} kali, tapi syarat `if` cuma `True` waktu `i` berisi {k}."}
       }
@@ -256,20 +256,23 @@
       "id": "L20-S2",
       "jenis": "tebak_output",
       "konsep": "if-dalam-perulangan",
-      "bingkai": "Aku menyebut tinggiku tiap kepakan.",
-      "kode": "tinggi = 0\nwhile tinggi < 3:\n    tinggi = tinggi + 1\n    if tinggi == 2:\n        print(\"sapa\")\n    print(tinggi)",
+      "bingkai": "Kapan aku menyapa Rin?",
+      "pertanyaan": "Apa yang dilakukan Pyt?",
+      "kode": "tinggi = 0\nwhile tinggi < 3:\n    pyt.kepak()\n    tinggi = tinggi + 1\n    if tinggi == 2:\n        pyt.sapa()",
       "pilihan": [
-        "1\nsapa\n2\n3",
-        "1\n2\nsapa\n3",
-        "sapa\n1\n2\n3"
+        "Pyt mengepak 2 kali, lalu Pyt menyapa, lalu Pyt mengepak",
+        "Pyt mengepak 3 kali, lalu Pyt menyapa",
+        "Pyt menyapa, lalu Pyt mengepak 3 kali"
       ],
       "jawaban": 0,
-      "umpanBalik": "Di putaran kedua, `tinggi` sudah 2 sebelum `if` diperiksa, jadi `sapa` muncul sebelum angka 2.",
+      "verifikasi": {"urutan": ["aksi:kepak", "aksi:kepak", "aksi:sapa", "aksi:kepak"]},
+      "kalimat": {"aksi:kepak": "Pyt mengepak", "aksi:sapa": "Pyt menyapa", "aksi:hinggap": "Pyt hinggap", "kosong": "Pyt diam saja"},
+      "umpanBalik": "Di putaran kedua, `tinggi` sudah 2 sebelum `if` diperiksa, jadi Pyt menyapa setelah kepakan kedua.",
       "templat": {
         "param": [{"b": 4, "k": 3, "ke": "ketiga"}, {"b": 4, "k": 2, "ke": "kedua"}, {"b": 5, "k": 4, "ke": "keempat"}],
-        "kode": "tinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + 1\n    if tinggi == {k}:\n        print(\"sapa\")\n    print(tinggi)",
-        "pengecoh": [{"kode": "tinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + 1\n    print(tinggi)\n    if tinggi == {k}:\n        print(\"sapa\")"}, {"kode": "print(\"sapa\")\ntinggi = 0\nwhile tinggi < {b}:\n    tinggi = tinggi + 1\n    print(tinggi)"}],
-        "teks": {"umpanBalik": "Di putaran {ke}, `tinggi` sudah {k} sebelum `if` diperiksa, jadi `sapa` muncul sebelum angka {k}."}
+        "kode": "tinggi = 0\nwhile tinggi < {b}:\n    pyt.kepak()\n    tinggi = tinggi + 1\n    if tinggi == {k}:\n        pyt.sapa()",
+        "pengecoh": [{"kode": "tinggi = 0\nwhile tinggi < {b}:\n    pyt.kepak()\n    if tinggi == {k}:\n        pyt.sapa()\n    tinggi = tinggi + 1"}, {"kode": "pyt.sapa()\ntinggi = 0\nwhile tinggi < {b}:\n    pyt.kepak()\n    tinggi = tinggi + 1"}],
+        "teks": {"umpanBalik": "Di putaran {ke}, `tinggi` sudah {k} sebelum `if` diperiksa, jadi Pyt menyapa setelah kepakan {ke}."}
       }
     },
     {
@@ -346,7 +349,7 @@
       "jenis": "cari_bug",
       "konsep": "if-dalam-perulangan",
       "bingkai": "Aku menyapa terus, padahal Rin cuma di satu tempat.",
-      "pertanyaan": "Seharusnya aku menyapa sekali, tapi aku menyapa di setiap putaran. Baris mana yang salah?",
+      "pertanyaan": "Seharusnya aku menyapa sekali, tapi aku menyapa di setiap putaran. Baris mana yang belum digeser ke dalam `if`?",
       "kode": "tinggi = 0\nwhile tinggi < 3:\n    tinggi = tinggi + 1\n    pyt.kepak()\n    if tinggi == 2:\n        print(\"Rin terlihat\")\n    pyt.sapa()",
       "barisSalah": 7,
       "perbaikan": "tinggi = 0\nwhile tinggi < 3:\n    tinggi = tinggi + 1\n    pyt.kepak()\n    if tinggi == 2:\n        print(\"Rin terlihat\")\n        pyt.sapa()",

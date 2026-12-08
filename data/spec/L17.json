@@ -254,7 +254,7 @@
       "jenis": "lacak_variabel",
       "konsep": "while",
       "bingkai": "Tenagaku berkurang tiap putaran.",
-      "kode": "tenaga = 3\nwhile tenaga > 0:\n    tenaga = tenaga - 1",
+      "kode": "tenaga = 3\nwhile tenaga > 0:\n    pyt.kepak()\n    tenaga = tenaga - 1",
       "tabel": {
         "jenis": "putaran",
         "kolom": [
@@ -285,7 +285,7 @@
       "umpanBalik": "Waktu `tenaga` sudah 0, `0 > 0` hasilnya `False` dan perulangannya berhenti.",
       "templat": {
         "param": [{"t": 6, "k": 2, "akhir": "0", "p1": "2", "p2": "-2"}, {"t": 9, "k": 3, "akhir": "0", "p1": "3", "p2": "-3"}, {"t": 5, "k": 2, "akhir": "-1", "p1": "1", "p2": "0"}],
-        "kode": "tenaga = {t}\nwhile tenaga > 0:\n    tenaga = tenaga - {k}",
+        "kode": "tenaga = {t}\nwhile tenaga > 0:\n    pyt.kepak()\n    tenaga = tenaga - {k}",
         "tabel": {"jenis": "putaran", "kolom": ["Putaran", "tenaga"], "baris": [["1"], ["2"], ["3"]], "kosong": [2, 1]},
         "pengecoh": [{"teks": "{p1}"}, {"teks": "{p2}"}],
         "teks": {"umpanBalik": "Waktu `tenaga` sudah {akhir}, `{akhir} > 0` hasilnya `False` dan perulangannya berhenti."}
@@ -296,18 +296,21 @@
       "jenis": "tebak_output",
       "konsep": "while",
       "bingkai": "Setelah tenaga habis, aku hinggap.",
-      "kode": "tenaga = 2\nwhile tenaga > 0:\n    print(\"kepak\")\n    tenaga = tenaga - 1\nprint(\"hinggap\")",
+      "pertanyaan": "Apa yang dilakukan Pyt?",
+      "kode": "tenaga = 2\nwhile tenaga > 0:\n    pyt.kepak()\n    tenaga = tenaga - 1\npyt.hinggap()",
       "pilihan": [
-        "kepak\nkepak\nhinggap",
-        "kepak\nhinggap\nkepak\nhinggap",
-        "kepak\nkepak"
+        "Pyt mengepak 2 kali, lalu Pyt hinggap",
+        "Pyt mengepak lalu hinggap, diulang 2 kali",
+        "Pyt mengepak 2 kali"
       ],
       "jawaban": 0,
-      "umpanBalik": "`print(\"hinggap\")` ada di luar perulangan, jadi jalan sekali di akhir.",
+      "verifikasi": {"urutan": ["aksi:kepak", "aksi:kepak", "aksi:hinggap"]},
+      "kalimat": {"aksi:kepak": "Pyt mengepak", "aksi:hinggap": "Pyt hinggap", "kosong": "Pyt diam saja"},
+      "umpanBalik": "`pyt.hinggap()` ada di luar perulangan, jadi jalan sekali di akhir.",
       "templat": {
         "param": [{"n": 3}, {"n": 4}, {"n": 5}],
-        "kode": "tenaga = {n}\nwhile tenaga > 0:\n    print(\"kepak\")\n    tenaga = tenaga - 1\nprint(\"hinggap\")",
-        "pengecoh": [{"kode": "tenaga = {n}\nwhile tenaga > 0:\n    print(\"kepak\")\n    tenaga = tenaga - 1\n    print(\"hinggap\")"}, {"kode": "tenaga = {n}\nwhile tenaga > 0:\n    print(\"kepak\")\n    tenaga = tenaga - 1"}]
+        "kode": "tenaga = {n}\nwhile tenaga > 0:\n    pyt.kepak()\n    tenaga = tenaga - 1\npyt.hinggap()",
+        "pengecoh": [{"teks": "Pyt mengepak lalu hinggap, diulang {n} kali"}, {"kode": "tenaga = {n}\nwhile tenaga > 0:\n    pyt.kepak()\n    tenaga = tenaga - 1"}]
       }
     },
     {

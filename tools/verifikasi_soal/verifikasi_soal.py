@@ -8,12 +8,13 @@ Yang diperiksa:
   - bentuk: 7 soal per level, id berurutan Lxx-S1..S7, S7 misi yang merujuk puzzle level itu,
     jenis dan konsep dikenal, jawaban di dalam rentang pilihan, pilihan tidak kembar;
   - tebak_output: pilihan kunci sama dengan hasil eksekusi (keluaran, galat, jumlah aksi, atau
-    urutan gerak dan ucapan), dan setiap pengecoh berbeda;
+    urutan gerak dan ucapan; bila ada `kalimat`, kunci = kalimat urutan itu), dan setiap pengecoh berbeda;
+  - papan (opsional, panggung L10): sama dengan syarat cabang if/elif/else di kode;
   - isi_rumpang: kunci memenuhi `harapan`, setiap pengecoh tidak;
   - lacak_variabel: setiap sel tabel (termasuk yang sudah terisi) sama dengan hasil eksekusi,
     kunci sama dengan nilai sel kosong, dan pengecoh berbeda;
   - cari_bug: kode asli galat atau tidak memenuhi `harapan`, `perbaikan` memenuhinya, baris yang
-    diubah perbaikan adalah `barisSalah` (untuk tukar urutan: semua baris yang berpindah), wajib ada `pertanyaan`, dan bila kode asli galat, galatnya ada di `barisSalah`;
+    diubah perbaikan adalah `barisSalah` (untuk tukar urutan: satu baris yang ikut berpindah, yang dijalankan terlalu cepat), wajib ada `pertanyaan`, dan bila kode asli galat, galatnya ada di `barisSalah`;
   - susun_blok: blok yang disusun sesuai urutan dan indentasinya menghasilkan `target.keluaran`;
   - kartu Kamus (data/kamus, di samping folder spec): satu kartu per konsep, contoh kodenya berjalan
     tanpa galat dan menghasilkan `keluaran` (dan `aksi` bila ada), dan `level` mengenalkan konsep itu.
@@ -139,6 +140,35 @@ def ringkas(r):
 
 # ---- pemeriksaan per jenis ----
 
+def kalimat_urutan(urutan, k):
+    """Teks pilihan "Apa yang dilakukan Pyt?" dari urutan eksekusi (field soal `kalimat`, docs/05 §Varian soal).
+
+    k: {"aksi:<perintah>": teks, "bicara": teks berisi {ucapan}, "kosong": teks bila tidak ada apa-apa,
+        "ulang": teks berisi {teks} dan {kali} untuk langkah sama yang berurutan (bawaan "{teks} {kali} kali"),
+        "gabung": pemisah (bawaan ", lalu ")}. Huruf pertama hasilnya dibuat kapital.
+    """
+    if not urutan:
+        teks = k["kosong"]
+    else:
+        bagian = []
+        for u in urutan:
+            jenis, nilai = u.split(":", 1)
+            if u in k:
+                t = k[u]
+            elif jenis == "bicara" and "bicara" in k:
+                t = k["bicara"].replace("{ucapan}", nilai)
+            else:
+                raise KeyError(f"kalimat untuk {u!r} belum ada")
+            if bagian and bagian[-1][0] == t:
+                bagian[-1][1] += 1
+            else:
+                bagian.append([t, 1])
+        ulang = k.get("ulang", "{teks} {kali} kali")
+        teks = k.get("gabung", ", lalu ").join(
+            t if n == 1 else ulang.replace("{teks}", t).replace("{kali}", str(n)) for t, n in bagian)
+    return teks[:1].upper() + teks[1:]
+
+
 def periksa_tebak_output(s, salah):
     r = jalankan(s["kode"])
     v = s.get("verifikasi", {})
@@ -146,6 +176,13 @@ def periksa_tebak_output(s, salah):
     if "urutan" in v:
         if r["urutan"] != v["urutan"]:
             salah(f"urutan eksekusi {r['urutan']} tidak sama dengan verifikasi.urutan {v['urutan']}")
+        if "kalimat" in s:
+            teks = kalimat_urutan(r["urutan"], s["kalimat"])
+            if kunci != teks:
+                salah(f"kunci {kunci!r} tidak sama dengan kalimat urutan {teks!r}")
+            for i, p in enumerate(s["pilihan"]):
+                if i != s["jawaban"] and p == teks:
+                    salah(f"pengecoh {p!r} sama dengan kalimat urutan")
         return
     if "jumlahAksi" in v:
         tampilan = TIDAK_BERHENTI if r["hasil"] == "BATAS_LANGKAH" else str(len(r["aksi"]))
@@ -280,10 +317,11 @@ def periksa_cari_bug(s, salah):
         salah(f"perbaikan tidak memenuhi harapan: {ringkas(baik)}")
     a, b = s["kode"].split("\n"), s["perbaikan"].split("\n")
     if sorted(a) == sorted(b) and len(a) == len(b):
-        # Perbaikan hanya menukar urutan baris: semua baris yang berpindah sama-sama jawaban benar.
+        # Perbaikan hanya menukar urutan baris: barisSalah satu baris yang ikut berpindah
+        # (baris yang dijalankan terlalu cepat); pertanyaan harus menyebutnya.
         pindah = {i + 1 for i in range(len(a)) if a[i] != b[i]}
-        if target != pindah:
-            salah(f"perbaikan memindahkan baris {sorted(pindah)}, barisSalah harus {sorted(pindah)}")
+        if len(target) != 1 or not target <= pindah:
+            salah(f"perbaikan memindahkan baris {sorted(pindah)}, barisSalah harus satu baris di antaranya, bukan {sorted(target)}")
         return
     berubah = baris_berubah(s["kode"], s["perbaikan"])
     if berubah != target:
@@ -297,6 +335,35 @@ def periksa_susun_blok(s, salah):
     r = jalankan(kode)
     if not memenuhi(r, {"keluaran": s["target"]["keluaran"]}):
         salah(f"blok jawaban tidak menghasilkan target: {ringkas(r)}")
+
+
+PAPAN_LAINNYA = "lainnya"
+PAPAN_KOSONG = "–"
+JUMLAH_PAPAN = 3
+
+
+def papan_dari_kode(kode):
+    """Isi tiga papan panggung `level 6` (kiri, tengah, kanan) dari cabang tingkat teratas kode.
+
+    Cabang ke-n mengisi papan ke-n, sama dengan letak jalan di misi L10: `if/elif <variabel> <syarat>:` -> syarat
+    tanpa nama variabelnya (mis. "< 5"), `else:` -> "lainnya", papan tanpa cabang -> "–".
+    """
+    hasil = []
+    for baris in kode.split("\n"):
+        m = re.match(r"(?:if|elif)\s+\w+\s*(.+?)\s*:\s*$", baris)
+        if m:
+            hasil.append(m.group(1))
+        elif re.match(r"else\s*:\s*$", baris):
+            hasil.append(PAPAN_LAINNYA)
+    return (hasil + [PAPAN_KOSONG] * JUMLAH_PAPAN)[:JUMLAH_PAPAN] if hasil else []
+
+
+def periksa_papan(s, salah):
+    harus = papan_dari_kode(s.get("kode", ""))
+    if not harus:
+        salah("papan hanya untuk soal yang kodenya punya cabang if/elif/else")
+    elif s["papan"] != harus:
+        salah(f"papan {s['papan']} tidak sama dengan cabang kode {harus}")
 
 
 PERIKSA = {
@@ -358,6 +425,8 @@ def periksa_level(spec):
                 continue
         try:
             PERIKSA[jenis](s, salah)
+            if "papan" in s:
+                periksa_papan(s, salah)
         except Exception as g:  # data rusak: laporkan, jangan berhenti di soal pertama
             salah(f"pemeriksaan gagal: {type(g).__name__}: {g}")
     return pesan

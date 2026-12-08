@@ -210,18 +210,21 @@
       "jenis": "tebak_output",
       "konsep": "else",
       "bingkai": "Kali ini semaknya aman.",
-      "kode": "semak = \"aman\"\nif semak != \"aman\":\n    print(\"Kiri\")\nelse:\n    print(\"Kanan\")",
+      "pertanyaan": "Apa yang dilakukan Pyt?",
+      "kode": "semak = \"aman\"\nif semak != \"aman\":\n    pyt.ke_kiri()\nelse:\n    pyt.ke_kanan()",
       "pilihan": [
-        "Kanan",
-        "Kiri",
-        "Kiri\nKanan"
+        "Pyt belok kanan",
+        "Pyt belok kiri",
+        "Pyt belok kiri, lalu Pyt belok kanan"
       ],
       "jawaban": 0,
+      "verifikasi": {"urutan": ["aksi:ke_kanan"]},
+      "kalimat": {"aksi:ke_kiri": "Pyt belok kiri", "aksi:ke_kanan": "Pyt belok kanan", "kosong": "Pyt diam saja"},
       "umpanBalik": "Isinya sama, jadi `!=` hasilnya `False` dan yang jalan bagian `else`.",
       "templat": {
-        "param": [{"s": "berduri", "lain": "Kanan", "b": "Semak ini berduri.", "ub": "Isinya berbeda, jadi `!=` bernilai True dan `if` yang berjalan."}, {"s": "lebat", "lain": "Kanan", "b": "Semak ini lebat.", "ub": "Isinya berbeda, jadi `!=` bernilai True dan `if` yang berjalan."}, {"s": "Aman", "lain": "Kanan", "b": "Papan semaknya bertuliskan Aman.", "ub": "\"Aman\" dan \"aman\" berbeda karena huruf besar, jadi `!=` bernilai True."}],
-        "kode": "semak = \"{s}\"\nif semak != \"aman\":\n    print(\"Kiri\")\nelse:\n    print(\"Kanan\")",
-        "pengecoh": [{"teks": "{lain}"}, {"teks": "Kiri\nKanan"}],
+        "param": [{"s": "berduri", "lain": "Pyt belok kanan", "b": "Semak ini berduri.", "ub": "Isinya berbeda, jadi `!=` bernilai True dan `if` yang berjalan."}, {"s": "lebat", "lain": "Pyt belok kanan", "b": "Semak ini lebat.", "ub": "Isinya berbeda, jadi `!=` bernilai True dan `if` yang berjalan."}, {"s": "Aman", "lain": "Pyt belok kanan", "b": "Papan semaknya bertuliskan Aman.", "ub": "\"Aman\" dan \"aman\" berbeda karena huruf besar, jadi `!=` bernilai True."}],
+        "kode": "semak = \"{s}\"\nif semak != \"aman\":\n    pyt.ke_kiri()\nelse:\n    pyt.ke_kanan()",
+        "pengecoh": [{"teks": "{lain}"}, {"teks": "Pyt belok kiri, lalu Pyt belok kanan"}],
         "teks": {"bingkai": "{b}", "umpanBalik": "{ub}"}
       }
     },

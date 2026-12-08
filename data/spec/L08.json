@@ -141,19 +141,22 @@
       "jenis": "tebak_output",
       "konsep": "if",
       "bingkai": "Jamurnya menyala, tapi aku belum siap.",
-      "kode": "menyala = True\nsiap = False\nif menyala:\n    if siap:\n        print(\"Jalan\")\nprint(\"Selesai\")",
+      "pertanyaan": "Apa yang dilakukan Pyt?",
+      "kode": "menyala = True\nsiap = False\nif menyala:\n    if siap:\n        pyt.jalan()\nprint(\"Selesai\")",
       "pilihan": [
-        "Selesai",
-        "Jalan\nSelesai",
-        "Jalan"
+        "Pyt berkata Selesai",
+        "Pyt berjalan, lalu Pyt berkata Selesai",
+        "Pyt berjalan"
       ],
       "jawaban": 0,
-      "umpanBalik": "`if siap:` hasilnya `False`, jadi `print(\"Jalan\")` dilewati. `print(\"Selesai\")` rata kiri, jadi tetap jalan.",
+      "verifikasi": {"urutan": ["bicara:Selesai"]},
+      "kalimat": {"aksi:jalan": "Pyt berjalan", "bicara": "Pyt berkata {ucapan}", "kosong": "Pyt diam saja"},
+      "umpanBalik": "`if siap:` hasilnya `False`, jadi `pyt.jalan()` dilewati. `print(\"Selesai\")` rata kiri, jadi tetap jalan.",
       "templat": {
-        "param": [{"x": "Lari", "y": "Diam"}, {"x": "Terbang", "y": "Hinggap"}, {"x": "Maju", "y": "Berhenti"}],
-        "kode": "menyala = True\nsiap = False\nif menyala:\n    if siap:\n        print(\"{x}\")\nprint(\"{y}\")",
-        "pengecoh": [{"teks": "{x}\n{y}"}, {"teks": "{x}"}],
-        "teks": {"umpanBalik": "`if siap:` hasilnya `False`, jadi `print(\"{x}\")` dilewati. `print(\"{y}\")` rata kiri, jadi tetap jalan."}
+        "param": [{"y": "Diam"}, {"y": "Tunggu"}, {"y": "Berhenti"}],
+        "kode": "menyala = True\nsiap = False\nif menyala:\n    if siap:\n        pyt.jalan()\nprint(\"{y}\")",
+        "pengecoh": [{"teks": "Pyt berjalan, lalu Pyt berkata {y}"}, {"teks": "Pyt berjalan"}],
+        "teks": {"umpanBalik": "`if siap:` hasilnya `False`, jadi `pyt.jalan()` dilewati. `print(\"{y}\")` rata kiri, jadi tetap jalan."}
       }
     },
     {
@@ -196,18 +199,21 @@
       "jenis": "tebak_output",
       "konsep": "if",
       "bingkai": "Aku belum siap. Terus gimana?",
-      "kode": "siap = False\nif siap:\n    print(\"Jalan\")",
+      "pertanyaan": "Apa yang dilakukan Pyt?",
+      "kode": "siap = False\nif siap:\n    pyt.jalan()",
       "pilihan": [
-        "(tidak ada output)",
-        "Jalan",
-        "False"
+        "Pyt diam saja",
+        "Pyt berjalan",
+        "Pyt berkata False"
       ],
       "jawaban": 0,
-      "umpanBalik": "Syaratnya `False`, jadi isi `if` dilewati dan tidak ada yang muncul.",
+      "verifikasi": {"urutan": []},
+      "kalimat": {"aksi:jalan": "Pyt berjalan", "bicara": "Pyt berkata {ucapan}", "kosong": "Pyt diam saja"},
+      "umpanBalik": "Syaratnya `False`, jadi isi `if` dilewati dan Pyt tidak berjalan.",
       "templat": {
-        "param": [{"v": "berani", "s": "Maju"}, {"v": "cerah", "s": "Terbang"}, {"v": "lapar", "s": "Makan"}],
-        "kode": "{v} = False\nif {v}:\n    print(\"{s}\")",
-        "pengecoh": [{"teks": "{s}"}, {"teks": "False"}],
+        "param": [{"v": "berani"}, {"v": "cerah"}, {"v": "lapar"}],
+        "kode": "{v} = False\nif {v}:\n    pyt.jalan()",
+        "pengecoh": [{"teks": "Pyt berjalan"}, {"teks": "Pyt berkata False"}],
         "teks": {"bingkai": "`{v}` berisi `False`. Terus gimana?"}
       }
     },
@@ -216,7 +222,7 @@
       "jenis": "cari_bug",
       "konsep": "indentasi",
       "bingkai": "Kodenya ditolak. Barisnya kenapa?",
-      "pertanyaan": "Jamurnya menyala dan aku siap, jadi seharusnya aku jalan. Baris mana yang salah?",
+      "pertanyaan": "Jamurnya menyala dan aku siap, jadi seharusnya aku jalan. Baris mana yang belum digeser cukup jauh?",
       "kode": "menyala = True\nsiap = True\nif menyala:\n    if siap:\n    pyt.jalan()",
       "barisSalah": 5,
       "perbaikan": "menyala = True\nsiap = True\nif menyala:\n    if siap:\n        pyt.jalan()",
@@ -230,7 +236,7 @@
         "param": [{"a": "terang", "b": "berani"}, {"a": "cerah", "b": "kuat"}, {"a": "aman", "b": "bangun"}],
         "kode": "{a} = True\n{b} = True\nif {a}:\n    if {b}:\n    pyt.jalan()",
         "perbaikan": "{a} = True\n{b} = True\nif {a}:\n    if {b}:\n        pyt.jalan()",
-        "teks": {"umpanBalik": "Isi `if {b}:` harus geser satu langkah lagi, jadi 8 spasi.", "pertanyaan": "Dua-duanya `True`, jadi seharusnya aku jalan. Baris mana yang salah?"}
+        "teks": {"umpanBalik": "Isi `if {b}:` harus geser satu langkah lagi, jadi 8 spasi.", "pertanyaan": "Dua-duanya `True`, jadi seharusnya aku jalan. Baris mana yang belum digeser cukup jauh?"}
       }
     },
     {

@@ -146,9 +146,9 @@
       "jenis": "cari_bug",
       "konsep": "urutan",
       "bingkai": "Lho, kenapa namaku tidak muncul?",
-      "pertanyaan": "Seharusnya muncul `Pyt`. Baris mana yang bikin aku bingung?",
+      "pertanyaan": "Seharusnya muncul `Pyt`. Baris mana yang dijalankan terlalu cepat, sebelum bahannya siap?",
       "kode": "print(nama)\nnama = \"Pyt\"",
-      "barisSalah": [1, 2],
+      "barisSalah": 1,
       "perbaikan": "nama = \"Pyt\"\nprint(nama)",
       "harapan": {"keluaran": ["Pyt"]},
       "umpanBalik": "Python membaca dari atas. Variabelnya dipakai sebelum diisi, jadi muncul `NameError`. Tukar kedua baris itu.",
@@ -156,7 +156,7 @@
         "param": [{"v": "teman", "V": "Teman", "n": "Mira", "apa": "nama temanku"}, {"v": "warna", "V": "Warna", "n": "biru", "apa": "warna kesukaanku"}, {"v": "makanan", "V": "Makanan", "n": "apel", "apa": "makanan kesukaanku"}],
         "kode": "print({v})\n{v} = \"{n}\"",
         "perbaikan": "{v} = \"{n}\"\nprint({v})",
-        "teks": {"bingkai": "Lho, kenapa {apa} tidak muncul?", "pertanyaan": "Seharusnya muncul `{n}`. Baris mana yang bikin aku bingung?"}
+        "teks": {"bingkai": "Lho, kenapa {apa} tidak muncul?", "pertanyaan": "Seharusnya muncul `{n}`. Baris mana yang dijalankan terlalu cepat, sebelum bahannya siap?"}
       }
     },
     {

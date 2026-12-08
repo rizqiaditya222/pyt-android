@@ -195,6 +195,7 @@ State machine level 9–12 dikerjakan Claude di editor Rive mengikuti `docs/Alur
 | `mentok` | Trigger | L09: jalan di tempat |
 | `hinggap` | Trigger | L10–L12: `posisi=0` hinggap di tempat (di tanah); `1`–`2` terpental dari tebing; `3` hinggap di langkan (L10–11) / puncak (L12); `4` kelewatan lalu kembali melayang di tinggi 4. Setelah di langkan/puncak, `hinggap` lagi = hinggap di tempat di atas langkan |
 | `kepakDiTempat` | Trigger | L10–L12: kepak di tempat, di udara maupun di langkan/puncak |
+| `papanKiri`, `papanTengah`, `papanKanan` | String | Artboard `level 6` (L10), 2026-12-07: teks tiga papan jalan (kiri, tengah ke Mira, kanan), di-bind ke run teks `sign left 2`, `sign mid`, `sign right` (lebar tetap 60, rata tengah, ukuran huruf menyesuaikan). Nilai awal "7". Aplikasi mengisinya dari field soal `papan` (docs/05), atau "7" untuk misi dan soal tanpa `papan` |
 | `Pyt`, `Kai`, `Rin` | View Model `Dragon` | Ekspresi dan `activity` tetap diatur aplikasi: `walk` saat berjalan (L09), `fly` saat di udara (L10–L12), `idle` saat diam |
 
 Susunan di Rive: setiap panggung punya dua layer. `Layer 1` memindahkan grup `pyt_pos` (posisi/tinggi), `aksi` menggerakkan grup `pyt_aksi` di dalamnya (sapa, terpental, hinggap, mentok). Trigger yang datang saat aksi lain masih berjalan diabaikan, jadi aplikasi menunggu durasi aksi.

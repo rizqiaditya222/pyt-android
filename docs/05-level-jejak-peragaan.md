@@ -195,7 +195,7 @@ Field umum soal latihan: `id` (`Lxx-Sn`, berurutan), `jenis`, `konsep` (§Konsep
 | `benar_salah` | `pernyataan`, `jawaban` | `true`/`false` |
 | `isi_rumpang` | `kode` dengan satu `__`, `pilihan`, `jawaban` | indeks pilihan |
 | `lacak_variabel` | `kode`, `tabel` (opsional), `pilihan`, `jawaban` | indeks pilihan (chip, tanpa keyboard). `tabel` = `{jenis, kolom, baris}` dengan tepat satu sel `null` |
-| `cari_bug` | `kode`, `barisSalah` (mulai 1; array untuk baris yang tertukar, semuanya diterima), `perbaikan` (kode utuh yang sudah benar), `pertanyaan` wajib menyebut hasil yang seharusnya (2026-12-07) | nomor baris |
+| `cari_bug` | `kode`, `barisSalah` (mulai 1; satu baris. Untuk salah urutan: baris yang dijalankan terlalu cepat), `perbaikan` (kode utuh yang sudah benar), `pertanyaan` wajib menyebut hasil yang seharusnya dan jenis kesalahan yang dicari, mis. "dijalankan terlalu cepat", "belum digeser ke dalam `if`" (2026-12-08) | nomor baris |
 | `susun_blok` | `jumlahBaris`, `indentMaksimal`, `blok`, `pengecoh`, `target.keluaran` | dinilai lewat jejak precompute, sama dengan misi |
 | `misi` | `puzzle` (id puzzle di level itu) | – |
 
@@ -204,6 +204,10 @@ Urutan `pilihan` di data mengikuti Susunan Soal, yang selalu meletakkan kunci di
 Field khusus alat verifikasi, diabaikan aplikasi:
 - `harapan` (`isi_rumpang`, `cari_bug`): `{keluaran: [...]}`, `{aksi: [...]}`, atau `{variabel: {nama: nilai}}`, yaitu syarat kode yang benar.
 - `verifikasi` (`tebak_output`, `lacak_variabel` tanpa tabel): `{urutan: ["aksi:jalan", "bicara:Halo"]}` untuk pilihan berupa kalimat (L03-S5), `{jumlahAksi: n}`, `{ekspresi: "salam"}` (nilai di akhir program), atau `{hitungBaris: n}` (berapa kali baris n berjalan).
+- `kalimat` (`tebak_output` dengan `verifikasi.urutan`, 2026-12-07): cara menulis urutan menjadi kalimat pilihan, mis. `{"aksi:jalan": "Pyt berjalan", "bicara": "Pyt berkata {ucapan}", "kosong": "Pyt diam saja"}`. Kunci lain: `ulang` (bawaan `"{teks} {kali} kali"`, langkah sama yang berurutan digabung) dan `gabung` (bawaan `", lalu "`). Huruf pertama dikapitalkan. `verifikasi_soal` memeriksa bahwa kunci jawaban sama dengan kalimat dari urutan hasil eksekusi dan tidak ada pengecoh yang sama. `varian_soal` memakainya untuk menghitung jawaban varian.
+
+Field yang dibaca aplikasi:
+- `papan` (opsional, hanya L10, panggung `level 6`, 2026-12-07): isi tiga papan jalan (kiri, tengah, kanan), mis. `["< 5", "> 5", "lainnya"]`. Cabang ke-n kode tingkat atas → papan ke-n: `if/elif angka OP N` → `"OP N"`, `else` → `"lainnya"`, cabang yang tidak ada → `"–"`. `verifikasi_soal` menolak `papan` yang tidak cocok dengan kode, dan `varian_soal` menghitung ulang `papan` setiap varian, jadi angkanya ikut berganti. Soal tanpa `papan` dan misi menampilkan "7" (angka di cerita L10). Aplikasi menulisnya ke properti `papanKiri`, `papanTengah`, `papanKanan` (docs/04).
 - `tabel.jenis`: cara menghitung isi tabel. `setelahBaris` (kolom pertama nomor baris), `putaran` (kolom pertama nomor putaran, keadaan saat kepala perulangan diperiksa berikutnya), atau `kondisi` (kolom pertama ekspresi, dinilai di akhir program). Judul kolom lain adalah ekspresi Python.
 
 ### Verifikasi
@@ -212,7 +216,7 @@ Field khusus alat verifikasi, diabaikan aplikasi:
 - kunci `tebak_output` tidak sama dengan hasil eksekusi, atau ada pengecoh yang sama;
 - kunci `isi_rumpang` tidak memenuhi `harapan`, atau ada pengecoh yang memenuhinya;
 - ada sel tabel `lacak_variabel` (termasuk yang sudah terisi) yang berbeda dari hasil eksekusi, kunci tidak sama dengan nilai sel kosong, atau ada pengecoh yang sama;
-- kode `cari_bug` tidak salah, `perbaikan` tidak memenuhi `harapan`, perbaikan mengubah baris lain selain `barisSalah` (bila perbaikan hanya menukar baris, `barisSalah` harus sama dengan himpunan baris yang berpindah), `cari_bug` tanpa `pertanyaan`, atau galat kode asli tidak di `barisSalah`;
+- kode `cari_bug` tidak salah, `perbaikan` tidak memenuhi `harapan`, perbaikan mengubah baris lain selain `barisSalah` (bila perbaikan hanya menukar baris, `barisSalah` harus satu baris di antara baris yang berpindah), `cari_bug` tanpa `pertanyaan`, atau galat kode asli tidak di `barisSalah`;
 - blok `susun_blok` yang disusun sesuai urutan data tidak menghasilkan `target.keluaran`;
 - bentuk level salah (bukan 7 soal, id tidak berurutan, misi tidak di S7, konsep tidak dikenal).
 
@@ -256,11 +260,13 @@ Setelah soal diperiksa, lembar Benar/Salah menampilkan tombol "Lihat Pyt menjala
 | `susun_blok` | jejak susunan pemain dari `latihan`; susunan yang ditolak aturan indentasi tidak diperagakan |
 | `benar_salah` | tidak ada (tanpa kode) |
 
+Gerak di soal latihan (2026-12-07): `print` yang isinya nama aksi diganti method `pyt.*` dan pertanyaannya menjadi "Apa yang dilakukan Pyt?"; `print` nilai hitungan tetap, dengan method ditambahkan di sampingnya. Method baru di sebuah level hanya dipakai di S5–S6 level itu. Jumlah putaran dibatasi kemampuan panggung (mis. `lompat` maksimal 4). `susun_blok` latihan tetap tanpa `pyt.*`, karena dinilai hanya dari `target.keluaran`.
+
 Ekspresi akhir Pyt: `confused` bila kode galat atau tidak berhenti, `excited` bila jawaban benar atau kode perbaikan, selain itu `surprised` (termasuk kode berbug cari bug). Tidak ada ucapan akhir; balon terakhir (keluaran) dibiarkan. Aksi `pyt.*` memakai input panggung level asal (`RiveKontrak.inputAksi` / adegan `Scene`); perintah tanpa animasi tetap diperagakan dengan durasi cadangan.
 
 ### Varian soal
 
-Soal berkode boleh punya field `templat`. `tools/varian_soal/varian_soal.py` membuat varian darinya secara offline, dan aplikasi tidak pernah membuat soal sendiri. Varian dipakai saat level yang sudah selesai diulang, di Review, dan di Tantangan Harian; main pertama selalu memakai soal asli (keputusan 2026-12-06). Semua soal berkode di L01–L20 bertemplat (98 dari 120 soal latihan, masing-masing 3 varian; benar/salah dan susun blok tidak bervarian), kecuali L05-S5 (`verifikasi.urutan` belum didukung generator) dan L20-S5 (pilihan hanya True/False).
+Soal berkode boleh punya field `templat`. `tools/varian_soal/varian_soal.py` membuat varian darinya secara offline, dan aplikasi tidak pernah membuat soal sendiri. Varian dipakai saat level yang sudah selesai diulang, di Review, dan di Tantangan Harian; main pertama selalu memakai soal asli (keputusan 2026-12-06). Semua soal berkode di L01–L20 bertemplat (98 dari 120 soal latihan, masing-masing 3 varian; benar/salah dan susun blok tidak bervarian), kecuali L05-S5 dan L20-S5 (pilihan hanya True/False). Sejak 2026-12-07 `tebak_output` dengan `verifikasi.urutan` bervarian bila punya `kalimat`: jawaban varian = kalimat dari urutan hasil eksekusi, dan `verifikasi.urutan` varian ditulis dari eksekusi itu.
 
 ```jsonc
 "templat": {
@@ -279,7 +285,7 @@ Soal berkode boleh punya field `templat`. `tools/varian_soal/varian_soal.py` mem
 | `kode` | semua | Kode soal. Jawaban dihitung dengan menjalankannya. |
 | `pengecoh` | tebak_output, lacak_variabel | Pilihan salah: `{"kode": ...}` (keluaran kode yang mewakili miskonsepsi) atau `{"teks": ...}`. |
 | `pilihan` | isi_rumpang | Token per pilihan, indeks 0 = jawaban. `harapan` dihitung dari pilihan 0 dengan kunci yang sama seperti soal asli. |
-| `perbaikan` | cari_bug | Kode yang diperbaiki. `harapan` dihitung darinya; `barisSalah` dari baris yang berubah. Bila perbaikan hanya menukar urutan baris (mis. L18-S5), `barisSalah` berisi semua baris yang berpindah. |
+| `perbaikan` | cari_bug | Kode yang diperbaiki. `harapan` dihitung darinya; `barisSalah` dari baris yang berubah. Bila perbaikan hanya menukar urutan baris (mis. L18-S5), `barisSalah` satu baris yang ikut berpindah, yaitu yang dijalankan terlalu cepat. |
 | `tabel` | lacak_variabel | `{"jenis", "kolom", "baris": [[kolom pertama]], "kosong": [baris, kolom]}`. Semua sel dihitung, lalu satu dikosongkan. |
 | `teks` | semua | Field teks yang ikut berubah (`bingkai`, `pertanyaan`, `umpanBalik`). |
 

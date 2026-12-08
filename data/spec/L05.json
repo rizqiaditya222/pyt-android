@@ -175,16 +175,16 @@
       "jenis": "cari_bug",
       "konsep": "huruf-besar-kecil",
       "bingkai": "Kenapa salamku tidak muncul?",
-      "pertanyaan": "Seharusnya tampil `Halo, aku Pyt`. Baris mana yang salah?",
-      "kode": "nama = \"Pyt\"\nsalam = \"Halo, aku \" + nama\nprint(Salam)",
-      "barisSalah": 3,
-      "perbaikan": "nama = \"Pyt\"\nsalam = \"Halo, aku \" + nama\nprint(salam)",
-      "harapan": {"keluaran": ["Halo, aku Pyt"]},
+      "pertanyaan": "Seharusnya aku jalan, lalu bilang `Halo, aku Pyt`. Python menolak salah satu baris dengan `NameError`. Baris mana yang memakai nama yang tidak dikenal?",
+      "kode": "nama = \"Pyt\"\nsalam = \"Halo, aku \" + nama\npyt.jalan()\nprint(Salam)",
+      "barisSalah": 4,
+      "perbaikan": "nama = \"Pyt\"\nsalam = \"Halo, aku \" + nama\npyt.jalan()\nprint(salam)",
+      "harapan": {"keluaran": ["Halo, aku Pyt"], "aksi": ["jalan"]},
       "umpanBalik": "`Salam` beda dengan `salam`. Huruf besar dan kecil dibedakan, jadi muncul `NameError`.",
       "templat": {
         "param": [{"v": "sapaan", "V": "Sapaan"}, {"v": "pesan", "V": "Pesan"}, {"v": "ucapan", "V": "Ucapan"}],
-        "kode": "nama = \"Pyt\"\n{v} = \"Halo, aku \" + nama\nprint({V})",
-        "perbaikan": "nama = \"Pyt\"\n{v} = \"Halo, aku \" + nama\nprint({v})",
+        "kode": "nama = \"Pyt\"\n{v} = \"Halo, aku \" + nama\npyt.jalan()\nprint({V})",
+        "perbaikan": "nama = \"Pyt\"\n{v} = \"Halo, aku \" + nama\npyt.jalan()\nprint({v})",
         "teks": {"umpanBalik": "`{V}` beda dengan `{v}`. Huruf besar dan kecil dibedakan, jadi muncul `NameError`."}
       }
     },

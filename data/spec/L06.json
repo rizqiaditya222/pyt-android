@@ -96,15 +96,18 @@
       "id": "L06-S2",
       "jenis": "tebak_output",
       "konsep": "if",
-      "bingkai": "Jamurnya menyala! Aku bilang apa?",
-      "kode": "menyala = True\nif menyala:\n    print(\"Jalan!\")",
-      "pilihan": ["Jalan!", "(tidak ada output)", "True"],
+      "bingkai": "Jamurnya menyala! Aku ngapain?",
+      "pertanyaan": "Apa yang dilakukan Pyt?",
+      "kode": "menyala = True\nif menyala:\n    pyt.jalan()",
+      "pilihan": ["Pyt berjalan", "Pyt diam saja", "Pyt berkata True"],
       "jawaban": 0,
+      "verifikasi": {"urutan": ["aksi:jalan"]},
+      "kalimat": {"aksi:jalan": "Pyt berjalan", "bicara": "Pyt berkata {ucapan}", "kosong": "Pyt diam saja"},
       "umpanBalik": "Syaratnya `True`, jadi baris yang digeser di bawah `if` dijalankan.",
       "templat": {
-        "param": [{"v": "terang", "s": "Maju!", "b": "Jalannya terang! Apa yang kukatakan?"}, {"v": "siap", "s": "Ayo!", "b": "Aku sudah siap! Apa yang kukatakan?"}, {"v": "aman", "s": "Lewat!", "b": "Jalannya aman! Apa yang kukatakan?"}],
-        "kode": "{v} = True\nif {v}:\n    print(\"{s}\")",
-        "pengecoh": [{"teks": "(tidak ada output)"}, {"teks": "True"}],
+        "param": [{"v": "terang", "b": "Jalannya terang! Aku ngapain?"}, {"v": "siap", "b": "Aku sudah siap! Aku ngapain?"}, {"v": "aman", "b": "Jalannya aman! Aku ngapain?"}],
+        "kode": "{v} = True\nif {v}:\n    pyt.jalan()",
+        "pengecoh": [{"teks": "Pyt diam saja"}, {"teks": "Pyt berkata True"}],
         "teks": {"bingkai": "{b}"}
       }
     },
@@ -113,14 +116,17 @@
       "jenis": "tebak_output",
       "konsep": "indentasi",
       "bingkai": "Jamurnya padam. Terus gimana?",
-      "kode": "menyala = False\nif menyala:\n    print(\"Jalan!\")\nprint(\"Selesai\")",
-      "pilihan": ["Selesai", "Jalan!\nSelesai", "Jalan!", "(tidak ada output)"],
+      "pertanyaan": "Apa yang dilakukan Pyt?",
+      "kode": "menyala = False\nif menyala:\n    pyt.jalan()\nprint(\"Selesai\")",
+      "pilihan": ["Pyt berkata Selesai", "Pyt berjalan, lalu Pyt berkata Selesai", "Pyt berjalan", "Pyt diam saja"],
       "jawaban": 0,
-      "umpanBalik": "Baris yang digeser dilewati karena syaratnya `False`. Baris yang rata kiri tetap jalan.",
+      "verifikasi": {"urutan": ["bicara:Selesai"]},
+      "kalimat": {"aksi:jalan": "Pyt berjalan", "bicara": "Pyt berkata {ucapan}", "kosong": "Pyt diam saja"},
+      "umpanBalik": "Baris yang digeser dilewati karena syaratnya `False`, jadi Pyt tidak berjalan. Baris yang rata kiri tetap jalan.",
       "templat": {
-        "param": [{"v": "terang", "s": "Maju!", "t": "Diam", "b": "Jalannya gelap. Apa yang terjadi?"}, {"v": "siap", "s": "Ayo!", "t": "Tunggu", "b": "Aku belum siap. Apa yang terjadi?"}, {"v": "aman", "s": "Lewat!", "t": "Berhenti", "b": "Jalannya belum aman. Apa yang terjadi?"}],
-        "kode": "{v} = False\nif {v}:\n    print(\"{s}\")\nprint(\"{t}\")",
-        "pengecoh": [{"teks": "{s}\n{t}"}, {"teks": "{s}"}, {"teks": "(tidak ada output)"}],
+        "param": [{"v": "terang", "t": "Diam", "b": "Jalannya gelap. Apa yang terjadi?"}, {"v": "siap", "t": "Tunggu", "b": "Aku belum siap. Apa yang terjadi?"}, {"v": "aman", "t": "Berhenti", "b": "Jalannya belum aman. Apa yang terjadi?"}],
+        "kode": "{v} = False\nif {v}:\n    pyt.jalan()\nprint(\"{t}\")",
+        "pengecoh": [{"teks": "Pyt berjalan, lalu Pyt berkata {t}"}, {"teks": "Pyt berjalan"}, {"teks": "Pyt diam saja"}],
         "teks": {"bingkai": "{b}"}
       }
     },
@@ -147,7 +153,7 @@
       "jenis": "cari_bug",
       "konsep": "indentasi",
       "bingkai": "Aku tidak jalan sama sekali. Ada yang salah?",
-      "pertanyaan": "Jamurnya menyala, jadi seharusnya muncul `Jalan!`. Baris mana yang salah?",
+      "pertanyaan": "Jamurnya menyala, jadi seharusnya muncul `Jalan!`. Baris mana yang belum digeser ke dalam `if`?",
       "kode": "menyala = True\nif menyala:\nprint(\"Jalan!\")",
       "barisSalah": 3,
       "perbaikan": "menyala = True\nif menyala:\n    print(\"Jalan!\")",
@@ -157,7 +163,7 @@
         "param": [{"v": "terang", "s": "Maju!"}, {"v": "siap", "s": "Ayo!"}, {"v": "aman", "s": "Lewat!"}],
         "kode": "{v} = True\nif {v}:\nprint(\"{s}\")",
         "perbaikan": "{v} = True\nif {v}:\n    print(\"{s}\")",
-        "teks": {"pertanyaan": "Seharusnya muncul `{s}`. Baris mana yang salah?"}
+        "teks": {"pertanyaan": "Seharusnya muncul `{s}`. Baris mana yang belum digeser ke dalam `if`?"}
       }
     },
     {

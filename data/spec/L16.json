@@ -311,7 +311,7 @@
       "jenis": "cari_bug",
       "konsep": "while",
       "bingkai": "Sayapku pegal, aku tidak bisa berhenti mengepak!",
-      "pertanyaan": "Seharusnya aku berhenti setelah cukup tinggi, tapi aku mengepak terus. Baris mana yang salah?",
+      "pertanyaan": "Seharusnya aku berhenti setelah cukup tinggi, tapi aku mengepak terus. Baris mana yang belum digeser ke dalam perulangan?",
       "kode": "tinggi = 0\nwhile tinggi < 3:\n    pyt.kepak()\ntinggi = tinggi + 1",
       "barisSalah": 4,
       "perbaikan": "tinggi = 0\nwhile tinggi < 3:\n    pyt.kepak()\n    tinggi = tinggi + 1",

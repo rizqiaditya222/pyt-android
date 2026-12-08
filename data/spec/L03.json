@@ -231,9 +231,9 @@
       "jenis": "cari_bug",
       "konsep": "urutan",
       "bingkai": "Aku bilang 1, padahal sudah hari kedua!",
-      "pertanyaan": "Seharusnya aku bilang `2`, karena hariku sudah bertambah. Baris mana yang keliru?",
+      "pertanyaan": "Seharusnya aku bilang `2`, karena hariku sudah bertambah. Baris mana yang dijalankan terlalu cepat?",
       "kode": "hari = 1\nprint(hari)\nhari = hari + 1",
-      "barisSalah": [2, 3],
+      "barisSalah": 2,
       "perbaikan": "hari = 1\nhari = hari + 1\nprint(hari)",
       "harapan": {
         "keluaran": [
@@ -245,7 +245,7 @@
         "param": [{"h": 2, "ke": "ketiga", "b": 3}, {"h": 3, "ke": "keempat", "b": 4}, {"h": 4, "ke": "kelima", "b": 5}],
         "kode": "hari = {h}\nprint(hari)\nhari = hari + 1",
         "perbaikan": "hari = {h}\nhari = hari + 1\nprint(hari)",
-        "teks": {"bingkai": "Aku bilang {h}, padahal sudah hari {ke}!", "pertanyaan": "Seharusnya aku bilang `{b}`, karena hariku sudah bertambah. Baris mana yang keliru?"}
+        "teks": {"bingkai": "Aku bilang {h}, padahal sudah hari {ke}!", "pertanyaan": "Seharusnya aku bilang `{b}`, karena hariku sudah bertambah. Baris mana yang dijalankan terlalu cepat?"}
       }
     },
     {

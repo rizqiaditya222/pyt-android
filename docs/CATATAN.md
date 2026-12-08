@@ -918,3 +918,7 @@ Lima masalah yang ditemukan saat bermain, sudah diperbaiki:
 - Kartu Total XP dan Streak di Profil kini bisa diketuk dan membuka `LayarPencapaian` yang sama dengan chip Beranda. Tombol XP menuju Beri Makan, tombol Streak menuju Peta.
 - `LayarPencapaian`: latar window dan bilah status/navigasi diisi `PytWarna.permukaan` tanpa redup bawaan dialog, sehingga tepi layar tidak keabu-abuan.
 - Uji: `assembleDebug`, `testDebugUnitTest`, `lint` (0 galat). Di perangkat (Infinix X6880): kedua kartu membuka layarnya dengan latar putih penuh, "Beri makan Pyt" membuka Beri Makan, "Main sekarang" membuka Peta.
+
+## Revisi soal cari bug (2026-12-08)
+
+Soal salah urutan (L01-S6, L03-S5, L18-S5) bertanya "baris mana yang salah" padahal dua baris sama-sama bisa dianggap salah, jadi pemain tidak tahu apa yang dicari. Sekarang pertanyaannya menyebut jenis kesalahan ("Baris mana yang dijalankan terlalu cepat?") dan `barisSalah` hanya satu baris (baris `print` yang memakai nilai sebelum siap). Soal indentasi (L06-S5, L08-S5, L11-S6, L13-S5, L16-S5, L19-S5, L20-S6) dan L05-S6 juga menyebut jenis kesalahannya. `verifikasi_soal.py` dan `varian_soal.py` disesuaikan; menggantikan keputusan "array `barisSalah`" di catatan 2 di atas.

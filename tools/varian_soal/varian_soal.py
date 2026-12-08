@@ -19,6 +19,10 @@ Bentuk `templat` (semua teks boleh memuat {nama} dari `param`; tidak ada eval):
     "tabel":     lacak_variabel bertabel: {"jenis", "kolom", "baris": [[kolom pertama], ...], "kosong": [baris, kolom]}
     "teks":      field teks yang ikut berubah, mis. {"bingkai": "...", "pertanyaan": "...", "umpanBalik": "..."}
 
+tebak_output "Apa yang dilakukan Pyt?" (verifikasi.urutan) memakai field soal `kalimat`: kunci dan pengecoh
+{"kode": ...} dihitung dengan verifikasi_soal.kalimat_urutan, dan verifikasi.urutan varian ditulis dari eksekusi.
+Field soal `papan` (panggung L10) dihitung ulang dari kode varian (verifikasi_soal.papan_dari_kode).
+
 Jawaban dihitung dengan menjalankan kode (tools/verifikasi_soal), jawaban selalu di indeks 0 seperti
 data asli (aplikasi mengacak urutan tampil). Varian ditolak bila pilihannya kembar, sama dengan soal
 asli atau varian lain, atau tidak lolos pemeriksaan verifikasi_soal untuk jenisnya. Skrip gagal bila
@@ -59,7 +63,9 @@ def tampilan_tebak(s):
     """Fungsi tampilan jawaban tebak_output, sama dengan periksa_tebak_output."""
     v = s.get("verifikasi", {})
     if "urutan" in v:
-        raise SystemExit(f"{s['id']}: templat belum mendukung tebak_output dengan verifikasi.urutan")
+        if "kalimat" not in s:
+            raise SystemExit(f"{s['id']}: templat tebak_output dengan verifikasi.urutan butuh field kalimat")
+        return lambda r: vs.kalimat_urutan(r["urutan"], s["kalimat"])
     if "jumlahAksi" in v:
         return lambda r: vs.TIDAK_BERHENTI if r["hasil"] == "BATAS_LANGKAH" else str(len(r["aksi"]))
     return vs.tampilan_keluaran
@@ -114,11 +120,17 @@ def buat_varian(asli, param):
     v["kode"] = isi(t["kode"], param)
     jenis = asli["jenis"]
 
+    if "papan" in asli:
+        v["papan"] = vs.papan_dari_kode(v["kode"])
+
     if jenis == "tebak_output":
         tampilan = tampilan_tebak(asli)
-        kunci = tampilan(vs.jalankan(v["kode"]))
+        r = vs.jalankan(v["kode"])
+        kunci = tampilan(r)
         v["pilihan"] = [kunci] + pilihan_dari_pengecoh(t, param, tampilan)
         v["jawaban"] = 0
+        if "urutan" in asli.get("verifikasi", {}):
+            v["verifikasi"] = {**asli["verifikasi"], "urutan": r["urutan"]}
 
     elif jenis == "isi_rumpang":
         token = [isi(p, param) for p in t["pilihan"]]
@@ -148,8 +160,8 @@ def buat_varian(asli, param):
         v["harapan"] = harapan_dari(asli["harapan"], vs.jalankan(v["perbaikan"]))
         a, b = v["kode"].split("\n"), v["perbaikan"].split("\n")
         if sorted(a) == sorted(b) and len(a) == len(b):
-            # Perbaikan yang hanya menukar baris: semua baris yang berpindah adalah jawaban benar.
-            v["barisSalah"] = [i + 1 for i in range(len(a)) if a[i] != b[i]]
+            # Perbaikan yang hanya menukar baris: pakai satu baris kunci dari soal asli.
+            v["barisSalah"] = asli["barisSalah"]
         else:
             berubah = vs.baris_berubah(v["kode"], v["perbaikan"])
             if len(berubah) == 1:
