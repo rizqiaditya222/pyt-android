@@ -24,22 +24,22 @@ private val FITUR = mapOf(
 
 /**
  * Pelacak layar tunggal untuk NavGraph: setiap perubahan tujuan dicatat dari satu tempat, bukan di tiap layar.
- * "Kembali" = tujuan baru sudah ada di tumpukan sebelumnya dan layar lama terlepas, bukan pindah tab.
+ * "Kembali" = tujuan baru sudah pernah ada di tumpukan yang dicatat pelacak ini, dan layar lama bukan tab (pindah tab bukan kembali).
+ * Tumpukan dicatat sendiri dari urutan entri yang masuk, tanpa API tumpukan internal Navigation.
  */
 class PelacakLayar(private val pencatat: PencatatLog) {
-    private var idSebelumnya: Set<String> = emptySet()
-    private var idAtas: String? = null
+    private val tumpukan = mutableListOf<String>()
     private var tabAtas = false
     private var namaSebelumnya: String? = null
 
-    fun tujuanBerubah(idEntri: String, route: String?, idTumpukan: Set<String>, tab: Boolean) {
+    fun tujuanBerubah(idEntri: String, route: String?, tab: Boolean) {
         val nama = namaLayarLog(route) ?: return
-        val kembali = idEntri in idSebelumnya && idAtas != null && idAtas !in idTumpukan && !tabAtas
+        val posisi = tumpukan.indexOf(idEntri)
+        val kembali = posisi >= 0 && tumpukan.isNotEmpty() && !tabAtas
         pencatat.layarBerubah(nama, kembali)
         if (nama != namaSebelumnya) FITUR[nama]?.let { pencatat.catat(JenisLog.BUKA_FITUR, mapOf("nama_fitur" to it)) }
         namaSebelumnya = nama
-        idSebelumnya = idTumpukan
-        idAtas = idEntri
+        if (posisi >= 0) tumpukan.subList(posisi + 1, tumpukan.size).clear() else tumpukan.add(idEntri)
         tabAtas = tab
     }
 }

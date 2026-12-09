@@ -88,7 +88,7 @@ fun NavGraph(sesi: SesiViewModel = hiltViewModel(), tampilanVm: TampilanViewMode
     val sentuhan = remember(sesi.pencatat) { DeteksiSentuhan(sesi.pencatat) }
     LaunchedEffect(entri) {
         val e = entri ?: return@LaunchedEffect
-        pelacak.tujuanBerubah(e.id, e.destination.route, nav.currentBackStack.value.map { it.id }.toSet(), tab != null)
+        pelacak.tujuanBerubah(e.id, e.destination.route, tab != null)
         sentuhan.mulaiUlang()
     }
     val pemilikSiklus = LocalLifecycleOwner.current

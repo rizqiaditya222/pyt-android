@@ -152,12 +152,12 @@ class LogSentuhanTest {
     fun pelacakMembedakanKembaliDariMajuDanPindahTab() {
         val l = PelacakLayar(p)
         val rute = "x.Rute."
-        l.tujuanBerubah("e1", rute + "Beranda", setOf("e1"), tab = true)
-        l.tujuanBerubah("e2", rute + "Pembuka/{levelId}", setOf("e1", "e2"), tab = false)
-        l.tujuanBerubah("e1", rute + "Beranda", setOf("e1"), tab = true)
+        l.tujuanBerubah("e1", rute + "Beranda", tab = true)
+        l.tujuanBerubah("e2", rute + "Pembuka/{levelId}", tab = false)
+        l.tujuanBerubah("e1", rute + "Beranda", tab = true)
         // Pindah tab: tujuan sudah ada di tumpukan sebelumnya, tetapi layar lama adalah tab.
-        l.tujuanBerubah("e3", rute + "Peta", setOf("e1", "e3"), tab = true)
-        l.tujuanBerubah("e1", rute + "Beranda", setOf("e1"), tab = true)
+        l.tujuanBerubah("e3", rute + "Peta", tab = true)
+        l.tujuanBerubah("e1", rute + "Beranda", tab = true)
 
         assertEquals(
             listOf("beranda" to false, "pembuka" to false, "beranda" to true, "peta" to false, "beranda" to false),
