@@ -55,6 +55,8 @@ fun RiveArtboard(
     angka: Map<String, Float> = emptyMap(),
     /** Properti Boolean View Model, mis. `pejam` di `Dragon`. */
     boolean: Map<String, Boolean> = emptyMap(),
+    /** Properti String View Model, mis. papan `papanKiri` di `Scene` (`level 6`). */
+    teks: Map<String, String> = emptyMap(),
     input: Map<String, Boolean> = emptyMap(),
     /**
      * Trigger View Model: nama → hitungan. Trigger ditembak setiap kali hitungannya naik,
@@ -114,6 +116,7 @@ fun RiveArtboard(
             terapan.enum(v, if (artboard in RiveKontrak.Scene.ARTBOARD) semua.mapKeys { RiveKontrak.Scene.jalurPyt(it.key) } else semua)
             terapan.angka(v, angka)
             terapan.boolean(v, boolean)
+            terapan.teks(v, teks)
             terapan.input(v, input)
             terapan.pemicu(v, pemicu)
             terapan.jeda(v, jeda)
@@ -130,6 +133,7 @@ private class Terapan {
     private val pemicuTerakhir = mutableMapOf<String, Int>()
     private val angkaTerakhir = mutableMapOf<String, Float>()
     private val booleanTerakhir = mutableMapOf<String, Boolean>()
+    private val teksTerakhir = mutableMapOf<String, String>()
 
     fun enum(v: RiveAnimationView, nilai: Map<String, String>) {
         val berubah = nilai.filter { (nama, n) -> enumTerakhir[nama] != n }
@@ -178,6 +182,21 @@ private class Terapan {
             booleanTerakhir[nama] = b
             runCatching { vmi.getBooleanProperty(nama).value = b }
                 .onFailure { Log.w(TAG, "Properti boolean '$nama'=$b tidak bisa diterapkan", it) }
+        }
+    }
+
+    fun teks(v: RiveAnimationView, nilai: Map<String, String>) {
+        val berubah = nilai.filter { (nama, t) -> teksTerakhir[nama] != t }
+        if (berubah.isEmpty()) return
+        val vmi = v.stateMachines.firstOrNull()?.viewModelInstance
+        if (vmi == null) {
+            v.post { teks(v, nilai) }
+            return
+        }
+        berubah.forEach { (nama, t) ->
+            teksTerakhir[nama] = t
+            runCatching { vmi.getStringProperty(nama).value = t }
+                .onFailure { Log.w(TAG, "Properti teks '$nama'='$t' tidak bisa diterapkan", it) }
         }
     }
 

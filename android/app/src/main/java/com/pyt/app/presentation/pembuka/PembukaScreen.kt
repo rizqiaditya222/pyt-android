@@ -71,8 +71,7 @@ fun PembukaIsi(state: PembukaUiState, onMulai: () -> Unit, onTutup: () -> Unit) 
     Box(Modifier.fillMaxSize().background(PytWarna.permukaan)) {
         val tinggiPanggung = tinggiPanggungAlami()
         PanggungLevel(
-            ekspresi = RiveKontrak.Ekspresi.NETRAL, balon = state.balon, tinggi = tinggiPanggung, artboard = state.artboard, penuh = true,
-            papan = state.papan, tertutupBawah = 28.dp,
+            ekspresi = RiveKontrak.Ekspresi.NETRAL, balon = state.balon, tinggi = tinggiPanggung, artboard = state.artboard, penuh = true, tertutupBawah = 28.dp,
         )
         Column(Modifier.fillMaxSize().padding(top = tinggiPanggung - 28.dp)) {
             Column(

@@ -169,7 +169,7 @@ fun LatihanIsi(state: LatihanUiState, aksi: AksiLatihan, onTutup: () -> Unit) {
         PanggungLevel(
             ekspresi = state.ekspresi, balon = state.balon, tinggi = tinggiPanggung, artboard = state.artboard,
             input = state.inputPanggung, scene = state.scenePanggung, versi = state.versiPanggung, penuh = true,
-            tertutupBawah = 26.dp,
+            papanJalan = soal?.papan.orEmpty(), tertutupBawah = 26.dp,
         )
         Column(Modifier.fillMaxSize().padding(top = tinggiPanggung - 26.dp)) {
             if (soal != null) {

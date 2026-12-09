@@ -7,7 +7,6 @@
     <string name="cd_pyt">Pyt, naga kecil</string>
     <string name="meter_tenaga_label">Tenaga</string>
     <string name="meter_tenaga_cd">Tenaga sayap Pyt: %1$d</string>
-    <string name="papan_cd">Papan di panggung: %1$s sama dengan %2$s</string>
 
     <!-- Loading -->
     <string name="loading_teks">Menyiapkan sarang…</string>
@@ -405,6 +404,8 @@
     <!-- Pengingat harian (notifikasi) -->
     <string name="pengingat_kanal">Pengingat belajar</string>
     <string name="pengingat_kanal_isi">Pengingat harian bila target belum tercapai</string>
+    <string name="sinkron_kanal">Sinkronisasi</string>
+    <string name="sinkron_judul">Menyimpan progres…</string>
     <string name="pengingat_judul">Pyt menunggumu!</string>
     <string name="pengingat_isi">Target harianmu belum tercapai. Yuk main satu level.</string>
     <string name="cd_keluarga_pyt">Pyt dan keluarganya. Ketuk salah satu naga untuk membuatnya melompat.</string>

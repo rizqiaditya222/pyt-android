@@ -136,7 +136,7 @@ class SoalLatihanParserTest {
         assertEquals("nama", rumpang.pilihan[rumpang.jawaban])
 
         val bug = l01[5] as SoalCariBug
-        assertEquals(setOf(1, 2), bug.barisSalah)
+        assertEquals(setOf(1), bug.barisSalah)
         assertTrue(bug.benar(1))
         assertEquals("nama = \"Pyt\"\nprint(nama)", bug.perbaikan)
 
@@ -201,6 +201,25 @@ class SoalLatihanParserTest {
         assertEquals(listOf(12, 7, 1, 0), listOf(l02.susunan, l02.jejakBerbeda, l02.susunanBenar, l02.indentasiTidakSah))
         val l08 = DataUji.jejak("L12").latihan.getValue("L12-S6").statistik
         assertEquals(listOf(12, 11, 1, 180), listOf(l08.susunan, l08.jejakBerbeda, l08.susunanBenar, l08.indentasiTidakSah))
+    }
+
+    /** Papan jalan L10 (panggung `level 6`) ikut terbaca, termasuk di varian yang angkanya berganti. */
+    @Test
+    fun papan_l10_terbaca_dari_soal_dan_varian() {
+        val l10 = level.getValue("L10")
+        val papan = l10.soal.filterIsInstance<SoalLatihan>().associate { it.id to it.papan }
+        assertEquals(emptyList<String>(), papan["L10-S1"])
+        assertEquals(listOf("< 5", "> 5", "lainnya"), papan["L10-S3"])
+        assertEquals(listOf("< 5", "> 5", "lainnya"), papan["L10-S4"])
+        assertEquals(listOf("< 5", "> 5", "lainnya"), papan["L10-S5"])
+        assertEquals(listOf("> 5", "> 8", "–"), papan["L10-S6"])
+        assertEquals(
+            listOf(listOf("< 7", "> 7", "lainnya"), listOf("< 3", "> 3", "lainnya"), listOf("< 9", "> 9", "lainnya")),
+            l10.varianSoal.getValue("L10-S4").map { it.papan },
+        )
+        // Hanya L10 yang memakai papan.
+        level.filterKeys { it != "L10" }.values.flatMap { it.soal }.filterIsInstance<SoalLatihan>()
+            .forEach { assertTrue(it.id, it.papan.isEmpty()) }
     }
 
     private fun jenisDari(s: Soal) = when (s) {

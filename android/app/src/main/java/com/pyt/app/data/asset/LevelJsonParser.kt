@@ -84,7 +84,7 @@ private data class LevelDto(
 @Serializable
 private data class VarianLevelDto(val level: String, val soal: Map<String, List<SoalDto>>)
 
-// Field `harapan` dan `verifikasi` hanya untuk tools/verifikasi_soal, jadi diabaikan di sini.
+// Field `harapan`, `verifikasi`, dan `kalimat` hanya untuk tools/verifikasi_soal dan varian_soal, jadi diabaikan di sini.
 @Serializable
 private sealed interface SoalDto {
     val id: String
@@ -105,6 +105,7 @@ private data class SoalTebakOutputDto(
     val pilihan: List<String>,
     val jawaban: Int,
     val umpanBalik: String,
+    val papan: List<String> = emptyList(),
 ) : SoalDto
 
 @Serializable
@@ -129,6 +130,7 @@ private data class SoalIsiRumpangDto(
     val pilihan: List<String>,
     val jawaban: Int,
     val umpanBalik: String,
+    val papan: List<String> = emptyList(),
 ) : SoalDto
 
 @Serializable
@@ -143,6 +145,7 @@ private data class SoalLacakVariabelDto(
     val pilihan: List<String>,
     val jawaban: Int,
     val umpanBalik: String,
+    val papan: List<String> = emptyList(),
 ) : SoalDto
 
 @Serializable
@@ -160,6 +163,7 @@ private data class SoalCariBugDto(
     val barisSalah: JsonElement,
     val perbaikan: String,
     val umpanBalik: String,
+    val papan: List<String> = emptyList(),
 ) : SoalDto
 
 @Serializable
@@ -330,13 +334,13 @@ private fun Map<String, List<SoalDto>>.keDomain(): Map<String, List<SoalLatihan>
 
 private fun SoalDto.keDomain(): Soal = when (this) {
     is SoalMisiDto -> SoalMisi(id, puzzle)
-    is SoalTebakOutputDto -> SoalTebakOutput(id, konsep, bingkai, pertanyaan, kode, pilihan, jawaban, umpanBalik)
+    is SoalTebakOutputDto -> SoalTebakOutput(id, konsep, bingkai, pertanyaan, kode, pilihan, jawaban, umpanBalik, papan)
     is SoalBenarSalahDto -> SoalBenarSalah(id, konsep, bingkai, pernyataan, jawaban, umpanBalik)
-    is SoalIsiRumpangDto -> SoalIsiRumpang(id, konsep, bingkai, pertanyaan, kode, pilihan, jawaban, umpanBalik)
+    is SoalIsiRumpangDto -> SoalIsiRumpang(id, konsep, bingkai, pertanyaan, kode, pilihan, jawaban, umpanBalik, papan)
     is SoalLacakVariabelDto -> SoalLacakVariabel(
-        id, konsep, bingkai, pertanyaan, kode, tabel?.let { TabelLacak(it.kolom, it.baris) }, pilihan, jawaban, umpanBalik,
+        id, konsep, bingkai, pertanyaan, kode, tabel?.let { TabelLacak(it.kolom, it.baris) }, pilihan, jawaban, umpanBalik, papan,
     )
-    is SoalCariBugDto -> SoalCariBug(id, konsep, bingkai, pertanyaan, kode, nomorBaris(barisSalah), perbaikan, umpanBalik)
+    is SoalCariBugDto -> SoalCariBug(id, konsep, bingkai, pertanyaan, kode, nomorBaris(barisSalah), perbaikan, umpanBalik, papan)
     is SoalSusunBlokDto -> SoalSusunBlok(
         id = id,
         konsep = konsep,

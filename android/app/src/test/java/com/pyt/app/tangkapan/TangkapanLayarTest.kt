@@ -185,7 +185,7 @@ class TangkapanLayarTest {
     @Test fun balonPanggungPapanL10() = tangkap("BalonPapanL10") {
         PanggungLevel(
             RiveKontrak.Ekspresi.NETRAL, "Angkanya 7. Jalan mana yang menuju Mira, ya?", 420.dp, artboard = "level 6",
-            penuh = true, papan = "angka" to "7", tertutupBawah = 28.dp,
+            penuh = true, tertutupBawah = 28.dp,
         )
     }
 

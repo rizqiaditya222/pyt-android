@@ -1,11 +1,9 @@
 package com.pyt.app.presentation
 
 import com.pyt.app.presentation.peragaan.KendaliScene
-import com.pyt.app.presentation.peragaan.PapanNilai
 import com.pyt.app.presentation.peragaan.RiveKontrak
 import com.pyt.app.presentation.peragaan.TataPanggung
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -54,10 +52,17 @@ class TataPanggungTest {
     }
 
     @Test
-    fun papanMembacaKodeAwalLaluPeragaan() {
-        assertEquals("angka" to "7", PapanNilai.isi(PapanNilai.variabel("L10"), listOf("angka = 7")))
-        assertEquals("angka" to "3", PapanNilai.isi("angka", listOf("angka = 7"), mapOf("angka" to "3")))
-        assertNull(PapanNilai.isi(PapanNilai.variabel("L01"), listOf("angka = 7")))
-        assertTrue(TataPanggung.papan(RiveKontrak.Artboard.panggung("L10")) != null)
+    fun papanJalanHanyaDiLevel6DanSelaluTigaNilai() {
+        val l10 = RiveKontrak.Artboard.panggung("L10")
+        assertEquals(
+            mapOf("papanKiri" to "< 5", "papanTengah" to "> 5", "papanKanan" to "lainnya"),
+            RiveKontrak.Scene.teksPapan(l10, listOf("< 5", "> 5", "lainnya")),
+        )
+        // Soal tanpa papan (misi, S1) mengembalikan angka cerita, agar papan soal sebelumnya tidak tertinggal.
+        assertEquals(
+            mapOf("papanKiri" to "7", "papanTengah" to "7", "papanKanan" to "7"),
+            RiveKontrak.Scene.teksPapan(l10, emptyList()),
+        )
+        assertEquals(emptyMap<String, String>(), RiveKontrak.Scene.teksPapan(RiveKontrak.Artboard.panggung("L09"), listOf("< 5")))
     }
 }

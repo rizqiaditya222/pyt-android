@@ -11,7 +11,7 @@ sealed interface Soal {
 /** Misi cerita (S7): puzzle yang sudah ada, dengan peragaan Rive. */
 data class SoalMisi(override val id: String, val puzzleId: String) : Soal
 
-/** Soal latihan S1–S6. Tanpa peragaan; Pyt hanya berganti ekspresi. */
+/** Soal latihan S1–S6. Setelah diperiksa, kodenya bisa diperagakan Pyt ("Lihat Pyt menjalankannya"). */
 sealed interface SoalLatihan : Soal {
     /** Kode konsep dari daftar tetap di docs/05 §Konsep. */
     val konsep: String
@@ -21,6 +21,12 @@ sealed interface SoalLatihan : Soal {
 
     /** Satu kalimat penjelasan yang tampil setelah menjawab, benar maupun salah. */
     val umpanBalik: String
+
+    /**
+     * Isi papan jalan panggung (kiri, tengah, kanan), dihitung dari cabang kode soal (data `papan`, L10).
+     * Kosong bila soal tidak memakainya.
+     */
+    val papan: List<String> get() = emptyList()
 }
 
 /** Soal yang dijawab dengan memilih satu dari [pilihan]. */
@@ -46,6 +52,7 @@ data class SoalTebakOutput(
     override val pilihan: List<String>,
     override val jawaban: Int,
     override val umpanBalik: String,
+    override val papan: List<String> = emptyList(),
 ) : SoalPilihan
 
 data class SoalBenarSalah(
@@ -67,6 +74,7 @@ data class SoalIsiRumpang(
     override val pilihan: List<String>,
     override val jawaban: Int,
     override val umpanBalik: String,
+    override val papan: List<String> = emptyList(),
 ) : SoalPilihan
 
 /** Lacak variabel: isi sel kosong di [tabel] (atau jawab [pertanyaan] bila tanpa tabel) dengan chip [pilihan]. */
@@ -80,6 +88,7 @@ data class SoalLacakVariabel(
     override val pilihan: List<String>,
     override val jawaban: Int,
     override val umpanBalik: String,
+    override val papan: List<String> = emptyList(),
 ) : SoalPilihan
 
 /** Tabel putaran. Tepat satu sel bernilai null: sel yang diisi pemain. */
@@ -102,6 +111,7 @@ data class SoalCariBug(
     val barisSalah: Set<Int>,
     val perbaikan: String,
     override val umpanBalik: String,
+    override val papan: List<String> = emptyList(),
 ) : SoalLatihan {
     fun benar(baris: Int): Boolean = baris in barisSalah
 }

@@ -1,6 +1,5 @@
 package com.pyt.app.presentation.pembuka
 
-import com.pyt.app.presentation.peragaan.PapanNilai
 import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -32,8 +31,6 @@ data class PembukaUiState(
     val judul: String = "",
     /** Kalimat Pyt dari `adeganPembuka`, tampil sebagai balon ucapan. */
     val balon: String? = null,
-    /** Papan nilai di panggung (L10: `angka = 7`), `null` bila level ini tidak punya papan. */
-    val papan: Pair<String, String>? = null,
     val perintahBaru: List<String> = emptyList(),
     val jumlahLatihan: Int = 0,
     val menit: Int = PERKIRAAN_MENIT_LEVEL,
@@ -92,7 +89,6 @@ class PembukaViewModel @Inject constructor(
                 bab = level.bab,
                 judul = level.judul,
                 balon = level.adeganPembuka.lastOrNull { it.pembicara == PEMBICARA_PYT }?.teks,
-                papan = PapanNilai.isi(PapanNilai.variabel(level.id), level.puzzle.firstOrNull()?.kodeAwal.orEmpty()),
                 perintahBaru = level.puzzle.flatMap { it.misi.perintahBaru }.map { it.kode }.distinct(),
                 jumlahLatihan = latihan,
                 xpMaksimal = AturanXp.maksimal(latihan),

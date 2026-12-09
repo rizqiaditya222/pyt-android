@@ -153,8 +153,8 @@ fun PanggungLevel(
     versi: Int = 0,
     tampilkanPyt: Boolean = true,
     penuh: Boolean = false,
-    /** Papan nilai di panggung (nama variabel to nilai), mis. `angka = 7` di L10 ([PapanNilai]). */
-    papan: Pair<String, String>? = null,
+    /** Isi papan jalan di artboard (kiri, tengah, kanan), mis. syarat cabang soal L10 ([RiveKontrak.Scene.teksPapan]). */
+    papanJalan: List<String> = emptyList(),
     /** Bagian bawah panggung yang tertutup lembar isi layar, agar balon tidak masuk ke bawahnya. */
     tertutupBawah: Dp = 0.dp,
 ) {
@@ -172,6 +172,7 @@ fun PanggungLevel(
             artboard = artboard,
             input = input,
             angka = scene.angka,
+            teks = RiveKontrak.Scene.teksPapan(artboard, papanJalan),
             pemicu = scene.pemicu,
             // Saat petunjuk terbuka Pyt tidak ditampilkan (docs/03), tanpa membuang instance Rive.
             modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(minOf(tinggiArtboard, tinggiAnimasi))
@@ -185,12 +186,6 @@ fun PanggungLevel(
         ) }
         val skalaF = skala.value
         val tinggiF = tinggiAnimasi.value
-        if (papan != null) {
-            TataPanggung.papan(artboard)?.let { t ->
-                val (x, y) = TataPanggung.keLayar(t.x, t.y, skalaF, tinggiF)
-                PapanNilaiPanggung(papan.first, papan.second, Modifier.posisiPanggung(x.dp, y.dp, rataBawahTengah = true))
-            }
-        }
         if (balon != null) {
             val kepala = TataPanggung.kepala(artboard, input, scene)
             val (hx, hy) = TataPanggung.keLayar(kepala.x, kepala.y, skalaF, tinggiF)
@@ -264,16 +259,6 @@ private fun BalonDiKepala(
 
 /** Lebar balon terbesar: kalimat panjang dipecah jadi beberapa baris, bukan menyeberangi seluruh panggung. */
 private val LEBAR_BALON_MAKS = 250.dp
-
-/** Menempatkan isi di titik panggung; [rataBawahTengah] = titik itu di tengah bawah isi. */
-private fun Modifier.posisiPanggung(x: Dp, y: Dp, rataBawahTengah: Boolean) = layout { ukur, batas ->
-    val p = ukur.measure(batas.copy(minWidth = 0, minHeight = 0))
-    layout(p.width, p.height) {
-        val px = x.roundToPx() - if (rataBawahTengah) p.width / 2 else 0
-        val py = y.roundToPx() - if (rataBawahTengah) p.height else 0
-        p.place(px, py)
-    }
-}
 
 /** Tinggi panggung level bila artboard selebar layar tampil utuh (390 x 380, langit di atas adegan). */
 @Composable

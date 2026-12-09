@@ -232,6 +232,26 @@ object RiveKontrak {
         const val KEPAK_DI_TEMPAT = "kepakDiTempat"
         const val PYT = "Pyt"
 
+        /**
+         * Properti String tiga papan jalan di artboard `level 6` (2026-12-07): kiri, tengah (ke Mira), kanan.
+         * Diikat ke teks papan `sign left 2`, `sign mid`, `sign right`. Isinya syarat cabang soal (data `papan`).
+         */
+        val PAPAN = listOf("papanKiri", "papanTengah", "papanKanan")
+
+        /** Isi papan bila soal tidak punya `papan` (misi, soal tanpa cabang): angka di cerita L10. */
+        const val PAPAN_BAWAAN = "7"
+
+        /** Artboard yang punya papan jalan. */
+        private const val ARTBOARD_PAPAN = "level 6"
+
+        /**
+         * Nilai properti papan untuk [artboard]: kosong bila artboard tidak punya papan. Selalu tiga nilai, agar
+         * papan soal sebelumnya tidak tertinggal saat artboard tidak dimuat ulang.
+         */
+        fun teksPapan(artboard: String, papan: List<String>): Map<String, String> =
+            if (artboard != ARTBOARD_PAPAN) emptyMap()
+            else PAPAN.mapIndexed { i, nama -> nama to (papan.getOrNull(i) ?: PAPAN_BAWAAN) }.toMap()
+
         /** Artboard yang Pyt-nya bersarang di `Scene.Pyt`. Level 6 juga ber-`Scene`, tetapi belum diuji. */
         // `level 6` juga ber-View Model `Scene` (docs/04); tanpa jalur `Pyt/` ekspresinya tidak pernah berubah.
         val ARTBOARD = setOf("level 6", "level 9", "level 10 & 11", "level 12")

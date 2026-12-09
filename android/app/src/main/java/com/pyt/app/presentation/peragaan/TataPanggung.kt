@@ -1,17 +1,13 @@
 package com.pyt.app.presentation.peragaan
 
 /**
- * Tata letak di atas panggung level (2026-12-07): letak kepala Pyt per artboard untuk balon ucapan, dan letak
- * papan nilai. Semua angka dalam satuan artboard (390 x 380), diukur dari `pyt.riv` (tangkapan editor dan
+ * Tata letak di atas panggung level (2026-12-07): letak kepala Pyt per artboard untuk balon ucapan. Semua angka dalam satuan artboard (390 x 380), diukur dari `pyt.riv` (tangkapan editor dan
  * keyframe animasi gerak), jadi tetap benar untuk Fit FIT_WIDTH maupun COVER (lihat [keLayar]).
  */
 object TataPanggung {
 
     /** Kepala Pyt: [x] tengah, [y] puncak jambul, [setengahLebar] separuh lebar kepala. */
     data class Kepala(val x: Float, val y: Float, val setengahLebar: Float)
-
-    /** Titik pada artboard. */
-    data class Titik(val x: Float, val y: Float)
 
     private val DIAM = mapOf(
         "level1&2" to Kepala(125f, 165f, 90f),
@@ -41,12 +37,7 @@ object TataPanggung {
         "level 12" to Terbang(listOf(0f, 9f, 18f, 27f, 33f), 45.6f, 105f),
     )
 
-    /** Papan nilai per artboard: titik tengah-bawah papan (`level 6`: di tebing antara jalan tengah dan kanan). */
-    private val PAPAN = mapOf("level 6" to Titik(300f, 330f))
-
     private const val TINGGI_HINGGAP = 3
-
-    fun papan(artboard: String): Titik? = PAPAN[artboard]
 
     /** Letak kepala Pyt saat ini, mengikuti input langkah (level 7–8) dan posisi adegan Scene (level 9–12). */
     fun kepala(artboard: String, input: Map<String, Boolean>, scene: KendaliScene): Kepala {
