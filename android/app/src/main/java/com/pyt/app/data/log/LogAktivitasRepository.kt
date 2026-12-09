@@ -107,14 +107,16 @@ class LogAktivitasRepository(
 
     /** Akhiri sesi sekarang, mis. saat pengguna keluar akun. */
     override fun akhiriSesi(alasan: String) {
-        saluran.trySend(Masuk.AkhiriSesi(alasan, idSesiSaatIni, jam()))
+        // idSesi null = sesi yang berjalan saat diproses. idSesiSaatIni bisa belum terisi bila aplikasiDepan masih antre.
+        saluran.trySend(Masuk.AkhiriSesi(alasan, null, jam()))
     }
 
     private suspend fun proses(m: Masuk) {
         when (m) {
             is Masuk.Depan -> depan(m)
             is Masuk.Latar -> latar(m)
-            is Masuk.AkhiriSesi -> if (m.idSesi == idSesi) akhiri(m.alasan, m.waktuMs)
+            // Penghitung diam membawa idSesi-nya: abaikan bila sesi itu sudah diganti sesi baru.
+            is Masuk.AkhiriSesi -> if (m.idSesi == null || m.idSesi == idSesi) akhiri(m.alasan, m.waktuMs)
             is Masuk.Layar -> layarBaru(m)
             is Masuk.Kejadian -> simpan(m.jenis, m.data, m.waktuMs)
         }
@@ -151,8 +153,8 @@ class LogAktivitasRepository(
         layarDepanSejakMs?.let { layarAkumulasiMs += m.waktuMs - it }
         layarDepanSejakMs = null
         simpan(JenisLog.APP_KE_LATAR, mapOf("layar" to layar), m.waktuMs)
-        val sesiIni = idSesi
         idle?.cancel()
+        val sesiIni = idSesi ?: return
         idle = scope.launch {
             delay(batasIdleMs)
             saluran.trySend(Masuk.AkhiriSesi("tidak_aktif", sesiIni, m.waktuMs))
@@ -193,7 +195,7 @@ class LogAktivitasRepository(
         if (idSesi == null) return
         detak?.cancel()
         simpan(JenisLog.SESI_SELESAI, mapOf("alasan" to alasan), waktuMs)
-        penjadwal.jadwalkan()
+        penjadwal.jadwalkan(segera = !didepan)
         idSesi = null
         idSesiSaatIni = null
     }
@@ -234,7 +236,8 @@ class LogAktivitasRepository(
         }
         if (++sejakKirim >= LogKonstanta.PICU_KIRIM || jenis == JenisLog.APP_KE_LATAR) {
             sejakKirim = 0
-            penjadwal.jadwalkan()
+            // Di latar (termasuk app_ke_latar itu sendiri) kiriman biasa bisa tertahan sampai aplikasi dibuka lagi.
+            penjadwal.jadwalkan(segera = !didepan)
         }
     }
 

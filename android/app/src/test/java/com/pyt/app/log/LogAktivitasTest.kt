@@ -40,6 +40,7 @@ class LogAktivitasTest {
     private val u = JaringanUji()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var jadwal = 0
+    private val jadwalSegera = mutableListOf<Boolean>()
     private var waktu = 1_000_000L
 
     @After
@@ -51,7 +52,7 @@ class LogAktivitasTest {
     private fun buatPencatat(idleMs: Long = 60_000L) = LogAktivitasRepository(
         dao = u.db.logAktivitasDao(),
         sesi = u.sesi,
-        penjadwal = PenjadwalKirimLog { jadwal++ },
+        penjadwal = PenjadwalKirimLog { segera -> jadwal++; synchronized(jadwalSegera) { jadwalSegera += segera } },
         scope = scope,
         versiApp = "0.1.0",
         konteks = { mapOf("model" to "Uji") },
@@ -271,5 +272,19 @@ class LogAktivitasTest {
         kejadian()
         assertTrue("terjadwal: $jadwal", jadwal >= 2)
         assertNotEquals(0, jadwal)
+        // Picu karena jumlah (di depan) = kiriman biasa; picu app_ke_latar = kiriman segera (expedited).
+        assertEquals(listOf(false, true), synchronized(jadwalSegera) { jadwalSegera.toList() })
+    }
+
+    @Test
+    fun sesiSelesaiKarenaDiamDiLatarDikirimSegera() {
+        u.masukSebagai()
+        val p = buatPencatat(idleMs = 100L)
+        p.aplikasiDepan(dingin = true, sumber = "ikon")
+        p.aplikasiLatar()
+        runBlocking { delay(400) }
+        kejadian()
+        assertTrue(kejadian().any { it["jenis"].toString().contains(JenisLog.SESI_SELESAI) })
+        assertTrue(synchronized(jadwalSegera) { jadwalSegera.isNotEmpty() && jadwalSegera.all { it } })
     }
 }

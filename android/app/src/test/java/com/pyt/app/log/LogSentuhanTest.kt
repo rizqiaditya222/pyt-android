@@ -52,14 +52,40 @@ class LogSentuhanTest {
     }
 
     @Test
-    fun tigaKetukanDiAreaSamaDalamSatuDetikDicatatSekaliSaja() {
+    fun rentetanDicatatSekaliDenganJumlahTotalSaatBerakhir() {
         repeat(5) {
             ketuk(300f + it, 300f, dikonsumsi = true)
             waktu += 150
         }
+        // Belum dicatat selama rentetan masih bisa berlanjut.
+        assertTrue(p.kejadian.none { it.first == JenisLog.KETUK_BERUNTUN })
+        waktu += 2_000
+        ketuk(300f, 300f, dikonsumsi = true)
         val beruntun = p.kejadian.filter { it.first == JenisLog.KETUK_BERUNTUN }
         assertEquals(1, beruntun.size)
-        assertEquals(LogKonstanta.KETUK_BERUNTUN_JUMLAH, beruntun[0].second["jumlah"])
+        assertEquals(5, beruntun[0].second["jumlah"])
+        assertEquals(30, beruntun[0].second["x_persen"])
+    }
+
+    @Test
+    fun rentetanDitutupSaatLayarBerubahAtauKeLatar() {
+        repeat(4) { ketuk(300f, 300f, true); waktu += 100 }
+        p.layarSaatIni = "misi"
+        d.mulaiUlang()
+        repeat(3) { ketuk(300f, 300f, true); waktu += 100 }
+        d.keLatar()
+        val beruntun = p.kejadian.filter { it.first == JenisLog.KETUK_BERUNTUN }.map { it.second["layar"] to it.second["jumlah"] }
+        assertEquals(listOf("beranda" to 4, "misi" to 3), beruntun)
+    }
+
+    @Test
+    fun rentetanBerjalanTidakTerputusOlehJendelaGeser() {
+        // 8 ketukan tiap 400 ms: jendela 1 detik terus bergeser, tetap satu rentetan.
+        repeat(8) { ketuk(300f, 300f, true); waktu += 400 }
+        d.keLatar()
+        val beruntun = p.kejadian.filter { it.first == JenisLog.KETUK_BERUNTUN }
+        assertEquals(1, beruntun.size)
+        assertEquals(8, beruntun[0].second["jumlah"])
     }
 
     @Test
@@ -82,6 +108,7 @@ class LogSentuhanTest {
         repeat(3) { ketuk(300f, 300f, true); waktu += 100 }
         waktu += 3_000
         repeat(3) { ketuk(300f, 300f, true); waktu += 100 }
+        d.keLatar()
         assertEquals(2, p.kejadian.count { it.first == JenisLog.KETUK_BERUNTUN })
     }
 

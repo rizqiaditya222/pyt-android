@@ -3,8 +3,8 @@ package com.pyt.app.presentation.navigation
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerId
-import androidx.compose.ui.input.pointer.changedToDown
-import androidx.compose.ui.input.pointer.changedToUp
+import androidx.compose.ui.input.pointer.changedToDownIgnoreConsumed
+import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import com.pyt.app.domain.log.JenisLog
 import com.pyt.app.domain.log.LogKonstanta
@@ -17,7 +17,9 @@ import kotlin.math.roundToInt
  * Logika salah ketuk dan titik ragu di tingkat akar layar (definisi operasional di LogKonstanta):
  * - `ketuk_sia_sia`: ketukan yang tidak dikonsumsi elemen mana pun;
  * - `ketuk_beruntun`: [LogKonstanta.KETUK_BERUNTUN_JUMLAH] ketukan atau lebih di area yang sama dalam jendela waktu
- *   (semua ketukan dihitung, tetapi hanya rangkumannya yang dicatat, bukan tiap ketukan);
+ *   (semua ketukan dihitung, tetapi hanya rangkumannya yang dicatat, bukan tiap ketukan). Dicatat sekali saat
+ *   rentetan berakhir (ketukan berikutnya di luar area/jendela, layar berubah, atau aplikasi ke latar), dengan
+ *   `jumlah` = total ketukan rentetan itu;
  * - `tidak_aktif`: layar terbuka lebih dari [LogKonstanta.TIDAK_AKTIF_MS] tanpa sentuhan (dicatat bila sentuhan
  *   berikutnya datang, layar berubah, atau aplikasi ke latar, dengan durasi sebenarnya).
  *
@@ -31,7 +33,10 @@ class DeteksiSentuhan(
 
     private var sentuhanTerakhirMs = jam()
     private val terbaru = ArrayDeque<Ketukan>()
-    private var beruntunDilaporkan = false
+
+    /** Rentetan yang sedang berlangsung (sudah melewati ambang), dicatat saat berakhir. */
+    private class Rentetan(val layar: String, val x: Float, val y: Float, val xPersen: Int, val yPersen: Int, var jumlah: Int, var terakhirMs: Long)
+    private var rentetan: Rentetan? = null
 
     /** Jari menyentuh layar (apa pun yang terjadi sesudahnya). */
     fun sentuh() {
@@ -41,12 +46,14 @@ class DeteksiSentuhan(
 
     /** Layar berubah atau aplikasi kembali ke depan: hitungan diam dimulai ulang. */
     fun mulaiUlang() {
+        tutupRentetan()
         laporkanTidakAktif()
         sentuhanTerakhirMs = jam()
     }
 
     /** Aplikasi ke latar: diam sebelum ini dilaporkan, waktu di latar tidak dihitung. */
     fun keLatar() {
+        tutupRentetan()
         laporkanTidakAktif()
         sentuhanTerakhirMs = Long.MAX_VALUE
     }
@@ -70,22 +77,39 @@ class DeteksiSentuhan(
     }
 
     private fun beruntun(baru: Ketukan, kepadatan: Float, xPersen: Int, yPersen: Int) {
+        val radiusPx = LogKonstanta.KETUK_BERUNTUN_RADIUS_DP * kepadatan
+        val r = rentetan
+        if (r != null) {
+            val lanjut = baru.waktuMs - r.terakhirMs <= LogKonstanta.KETUK_BERUNTUN_JENDELA_MS &&
+                hypot(r.x - baru.x, r.y - baru.y) <= radiusPx
+            if (lanjut) {
+                r.jumlah++
+                r.terakhirMs = baru.waktuMs
+                terbaru.addLast(baru)
+                return
+            }
+            tutupRentetan()
+        }
         while (terbaru.isNotEmpty() && baru.waktuMs - terbaru.first().waktuMs > LogKonstanta.KETUK_BERUNTUN_JENDELA_MS) {
             terbaru.removeFirst()
         }
-        val radiusPx = LogKonstanta.KETUK_BERUNTUN_RADIUS_DP * kepadatan
         val sekitar = terbaru.filter { hypot(it.x - baru.x, it.y - baru.y) <= radiusPx }
         terbaru.addLast(baru)
         val jumlah = sekitar.size + 1
-        if (jumlah < LogKonstanta.KETUK_BERUNTUN_JUMLAH) {
-            beruntunDilaporkan = false
-        } else if (!beruntunDilaporkan) {
-            beruntunDilaporkan = true
-            pencatat.catat(
-                JenisLog.KETUK_BERUNTUN,
-                mapOf("layar" to pencatat.layarSaatIni, "jumlah" to jumlah, "x_persen" to xPersen, "y_persen" to yPersen),
-            )
+        if (jumlah >= LogKonstanta.KETUK_BERUNTUN_JUMLAH) {
+            rentetan = Rentetan(pencatat.layarSaatIni, baru.x, baru.y, xPersen, yPersen, jumlah, baru.waktuMs)
         }
+    }
+
+    /** Catat rentetan yang sedang berjalan (bila ada) dengan jumlah akhirnya. */
+    private fun tutupRentetan() {
+        val r = rentetan ?: return
+        rentetan = null
+        terbaru.clear()
+        pencatat.catat(
+            JenisLog.KETUK_BERUNTUN,
+            mapOf("layar" to r.layar, "jumlah" to r.jumlah, "x_persen" to r.xPersen, "y_persen" to r.yPersen),
+        )
     }
 
     private fun laporkanTidakAktif() {
@@ -110,10 +134,11 @@ fun Modifier.deteksiSentuhan(deteksi: DeteksiSentuhan): Modifier = pointerInput(
             val kejadian = awaitPointerEvent(PointerEventPass.Final)
             val tunggal = kejadian.changes.size == 1
             for (c in kejadian.changes) {
-                if (c.changedToDown()) {
+                // IgnoreConsumed: ketukan yang sudah diambil tombol tetap harus terlihat (untuk beruntun dan tidak_aktif).
+                if (c.changedToDownIgnoreConsumed()) {
                     deteksi.sentuh()
                     awal[c.id] = Triple(c.position.x, c.position.y, c.uptimeMillis)
-                } else if (c.changedToUp()) {
+                } else if (c.changedToUpIgnoreConsumed()) {
                     val a = awal.remove(c.id) ?: continue
                     val bergeser = abs(c.position.x - a.first) > batasGeser || abs(c.position.y - a.second) > batasGeser
                     if (tunggal && !bergeser && c.uptimeMillis - a.third < batasKetukMs) {

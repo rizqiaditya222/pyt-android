@@ -1,14 +1,21 @@
 package com.pyt.app.data.log
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.content.Context
+import android.os.Build
 import android.util.Log
+import androidx.core.app.NotificationCompat
+import com.pyt.app.R
 import androidx.hilt.work.HiltWorker
 import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
+import androidx.work.ForegroundInfo
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.OutOfQuotaPolicy
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.pyt.app.data.kirim.HasilPengiriman
@@ -32,7 +39,11 @@ import javax.inject.Singleton
 
 /** Menjadwalkan pengiriman antrean log. Antarmuka agar pencatat bisa diuji tanpa WorkManager. */
 fun interface PenjadwalKirimLog {
-    fun jadwalkan()
+    /**
+     * [segera] = aplikasi sedang di latar. Pengiriman biasa bisa tertahan di sana (mis. Hemat Baterai memblokir
+     * jaringan aplikasi latar dan menunda job), jadi dipakai pekerjaan expedited yang tetap boleh berjalan.
+     */
+    fun jadwalkan(segera: Boolean)
 }
 
 /**
@@ -116,6 +127,30 @@ class KirimLogWorker @AssistedInject constructor(
         Log.w("KirimLogWorker", "Pengiriman log gagal: ${e.javaClass.simpleName}")
         Result.retry()
     }
+
+    /**
+     * Hanya dipakai pekerjaan expedited di Android < 12, yang menjalankannya sebagai layanan latar depan singkat.
+     * Android 12+ memakai expedited job tanpa notifikasi.
+     */
+    override suspend fun getForegroundInfo(): ForegroundInfo {
+        val ctx = applicationContext
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val kanal = NotificationChannel(KANAL_SINKRON, ctx.getString(R.string.sinkron_kanal), NotificationManager.IMPORTANCE_MIN)
+            ctx.getSystemService(NotificationManager::class.java).createNotificationChannel(kanal)
+        }
+        val notifikasi = NotificationCompat.Builder(ctx, KANAL_SINKRON)
+            .setSmallIcon(R.drawable.ic_notifikasi)
+            .setContentTitle(ctx.getString(R.string.sinkron_judul))
+            .setPriority(NotificationCompat.PRIORITY_MIN)
+            .setSilent(true)
+            .build()
+        return ForegroundInfo(ID_NOTIFIKASI_SINKRON, notifikasi)
+    }
+
+    private companion object {
+        const val KANAL_SINKRON = "sinkron"
+        const val ID_NOTIFIKASI_SINKRON = 23
+    }
 }
 
 @Singleton
@@ -123,19 +158,26 @@ class PenjadwalKirimLogWorkManager @Inject constructor(
     @param:ApplicationContext private val context: Context,
 ) : PenjadwalKirimLog {
 
-    /** APPEND_OR_REPLACE: kejadian yang masuk selagi worker berjalan tetap terkirim sesudahnya. */
-    override fun jadwalkan() {
+    /**
+     * APPEND_OR_REPLACE: kejadian yang masuk selagi worker berjalan tetap terkirim sesudahnya.
+     * Kiriman [segera] memakai rantai sendiri agar tidak menunggu di belakang kiriman biasa yang tertahan.
+     * Bila dua worker kebetulan mengirim batch yang sama, server membuang duplikatnya (id_klien unik).
+     */
+    override fun jadwalkan(segera: Boolean) {
         runCatching {
             val kerja = OneTimeWorkRequestBuilder<KirimLogWorker>()
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                 .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, JEDA_AWAL_DETIK, TimeUnit.SECONDS)
+                .apply { if (segera) setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST) }
                 .build()
-            WorkManager.getInstance(context).enqueueUniqueWork(NAMA, ExistingWorkPolicy.APPEND_OR_REPLACE, kerja)
+            val nama = if (segera) NAMA_SEGERA else NAMA
+            WorkManager.getInstance(context).enqueueUniqueWork(nama, ExistingWorkPolicy.APPEND_OR_REPLACE, kerja)
         }.onFailure { Log.w("PenjadwalKirimLog", "Tidak bisa menjadwalkan: ${it.javaClass.simpleName}") }
     }
 
     private companion object {
         const val NAMA = "kirim-log"
+        const val NAMA_SEGERA = "kirim-log-segera"
         const val JEDA_AWAL_DETIK = 30L
     }
 }
